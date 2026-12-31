@@ -179,7 +179,7 @@
  joi_flavor_chi.36.b: "鸦片成瘾必将永远远离[ROOT.GetCountry.GetName]。"
  joi_flavor_chi.37.t: "鸦片战争：战败"
  joi_flavor_chi.37.d: "我们在敌人手中遭受了耻辱般地惨败，因此不得不将鸦片合法化。不仅无法阻止鸦片在我国的继续流通，我国的主权也遭到了侵犯，人民愤懑不止。"
- joi_flavor_chi.37.f: ""那个在宁和之地统治数个世纪的国家去哪里了？我们是鸦片的奴隶，只能仰仗贪婪的外国人那一丁点的仁慈。我们不能控制自己的港口，外国人对我们的[ROOT.GetCountry.GetRuler.GetPrimaryRoleTitle]毫无尊敬之情，此外每个老百姓家中不满的低语都日渐聒噪。黑暗的时代降临了；我们的统治或许到了一个终点。"
+ joi_flavor_chi.37.f: "那个在宁和之地统治数个世纪的国家去哪里了？我们是鸦片的奴隶，只能仰仗贪婪的外国人那一丁点的仁慈。我们不能控制自己的港口，外国人对我们的[ROOT.GetCountry.GetRuler.GetPrimaryRoleTitle]毫无尊敬之情，此外每个老百姓家中不满的低语都日渐聒噪。黑暗的时代降临了；我们的统治或许到了一个终点。"
  joi_flavor_chi.37.a: "他们或许就是[ROOT.GetCountry.GetName]的报丧使者。"
  joi_flavor_chi.38.t: "鸦片战争：胜利"
  joi_flavor_chi.38.d: "我们已强迫[SCOPE.sCountry('opium_wars_target_country').GetName]开放市场，确保了未来几年鸦片贸易能够保证延续。"

@@ -122,7 +122,7 @@
  fra_conqueror_alg_complete_2_tt:0 "确保非洲大陆的统治地位将对我们建立更可靠的治理体系有所帮助。"
  fra_north_aferica_province_button_tt:0 "任意#bold 位于法属北非#!的[concept_state]没有#tooltippable;tooltip:[GetPlayer.GetTooltipTag],fra_north_aferica_province_button_effects_tt $fra_north_aferica_province_modifier$#!修正"
  fra_west_aferica_province_button_tt:0 "任意#bold 位于法属西非#!的[concept_state]没有#tooltippable;tooltip:[GetPlayer.GetTooltipTag],fra_west_aferica_province_button_effects_tt $fra_west_aferica_province_modifier$#!修正"
- fra_mid_aferica_province_button_tt:0 "任意#bold 位于法属南非#!的[concept_state]没有#tooltippable;tooltip:[GetPlayer.GetTooltipTag],fra_mid_aferica_province_button_effects_tt $fra_mid_aferica_province_modifier$#!修正""
+ fra_mid_aferica_province_button_tt:0 "任意#bold 位于法属南非#!的[concept_state]没有#tooltippable;tooltip:[GetPlayer.GetTooltipTag],fra_mid_aferica_province_button_effects_tt $fra_mid_aferica_province_modifier$#!修正"
  fra_north_aferica_province_button_effects_tt:0 "[GetStaticModifier('fra_north_aferica_province_modifier').GetName|v]\n[GetStaticModifier('fra_north_aferica_province_modifier').GetDesc]"
  fra_west_aferica_province_button_effects_tt:0 "[GetStaticModifier('fra_west_aferica_province_modifier').GetName|v]\n[GetStaticModifier('fra_west_aferica_province_modifier').GetDesc]"
  fra_mid_aferica_province_button_effects_tt:0 "[GetStaticModifier('fra_mid_aferica_province_modifier').GetName|v]\n[GetStaticModifier('fra_mid_aferica_province_modifier').GetDesc]"

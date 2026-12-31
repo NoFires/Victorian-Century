@@ -128,39 +128,39 @@
     # Trinity Bridge
     joi_flavor_fra.21.t: "Trinity Bridge Inauguration"
     joi_flavor_fra.21.d: "The Trinity Bridge, symbol of Franco-Russian friendship, is completed with [ROOT.GetCountry.GetRuler.GetPrimaryRoleTitle] [ROOT.GetCountry.GetRuler.GetFirstName] presiding over its unveiling."
-    joi_flavor_fra.21.f: ""I am honored to witness this monument to our friendship: the Trinity Bridge connecting Kamennoostrovsky Prospekt to Suvorov Square. Undoubtedly the finest bridge spanning the Neva, its exquisite carvings complement the Winter Palace nearby. The gates, railings, and lampposts—all crafted from artistic cast iron—feature clustered mountain motifs crowned by double-headed eagles with wreaths. Oval shields with crossed swords adorn gilded bronze elements throughout. This gift from our ally [SCOPE.sCountry('FRA_scope').GetName] to [ROOT.GetCountry.GetName] shall endure for generations, just as the Neva flows eternally with the Seine!""
+    joi_flavor_fra.21.f: "\"I am honored to witness this monument to our friendship: the Trinity Bridge connecting Kamennoostrovsky Prospekt to Suvorov Square. Undoubtedly the finest bridge spanning the Neva, its exquisite carvings complement the Winter Palace nearby. The gates, railings, and lampposts—all crafted from artistic cast iron—feature clustered mountain motifs crowned by double-headed eagles with wreaths. Oval shields with crossed swords adorn gilded bronze elements throughout. This gift from our ally [SCOPE.sCountry('FRA_scope').GetName] to [ROOT.GetCountry.GetName] shall endure for generations, just as the Neva flows eternally with the Seine!\""
     joi_flavor_fra.21.a: "A toast to this grand alliance!"
 
     # Madagascar
     joi_flavor_fra.22.t: "The Merina Monarchy?"
     joi_flavor_fra.22.d: "With Madagascar under our rule, the former sovereigns of the Merina Kingdom now fall into our hands."
-    joi_flavor_fra.22.f: ""They say this troublesome king converted to Catholicism?"\n"You're mistaken—Lutheran, I believe."\n"Ha! What does it matter? Just another savage African heathen!""
+    joi_flavor_fra.22.f: "\"They say this troublesome king converted to Catholicism?\"\n\"You're mistaken—Lutheran, I believe.\"\n\"Ha! What does it matter? Just another savage African heathen!\""
     joi_flavor_fra.22.a: "Let their royal house persist."
     joi_flavor_fra.22.b: "Execute them all."
 
     # Indochina
     joi_flavor_fra.23.t: "Intervention in Indochina?"
     joi_flavor_fra.23.d: "Religious and imperial interests compel action in Indochina to protect [ROOT.GetCountry.GetName]'s Catholic missionaries."
-    joi_flavor_fra.23.f: ""The Lord of Hosts commands our intervention! By divine mandate, we must rescue our brethren! And if we happen to gain territory in the process—who dare say this isn't part of God's design?""
+    joi_flavor_fra.23.f: "\"The Lord of Hosts commands our intervention! By divine mandate, we must rescue our brethren! And if we happen to gain territory in the process—who dare say this isn't part of God's design?\""
     joi_flavor_fra.23.a: "Onward to [SCOPE.sCountry('potential_imperialism_target').GetNameNoFormatting]!"
     joi_flavor_fra.23.b: "We should make peace, not war."
 
     # Syria
     joi_flavor_fra.24.t: "March on Syria"
     joi_flavor_fra.24.d: "Celebrating [ROOT.GetCountry.GetName]'s Syrian victories, artist Alexandre de Laborde performs a martial ballad for the [ROOT.GetCountry.GetRuler.GetPrimaryRoleTitle] at the Élysée Palace."
-    joi_flavor_fra.24.f: ""March on to Syria!\nYoung and handsome Dunois,\nPrays to Virgin Mary,\nBegging for her grace:\n'O Immortal Queen,'\nHe vows before departure,\n'I love the fairest maiden,\nAnd would be the bravest knight.'\nUpon the sacred stone,\nHis glorious oath is carved;\nHe rides to join the fight,\nFollowing his liege lord.\nWith noble pious heart,\nHe cries amidst the fray:\n'Love to the fairest one,\nGlory to the bravest!'""
+    joi_flavor_fra.24.f: "\"March on to Syria!\nYoung and handsome Dunois,\nPrays to Virgin Mary,\nBegging for her grace:\n'O Immortal Queen,'\nHe vows before departure,\n'I love the fairest maiden,\nAnd would be the bravest knight.'\nUpon the sacred stone,\nHis glorious oath is carved;\nHe rides to join the fight,\nFollowing his liege lord.\nWith noble pious heart,\nHe cries amidst the fray:\n'Love to the fairest one,\nGlory to the bravest!'\""
     joi_flavor_fra.24.a: "Glory to the bravest!"
 
     # Technological Progress
     joi_flavor_fra.25.t: "Pelletier and Caventou"
     joi_flavor_fra.25.d: "Parisian chemists Pierre-Joseph Pelletier and Joseph Bienaimé Caventou isolate a new substance from cinchona bark, naming it quinine."
-    joi_flavor_fra.25.f: ""This substance derives from a South American tree—purchased from Bolivian traders who say the Incas called it the 'sacred tree.' And sacred it is! While synthesis remains challenging, requiring comparison with natural samples, this breakthrough means we need no longer fear Africa's malaria scourge.""
+    joi_flavor_fra.25.f: "\"This substance derives from a South American tree—purchased from Bolivian traders who say the Incas called it the 'sacred tree.' And sacred it is! While synthesis remains challenging, requiring comparison with natural samples, this breakthrough means we need no longer fear Africa's malaria scourge.\""
     joi_flavor_fra.25.a: "A magnificent discovery!"
 
     # Russian Labor Migration
     joi_flavor_fra.26.t: "Introduction of Russian Laborers"
     joi_flavor_fra.26.d: "A new labor treaty with [SCOPE.sCountry('RUS_scope').GetName] brings their abundant workforce to [ROOT.GetCountry.GetName]'s factories."
-    joi_flavor_fra.26.f: ""By this gracious agreement, sir, you gain an unprecedented opportunity: to work in advanced, prosperous [ROOT.GetCountry.GetName], learn French, and build a new life."\n"Mother of God! Can it be true? Divine providence delivers me from this wretched land to Paris—where streets are paved with gold!?"""
+    joi_flavor_fra.26.f: "\"By this gracious agreement, sir, you gain an unprecedented opportunity: to work in advanced, prosperous [ROOT.GetCountry.GetName], learn French, and build a new life.\"\n\"Mother of God! Can it be true? Divine providence delivers me from this wretched land to Paris—where streets are paved with gold!?\""
     joi_flavor_fra.26.a: "Indeed, lucky lad!"
 
     # Second Wave of French Events

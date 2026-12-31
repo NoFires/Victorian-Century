@@ -2,13 +2,13 @@
     # The Will of Peter the Great
     joi_flavor_rus.1.t: "The Testament of Peter the Great"
     joi_flavor_rus.1.d: "A legacy from [ROOT.GetCountry.GetName]'s greatest emperor, #variable Peter I#, now passes into the hands of [ROOT.GetCountry.GetRuler.GetPrimaryRoleTitle] [ROOT.GetCountry.GetRuler.GetFirstName]..."
-    joi_flavor_rus.1.f: ""Keep [ROOT.GetCountry.GetName] in constant readiness for war, maintain a standing army, and perpetually strive to strengthen the state treasury and improve our military forces. Choose the most opportune moments to strike, securing Russia's interests, expansion, and prosperity... Employ all means to recruit Europe's brightest minds to serve our cause, benefiting Russia while weakening others without detriment to ourselves."\n\n"Seize as much territory from [SCOPE.sCountry('SWE_scope').GetName] as possible, provoking them to attack us and thus justify our conquest of Sweden. To this end, we must isolate Denmark from Sweden and foment discord between them... Prioritize alliances and trade with [SCOPE.sCountry('GBR_scope').GetName], establishing continuous exchange of goods and seamen to benefit our navigation and commerce... while expanding northward along the Baltic and southward along the Black Sea."\n\n"Press as close as possible to Constantinople and India - whoever rules these lands shall be the true master of the world. Therefore, instigate border conflicts not only with the Turks but also with Persia."\n\n"And when #bold Sweden is dismembered, Persia crushed, Poland destroyed, and Turkey conquered#, when our armies have joined forces and our fleets guard both the Black and Baltic Seas - then we must secretly propose to Versailles first, then to Vienna, that we divide the global empire between us."\n\n"We must #bold incite them to quarrel and weaken each other#, then [ROOT.GetCountry.GetName] shall seize the decisive moment to invade France from one side and Germany from the other. With these two powers subdued, the rest of Europe will fall effortlessly under our dominion.#!""
+    joi_flavor_rus.1.f: "\"Keep [ROOT.GetCountry.GetName] in constant readiness for war, maintain a standing army, and perpetually strive to strengthen the state treasury and improve our military forces. Choose the most opportune moments to strike, securing Russia's interests, expansion, and prosperity... Employ all means to recruit Europe's brightest minds to serve our cause, benefiting Russia while weakening others without detriment to ourselves.\"\n\n\"Seize as much territory from [SCOPE.sCountry('SWE_scope').GetName] as possible, provoking them to attack us and thus justify our conquest of Sweden. To this end, we must isolate Denmark from Sweden and foment discord between them... Prioritize alliances and trade with [SCOPE.sCountry('GBR_scope').GetName], establishing continuous exchange of goods and seamen to benefit our navigation and commerce... while expanding northward along the Baltic and southward along the Black Sea.\"\n\n\"Press as close as possible to Constantinople and India - whoever rules these lands shall be the true master of the world. Therefore, instigate border conflicts not only with the Turks but also with Persia.\"\n\n\"And when #bold Sweden is dismembered, Persia crushed, Poland destroyed, and Turkey conquered#, when our armies have joined forces and our fleets guard both the Black and Baltic Seas - then we must secretly propose to Versailles first, then to Vienna, that we divide the global empire between us.\"\n\n\"We must #bold incite them to quarrel and weaken each other#, then [ROOT.GetCountry.GetName] shall seize the decisive moment to invade France from one side and Germany from the other. With these two powers subdued, the rest of Europe will fall effortlessly under our dominion.#!\""
     joi_flavor_rus.1.a: "In obedience to our late Emperor's will, we shall dominate the world!"
 
     # Peter's Success
     joi_flavor_rus.2.t: "The Third Rome"
     joi_flavor_rus.2.d: "In the year 467 AD, the great Roman Empire transferred its seat to Constantinople; now the imperial mantle passes again, and a new sovereign shall be crowned in Tsargrad as Emperor of the Roman People and Senate."
-    joi_flavor_rus.2.f: ""I wish to address our most eminent and exalted ruler of the Orthodox Empire...\nAll who love Christ and God know that all Christian empires must perish, and then our state shall inherit their mantle, as prophesied: that empire is the Russian Empire."\n"Two Romes have fallen, but the third stands, and there shall be no fourth - this shall be the eternal Rome... She shall replace the chaotic struggle of nations with a new Pax Romana across the world.""
+    joi_flavor_rus.2.f: "\"I wish to address our most eminent and exalted ruler of the Orthodox Empire...\nAll who love Christ and God know that all Christian empires must perish, and then our state shall inherit their mantle, as prophesied: that empire is the Russian Empire.\"\n\"Two Romes have fallen, but the third stands, and there shall be no fourth - this shall be the eternal Rome... She shall replace the chaotic struggle of nations with a new Pax Romana across the world.\""
     joi_flavor_rus.2.a: "We are the true heirs of Rome!"
 
     # Peter's Failure
@@ -27,7 +27,7 @@
     # Central Asia Failure
     joi_flavor_rus.5.t: "Tatar Resurgence"
     joi_flavor_rus.5.d: "The Tatars' seizure of former [ROOT.GetCountry.GetName] territories in Kazakhstan has awakened ancestral fears among our people..."
-    joi_flavor_rus.5.f: ""Then he sent the fierce Dorbei to attack Merv, conquering peoples between Iraq and the Indus. The brave Subutai marched north, defeating eleven kingdoms and tribes, crossing the Volga and Ural rivers, until finally making war on Kiev..."\n"As before, those vampiric envoys came saying 'Make peace with us.' But he refused, for as the prophet said: 'Glorious war surpasses shameful peace.' These heathens and their deceitful peace would bring great terror to our lands, for they have already wrought much evil here...""
+    joi_flavor_rus.5.f: "\"Then he sent the fierce Dorbei to attack Merv, conquering peoples between Iraq and the Indus. The brave Subutai marched north, defeating eleven kingdoms and tribes, crossing the Volga and Ural rivers, until finally making war on Kiev...\"\n\"As before, those vampiric envoys came saying 'Make peace with us.' But he refused, for as the prophet said: 'Glorious war surpasses shameful peace.' These heathens and their deceitful peace would bring great terror to our lands, for they have already wrought much evil here...\""
     joi_flavor_rus.5.a: "Again?!"
 
     # Near East Success
@@ -57,7 +57,7 @@
     # Eastern Success
     joi_flavor_rus.10.t: "Far Eastern Frontier"
     joi_flavor_rus.10.d: "After grueling campaigns, [ROOT.GetCountry.GetRuler.GetPrimaryRoleTitle] has led his people to claim long-coveted northern Chinese territories"
-    joi_flavor_rus.10.f: ""I, [ROOT.GetCountry.GetRuler.GetPrimaryRoleTitle] [ROOT.GetCountry.GetRuler.GetFirstName], proudly declare to Peter the Great and Catherine the Great:\nI have fulfilled our ancestors' will - the shameful Treaty of Nerchinsk is but scrap paper!\nHenceforth Russian ships shall sail unimpeded on the Amur, our navy shall gaze eastward from Vladivostok, and ultimately upon the world!""
+    joi_flavor_rus.10.f: "\"I, [ROOT.GetCountry.GetRuler.GetPrimaryRoleTitle] [ROOT.GetCountry.GetRuler.GetFirstName], proudly declare to Peter the Great and Catherine the Great:\nI have fulfilled our ancestors' will - the shameful Treaty of Nerchinsk is but scrap paper!\nHenceforth Russian ships shall sail unimpeded on the Amur, our navy shall gaze eastward from Vladivostok, and ultimately upon the world!\""
     joi_flavor_rus.10.a: "Onward march!"
 
     # Eastern Failure
@@ -131,7 +131,7 @@
     # Increased Russian Threat
     joi_flavor_rus.22.t: "The Russian Menace Grows"
     joi_flavor_rus.22.d: "Britain's Indian interests erode before the Russian onslaught..."
-    joi_flavor_rus.22.f: ""Were Russia to sincerely accept our right to peaceful possession of Asian territories, no British government would oppose Russian policy in Europe. Indeed, we urgently need to reestablish Russia's proper place in the European concert...""
+    joi_flavor_rus.22.f: "\"Were Russia to sincerely accept our right to peaceful possession of Asian territories, no British government would oppose Russian policy in Europe. Indeed, we urgently need to reestablish Russia's proper place in the European concert...\""
     joi_flavor_rus.22.a: "Terrifying!"
 
     # Alexander II Reforms: Failure
@@ -143,7 +143,7 @@
     # Aristocratic Reform Success
     joi_flavor_rus.24.t: "First Duma Assembly"
     joi_flavor_rus.24.d: "Through sweeping reforms, [ROOT.GetCountry.GetName]'s legal system now rivals advanced nations, establishing a new political order."
-    joi_flavor_rus.24.f: ""Order! This assembly desires power-sharing and administrative reform—our party leaders recently convened in Moscow to..."\n"Mr. Speaker! Does not the [ROOT.GetCountry.GetRuler.GetPrimaryRoleTitle]'s sanctioned public will demand we follow the Constitutional Manifesto?"\n"Sir, the political reality means tremendous pressure from within and without..."\n"Would you then agree dismantling institutions is our best defense?"\n"Gentlemen! Our duty lies not in debate but legislation—only through proper governance may we resolve the nation's affairs!""
+    joi_flavor_rus.24.f: "\"Order! This assembly desires power-sharing and administrative reform—our party leaders recently convened in Moscow to...\"\n\"Mr. Speaker! Does not the [ROOT.GetCountry.GetRuler.GetPrimaryRoleTitle]'s sanctioned public will demand we follow the Constitutional Manifesto?\"\n\"Sir, the political reality means tremendous pressure from within and without...\"\n\"Would you then agree dismantling institutions is our best defense?\"\n\"Gentlemen! Our duty lies not in debate but legislation—only through proper governance may we resolve the nation's affairs!\""
     joi_flavor_rus.24.a: "The [ROOT.GetCountry.GetRuler.GetPrimaryRoleTitle] shall form a loyal Duma!"
     joi_flavor_rus.24.b: "The [ROOT.GetCountry.GetRuler.GetPrimaryRoleTitle] shall authorize a constitutional Duma!"
     joi_flavor_rus.24.c:0 "Clearly, there still exists a third path among them..."
@@ -157,20 +157,20 @@
     # Critique of Exile System
     joi_flavor_rus.26.t: "Condemnation of the Exile System"
     joi_flavor_rus.26.d: "Publications exposing the exile system's brutality have stirred public outrage across [ROOT.GetCountry.GetName]."
-    joi_flavor_rus.26.f: ""Beyond these walls lies freedom's light—but within, men deem it fantasy.\nThis is a world apart, governed by its own vile laws. I shall document this Dead House where:\nSummer brings unbearable heat; winter, unbearable cold. Floors rot under centimeters of filth.\nFrosted windows block all light for reading. Ceilings drip, smoke chokes. We pack like herrings in barrels...""
+    joi_flavor_rus.26.f: "\"Beyond these walls lies freedom's light—but within, men deem it fantasy.\nThis is a world apart, governed by its own vile laws. I shall document this Dead House where:\nSummer brings unbearable heat; winter, unbearable cold. Floors rot under centimeters of filth.\nFrosted windows block all light for reading. Ceilings drip, smoke chokes. We pack like herrings in barrels...\""
     joi_flavor_rus.26.a: "Arrest these rabble-rousers for Siberian exile!"
     joi_flavor_rus.26.b: "Our merciful [ROOT.GetCountry.GetRuler.GetPrimaryRoleTitle] acknowledges: the exile system requires reform."
 
     # French Delegation Visit
     joi_flavor_rus.27.t: "French Delegation Arrives"
     joi_flavor_rus.27.d: "Marking Franco-Russian friendship, a diplomatic mission from [SCOPE.sCountry('FRA_scope').GetName] arrives at Paris's behest."
-    joi_flavor_rus.27.f: ""The European situation necessitates renewed consultation between our governments regarding:\nMutual defensive measures should either face aggression.\nJoint commitment to peace through combined strength.""
+    joi_flavor_rus.27.f: "\"The European situation necessitates renewed consultation between our governments regarding:\nMutual defensive measures should either face aggression.\nJoint commitment to peace through combined strength.\""
     joi_flavor_rus.27.a: "Welcome our French friends!"
 
     # German Affairs
     joi_flavor_rus.28.t: "The German Question"
     joi_flavor_rus.28.d: "Proposals regarding Germany flood the [ROOT.GetCountry.GetRuler.GetPrimaryRoleTitle]'s desk."
-    joi_flavor_rus.28.f: ""Political geography knows no true Germany—only German-speaking principalities ruled by sovereigns with full state apparatus. Yet beneath flows a current toward national unity under one banner.\nThe dichotomy is clear: progressive national interests versus reactionary dynastic ones. Prussia embodies the German spirit; Austria cannot.\nThis is no constitutional matter, but one of raw power.""
+    joi_flavor_rus.28.f: "\"Political geography knows no true Germany—only German-speaking principalities ruled by sovereigns with full state apparatus. Yet beneath flows a current toward national unity under one banner.\nThe dichotomy is clear: progressive national interests versus reactionary dynastic ones. Prussia embodies the German spirit; Austria cannot.\nThis is no constitutional matter, but one of raw power.\""
     joi_flavor_rus.28.a: "Hail the victor's laurels!"
     joi_flavor_rus.28.b: "A toast to friendship!"
 
@@ -183,7 +183,7 @@
     # White Army Surrender
     joi_flavor_rus.30.t: "Whites Defeated"
     joi_flavor_rus.30.d: "With the Siberian and Southern anti-communist governments crushed, anarchist allies destroyed, and Central Asian separatists eliminated, the monarchists finally surrender at the Amur."
-    joi_flavor_rus.30.f: ""Comrades! We've secured peace—harsh and unstable—to focus on socialism's great work: organizing planned production and distribution for millions.\nThis revolution requires the majority's creative participation. Only through the proletariat's consciousness, resolve, and sacrifice can victory be assured.""
+    joi_flavor_rus.30.f: "\"Comrades! We've secured peace—harsh and unstable—to focus on socialism's great work: organizing planned production and distribution for millions.\nThis revolution requires the majority's creative participation. Only through the proletariat's consciousness, resolve, and sacrifice can victory be assured.\""
     joi_flavor_rus.30.a: "Spare them for socialist reconstruction."
     joi_flavor_rus.30.b: "We must purge these traitors to secure Soviet rule!"
 
@@ -196,19 +196,19 @@
     # Lenin in October
     joi_flavor_rus.32.t: "Lenin Returns"
     joi_flavor_rus.32.d: "Bolshevik leader Vladimir Lenin, arriving via German train, assumes revolutionary command."
-    joi_flavor_rus.32.f: ""I hold a note: 'Your regime won't last—your skin will cover drums.'\nThe coward who wrote this dares not show his face!\nUnlike a dying man, a dying class leaves a rotting corpse—the bourgeoisie's stench infects us all!\nWe must ruthlessly eliminate these condemned traitors!\nLet the bourgeoisie rave! Let weaklings weep!\nWorkers—triple your vigilance! Remember:\n#bold Victory or death—no third path!#!""
+    joi_flavor_rus.32.f: "\"I hold a note: 'Your regime won't last—your skin will cover drums.'\nThe coward who wrote this dares not show his face!\nUnlike a dying man, a dying class leaves a rotting corpse—the bourgeoisie's stench infects us all!\nWe must ruthlessly eliminate these condemned traitors!\nLet the bourgeoisie rave! Let weaklings weep!\nWorkers—triple your vigilance! Remember:\n#bold Victory or death—no third path!#!\""
     joi_flavor_rus.32.a: "Death to the class enemy!"
 
     # Abolition of Obshchina
     joi_flavor_rus.33.t: "End of the Obshchina"
     joi_flavor_rus.33.d: "The #variable obshchina#! system is abolished under [ROOT.GetCountry.GetRuler.GetFirstName], with land redistribution sparking ownership debates."
-    joi_flavor_rus.33.f: ""'By sweat shall you eat bread... till you return to the earth.'\nWe've slain the centuries-old obshchina that choked our people—a Goliath felled!\nNow [ROOT.GetCountry.GetName]'s fields may thrive. Will we:\nEncourage kulaks to consolidate advanced farms?\nOr redistribute land cheaply to impoverished peasants?""
+    joi_flavor_rus.33.f: "\"'By sweat shall you eat bread... till you return to the earth.'\nWe've slain the centuries-old obshchina that choked our people—a Goliath felled!\nNow [ROOT.GetCountry.GetName]'s fields may thrive. Will we:\nEncourage kulaks to consolidate advanced farms?\nOr redistribute land cheaply to impoverished peasants?\""
     joi_flavor_rus.33.a: "Restore land to the peasants!"
     joi_flavor_rus.33.b: "Full privatization now!"
 
     # Mongolian Referendum
     joi_flavor_rus.34.t: "Mongolian Plebiscite"
     joi_flavor_rus.34.d: "The world watches as [ROOT.GetCountry.GetRuler.GetFirstName] deliberates over Mongolia's fate following its referendum."
-    joi_flavor_rus.34.f: ""We hold Mongolia solely for strategic defense.\nOur people would never forgive its surrender.\nMight makes right—since you lack strength to resist, your protests are meaningless!\n[SCOPE.sCountry('CHI_scope').GetName] pledges to recognize Mongolian independence if the vote confirms this desire.""
+    joi_flavor_rus.34.f: "\"We hold Mongolia solely for strategic defense.\nOur people would never forgive its surrender.\nMight makes right—since you lack strength to resist, your protests are meaningless!\n[SCOPE.sCountry('CHI_scope').GetName] pledges to recognize Mongolian independence if the vote confirms this desire.\""
     joi_flavor_rus.34.a: "With 88.48% voting to join, Mongolia is Russian!"
     joi_flavor_rus.34.b: "With 97% for independence, Mongolia shall be free!"

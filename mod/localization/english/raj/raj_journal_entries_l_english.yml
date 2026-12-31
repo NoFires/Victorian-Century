@@ -18,7 +18,7 @@
     status_company_equity_bic:0 "#P #B Company equity currently exceeds government holdings#!#!"
     status_company_equity_gbr:0 "#U #B Government equity currently exceeds Company holdings#!#!"
     company_equity_redeem_button:0 "Redeem Company Shares"
-    company_equity_redeem_button_desc:0 "Alongside private shareholders, Whitehall holds a government stake in the Company. Under the East India Company Act of 1697, the Company’s Board may subscribe to redeem government-held shares
+    company_equity_redeem_button_desc:0 "Alongside private shareholders, Whitehall holds a government stake in the Company. Under the East India Company Act of 1697, the Company’s Board may subscribe to redeem government-held shares"
 
     #Company Debt Resolution
     bic_company_debts:0 "Company Debt Resolution"

@@ -125,12 +125,12 @@
 
     joi_flavor_gbr.21.t: "Spectacular Success in American Investments"
     joi_flavor_gbr.21.d: "[ROOT.GetCountry.GetName]'s foremost industrialists report unprecedented gains..."
-    joi_flavor_gbr.21.f: ""Capital news! Our ventures in America flourish beyond expectation - factories hum with activity, our partners reap dividends, and the Treasury overflows. Truly this demonstrates British financial acumen at its finest!""
+    joi_flavor_gbr.21.f: "\"Capital news! Our ventures in America flourish beyond expectation - factories hum with activity, our partners reap dividends, and the Treasury overflows. Truly this demonstrates British financial acumen at its finest!\""
     joi_flavor_gbr.21.a: "Capital work all around!"
 
     joi_flavor_gbr.22.t: "American Investments in Crisis"
     joi_flavor_gbr.22.d: "[ROOT.GetCountry.GetName]'s industrialists bring grim tidings..."
-    joi_flavor_gbr.22.f: ""Disaster! Despite our best efforts, the American market's collapse has ruined our enterprises. Factories stand idle, fortunes evaporate - would that we'd repatriated these assets sooner! Damnation take this wretched downturn!""
+    joi_flavor_gbr.22.f: "\"Disaster! Despite our best efforts, the American market's collapse has ruined our enterprises. Factories stand idle, fortunes evaporate - would that we'd repatriated these assets sooner! Damnation take this wretched downturn!\""
     joi_flavor_gbr.22.a: "Bloody hell!"
 
     joi_flavor_gbr.23.t: "[SCOPE.sCountry('GBR_scope').GetName] Requests Loans!"
@@ -142,31 +142,31 @@
     # Indian Affairs
     joi_flavor_gbr.24.t: "Sepoy Protest Over Cartridges"
     joi_flavor_gbr.24.d: "The new Enfield rifle's grease配方—containing beef and pork fat—sparks religious outrage among Hindu troops."
-    joi_flavor_gbr.24.f: ""I tasted it when biting the cartridge. That the Company would defile our faith in battle's heat - this betrayal stings worse than any wound. Were the architects of this sacrilege before me now, my rifle would speak its mind.""
+    joi_flavor_gbr.24.f: "\"I tasted it when biting the cartridge. That the Company would defile our faith in battle's heat - this betrayal stings worse than any wound. Were the architects of this sacrilege before me now, my rifle would speak its mind.\""
     joi_flavor_gbr.24.a: "Who do they think they are? Execute the mutineers!"
     joi_flavor_gbr.24.b: "We must respect native religious sensibilities."
 
     joi_flavor_gbr.25.t: "Princely States Petition the Crown"
     joi_flavor_gbr.25.d: "Indian princes protest London's revocation of their legislative authority before [ROOT.GetCountry.GetRuler.GetPrimaryRoleTitle] [ROOT.GetCountry.GetRuler.GetFirstName]."
-    joi_flavor_gbr.25.f: ""While policy formulation remains the Council's prerogative, and administration the officials' duty, overlapping competencies create confusion—particularly when executive actions contravene traditional prerogatives...\nIn essence, implementing these recommendations may reveal that alternative approaches, when judiciously modified, could facilitate reassessment of initial disagreements and foster compromise.""
+    joi_flavor_gbr.25.f: "\"While policy formulation remains the Council's prerogative, and administration the officials' duty, overlapping competencies create confusion—particularly when executive actions contravene traditional prerogatives...\nIn essence, implementing these recommendations may reveal that alternative approaches, when judiciously modified, could facilitate reassessment of initial disagreements and foster compromise.\""
     joi_flavor_gbr.25.a: "Ensure the honorable princes' voices are heard."
     joi_flavor_gbr.25.b: "Let these natives remember their proper place!"
 
     joi_flavor_gbr.26.t: "An Exceptional Indian Civil Servant"
     joi_flavor_gbr.26.d: "A brilliant administrator in the India Office has achieved remarkable success."
-    joi_flavor_gbr.26.f: ""Having surveyed the circumstances holistically, analyzed precedents, and compared departmental benchmarks, one might provisionally conclude—subject to reconsideration—that while potentially disagreeable, the current paradigm remains optimal... though as mere vessel for Cabinet's wisdom, I merely present these deliberations.""
+    joi_flavor_gbr.26.f: "\"Having surveyed the circumstances holistically, analyzed precedents, and compared departmental benchmarks, one might provisionally conclude—subject to reconsideration—that while potentially disagreeable, the current paradigm remains optimal... though as mere vessel for Cabinet's wisdom, I merely present these deliberations.\""
     joi_flavor_gbr.26.a: "Promote him within the local administration."
     joi_flavor_gbr.26.b: "Such talent belongs in the Home Civil Service."
 
     joi_flavor_gbr.27.t: "Severe Famine Crisis"
     joi_flavor_gbr.27.d: "Prolonged drought plunges millions into starvation across the subcontinent."
-    joi_flavor_gbr.27.f: ""Heard about the famine situation?"\n\n"That business? Hardly significant."\n\n"But if they request aid?"\n\n"Standard procedure: First, we deny anything's amiss. Second, admit something might be wrong but insist we shouldn't act. Third, agree we should act but claim impotence. Fourth, concede we could have acted earlier—but now it's too late.""
+    joi_flavor_gbr.27.f: "\"Heard about the famine situation?\"\n\n\"That business? Hardly significant.\"\n\n\"But if they request aid?\"\n\n\"Standard procedure: First, we deny anything's amiss. Second, admit something might be wrong but insist we shouldn't act. Third, agree we should act but claim impotence. Fourth, concede we could have acted earlier—but now it's too late.\""
     joi_flavor_gbr.27.a: "Yes, Minister!"
     joi_flavor_gbr.27.b: "This is preposterous!"
 
     joi_flavor_gbr.28.t: "Government of India Reorganized"
     joi_flavor_gbr.28.d: "The India Office experiment fails spectacularly; unrest forces London to restore authority to a Viceroy in Delhi."
-    joi_flavor_gbr.28.f: ""This government exists to manage the nation, not merely rule as before."\n\n"And how would the PM have us proceed?"\n\n"When an empire declines, someone must take the wheel—and stomp the accelerator.""
+    joi_flavor_gbr.28.f: "\"This government exists to manage the nation, not merely rule as before.\"\n\n\"And how would the PM have us proceed?\"\n\n\"When an empire declines, someone must take the wheel—and stomp the accelerator.\""
     joi_flavor_gbr.28.a: "The enemy's in Whitehall, by God!"
 
     joi_flavor_gbr.29.t: "Secretary of State for India Appointed"
@@ -184,7 +184,7 @@
     # Future of the British Empire
     joi_flavor_gbr.31.t: "First Imperial Conference"
     joi_flavor_gbr.31.d: "London hosts an unprecedented gathering of delegates from all imperial dominions. The spectacle awes: 400 million subjects represented, 165 Royal Navy ships stretching miles for review."
-    joi_flavor_gbr.31.f: ""This weary Titan struggles beneath global burdens borne too long. Must not our children help shoulder them?"\n\n""[ROOT.GetCountry.GetRuler.GetPrimaryRoleTitle] must accept parliamentary democracy's consequences—including ministries enjoying the Commons' confidence... Colonial allegiance depends on benefits outweighing subordination. Meddling in local affairs only weakens imperial bonds."\n\n""Clutching outdated economic doctrines forfeits chances for closer union.""
+    joi_flavor_gbr.31.f: "\"This weary Titan struggles beneath global burdens borne too long. Must not our children help shoulder them?\"\n\n\"\"[ROOT.GetCountry.GetRuler.GetPrimaryRoleTitle] must accept parliamentary democracy's consequences—including ministries enjoying the Commons' confidence... Colonial allegiance depends on benefits outweighing subordination. Meddling in local affairs only weakens imperial bonds.\"\n\n\"\"Clutching outdated economic doctrines forfeits chances for closer union.\""
     joi_flavor_gbr.31.a: "Forge an unbreakable Imperial Federation!"
     joi_flavor_gbr.31.b: "Champion decentralized autonomy through a Commonwealth!"
 
@@ -240,14 +240,14 @@
     # United Kingdom?
     joi_flavor_gbr.40.t: "A Truly United Kingdom?"
     joi_flavor_gbr.40.d: "With Ireland pacified, perhaps the time has come to fully integrate it into the Union."
-    joi_flavor_gbr.40.f: ""Whereas [ROOT.GetCountry.GetRuler.GetPrimaryRoleTitle] has graciously proposed measures to strengthen ties between Great Britain and Ireland through parliamentary union; and whereas both kingdoms recognize the imperial benefits of incorporating Irish subjects as full British citizens...""
+    joi_flavor_gbr.40.f: "\"Whereas [ROOT.GetCountry.GetRuler.GetPrimaryRoleTitle] has graciously proposed measures to strengthen ties between Great Britain and Ireland through parliamentary union; and whereas both kingdoms recognize the imperial benefits of incorporating Irish subjects as full British citizens...\""
     joi_flavor_gbr.40.a: "Grant Ireland greater autonomy."
     joi_flavor_gbr.40.b: "Ireland is British soil!"
 
     # Technological Progress
     joi_flavor_gbr.41.t: "Sir William Perkin's Discovery"
     joi_flavor_gbr.41.d: "Young Royal College of Chemistry student William Henry Perkin has accidentally synthesized mauveine while attempting to produce quinine."
-    joi_flavor_gbr.41.f: ""I'm calling it 'aniline purple'! This stuff won't fade - perfect for dyes! Just yesterday in Hofmann's lab, I noticed treating aniline produced this gorgeous purple sludge. Sneaked some home, and after tinkering - eureka! We're filing patents immediately. Fortune awaits!""
+    joi_flavor_gbr.41.f: "\"I'm calling it 'aniline purple'! This stuff won't fade - perfect for dyes! Just yesterday in Hofmann's lab, I noticed treating aniline produced this gorgeous purple sludge. Sneaked some home, and after tinkering - eureka! We're filing patents immediately. Fortune awaits!\""
     joi_flavor_gbr.41.a: "You'll revolutionize the textile industry!"
 
     # HM Government Easter Eggs
