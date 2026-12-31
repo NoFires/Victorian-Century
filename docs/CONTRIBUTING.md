@@ -1,5 +1,11 @@
 # 贡献指南
 
+## 贡献者限制
+
+三个模组及工具的设计、代码、翻译、素材、文档、测试与评审均禁止 Claude 参与，包括 Claude Code、API 和第三方代理中的 Claude 模型。不得提交由其生成、修改或评审的成果。该要求属于本项目协作规范。
+
+贡献者须如实确认工具使用情况。CI 检查提交作者、提交者和 `Co-Authored-By` 署名中的 Claude 或 Anthropic 身份。CI 无法判断未披露的工具使用，维护者须在合入前复核。不得通过删除署名掩盖来源。
+
 ## 任务与分工
 
 使用[需求模板](../.github/ISSUE_TEMPLATE/feature.md)或[问题模板](../.github/ISSUE_TEMPLATE/bug.md)。编号由模块代号与顺序号组成，例如 ECO-001。远程看板启用前，草案可直接提交负责人审查。启用后用 Issues 管理任务、Projects 跟踪状态。

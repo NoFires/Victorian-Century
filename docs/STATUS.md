@@ -4,6 +4,7 @@
 | --- | --- |
 | 阶段 | 已导入工坊开发基线，待实机验证 |
 | 游戏内容 | [工坊 3219394272](https://steamcommunity.com/sharedfiles/filedetails/?id=3219394272) · Manifest `787676924637671979` · 原版提交 `778a719`，共 661 个文件，61,815,987 字节。工坊元数据未填版本号 |
+| 资源独立版 | [工坊 3459869359](https://steamcommunity.com/sharedfiles/filedetails/?id=3459869359) · Manifest `6057764127650532836` · [原版源码](../real-resources/) 共 50 个文件，2,437,842 字节，未填写版本号 |
 | 游戏版本、DLC 与依赖 | 待确认 |
 | 首版目标与模块负责人 | 待定 |
 | 协作 | 使用 GitHub 仓库，尚未启用项目看板 |

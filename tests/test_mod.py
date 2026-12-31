@@ -58,11 +58,24 @@ class ModTests(unittest.TestCase):
                 check_localization(bad, "simp_chinese")
 
     def test_mod_sources(self):
+        self.check_sources(MOD)
+
+    def test_real_resources(self):
+        root = MOD.parent / "real-resources"
+        self.check_sources(root)
+        states = []
+        for path in (root / "map_data/state_regions").glob("*.txt"):
+            states.extend(re.findall(r"(?m)^\s*(STATE_\w+)\s*=\s*\{",
+                                     path.read_text(encoding="utf-8-sig")))
+        self.assertTrue(states)
+        self.assertEqual(len(set(states)), len(states), "Duplicate state definition")
+
+    def check_sources(self, root):
         checked = 0
-        for path in MOD.rglob("*"):
+        for path in root.rglob("*"):
             if not path.is_file():
                 continue
-            rel = path.relative_to(MOD)
+            rel = path.relative_to(root)
             with self.subTest(file=str(rel)):
                 if rel.parts[0] == "localization" and path.suffix == ".yml":
                     language = next((name for name in rel.parts[1:-1] if name != "replace"), None)
@@ -70,7 +83,7 @@ class ModTests(unittest.TestCase):
                         self.fail("Missing language folder")
                     check_localization(path.read_bytes(), language)
                 elif path.suffix == ".gui" or (path.suffix == ".txt" and
-                        rel.parts[0] in {"common", "events", "history"}):
+                        rel.parts[0] in {"common", "events", "history", "map_data"}):
                     check_script(path.read_text(encoding="utf-8-sig"))
                 else:
                     continue

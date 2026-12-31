@@ -1,5 +1,7 @@
 # 维多利亚世纪开发约定
 
+禁止通过 Claude、Claude Code 或调用 Claude 的代理参与本项目开发、评审和提交。遵循[贡献者限制](docs/CONTRIBUTING.md)。
+
 1. 先读 [当前状态](docs/STATUS.md)、[贡献指南](docs/CONTRIBUTING.md)，再按[模块表](docs/ARCHITECTURE.md)查阅相关设计原文。发现设计与现状冲突时列明差异，交负责人确认。
 2. 开始前明确目标、影响文件、依赖和验收方式。只改任务范围内的内容，保留其他贡献者的修改。
 3. 脚本、GUI 实现与本地化使用 [vic3-modding](.agents/skills/vic3-modding/SKILL.md)，对照目标版本核实标识符与作用域。玩法立项参照[项目总纲](docs/MASTER_PLAN.md)，界面设计使用 [vic3-ui-art-design](.agents/skills/vic3-ui-art-design/SKILL.md)。

@@ -14,6 +14,7 @@ class WorkshopTests(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.root = Path(tmp.name)
+        (self.root / "LICENSE").write_text("Test license", encoding="utf-8")
         self.out = self.root / "bundle"
         self.mod = self.root / "mod"
         (self.mod / ".metadata").mkdir(parents=True)
@@ -34,7 +35,7 @@ class WorkshopTests(unittest.TestCase):
         stage(self.root, "v1.2.3", self.out)
         self.assertEqual({p.relative_to(self.out).as_posix()
                           for p in self.out.rglob("*") if p.is_file()},
-                         {"content/.metadata/metadata.json", "content/events/vc.txt",
+                         {"content/.metadata/metadata.json", "content/events/vc.txt", "content/LICENSE",
                           "changenote.txt"})
         self.assertEqual((self.out / "changenote.txt").read_text(encoding="utf-8"),
                          "v1.2.3\n新内容")
@@ -109,18 +110,66 @@ class WorkshopTests(unittest.TestCase):
                 self.assertRaises(TimeoutError):
             self.publish(Mock())
 
+    @patch("tools.workshop.steam_api")
+    def test_resource_release(self, connect):
+        resources = self.root / "real-resources"
+        (resources / ".metadata").mkdir(parents=True)
+        (resources / ".metadata/metadata.json").write_text(
+            '{"version":"1.2.3","name":"Resources"}', encoding="utf-8")
+        (resources / "common").mkdir()
+        (resources / "common/rule.txt").write_text("rule = {}", encoding="utf-8")
+        args = ["v1.2.3", "--resources"]
+        with self.assertRaisesRegex(ValueError, "maps"):
+            main(self.root, args)
+        (resources / "map_data/state_regions").mkdir(parents=True)
+        (resources / "map_data/state_regions/test.txt").write_text("STATE_TEST = {}")
+        (self.root / "workshop").mkdir()
+        (self.root / "workshop/real-resources.md").write_text("## v1.2.3\nResources only")
+        main(self.root, args)
+        preview = self.root / "dist/real-resources/v1.2.3"
+        self.assertTrue((preview / "content/common/rule.txt").is_file())
+        self.assertFalse((preview / "content/events").exists())
+        self.assertEqual((preview / "content/LICENSE").read_text(), "Test license")
+        with self.assertRaises(SystemExit):
+            main(self.root, args + ["--upload", "--description"])
+        with patch("builtins.input", return_value=str(ITEM_ID)), self.assertRaises(SystemExit):
+            main(self.root, args + ["--upload"])
+        connect.assert_not_called()
+
+        def complete(utils, call, ptr, size, event, failed):
+            ptr._obj.result = 1
+            ptr._obj.item = 3459869359
+            return True
+
+        api = connect.return_value
+        api.SteamAPI_ISteamUtils_GetAPICallResult.side_effect = complete
+        with patch("builtins.input", return_value="3459869359"):
+            main(self.root, args + ["--upload"])
+        self.assertEqual(api.SteamAPI_ISteamUGC_StartItemUpdate.call_args.args[1:],
+                         (529340, 3459869359))
+        self.assertEqual(api.SteamAPI_ISteamUGC_SubmitItemUpdate.call_args.args[-1],
+                         b"v1.2.3\nResources only")
+        api.SteamAPI_ISteamUGC_SetItemDescription.assert_not_called()
+
     def test_repository_candidate(self):
+        self.check_candidate("mod")
+
+    def test_resource_candidate(self):
+        self.check_candidate("real-resources")
+
+    def check_candidate(self, folder):
         root = Path(__file__).resolve().parents[1]
-        mod = root / "mod"
+        mod = root / folder
+        resources = folder == "real-resources"
         meta = json.loads((mod / ".metadata/metadata.json").read_text(encoding="utf-8-sig"))
         self.assertTrue(meta["name"].strip())
         if meta["version"] == "":
             # The original Workshop distribution has no release version.
             stage_content(mod, self.out)
             with self.assertRaisesRegex(ValueError, "mismatched metadata version"):
-                stage(root, "v0.0.0", self.root / "invalid")
+                stage(root, "v0.0.0", self.root / "invalid", resources=resources)
         else:
-            stage(root, "v" + meta["version"], self.out)
+            stage(root, "v" + meta["version"], self.out, resources=resources)
         for source in mod.rglob("*"):
             if source.is_file() and source.name != ".gitkeep":
                 target = self.out / "content" / source.relative_to(mod)

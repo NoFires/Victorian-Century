@@ -31,7 +31,7 @@
 
 模组调整了部分原版公司，增添了声望商品，并提供管理私有化和投资池的通用规则与决议。数值平衡也考虑了多人游戏的需要，玩家可以自行选择是否强化 AI 国家。
 
-相关模组：[真实资源储量与耕地](https://steamcommunity.com/sharedfiles/filedetails/?id=3459869359)
+**资源独立版**　[真实资源储量与耕地](https://steamcommunity.com/sharedfiles/filedetails/?id=3459869359)单独发行，适合只想使用资源与耕地调整的玩家。VC 主模组已经包含相关内容，建议二选一。[独立版源码](real-resources/) · [更新日志](workshop/real-resources.md)
 
 ## 更新与展望
 
@@ -64,6 +64,12 @@
 1. 在 [Steam 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3219394272&l=schinese) 订阅，等 Steam 完成下载。
 2. 在启动器中将《维多利亚世纪》加入当前播放集并启用。游戏版本与依赖请核对工坊页面。
 3. 遇到问题可[提交报告](https://github.com/NoFires/Victorian-Century/issues/new?template=bug.md)，请附游戏版本、播放集顺序、国家、日期和复现步骤。也欢迎[提出玩法建议](https://github.com/NoFires/Victorian-Century/issues/new?template=feature.md)。
+
+## 许可与贡献
+
+项目组有权授权的 VC 主模组、音乐包、真实资源独立版与自研工具采用 [MIT + No Capture License 1.1](LICENSE)（`LicenseRef-MITNC-1.1`），署名 Victorian Century Contributors。第三方作品及单独授权的文件保留原许可，包括 [vic3-modding](.agents/skills/vic3-modding/LICENSE)。工坊另行分发的录音不在本仓库授权范围内。
+
+本项目禁止使用 Claude 参与开发。提交前请阅读[贡献规范](docs/CONTRIBUTING.md)。
 
 ## 参与开发
 

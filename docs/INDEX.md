@@ -2,6 +2,7 @@
 
 | 需要了解的内容 | 入口 |
 | --- | --- |
+| 资源独立版 | [发行说明](RELEASE.md#资源独立版) · [更新日志](../workshop/real-resources.md) |
 | 独立音乐包 | [曲目与资源管理](MUSIC.md) |
 | 项目目标与立项原则 | [项目总纲](MASTER_PLAN.md) |
 | 阶段目标与依赖 | [路线图](ROADMAP.md) |

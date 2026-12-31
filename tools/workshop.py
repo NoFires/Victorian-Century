@@ -1,4 +1,4 @@
-"""Stage VC locally. Only --upload contacts Steam."""
+"""Stage VC or standalone resources locally. Only --upload contacts Steam."""
 import argparse
 import ctypes as ct
 import json
@@ -10,23 +10,30 @@ import time
 from pathlib import Path
 
 
-def stage(root, version, output):
+def stage(root, version, output, *, resources=False):
     if not re.fullmatch(r"v[0-9]+\.[0-9]+\.[0-9]+", version):
         raise ValueError("Expected vMAJOR.MINOR.PATCH")
-    mod = root / "mod"
+    mod = root / ("real-resources" if resources else "mod")
+    if resources and not any((mod / "map_data/state_regions").glob("*.txt")):
+        raise ValueError("Missing standalone resource maps")
+    if any(output.resolve().is_relative_to((root / folder).resolve())
+           for folder in ("mod", "real-resources", "music-pack")):
+        raise ValueError("Preview must be outside all mod folders")
     meta = mod / ".metadata/metadata.json"
     if not meta.is_file():
         raise ValueError("Missing mod/.metadata/metadata.json")
     metadata = json.loads(meta.read_text(encoding="utf-8-sig"))
     if not isinstance(metadata, dict) or metadata.get("version") != version[1:] or not metadata.get("name"):
         raise ValueError("Missing name or mismatched metadata version")
-    log = (root / "CHANGELOG.md").read_text(encoding="utf-8-sig")
+    changelog = "workshop/real-resources.md" if resources else "CHANGELOG.md"
+    log = (root / changelog).read_text(encoding="utf-8-sig")
     sections = re.split(r"^##[ \t]+", log, flags=re.M)
     matches = [s.partition("\n")[2].strip() for s in sections[1:]
                if s.partition("\n")[0].strip() == version]
     if len(matches) != 1 or not matches[0] or "\0" in matches[0]:
-        raise ValueError(f"Expected one non-empty '## {version}' section in CHANGELOG.md")
+        raise ValueError(f"Expected one non-empty '## {version}' section in {changelog}")
     count = stage_content(mod, output)
+    shutil.copyfile(root / "LICENSE", output / "content/LICENSE")
     (output / "changenote.txt").write_bytes((version + "\n" + matches[0]).encode())
     print(f"{version}: staged {count} files")
 
@@ -64,6 +71,7 @@ def stage_content(mod, output):
 
 APP_ID = 529340
 ITEM_ID = 3219394272
+RESOURCES_ID = 3459869359
 
 
 class SubmitResult(ct.Structure):
@@ -100,7 +108,7 @@ def steam_api(game):
     return dll
 
 
-def upload(api, bundle, description):
+def upload(api, bundle, description, item_id):
     if not api.SteamAPI_Init():
         raise RuntimeError("Check that the Steam desktop client is logged in")
     try:
@@ -108,7 +116,7 @@ def upload(api, bundle, description):
         utils = api.SteamAPI_SteamUtils_v010()
         if not ugc or not utils:
             raise RuntimeError("Steam interfaces unavailable")
-        handle = api.SteamAPI_ISteamUGC_StartItemUpdate(ugc, APP_ID, ITEM_ID)
+        handle = api.SteamAPI_ISteamUGC_StartItemUpdate(ugc, APP_ID, item_id)
         if handle in (0, 2**64 - 1):
             raise RuntimeError("StartItemUpdate failed")
         content = str((bundle / "content").resolve()).encode()
@@ -133,7 +141,7 @@ def upload(api, bundle, description):
                         utils, call, ct.byref(result), ct.sizeof(result), 3404, ct.byref(failed)
                 ) or failed.value:
                     raise RuntimeError("Steam callback failed. Check Workshop before retrying")
-                if result.result != 1 or result.agreement or result.item != ITEM_ID:
+                if result.result != 1 or result.agreement or result.item != item_id:
                     raise RuntimeError(f"Check Workshop: EResult={result.result}, "
                                        f"agreement={result.agreement}, item={result.item}")
                 return
@@ -150,12 +158,17 @@ def main(root, argv=None):
     parser.add_argument("--upload", action="store_true")
     parser.add_argument("--description", action="store_true", help="Replace Chinese description")
     parser.add_argument("--game", type=Path, help="Victoria 3/game directory")
+    parser.add_argument("--resources", action="store_true", help="Standalone resource edition")
     args = parser.parse_args(argv)
+    item_id = RESOURCES_ID if args.resources else ITEM_ID
+    if args.resources and args.description:
+        parser.error("The VC description cannot be applied to standalone resources")
     if not args.upload:
         if args.description:
             parser.error("--description requires --upload")
-        output = args.output or root / "dist" / args.version
-        stage(root, args.version, output)
+        dist = root / "dist/real-resources" if args.resources else root / "dist"
+        output = args.output or dist / args.version
+        stage(root, args.version, output, resources=args.resources)
         print(f"Preview only: {output.resolve()}")
         return
     if args.output:
@@ -168,13 +181,13 @@ def main(root, argv=None):
             raise ValueError("Invalid Chinese description")
     with tempfile.TemporaryDirectory() as temp:
         bundle = Path(temp) / "vc"
-        stage(root, args.version, bundle)
+        stage(root, args.version, bundle, resources=args.resources)
         print((bundle / "changenote.txt").read_text(encoding="utf-8"))
-        print(f"Workshop {ITEM_ID} | Chinese description: {'REPLACE' if description else 'keep'}")
-        if input(f"Type {ITEM_ID} to upload: ").strip() != str(ITEM_ID):
+        print(f"Workshop {item_id} | Chinese description: {'REPLACE' if description else 'keep'}")
+        if input(f"Type {item_id} to upload: ").strip() != str(item_id):
             raise SystemExit("Cancelled")
-        upload(steam_api(args.game), bundle, description)
-        print(f"Updated https://steamcommunity.com/sharedfiles/filedetails/?id={ITEM_ID}")
+        upload(steam_api(args.game), bundle, description, item_id)
+        print(f"Updated https://steamcommunity.com/sharedfiles/filedetails/?id={item_id}")
 
 
 if __name__ == "__main__":
