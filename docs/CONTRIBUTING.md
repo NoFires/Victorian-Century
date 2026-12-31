@@ -8,7 +8,7 @@
 
 ## 任务与分工
 
-使用[需求模板](../.github/ISSUE_TEMPLATE/feature.md)或[问题模板](../.github/ISSUE_TEMPLATE/bug.md)。编号由模块代号与顺序号组成，例如 ECO-001。远程看板启用前，草案可直接提交负责人审查。启用后用 Issues 管理任务、Projects 跟踪状态。
+使用[需求模板](../.github/ISSUE_TEMPLATE/feature.md)或[问题模板](../.github/ISSUE_TEMPLATE/bug.md)在 [Issues](https://github.com/NoFires/Victorian-Century/issues) 记录任务。维护者按模块和顺序编号，例如 `[ECO-001]`，补齐优先级、经办人和适用的里程碑。分别用 `vc`、`real-resources`、`music-pack` 标记主模组、资源独立版和音乐包，跨包改动可选多个。
 
 | 优先级 | 判断依据 |
 | --- | --- |
@@ -18,7 +18,14 @@
 | P3 | 体验、文案、美术细节 |
 | P4 | 储备创意与研究 |
 
-任务依次经过待评估、已立项、开发中、待审查、待测试、已验收、已发布。审查或测试退回时附复现方式，转回开发中。阻塞、搁置或取消需记录原因。
+开放的 Issue 自动进入[开发总览](https://github.com/users/NoFires/projects/2/views/1)。[VC 主模组视图](https://github.com/users/NoFires/projects/2/views/2)按 `vc` 标签筛选。看板仅限获授权成员，公开进度见各 Issue 和里程碑。
+
+| 看板列 | 操作 |
+| --- | --- |
+| 待处理 | 评估范围，立项后写明验收条件 |
+| 进行中 | 关联分支或 PR，记录阻塞原因 |
+| 待验收 | 附候选提交、审查意见、测试证据与未验证项。退回时附复现方式，移回进行中 |
+| 已完成 | 通过验收后关闭 Issue，重复或取消时注明原因。正式发布另记入对应更新日志 |
 
 ## 脚本开发环境
 
@@ -36,7 +43,8 @@ python -X utf8 .agents/skills/vic3-modding/scripts/vic3_docs.py find add_modifie
 ## 变更流程
 
 - 先查[模块边界](ARCHITECTURE.md)，确定整合人、涉及文件和验收条件。重大玩法先按[总纲](MASTER_PLAN.md)评审。
-- main 保存稳定版本，dev 用于集成。日常分支从 dev 派生，如 `feature/ECO-001`、`fix/AI-008`。紧急修复从 main 派生，合并后同步 dev。
+- 日常分支从 `dev` 派生，如 `feature/ECO-001`、`fix/AI-008`，通过 PR 集成到 `dev`。版本验收后从 `dev` 向 `main` 提 PR。紧急修复从 `main` 派生，合并后同步 `dev`。
+- `main` 要求 PR 分支跟上目标分支，且 GitHub Actions 的 `tests` 通过。管理员同样受限，禁止强推和删除。合并不触发工坊发布，发布按[独立流程](RELEASE.md)审查。
 - 提交示例为 `feat(ECO): 调整生产方式`。可用 fix、balance、loc、perf、docs 等类型。每次提交只包含当前任务相关文件。
 - 新标识符沿用模块前缀，覆盖原版定义时记录原始位置和覆盖理由。本地化使用 UTF-8 BOM，核对语言头、键、变量、格式标记与实际显示宽度。
 - 提交前检查 diff，排除私人存档、日志、个人路径和未经许可的素材。公共接口与跨模块变更须由相关负责人审查。

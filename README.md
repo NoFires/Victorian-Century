@@ -75,4 +75,4 @@
 
 工坊条目由 **Asuna** 发布。[模组源码](vc/)以工坊版本为开发基线。仓库中的修订可能尚未发布到 Steam，游玩时建议订阅工坊版。
 
-[项目总纲](docs/MASTER_PLAN.md) · [开发进度](docs/STATUS.md) · [模块分工](docs/ARCHITECTURE.md) · [贡献指南](docs/CONTRIBUTING.md) · [文档目录](docs/INDEX.md)
+[主模组维护](docs/VC.md) · [项目总纲](docs/MASTER_PLAN.md) · [开发进度](docs/STATUS.md) · [模块分工](docs/ARCHITECTURE.md) · [贡献指南](docs/CONTRIBUTING.md) · [文档目录](docs/INDEX.md)
