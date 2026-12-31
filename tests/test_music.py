@@ -34,8 +34,7 @@ class MusicPackTests(unittest.TestCase):
         check_script(categories)
         listed = set(re.findall(r'"(\w+_mood_tr_\d+)"', categories))
         self.assertFalse(listed - set(tracks))
-        # Only the mismatches already present in Workshop manifest 4015025741628696338.
-        self.assertFalse(set(tracks) - listed - {"joi_eup_mood_tr_12"})
+        self.assertFalse(set(tracks) - listed)
         manifest = (ROOT / "workshop/soundtrack.sha256").read_text(encoding="utf-8")
         files = set()
         for line in manifest.splitlines():
@@ -43,17 +42,17 @@ class MusicPackTests(unittest.TestCase):
             self.assertRegex(digest, r"^[0-9a-f]{64}$")
             self.assertNotIn(name, files)
             files.add(name)
-        self.assertFalse(audio - files - {"soundtrack/joi_ita_music/Ta_pum.mp3"})
-        self.assertFalse(files - audio - {
-            "soundtrack/joi_eup_music/Through_the_Steppes_and_Marshes_of_Russia.mp3",
-            "soundtrack/joi_eup_music/Vilniaus_marsas.mp3",
-        })
+        self.assertFalse(audio - files)
+        self.assertFalse(files - audio)
         for category in re.findall(r'\bname\s*=\s*"([^"]+)"', categories):
             names.add(category)
             self.assertTrue((PACK / "gfx/interface/illustrations/music_player" /
                              (category + ".dds")).is_file(), category)
         for language in ("english", "simp_chinese"):
-            path = PACK / "localization" / language / ("joi_music_l_" + language + ".yml")
-            check_localization(path.read_bytes(), language)
-            keys = set(re.findall(r"(?m)^\s*([^\s:]+):", path.read_text(encoding="utf-8-sig")))
+            loc_files = sorted((PACK / "localization" / language).rglob("*.yml"))
+            self.assertTrue(loc_files, f"Missing localization files for {language}")
+            keys = set()
+            for path in loc_files:
+                check_localization(path.read_bytes(), language)
+                keys.update(re.findall(r"(?m)^\s*([^\s:]+):", path.read_text(encoding="utf-8-sig")))
             self.assertFalse(names - keys, names - keys)

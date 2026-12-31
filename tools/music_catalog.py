@@ -9,9 +9,35 @@ CATALOG = ROOT / "docs/MUSIC_TRACKS.md"
 
 
 def titles(language):
-    path = PACK / "localization" / language / f"joi_music_l_{language}.yml"
-    return dict(re.findall(r'(?m)^[ \t]*([^\s:]+):\d*\s*"(.*)"',
-                           path.read_text(encoding="utf-8-sig")))
+    entries = {}
+    for path in sorted((PACK / "localization" / language).rglob("*.yml")):
+        entries.update(re.findall(r'(?m)^[ \t]*([^\s:]+):\d*\s*"(.*)"',
+                                  path.read_text(encoding="utf-8-sig")))
+    return entries
+
+
+def parse_tracks(text):
+    """Extract top-level track blocks even when weight blocks contain nested braces."""
+    blocks = []
+    pos = 0
+    for match in re.finditer(r"(?m)^(\w+)\s*=\s*\{", text):
+        if match.start() < pos:
+            continue
+        key = match.group(1)
+        depth = 1
+        end = match.end()
+        for token in re.finditer(r'"(?:\\.|[^"\\])*"|#.*|[{}]', text[match.end():]):
+            value = token.group()
+            if value == "{":
+                depth += 1
+            elif value == "}":
+                depth -= 1
+                if depth == 0:
+                    end = match.end() + token.start()
+                    pos = match.end() + token.end()
+                    break
+        blocks.append((key, text[match.end():end]))
+    return blocks
 
 
 def render():
@@ -23,7 +49,7 @@ def render():
     tracks = {}
     for path in sorted(music.glob("*.txt")):
         text = path.read_text(encoding="utf-8-sig")
-        for key, block in re.findall(r"(?m)^(\w+)\s*=\s*\{([^{}]+)\}", text):
+        for key, block in parse_tracks(text):
             name = re.search(r'\bname\s*=\s*"([^"]+)"', block)[1]
             audio = re.search(r'\bmusic\s*=\s*"file:/([^"]+)"', block)[1]
             tracks[key] = name, audio
