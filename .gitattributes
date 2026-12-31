@@ -1,4 +1,4 @@
-mod/** -text
+vc/** -text whitespace=cr-at-eol
 music-pack/** -text
 music-pack/soundtrack/** filter=lfs diff=lfs merge=lfs -text
 real-resources/** -text

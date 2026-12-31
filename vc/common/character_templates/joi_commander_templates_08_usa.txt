@@ -1,0 +1,1049 @@
+﻿#美国
+REPLACE_OR_CREATE:usa_general_hooker = {
+	first_name = Joseph
+	last_name = Hooker
+	historical = yes
+	culture = cu:yankee
+	female = no
+	religion = rel:protestant
+	birth_date = 1814.11.13
+	traits = {
+		experienced_offensive_planner
+		tactful
+		resupply_commander
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:USA
+			this = c:USA
+		}
+		role = general
+		earliest_usage_date = 1844.01.01
+		latest_usage_date = 1854.01.01
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:usa_general_longstreet = {
+	first_name = James
+	last_name = Longstreet
+	historical = yes
+	culture = cu:dixie
+	female = no
+	religion = rel:protestant
+	birth_date = 1821.1.8
+	traits = {
+		experienced_defensive_strategist
+		pillager
+		charismatic
+		resupply_commander
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:USA
+			this = c:USA
+		}
+		role = general
+		earliest_usage_date = 1847.01.01
+		latest_usage_date = 1861.01.01
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:usa_general_buell = {
+	first_name = Don
+	last_name = Buell
+	historical = yes
+	culture = cu:yankee
+	female = no
+	religion = rel:protestant
+	birth_date = 1818.3.23
+	traits = {
+		basic_defensive_strategist
+		resupply_commander
+		tactful
+		inspirational_orator
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:USA
+			this = c:USA
+		}
+		role = general
+		earliest_usage_date = 1848.01.01
+		latest_usage_date = 1858.01.01
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:usa_general_jackson = {
+	first_name = Thomas
+	last_name = Jackson
+	historical = yes
+	culture = cu:dixie
+	female = no
+	religion = rel:protestant
+	birth_date = 1824.1.21
+	traits = {
+		experienced_offensive_planner
+		pillager
+		charismatic
+		tactful
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:USA
+			this = c:USA
+		}
+		role = general
+		earliest_usage_date = 1853.01.01
+		latest_usage_date = 1864.01.01
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:usa_general_meade = {
+	first_name = George
+	last_name = Meade
+	historical = yes
+	culture = cu:yankee
+	female = no
+	religion = rel:protestant
+	birth_date = 1815.12.31
+	traits = {
+		expert_defensive_strategist
+		engineer
+		resupply_commander
+		tactful
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:USA
+			this = c:USA
+		}
+		role = general
+		earliest_usage_date = 1840.01.01
+		latest_usage_date = 1855.01.01
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:usa_general_thomas = {
+	first_name = George
+	last_name = Thomas
+	historical = yes
+	culture = cu:dixie
+	female = no
+	religion = rel:protestant
+	birth_date = 1816.7.31
+	traits = {
+		experienced_defensive_strategist
+		resupply_commander
+		tactful
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:USA
+			this = c:USA
+		}
+		role = general
+		earliest_usage_date = 1846.1.1
+		latest_usage_date = 1866.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:usa_general_mcclellan = {
+	first_name = George
+	last_name = McClellan
+	historical = yes
+	culture = cu:yankee
+	female = no
+	religion = rel:protestant
+	birth_date = 1826.12.3
+	traits = {
+		basic_defensive_strategist
+		engineer
+		tactful
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:USA
+			this = c:USA
+		}
+		role = general
+		earliest_usage_date = 1847.1.1
+		latest_usage_date = 1865.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:usa_general_hancock = {
+	first_name = Winfield
+	last_name = Hancock
+	historical = yes
+	culture = cu:yankee
+	female = no
+	religion = rel:protestant
+	birth_date = 1824.2.14
+	traits = {
+		experienced_offensive_planner
+		tactful
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:USA
+			this = c:USA
+		}
+		role = general
+		earliest_usage_date = 1850.1.1
+		latest_usage_date = 1865.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:usa_general_burnside = {
+	first_name = Ambrose
+	last_name = Burnside
+	historical = yes
+	culture = cu:yankee
+	female = no
+	religion = rel:protestant
+	birth_date = 1824.5.23
+	traits = {
+		basic_offensive_planner
+		engineer
+		tactful
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:USA
+			this = c:USA
+		}
+		role = general
+		earliest_usage_date = 1850.1.1
+		latest_usage_date = 1865.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:usa_general_franklin = {
+	first_name = William
+	last_name = Franklin
+	historical = yes
+	culture = cu:yankee
+	female = no
+	religion = rel:protestant
+	birth_date = 1823.2.27
+	traits = {
+		basic_defensive_strategist
+		tactful
+		resupply_commander
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:USA
+			this = c:USA
+		}
+		role = general
+		earliest_usage_date = 1850.1.1
+		latest_usage_date = 1865.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:usa_general_thomas_williams = {
+	first_name = Thomas
+	last_name = Williams
+	historical = yes
+	culture = cu:dixie
+	female = no
+	religion = rel:protestant
+	birth_date = 1815.1.1
+	traits = {
+		basic_offensive_planner
+		pillager
+		tactful
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:USA
+			this = c:USA
+		}
+		role = general
+		earliest_usage_date = 1845.1.1
+		latest_usage_date = 1863.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:usa_general_charles_stone = {
+	first_name = Charles
+	last_name = Stone
+	historical = yes
+	culture = cu:yankee
+	female = no
+	religion = rel:protestant
+	birth_date = 1824.9.30
+	traits = {
+		basic_defensive_strategist
+		tactful
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:USA
+			this = c:USA
+		}
+		role = general
+		earliest_usage_date = 1850.1.1
+		latest_usage_date = 1870.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:usa_general_orlando_willcox = {
+	first_name = Orlando
+	last_name = Willcox
+	historical = yes
+	culture = cu:yankee
+	female = no
+	religion = rel:protestant
+	birth_date = 1823.4.16
+	traits = {
+		experienced_offensive_planner
+		tactful
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:USA
+			this = c:USA
+		}
+		role = general
+		earliest_usage_date = 1847.1.1
+		latest_usage_date = 1875.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:usa_general_greene = {
+	first_name = Francis
+	last_name = Greene
+	historical = yes
+	culture = cu:yankee
+	female = no
+	religion = rel:protestant
+	birth_date = 1850.6.27
+	traits = {
+		experienced_offensive_planner
+		popular_commander
+		tactful
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:USA
+			this = c:USA
+		}
+		role = general
+		earliest_usage_date = 1878.1.1
+		latest_usage_date = 1908.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:usa_general_bell = {
+	first_name = George
+	last_name = Bell
+	historical = yes
+	culture = cu:yankee
+	female = no
+	religion = rel:protestant
+	birth_date = 1859.1.9
+	traits = {
+		experienced_defensive_strategist
+		inspirational_orator
+		meticulous
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:USA
+			this = c:USA
+		}
+		role = general
+		earliest_usage_date = 1885.1.1
+		latest_usage_date = 1910.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:usa_general_morton = {
+	first_name = Charles
+	last_name = Morton
+	historical = yes
+	culture = cu:yankee
+	female = no
+	religion = rel:protestant
+	birth_date = 1861.2.15
+	traits = {
+		basic_defensive_strategist
+		cautious
+		surveyor
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:USA
+			this = c:USA
+		}
+		role = general
+		earliest_usage_date = 1887.1.1
+		latest_usage_date = 1910.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:usa_general_mclachlan = {
+	first_name = Edward
+	last_name = McLachlan
+	historical = yes
+	culture = cu:dixie
+	female = no
+	religion = rel:protestant
+	birth_date = 1855.5.14
+	traits = {
+		experienced_offensive_planner
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:USA
+			this = c:USA
+		}
+		role = general
+		earliest_usage_date = 1880.1.1
+		latest_usage_date = 1905.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:usa_general_evans = {
+	first_name = Frank
+	last_name = Evans
+	historical = yes
+	culture = cu:yankee
+	female = no
+	religion = rel:protestant
+	birth_date = 1860.11.15
+	traits = {
+		experienced_defensive_strategist
+		tactful
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:USA
+			this = c:USA
+		}
+		role = general
+		earliest_usage_date = 1888.1.1
+		latest_usage_date = 1910.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:usa_general_macarthur = {
+	first_name = Douglas
+	last_name = MacArthur
+	historical = yes
+	culture = cu:yankee
+	female = no
+	religion = rel:protestant
+	birth_date = 1880.1.26
+	traits = {
+		expert_offensive_planner
+		ambitious
+		arrogant
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:USA
+			this = c:USA
+		}
+		role = general
+		earliest_usage_date = 1900.1.1
+		latest_usage_date = 1910.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:usa_admiral_dewey = {
+	first_name = George
+	last_name = Dewey
+	historical = yes
+	culture = cu:yankee
+	female = no
+	religion = rel:protestant
+	birth_date = 1837.12.26
+	traits = {
+		experienced_naval_commander
+		inspirational_orator
+		convoy_raider_commander
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:USA
+			this = c:USA
+		}
+		role = admiral
+		earliest_usage_date = 1857.1.1
+		latest_usage_date = 1905.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:usa_admiral_evans = {
+	first_name = Robley
+	last_name = Evans
+	historical = yes
+	culture = cu:yankee
+	female = no
+	religion = rel:protestant
+	birth_date = 1846.8.18
+	traits = {
+		experienced_naval_commander
+		charismatic
+		ambitious
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:USA
+			this = c:USA
+		}
+		role = admiral
+		earliest_usage_date = 1868.1.1
+		latest_usage_date = 1908.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:usa_general_grant = {
+	first_name = Ulysses
+	last_name = Grant
+	historical = yes
+	culture = cu:dixie
+	female = no
+	religion = rel:protestant
+	ideology = ideology_radical
+	interest_group = ig_petty_bourgeoisie
+	birth_date = 1822.1.21
+	home_region = STATE_ILLINOIS
+	dna = dna_ulysses_s_grant
+	traits = {
+		experienced_offensive_planner
+		persistent
+		alcoholic
+		direct
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:USA
+			c:USA ?= THIS
+		}
+		role = general
+		earliest_usage_date = 1842.1.1
+		latest_usage_date = 1874.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:usa_general_jesup = {
+	first_name = Thomas
+	last_name = Jesup
+	historical = yes
+	culture = cu:dixie
+	female = no
+	interest_group = ig_armed_forces
+	birth_date = 1788.12.16
+	home_region = STATE_VIRGINIA
+	dna = dna_thomas_jesup
+	traits = {
+		meticulous
+		cruel
+		experienced_offensive_planner
+		resupply_commander
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:USA
+			c:USA ?= THIS
+		}
+		role = general
+		earliest_usage_date = 1836.1.1
+		latest_usage_date = 1860.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:usa_admiral_perry = {
+	first_name = Matthew
+	last_name = Perry
+	historical = yes
+	culture = cu:yankee
+	female = no
+	religion = rel:protestant
+	ideology = ideology_reformer
+	interest_group = ig_armed_forces
+	birth_date = 1794.4.10
+	dna = dna_matthew_perry
+	traits = {
+		expert_naval_commander
+		dockyard_master
+		innovative
+		explorer
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:USA
+			this = c:USA
+		}
+		role = admiral
+		earliest_usage_date = 1836.1.1
+		latest_usage_date = 1855.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:usa_admiral_sampson = {
+	first_name = William
+	last_name = Sampson
+	historical = yes
+	culture = cu:yankee
+	female = no
+	religion = rel:protestant
+	birth_date = 1840.2.9
+	traits = {
+		experienced_naval_commander
+		meticulous
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:USA
+			this = c:USA
+		}
+		role = admiral
+		earliest_usage_date = 1870.1.1
+		latest_usage_date = 1902.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:usa_admiral_chadwick = {
+	first_name = French1
+	last_name = Chadwick
+	historical = yes
+	culture = cu:yankee
+	female = no
+	religion = rel:protestant
+	birth_date = 1844.2.29
+	traits = {
+		experienced_naval_commander
+		inspirational_orator
+		innovative
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:USA
+			this = c:USA
+		}
+		role = admiral
+		earliest_usage_date = 1864.1.1
+		latest_usage_date = 1908.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:usa_admiral_du_pont = {
+	first_name = Samuel
+	last_name = Du_Pont
+	historical = yes
+	culture = cu:yankee
+	female = no
+	religion = rel:protestant
+	birth_date = 1803.9.27
+	traits = {
+		experienced_naval_commander
+		tactful
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:USA
+			this = c:USA
+		}
+		role = admiral
+		earliest_usage_date = 1845.1.1
+		latest_usage_date = 1865.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:usa_admiral_porter = {
+	first_name = David
+	last_name = Porter
+	historical = yes
+	culture = cu:yankee
+	female = no
+	religion = rel:protestant
+	birth_date = 1813.6.8
+	traits = {
+		experienced_naval_commander
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:USA
+			this = c:USA
+		}
+		role = admiral
+		earliest_usage_date = 1855.1.1
+		latest_usage_date = 1881.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:usa_admiral_rogers = {
+	first_name = John
+	last_name = Rogers
+	historical = yes
+	culture = cu:yankee
+	female = no
+	religion = rel:protestant
+	birth_date = 1812.8.8
+	traits = {
+		experienced_naval_commander
+		resupply_commander
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:USA
+			this = c:USA
+		}
+		role = admiral
+		earliest_usage_date = 1850.1.1
+		latest_usage_date = 1882.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:usa_admiral_taylor = {
+	first_name = Henry
+	last_name = Taylor
+	historical = yes
+	culture = cu:yankee
+	female = no
+	religion = rel:protestant
+	birth_date = 1845.3.4
+	traits = {
+		experienced_naval_commander
+		resupply_commander
+		tactful
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:USA
+			this = c:USA
+		}
+		role = admiral
+		earliest_usage_date = 1870.1.1
+		latest_usage_date = 1900.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:usa_admiral_train = {
+	first_name = Charles
+	last_name = Train
+	historical = yes
+	culture = cu:yankee
+	female = no
+	religion = rel:protestant
+	birth_date = 1845.10.18
+	traits = {
+		experienced_naval_commander
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:USA
+			this = c:USA
+		}
+		role = admiral
+		earliest_usage_date = 1868.1.1
+		latest_usage_date = 1903.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:usa_admiral_sigsbee = {
+	first_name = Charles
+	last_name = Sigsbee
+	historical = yes
+	culture = cu:yankee
+	female = no
+	religion = rel:catholic
+	birth_date = 1845.1.16
+	traits = {
+		experienced_naval_commander
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:USA
+			this = c:USA
+		}
+		role = admiral
+		earliest_usage_date = 1870.1.1
+		latest_usage_date = 1901.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:usa_general_sherman = {
+	first_name = William_Tecumseh
+	last_name = Sherman
+	historical = yes
+	culture = cu:yankee
+	female = no
+	religion = rel:protestant
+	ideology = ideology_moderate
+	interest_group = ig_petty_bourgeoisie
+	birth_date = 1820.2.8
+	home_region = STATE_OHIO
+	dna = dna_sherman
+	traits = {
+		expert_offensive_planner
+		resupply_commander
+		pillager
+		direct
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:USA
+			c:USA ?= THIS
+		}
+		role = general
+		earliest_usage_date = 1846.1.1
+		latest_usage_date = 1870.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:usa_general_kearny = {
+	first_name = Stephen
+	last_name = Kearny
+	historical = yes
+	culture = cu:yankee
+	female = no
+	religion = rel:protestant
+	birth_date = 1794.8.30
+	traits = {
+		experienced_offensive_planner
+		brave
+		surveyor
+	}
+
+	commander_usage = {
+		country_trigger = {
+			exists = c:USA
+			this = c:USA
+		}
+		role = general
+		earliest_usage_date = 1836.1.1
+		latest_usage_date = 1848.10.31
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:usa_general_johnston = {
+	first_name = Joseph
+	last_name = Johnston
+	historical = yes
+	culture = cu:dixie
+	female = no
+	religion = rel:protestant
+	birth_date = 1807.2.3
+	traits = {
+		experienced_defensive_strategist
+		tactful
+		honorable
+	}
+
+	commander_usage = {
+		country_trigger = {
+			OR = {
+				AND = {
+					exists = c:USA
+					this = c:USA
+				}
+				AND = {
+					exists = c:CSA
+					this = c:CSA
+				}
+			}
+		}
+		role = general
+		earliest_usage_date = 1840.1.1
+		latest_usage_date = 1874.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:usa_general_beauregard = {
+	first_name = Pierre
+	last_name = Beauregard
+	historical = yes
+	culture = cu:dixie
+	female = no
+	religion = rel:protestant
+	birth_date = 1818.5.28
+	traits = {
+		experienced_defensive_strategist
+		engineer
+		tactful
+		meticulous
+	}
+
+	commander_usage = {
+		country_trigger = {
+			OR = {
+				AND = {
+					exists = c:USA
+					this = c:USA
+				}
+				AND = {
+					exists = c:CSA
+					this = c:CSA
+				}
+			}
+		}
+		role = general
+		earliest_usage_date = 1844.1.1
+		latest_usage_date = 1865.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:usa_general_stuart = {
+	first_name = James
+	last_name = Stuart
+	historical = yes
+	culture = cu:dixie
+	female = no
+	religion = rel:protestant
+	birth_date = 1833.2.6
+	traits = {
+		experienced_offensive_planner
+		brave
+		surveyor
+	}
+
+	commander_usage = {
+		country_trigger = {
+			OR = {
+				AND = {
+					exists = c:USA
+					this = c:USA
+				}
+				AND = {
+					exists = c:CSA
+					this = c:CSA
+				}
+			}
+		}
+		role = general
+		earliest_usage_date = 1854.1.1
+		latest_usage_date = 1864.5.12
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:usa_general_miles = {
+	first_name = Nelson
+	last_name = Miles
+	historical = yes
+	culture = cu:yankee
+	female = no
+	religion = rel:protestant
+	birth_date = 1839.8.8
+	traits = {
+		experienced_offensive_planner
+		brave
+		popular_commander
+	}
+
+	commander_usage = {
+		country_trigger = {
+			exists = c:USA
+			this = c:USA
+		}
+		role = general
+		earliest_usage_date = 1860.1.1
+		latest_usage_date = 1903.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:usa_general_crook = {
+	first_name = George
+	last_name = Crook
+	historical = yes
+	culture = cu:yankee
+	female = no
+	religion = rel:protestant
+	birth_date = 1828.9.8
+	traits = {
+		experienced_offensive_planner
+		forest_commander
+		surveyor
+	}
+
+	commander_usage = {
+		country_trigger = {
+			exists = c:USA
+			this = c:USA
+		}
+		role = general
+		earliest_usage_date = 1848.1.1
+		latest_usage_date = 1890.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:usa_general_merritt = {
+	first_name = Wesley
+	last_name = Merritt
+	historical = yes
+	culture = cu:yankee
+	female = no
+	religion = rel:protestant
+	birth_date = 1836.6.16
+	traits = {
+		experienced_offensive_planner
+		brave
+		cautious
+	}
+
+	commander_usage = {
+		country_trigger = {
+			exists = c:USA
+			this = c:USA
+		}
+		role = general
+		earliest_usage_date = 1856.1.1
+		latest_usage_date = 1900.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:usa_admiral_rowan = {
+	first_name = Stephen
+	last_name = Rowan
+	historical = yes
+	culture = cu:yankee
+	female = no
+	religion = rel:protestant
+	birth_date = 1808.12.25
+	traits = {
+		experienced_naval_commander
+		meticulous
+		tactful
+	}
+
+	commander_usage = {
+		country_trigger = {
+			exists = c:USA
+			this = c:USA
+		}
+		role = admiral
+		earliest_usage_date = 1836.1.1
+		latest_usage_date = 1890.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:usa_admiral_schley = {
+	first_name = Winfield
+	last_name = Schley
+	historical = yes
+	culture = cu:yankee
+	female = no
+	religion = rel:protestant
+	birth_date = 1839.10.9
+	traits = {
+		experienced_naval_commander
+		brave
+		charismatic
+	}
+
+	commander_usage = {
+		country_trigger = {
+			exists = c:USA
+			this = c:USA
+		}
+		role = admiral
+		earliest_usage_date = 1861.1.1
+		latest_usage_date = 1909.1.1
+		#guaranteed to spawn if possible
+	}
+}

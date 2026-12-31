@@ -1,0 +1,4011 @@
+﻿namespace = joi_flavor_ger
+
+joi_flavor_ger.1 = {#帝国的宪法问题
+	type = country_event
+	placement = root
+	title = joi_flavor_ger.1.t
+	desc = joi_flavor_ger.1.d
+	flavor = joi_flavor_ger.1.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "unspecific_ruler_speaking_to_people"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	trigger = {
+	}
+
+	immediate = {
+	}
+
+	option = {
+
+		name = joi_flavor_ger.1.a
+
+		activate_law = law_type:law_autocracy
+		set_variable = ger_will_have_auth_constitution_var
+		add_modifier = {
+				name = ger_auth_constitution
+				months = -1
+			}
+		custom_tooltip = {
+		text = verfassung_event_1_tt
+		set_variable = {
+			name = ger_auth_constitution_var
+			months = 12
+			}
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_ger.1.b
+		default_option = yes
+
+		activate_law = law_type:law_census_voting 
+		if ={
+			limit = { has_variable = amendment_prussian_dreiklassenwahlrecht_var }
+			active_law:lawgroup_distribution_of_power ?= {
+				add_amendment = {
+					type = amendment_prussian_dreiklassenwahlrecht
+					sponsor = PREV.ig:ig_landowners
+				}
+			}
+		}
+		custom_tooltip = {
+		text = verfassung_event_2_tt
+		set_variable = {
+			name = ger_bismark_constitution_var
+			months = 12
+			}
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_ger.1.c
+		
+		activate_law = law_type:law_universal_suffrage 
+		if ={
+			limit = { has_variable = amendment_prussian_dreiklassenwahlrecht_var }
+			active_law:lawgroup_distribution_of_power ?= {
+				add_amendment = {
+					type = amendment_prussian_dreiklassenwahlrecht
+					sponsor = PREV.ig:ig_landowners
+				}
+			}
+		}
+		set_variable = ger_will_have_liber_constitution_var
+		custom_tooltip = {
+		text = verfassung_event_2_tt
+		set_variable = {
+			name = ger_liber_constitution_var
+			months = 12
+			}
+		}
+	}
+}
+
+joi_flavor_ger.2 = {#德意志外交政策
+	type = country_event
+	placement = root
+	title = joi_flavor_ger.2.t
+	desc = joi_flavor_ger.2.d
+	flavor = joi_flavor_ger.2.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "unspecific_politicians_arguing"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	trigger = {
+	}
+
+	immediate = {
+		c:GBR ?= {
+            save_scope_as = GBR_scope
+        }
+        c:FRA ?= {
+            save_scope_as = FRA_scope
+        }
+        c:RUS ?= {
+            save_scope_as = RUS_scope
+        }
+	}
+
+	option = {
+
+		name = joi_flavor_ger.2.a
+		default_option = yes
+
+		custom_tooltip = {
+		text = ger_event_1_1_tt
+		}
+		activate_law = law_type:law_protectionism 
+		add_journal_entry = {
+			type = kontinentalpolitik_des_deutschen
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_ger.2.b
+
+		custom_tooltip = {
+		text = ger_event_1_2_tt
+		}
+		activate_law = law_type:law_colonial_exploitation 
+		add_journal_entry = {
+			type = weltpolitik_des_deutschen
+		}
+	}
+}
+
+joi_flavor_ger.3 = {#帝国议会的常设化
+	type = country_event
+	placement = root
+	title = joi_flavor_ger.3.t
+	desc = joi_flavor_ger.3.d
+	flavor = joi_flavor_ger.3.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "ip3_official_reading_dictate"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	trigger = {
+	}
+
+	immediate = {
+	}
+
+	option = {
+
+		name = joi_flavor_ger.3.a
+		default_option = yes
+
+		custom_tooltip = {
+		text = ger_event_2_1_tt
+		ger_set_der_reichstag_variables = yes
+		}
+		add_journal_entry = {
+			type = der_reichstag
+		}
+	}
+}
+
+joi_flavor_ger.4 = {#帝国殖民办公厅
+	type = country_event
+	placement = root
+	title = joi_flavor_ger.4.t
+	desc = joi_flavor_ger.4.d
+	flavor = joi_flavor_ger.4.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "ip3_officer_inspecting_peasant_conscripts"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	trigger = {
+	}
+
+	immediate = {
+		c:GBR ?= {
+            save_scope_as = GBR_scope
+        }
+        c:FRA ?= {
+            save_scope_as = FRA_scope
+        }
+	}
+
+	option = {
+
+		name = joi_flavor_ger.4.a
+		default_option = yes
+
+		add_modifier = {
+			name = deutsch_colonize_office
+			months = -1
+		}
+	}
+}
+
+joi_flavor_ger.5 = {#德意志的西非领地
+	type = country_event
+	placement = root
+	title = joi_flavor_ger.5.t
+	desc = joi_flavor_ger.5.d
+	flavor = joi_flavor_ger.5.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "africa_desert_expedition"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	trigger = {
+	}
+
+	immediate = {
+		c:GBR ?= {
+            save_scope_as = GBR_scope
+        }
+        c:FRA ?= {
+            save_scope_as = FRA_scope
+        }
+	}
+
+	option = {
+
+		name = joi_flavor_ger.5.a
+		default_option = yes
+
+		every_state = {
+			limit = {
+			    region = sr:region_west_africa
+			    owner ?= {
+			    	OR = {
+			    		is_subject_of = root
+			    		this = root
+			    	}
+			    }
+			}
+			add_modifier = {
+				name = deutsch_westaferica_land
+				months = -1
+			}
+		}
+	}
+}
+
+joi_flavor_ger.6 = {#德意志纳米比亚公司
+	type = country_event
+	placement = root
+	title = joi_flavor_ger.6.t
+	desc = joi_flavor_ger.6.d
+	flavor = joi_flavor_ger.6.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "africa_city_center"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	trigger = {
+	}
+
+	immediate = {
+		c:GBR ?= {
+            save_scope_as = GBR_scope
+        }
+        c:FRA ?= {
+            save_scope_as = FRA_scope
+        }
+	}
+
+	option = {
+
+		name = joi_flavor_ger.6.a
+		default_option = yes
+
+		every_state = {
+			limit = {
+			    OR = {
+					state_region = s:STATE_HEREROLAND
+					state_region = s:STATE_NAMAQUALAND
+				}
+				owner ?= {
+					OR = {
+						is_subject_of = root
+						this = root
+					}
+				}
+			}
+			add_modifier = {
+				name = deutsch_namibia_land
+				months = -1
+			}
+		}
+	}
+}
+
+joi_flavor_ger.7 = {#德意志的东非领地
+	type = country_event
+	placement = root
+	title = joi_flavor_ger.7.t
+	desc = joi_flavor_ger.7.d
+	flavor = joi_flavor_ger.7.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "africa_city_center"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	trigger = {
+	}
+
+	immediate = {
+		c:GBR ?= {
+            save_scope_as = GBR_scope
+        }
+        c:FRA ?= {
+            save_scope_as = FRA_scope
+        }
+	}
+
+	option = {
+
+		name = joi_flavor_ger.7.a
+		default_option = yes
+
+		every_state = {
+			limit = {
+			    OR = {
+					state_region = s:STATE_ZANZIBAR
+					state_region = s:STATE_LINDI
+					state_region = s:STATE_TANGANYIKA
+				}
+				owner ?= {
+					OR = {
+						is_subject_of = root
+						this = root
+					}
+				}
+			}
+			add_modifier = {
+				name = deutsch_tanzania_land
+				months = -1
+			}
+		}
+	}
+}
+
+joi_flavor_ger.8 = {#新几内亚的港口城市
+	type = country_event
+	placement = root
+	title = joi_flavor_ger.8.t
+	desc = joi_flavor_ger.8.d
+	flavor = joi_flavor_ger.8.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "southamerica_slave_chains"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	trigger = {
+	}
+
+	immediate = {
+		random_primary_culture = {
+			limit = {
+				NOT = { has_cultural_obsession = fruit }
+			}
+			save_scope_as = banna_culture
+		}
+		c:GBR ?= {
+            save_scope_as = GBR_scope
+        }
+        c:NET ?= {
+            save_scope_as = NET_scope
+        }
+	}
+
+	option = {
+
+		name = joi_flavor_ger.8.a
+		default_option = yes
+
+		scope:banna_culture = {
+			add_cultural_obsession = fruit
+		}
+		every_state = {
+			limit = {
+			    OR = {
+					state_region = s:STATE_EASTERN_NEW_GUINEA
+					state_region = s:STATE_BOUGAINVILLE
+					state_region = s:STATE_WEST_MICRONESIA
+					state_region = s:STATE_EAST_MICRONESIA
+					state_region = s:STATE_NAURU
+				}
+				owner ?= {
+					OR = {
+						is_subject_of = root
+						this = root
+					}
+				}
+			}
+			add_modifier = {
+				name = deutsch_new_guinea_land
+				months = -1
+			}
+		}
+	}
+}
+
+joi_flavor_ger.9 = {#德属东亚殖民地
+	type = country_event
+	placement = root
+	title = joi_flavor_ger.9.t
+	desc = joi_flavor_ger.9.d
+	flavor = joi_flavor_ger.9.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "southamerica_slave_chains"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	trigger = {
+	}
+
+	immediate = {
+		c:GBR ?= {
+            save_scope_as = GBR_scope
+        }
+        c:FRA ?= {
+            save_scope_as = FRA_scope
+        }
+	}
+
+	option = {
+
+		name = joi_flavor_ger.9.a
+		default_option = yes
+
+		every_state = {
+			limit = {
+			    OR = {
+					region = sr:region_indochina
+					region = sr:region_indonesia
+				}
+				owner ?= {
+					OR = {
+						is_subject_of = root
+						this = root
+					}
+				}
+			}
+			add_modifier = {
+				name = deutsch_malaya_land
+				months = -1
+			}
+		}
+	}
+}
+
+joi_flavor_ger.10 = {#西里西亚纺织工会
+	type = country_event
+	placement = root
+	title = joi_flavor_ger.10.t
+	desc = joi_flavor_ger.10.d
+	flavor = joi_flavor_ger.10.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "europenorthamerica_political_extremism"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	trigger = {
+	}
+
+	immediate = {
+		
+	}
+
+	option = {
+
+		name = joi_flavor_ger.10.a
+
+		if = {
+			limit = {
+				NOT = { has_law_or_variant = law_type:law_worker_protections }
+			}
+			activate_law = law_type:law_regulatory_bodies
+		}
+		else_if = {
+			limit = {
+				has_law_or_variant = law_type:law_regulatory_bodies
+			}
+			activate_law = law_type:law_worker_protections
+		}
+		add_modifier = {
+			name = schlesien_worker_union
+			years = 10
+		}
+		set_variable = allow_prussia_trust_var
+	}
+
+	option = {
+
+		name = joi_flavor_ger.10.b
+		default_option = yes
+
+		if = {
+			limit = {
+				NOT = { has_law_or_variant = law_type:law_laissez_faire }
+			}
+			activate_law = law_type:law_laissez_faire
+		}
+		else_if = {
+			limit = {
+				has_law_or_variant = law_type:law_laissez_faire
+			}
+			activate_law = law_type:law_combination_acts
+		}
+		ig:ig_industrialists = {
+				add_modifier = {
+				name = schlesien_good_factory
+				years = 10
+			}
+		}
+	}
+}
+
+joi_flavor_ger.11 = {#巴伐利亚机车制造厂
+	type = country_event
+	placement = root
+	title = joi_flavor_ger.11.t
+	desc = joi_flavor_ger.11.d
+	flavor = joi_flavor_ger.11.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "unspecific_gears_pistons"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	trigger = {
+	}
+
+	immediate = {
+	}
+
+	option = {
+
+		name = joi_flavor_ger.11.a
+		default_option = yes
+
+		add_modifier = {
+			name = bavaria_engine_maker
+			months = -1
+		}
+	}
+}
+
+joi_flavor_ger.12 = {#德意志统治海洋
+	type = country_event
+	placement = root
+	title = joi_flavor_ger.12.t
+	desc = joi_flavor_ger.12.d
+	flavor = joi_flavor_ger.12.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "unspecific_steam_ship"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	trigger = {
+	}
+
+	immediate = {
+		c:GBR ?= {
+            save_scope_as = GBR_scope
+        }
+        c:FRA ?= {
+            save_scope_as = FRA_scope
+        }
+	}
+
+	option = {
+
+		name = joi_flavor_ger.12.a
+		default_option = yes
+
+		if = {
+			limit = {
+				NOT = { has_technology_researched = dreadnought_tech }
+			}
+			add_technology_progress = { progress = 7500 technology = dreadnought_tech }
+		}
+		if = {
+			limit = {
+				NOT = { has_technology_researched = submarine }
+				has_technology_researched = dreadnought_tech
+			}
+			add_technology_progress = { progress = 7500 technology = submarine }
+		}
+		if = {
+			limit = {
+				has_technology_researched = dreadnought_tech
+			}
+			add_technology_progress = { progress = 9800 technology = battleship_tech }
+		}
+		add_modifier = {
+			name = deutsch_rule_the_wave
+			months = -1
+		}
+	}
+}
+
+joi_flavor_ger.13 = {#签署德奥同盟
+	type = country_event
+	placement = root
+	title = joi_flavor_ger.13.t
+	desc = joi_flavor_ger.13.d
+	flavor = joi_flavor_ger.13.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "ep1_power_blocs"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	trigger = {
+	}
+
+	immediate = {
+		c:AUS = {
+            save_scope_as = AUS_scope
+        }
+        c:FRA = {
+            save_scope_as = FRA_scope
+        }
+        c:RUS = {
+            save_scope_as = RUS_scope
+        }
+        ig:ig_devout = {
+        	save_scope_as = allies_number_1
+        }
+        ig:ig_industrialists = {
+        	save_scope_as = allies_number_2
+        }
+        ig:ig_petty_bourgeoisie = {
+        	save_scope_as = allies_number_3
+        }
+	}
+
+	option = {
+
+		trigger = {
+			is_ai = no
+		}
+
+		name = joi_flavor_ger.13.a
+
+		custom_tooltip = {
+			text = refuse_zweibund_tt
+			set_global_variable = aus_refuse_zweibund
+			}
+		}	
+		
+	option = {
+
+		name = joi_flavor_ger.13.b
+		default_option = yes
+
+		change_relations = {
+			country = c:GER 
+			value = 20
+		}
+		custom_tooltip = {
+		text = sign_alliance_treaty_tt
+		}
+		create_treaty = {
+			name = treaty_name_zweibund
+			first_country = c:GER
+			second_country = c:AUS
+
+			is_draft = no
+			binding_period = { years = 99 }
+
+			articles_to_create = {
+				{ # 德奥同盟
+					article = alliance
+				}
+				{ # British Portuguese Trade Agreement
+					article = trade_privilege
+					source_country = c:GER
+					target_country = c:AUS
+				}
+				{ 
+					article = trade_privilege
+					source_country = c:AUS
+					target_country = c:GER
+				}
+				}
+			}
+		create_political_lobby = {  
+			type = lobby_pro_country  
+			target = c:GER
+			add_interest_group = ig:ig_devout
+			add_interest_group = ig:ig_industrialists
+			add_interest_group = ig:ig_petty_bourgeoisie
+		}
+		random_political_lobby = {
+			limit = {
+				is_political_lobby_type = lobby_pro_country
+				target = c:GER
+			}
+			add_lobby_member = scope:allies_number_1
+			add_lobby_member = scope:allies_number_2
+			add_lobby_member = scope:allies_number_3
+			}
+		set_variable = aus_agree_zweibund
+	}
+}
+
+joi_flavor_ger.14 = {#签署德意同盟
+	type = country_event
+	placement = root
+	title = joi_flavor_ger.14.t
+	desc = joi_flavor_ger.14.d
+	flavor = joi_flavor_ger.14.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "unspecific_signed_contract"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	trigger = {
+	}
+
+	immediate = {
+		c:FRA = {
+            save_scope_as = FRA_scope
+        }
+        c:ITA = {
+            save_scope_as = ITA_scope
+        }
+        c:GER = {
+            save_scope_as = GER_scope
+        }
+	}
+
+	option = {
+
+		trigger = {
+			is_ai = no
+		}
+
+		name = joi_flavor_ger.14.a
+
+		custom_tooltip = refuse_stahlpakt_tt
+		}	
+		
+	option = {
+
+		name = joi_flavor_ger.14.b
+		default_option = yes
+
+		add_journal_entry = { 
+			type = dip_stahlpakt
+		}
+		change_relations = {
+			country = c:GER 
+			value = 20
+		}
+	}
+}
+
+joi_flavor_ger.15 = {#西里西亚纺织工人起义
+	type = country_event
+	placement = root
+	title = joi_flavor_ger.15.t
+	desc = joi_flavor_ger.15.d
+	flavor = joi_flavor_ger.15.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "ip3_angry_mob_raiding_minorities"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_protest.dds"
+
+	trigger = {
+		game_date >= 1844.6.3
+		NOT = {
+			has_variable = has_sileia_worker_strike
+		}
+	}
+
+	immediate = {
+		set_variable = has_sileia_worker_strike
+	}
+
+	option = {
+
+		name = joi_flavor_ger.15.a
+		default_option = yes
+
+		every_scope_state = {
+			limit = {
+					state_region = s:STATE_LOWER_SILESIA
+					state_region = s:STATE_UPPER_SILESIA
+				}
+			add_modifier = {
+				name = sileia_worker_strike
+				years = 2
+			}
+		}
+	}
+}
+
+joi_flavor_ger.16 = {#权力的边境线
+	type = country_event
+	placement = root
+	title = joi_flavor_ger.16.t
+	desc = joi_flavor_ger.16.d
+	flavor = joi_flavor_ger.16.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "ip4_abdication"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	trigger = {
+	}
+
+	immediate = {
+		c:GER ?= {
+			save_scope_as = GER_scope
+		}
+		c:FRA ?= {
+			save_scope_as = FRA_scope
+		}
+		set_variable = { name = the_erbfeind_main_peace_cooldown_var years = 50 }
+	}
+
+	option = {
+
+		trigger = {
+			c:GER ?= THIS
+		}
+
+		name = joi_flavor_ger.16.a
+
+		custom_tooltip = {
+		text = event_ger_16_tt
+		}
+		change_relations = {
+			country = c:FRA
+			value = -50
+		}
+		add_journal_entry = { type = the_erbfeind_control_alsace_lorraine }
+		add_journal_entry = { type = the_erbfeind_industrial_competition }
+		add_journal_entry = { type = the_erbfeind_contest_lowlands }
+		add_journal_entry = { type = the_erbfeind_army_competition }
+	}
+
+	option = {
+
+		trigger = {
+			c:FRA ?= THIS
+		}
+
+		name = joi_flavor_ger.16.b
+
+		custom_tooltip = {
+		text = event_ger_16_tt
+			every_country = {
+				limit = {
+					OR = {
+						has_interest_marker_in_region = sr:region_western_europe
+						has_interest_marker_in_region = sr:region_southern_europe
+						has_interest_marker_in_region = sr:region_central_europe
+						has_interest_marker_in_region = sr:region_balkans
+						has_interest_marker_in_region = sr:region_eastern_europe
+					}
+					NOT = {
+						OR = {
+							c:GER ?= THIS
+							c:FRA ?= THIS
+						}
+					}
+				}
+				trigger_event = { id = joi_flavor_ger.16 }
+			}
+		}
+		if = {
+			limit = { exists = c:GER }
+			change_relations = {
+				country = c:GER
+				value = -50
+			}
+		}
+		add_journal_entry = { type = the_erbfeind_control_alsace_lorraine }
+		add_journal_entry = { type = the_erbfeind_industrial_competition }
+		add_journal_entry = { type = the_erbfeind_contest_lowlands }
+		add_journal_entry = { type = the_erbfeind_army_competition }
+	}
+
+	option = {
+
+		trigger = {
+			NOT = {
+				OR = {
+					c:FRA ?= THIS
+					c:GER ?= THIS
+				}
+			}
+		}
+
+		name = joi_flavor_ger.16.c
+		default_option = yes
+
+		custom_tooltip = {
+		text = joi_flavor_ger_16c_tt
+		}
+	}
+}
+
+joi_flavor_ger.17 = {#耶拿节
+	type = country_event
+	placement = root
+	title = joi_flavor_ger.17.t
+	desc = joi_flavor_ger.17.d
+	flavor = joi_flavor_ger.17.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "ip3_village_school"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/joi_icons/the_erbfeind.png"
+
+	trigger = {
+	}
+
+	immediate = {
+		c:GER ?= {
+			save_scope_as = GER_scope
+		}
+		c:FRA ?= {
+			save_scope_as = FRA_scope
+		}
+	}
+
+	option = {
+
+		trigger = {
+			c:FRA ?= THIS
+		}
+
+		name = joi_flavor_ger.17.a
+		default_option = yes
+
+		add_modifier = ruler_of_europe_modifier
+		add_loyalists = { value = 0.1 }
+	}
+
+	option = {
+
+		trigger = {
+			NOT = { c:FRA ?= THIS }
+		}
+
+		name = joi_flavor_ger.17.b
+
+		add_modifier = loser_of_europe_modifier
+		add_radicals = { value = 0.25 }
+	}
+}
+
+joi_flavor_ger.18 = {#色当日
+	type = country_event
+	placement = root
+	title = joi_flavor_ger.18.t
+	desc = joi_flavor_ger.18.d
+	flavor = joi_flavor_ger.18.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "ip3_official_reading_dictate"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/joi_icons/the_erbfeind.png"
+
+	trigger = {
+	}
+
+	immediate = {
+		c:GER ?= {
+			save_scope_as = GER_scope
+		}
+		c:FRA ?= {
+			save_scope_as = FRA_scope
+		}
+	}
+
+	option = {
+
+		trigger = {
+			OR = {
+				c:GER ?= THIS
+				c:HRE ?= THIS
+			}
+		}
+
+		name = joi_flavor_ger.18.a
+		default_option = yes
+
+		add_modifier = ruler_of_europe_modifier
+		add_loyalists = { value = 0.1 }
+	}
+
+	option = {
+
+		trigger = {
+			NOR = {
+				c:GER ?= THIS
+				c:HRE ?= THIS
+			}
+		}
+
+		name = joi_flavor_ger.17.b
+
+		add_modifier = loser_of_europe_modifier
+		add_radicals = { value = 0.25 }
+	}
+}
+
+joi_flavor_ger.19 = {#爱丽舍宫条约
+	type = country_event
+	placement = root
+	title = joi_flavor_ger.19.t
+	desc = joi_flavor_ger.19.d
+	flavor = joi_flavor_ger.19.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "ip3_official_reading_dictate"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	trigger = {
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				has_variable = eu_union_founding_participant
+				OR = {
+					has_law_or_variant = law_type:law_census_voting
+					has_law_or_variant = law_type:law_universal_suffrage
+				}
+			}
+			set_variable = allow_council_of_europe_amendment
+		}
+		c:GER ?= {
+			save_scope_as = GER_scope
+		}
+		c:FRA ?= {
+			save_scope_as = FRA_scope
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_ger.19.a
+		default_option = yes
+
+		add_modifier = soul_of_europe_modifier
+	}
+}
+
+joi_flavor_ger.20 = {#压制性前线
+	type = country_event
+	placement = root
+	title = joi_flavor_ger.20.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = joi_flavor_ger.20.d_1
+				trigger = {
+					has_variable = win_the_erbfeind_control_alsace_lorraine
+				}
+			}
+			triggered_desc = {
+				desc = joi_flavor_ger.20.d_2
+				trigger = {
+					NOT = { has_variable = win_the_erbfeind_control_alsace_lorraine }
+				}
+			}
+		}
+	}
+	flavor = joi_flavor_ger.20.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "europenorthamerica_before_the_battle"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/joi_icons/the_erbfeind.png"
+
+	trigger = {
+	}
+
+	immediate = {
+		random_country = {
+			limit = { has_variable = win_the_erbfeind_control_alsace_lorraine }
+			save_scope_as = winner_scope
+		}
+		random_country = {
+			limit = {
+				OR = {
+					has_journal_entry = the_erbfeind_control_alsace_lorraine
+					has_variable = lost_the_erbfeind_control_alsace_lorraine
+				}
+				NOT = { has_variable = win_the_erbfeind_control_alsace_lorraine }
+			}
+			save_scope_as = loser_scope
+		}
+	}
+
+	option = {
+
+		trigger = {
+			has_variable = win_the_erbfeind_control_alsace_lorraine
+		}
+
+		name = joi_flavor_ger.20.a
+
+		random_country = {
+			limit = {
+				OR = {
+					has_journal_entry = the_erbfeind_control_alsace_lorraine
+					has_variable = lost_the_erbfeind_control_alsace_lorraine
+				}
+				NOT = { has_variable = win_the_erbfeind_control_alsace_lorraine }
+			}
+			trigger_event = { id = joi_flavor_ger.20 }
+		}
+		show_as_tooltip = {
+			add_journal_entry = { type = incorporated_alsace_lorraine }
+		}
+		add_modifier = { name = incorporated_alsace_lorraine_progree_modifier years = 10 }
+	}
+
+	option = {
+
+		trigger = {
+			has_variable = win_the_erbfeind_control_alsace_lorraine
+		}
+
+		name = joi_flavor_ger.20.b
+		default_option = yes
+
+		random_country = {
+			limit = {
+				OR = {
+					has_journal_entry = the_erbfeind_control_alsace_lorraine
+					has_variable = lost_the_erbfeind_control_alsace_lorraine
+				}
+				NOT = { has_variable = win_the_erbfeind_control_alsace_lorraine }
+			}
+			trigger_event = { id = joi_flavor_ger.20 }
+		}
+		add_modifier = { name = assimilation_alsace_lorraine_progree_modifier years = 10 }
+		every_scope_state = {
+			limit = {
+				state_region = s:STATE_ALSACE_LORRAINE
+			}
+			add_modifier = { name = assimilation_alsace_lorraine_decree_modifier years = 25 }
+		}
+	}
+
+	option = {
+
+		trigger = {
+			NOT = { has_variable = win_the_erbfeind_control_alsace_lorraine }
+		}
+
+		name = joi_flavor_ger.20.c
+
+		add_radicals = { value = 0.025 }
+		add_modifier = { name = enb_avenge_arthas_mil_modifier years = 20 }
+		add_modifier = { name = shame_of_lost_alsace_lorraine years = 10 }
+		random_interest_group = {
+			limit = {
+				is_in_government = yes
+				is_strongest_ig_in_government = yes
+			}
+			add_modifier = { name = shame_of_lost_alsace_lorraine_ig years = 10 }
+			leader = {
+				retire_character = yes
+			}
+		}
+	}
+
+	option = {
+
+		trigger = {
+			NOT = { has_variable = win_the_erbfeind_control_alsace_lorraine }
+		}
+
+		name = joi_flavor_ger.20.e
+
+		add_radicals = { value = 0.025 }
+		add_modifier = { name = enb_avenge_arthas_dip_modifier years = 20 }
+		add_modifier = { name = shame_of_lost_alsace_lorraine years = 10 }
+		if = {
+			limit = { exists = c:GBR }
+			change_relations = {
+				country = c:GBR
+				value = 20
+			}
+		}
+		if = {
+			limit = { exists = c:IMP }
+			change_relations = {
+				country = c:IMP
+				value = 20
+			}
+		}
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = {
+				country = c:RUS
+				value = 20
+			}
+		}
+	}
+}
+
+joi_flavor_ger.21 = {#现代化的领军者
+	type = country_event
+	placement = root
+	title = {
+		first_valid = {
+			triggered_desc = {
+				desc = joi_flavor_ger.21.t_1
+				trigger = {
+					OR = {
+						has_variable = win_the_erbfeind_industrial_competition
+						AND = {
+							has_journal_entry = the_erbfeind_industrial_competition
+							NOT = { has_global_variable = the_erbfeind_industrial_competition_achieved }
+						}
+					}
+				}
+			}
+			triggered_desc = {
+				desc = joi_flavor_ger.21.t_2
+				trigger = {
+					NOT = { has_variable = win_the_erbfeind_industrial_competition }
+				}
+			}
+		}
+	}
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = joi_flavor_ger.21.d_1
+				trigger = {
+					has_variable = win_the_erbfeind_industrial_competition
+				}
+			}
+			triggered_desc = {
+				desc = joi_flavor_ger.21.d_2
+				trigger = {
+					NOT = { has_variable = win_the_erbfeind_industrial_competition }
+				}
+			}
+		}
+	}
+	flavor = joi_flavor_ger.21.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "europenorthamerica_london_center"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/joi_icons/the_erbfeind.png"
+
+	trigger = {
+	}
+
+	immediate = {
+		random_country = {
+			limit = { has_variable = win_the_erbfeind_industrial_competition }
+			save_scope_as = winner_scope
+		}
+		random_country = {
+			limit = {
+				OR = {
+					has_journal_entry = the_erbfeind_industrial_competition
+					has_variable = lost_the_erbfeind_industrial_competition
+				}
+				NOT = { has_variable = win_the_erbfeind_industrial_competition }
+			}
+			save_scope_as = loser_scope
+		}
+	}
+
+	option = {
+
+		trigger = {
+			has_variable = win_the_erbfeind_industrial_competition
+		}
+
+		name = joi_flavor_ger.21.a
+		default_option = yes
+
+		add_loyalists = { value = 0.1 interest_group = ig:ig_industrialists }
+		add_loyalists = { value = 0.1 interest_group = ig:ig_petty_bourgeoisie }
+		add_modifier = { name = the_erbfeind_industrial_competitio_winner_1_modifier years = 10 }
+		random_country = {
+			limit = {
+				OR = {
+					has_journal_entry = the_erbfeind_industrial_competition
+					has_variable = lost_the_erbfeind_industrial_competition
+				}
+				NOT = { has_variable = win_the_erbfeind_industrial_competition }
+			}
+			trigger_event = { id = joi_flavor_ger.21 }
+		}
+	}
+
+	option = {
+
+		trigger = {
+			has_variable = win_the_erbfeind_industrial_competition
+		}
+
+		name = joi_flavor_ger.21.b
+
+		add_loyalists = { value = 0.1 interest_group = ig:ig_armed_forces }
+		add_modifier = { name = the_erbfeind_industrial_competitio_winner_2_modifier years = 10 }
+		random_country = {
+			limit = {
+				OR = {
+					has_journal_entry = the_erbfeind_industrial_competition
+					has_variable = lost_the_erbfeind_industrial_competition
+				}
+				NOT = { has_variable = win_the_erbfeind_industrial_competition }
+			}
+			trigger_event = { id = joi_flavor_ger.21 }
+		}
+	}
+
+	option = {
+
+		trigger = {
+			NOT = { has_variable = win_the_erbfeind_industrial_competition }
+		}
+
+		name = joi_flavor_ger.21.c
+
+		add_radicals = { value = 0.1 interest_group = ig:ig_industrialists }
+		add_modifier = { name = the_erbfeind_industrial_competitio_loser_1_modifier years = 10 }
+		add_modifier = { name = the_erbfeind_industrial_competitio_loser_2_modifier years = 10 }
+	}
+
+	option = {
+
+		trigger = {
+			NOT = { has_variable = win_the_erbfeind_industrial_competition }
+		}
+
+		name = joi_flavor_ger.21.e
+
+		add_radicals = { value = 0.1 interest_group = ig:ig_industrialists }
+		add_modifier = { name = the_erbfeind_industrial_competitio_loser_1_modifier years = 10 }
+		add_modifier = { name = the_erbfeind_industrial_competitio_loser_3_modifier years = 10 }
+	}
+}
+
+joi_flavor_ger.22 = {#直击心脏
+	type = country_event
+	placement = root
+	title = joi_flavor_ger.22.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = joi_flavor_ger.22.d_1
+				trigger = {
+					has_variable = win_the_erbfeind_deep_into_heartland
+				}
+			}
+			triggered_desc = {
+				desc = joi_flavor_ger.22.d_2
+				trigger = {
+					NOT = { has_variable = win_the_erbfeind_deep_into_heartland }
+				}
+			}
+		}
+	}
+	flavor = joi_flavor_ger.22.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "ip3_official_reading_dictate"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/joi_icons/the_erbfeind.png"
+
+	trigger = {
+	}
+
+	immediate = {
+		random_country = {
+			limit = { has_variable = win_the_erbfeind_deep_into_heartland }
+			save_scope_as = winner_scope
+		}
+		if = {
+			limit = {
+				c:GER ?= { has_variable = win_the_erbfeind_deep_into_heartland }
+			}
+			c:FRA ?= {
+				save_scope_as = loser_scope
+			}
+		}
+		if = {
+			limit = {
+				c:FRA ?= { has_variable = win_the_erbfeind_deep_into_heartland }
+			}
+			c:GER ?= {
+				save_scope_as = loser_scope
+			}
+		}
+	}
+
+	option = {
+
+		trigger = {
+			has_variable = win_the_erbfeind_deep_into_heartland
+		}
+
+		name = joi_flavor_ger.22.a
+
+		if = {
+			limit = { country_has_primary_culture = cu:north_german }
+			add_loyalists = { value = 0.25 culture = cu:north_german }
+			add_loyalists = { value = 0.25 culture = cu:south_german }
+		}
+		else_if = {
+			limit = { country_has_primary_culture = cu:french }
+			add_loyalists = { value = 0.25 culture = cu:french }
+			add_loyalists = { value = 0.25 culture = cu:occitan }
+		}
+		ruler ?= {
+			add_modifier = erbfeind_war_hero_modifier
+		}
+		add_modifier = win_the_erbfeind_deep_into_heartland_1_modifier
+		scope:loser_scope ?= {
+			trigger_event = { id = joi_flavor_ger.22 }
+		}
+	}
+
+	option = {
+
+		trigger = {
+			has_variable = win_the_erbfeind_deep_into_heartland
+		}
+
+		name = joi_flavor_ger.22.b
+		default_option = yes
+
+		ruler ?= {
+			add_modifier = erbfeind_war_hero_modifier
+		}
+		ig:ig_armed_forces ?= {
+			leader = {
+				add_modifier = erbfeind_war_hero_modifier
+			}
+		}
+		every_scope_character = {
+			limit = {
+				OR = {
+					has_trait = expert_defensive_strategist
+					has_trait = expert_offensive_planner
+				}
+			}
+			add_modifier = erbfeind_war_hero_modifier
+		}
+		add_modifier = win_the_erbfeind_deep_into_heartland_1_modifier
+		scope:loser_scope ?= {
+			trigger_event = { id = joi_flavor_ger.22 }
+		}
+	}
+
+	option = {
+
+		trigger = {
+			NOT = { has_variable = win_the_erbfeind_deep_into_heartland }
+		}
+
+		name = joi_flavor_ger.22.c
+
+		ruler ?= {
+			exile_character_with_martyrdom = yes
+		}
+		add_modifier = { name = lost_the_erbfeind_deep_into_heartland_1_modifier years = 10 }
+		add_modifier = { name = enb_avenge_arthas_mil_modifier years = 10 multiplier = 0.5 }
+		add_radicals = { value = 0.1 }
+	}
+
+	option = {
+
+		trigger = {
+			NOT = { has_variable = win_the_erbfeind_deep_into_heartland }
+		}
+
+		name = joi_flavor_ger.22.e
+
+		ruler ?= {
+			exile_character_with_martyrdom = yes
+		}
+		activate_law = law_type:law_parliamentary_republic
+		add_modifier = { name = lost_the_erbfeind_deep_into_heartland_2_modifier years = 10 }
+		add_modifier = { name = enb_avenge_arthas_mil_modifier years = 10 }
+		add_radicals = { value = 0.05 }
+	}
+
+	option = {
+
+		trigger = {
+			has_technology_researched = socialism
+			NOT = { has_variable = win_the_erbfeind_deep_into_heartland }
+		}
+
+		name = joi_flavor_ger.22.h
+
+		ruler ?= {
+			kill_character = yes
+		}
+		activate_law = law_type:law_council_republic
+		add_modifier = { name = lost_the_erbfeind_deep_into_heartland_3_modifier years = 10 }
+		add_modifier = { name = enb_avenge_arthas_mil_modifier years = 10 multiplier = 2 }
+		add_radicals = { value = 0.2 }
+	}
+}
+
+joi_flavor_ger.23 = {#侧翼压制
+	type = country_event
+	placement = root
+	title = joi_flavor_ger.23.t
+	desc = joi_flavor_ger.23.d
+	flavor = joi_flavor_ger.23.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "ip3_official_reading_dictate"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/joi_icons/the_erbfeind.png"
+
+	trigger = {
+	}
+
+	immediate = {
+		random_country = {
+			limit = { has_variable = win_the_erbfeind_contest_lowlands }
+			save_scope_as = winner_scope
+		}
+		if = {
+			limit = {
+				c:GER ?= { has_variable = win_the_erbfeind_contest_lowlands }
+			}
+			c:FRA ?= {
+				save_scope_as = loser_scope
+			}
+		}
+		if = {
+			limit = {
+				c:FRA ?= { has_variable = win_the_erbfeind_contest_lowlands }
+			}
+			c:GER ?= {
+				save_scope_as = loser_scope
+			}
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_ger.23.a
+		default_option = yes
+
+		trigger = {
+			has_variable = win_the_erbfeind_contest_lowlands
+		}
+
+		add_modifier = flanking_suppression_1_modifier
+		scope:loser_scope ?= {
+			add_modifier = { name = flanking_suppression_2_modifier years = 10 }
+			trigger_event = { id = joi_flavor_ger.23 }
+		}
+	}
+
+	option = {
+
+		trigger = {
+			NOT = { has_variable = win_the_erbfeind_contest_lowlands }
+		}
+
+		name = joi_flavor_ger.23.b
+		default_option = yes
+
+		ig:ig_petty_bourgeoisie = {
+			add_modifier = { name = blame_on_foreign_affairs years = 5 }
+		}
+		show_as_tooltip = {
+			add_modifier = { name = flanking_suppression_2_modifier years = 10 }
+			scope:winner_scope ?= {
+				add_modifier = flanking_suppression_1_modifier
+			}
+		}
+	}
+
+	option = {
+
+		trigger = {
+			NOT = { has_variable = win_the_erbfeind_contest_lowlands }
+		}
+
+		name = joi_flavor_ger.23.c
+		default_option = yes
+
+		ig:ig_armed_forces = {
+			add_modifier = { name = blame_on_armed_forces years = 5 }
+		}
+		show_as_tooltip = {
+			add_modifier = { name = flanking_suppression_2_modifier years = 10 }
+			scope:winner_scope ?= {
+				add_modifier = flanking_suppression_1_modifier
+			}
+		}
+	}
+}
+
+joi_flavor_ger.24 = {#军事化国家
+	type = country_event
+	placement = root
+	title = {
+		first_valid = {
+			triggered_desc = {
+				desc = joi_flavor_ger.24.t_1
+				trigger = {
+					OR = {
+						has_variable = win_the_erbfeind_army_competition
+						AND = {
+							has_journal_entry = the_erbfeind_army_competition
+							NOT = { has_global_variable = the_erbfeind_army_competition_achieved }
+						}
+					}
+				}
+			}
+			triggered_desc = {
+				desc = joi_flavor_ger.24.t_2
+				trigger = {
+					NOT = { has_variable = win_the_erbfeind_army_competition }
+				}
+			}
+		}
+	}
+	desc = joi_flavor_ger.24.d
+	flavor = joi_flavor_ger.24.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "ip3_official_reading_dictate"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/joi_icons/the_erbfeind.png"
+
+	trigger = {
+	}
+
+	immediate = {
+		random_country = {
+			limit = { has_variable = win_the_erbfeind_army_competition }
+			save_scope_as = winner_scope
+		}
+		if = {
+			limit = {
+				c:GER ?= { has_variable = win_the_erbfeind_army_competition }
+			}
+			c:FRA ?= {
+				save_scope_as = loser_scope
+			}
+		}
+		if = {
+			limit = {
+				c:FRA ?= { has_variable = win_the_erbfeind_army_competition }
+			}
+			c:GER ?= {
+				save_scope_as = loser_scope
+			}
+		}
+	}
+
+	option = {
+
+		trigger = {
+			has_variable = win_the_erbfeind_army_competition
+		}
+
+		name = joi_flavor_ger.24.a
+
+		add_modifier = { name = the_erbfeind_army_expansion_modifier years = 20 }
+		add_loyalists = { value = 0.25 interest_group = ig:ig_armed_forces }
+		scope:loser_scope ?= {
+			trigger_event = { id = joi_flavor_ger.24 }
+		}
+	}
+
+	option = {
+
+		trigger = {
+			has_variable = win_the_erbfeind_army_competition
+		}
+
+		name = joi_flavor_ger.24.b
+
+		add_modifier = { name = the_erbfeind_navy_expansion_modifier years = 20 }
+		add_loyalists = { value = 0.25 interest_group = ig:ig_armed_forces }
+		scope:loser_scope ?= {
+			trigger_event = { id = joi_flavor_ger.24 }
+		}
+	}
+
+	option = {
+
+		trigger = {
+			NOT = { has_variable = win_the_erbfeind_army_competition }
+		}
+
+		name = joi_flavor_ger.24.c
+		default_option = yes
+
+		add_modifier = { name = the_erbfeind_diplomatic_response_modifier years = 10 }
+		every_country = {
+			limit = {
+				country_rank >= rank_value:major_power
+				NOT = { has_variable = win_the_erbfeind_army_competition }
+				has_journal_entry = the_erbfeind_main
+				NOT = { ROOT = THIS }
+			}
+			change_relations = {
+				country = root
+				value = 25
+			}
+		}
+	}
+
+	option = {
+
+		trigger = {
+			NOT = { has_variable = win_the_erbfeind_army_competition }
+		}
+
+		name = joi_flavor_ger.24.e
+
+		add_modifier = { name = the_erbfeind_loser_army_expansion_modifier years = 10 }
+		add_radicals = { value = 0.1 interest_group = ig:ig_armed_forces }
+	}
+
+	option = {
+
+		trigger = {
+			NOT = { has_variable = win_the_erbfeind_army_competition }
+		}
+
+		name = joi_flavor_ger.24.g
+
+		add_modifier = { name = the_erbfeind_civilian_response_modifier years = 10 }
+		add_loyalists = { value = 0.1 interest_group = ig:ig_intelligentsia }
+		add_radicals = { value = 0.2 interest_group = ig:ig_armed_forces }
+	}
+}
+
+joi_flavor_ger.25 = {#占领状态宣言
+	type = country_event
+	placement = root
+	title = joi_flavor_ger.25.t
+	desc = joi_flavor_ger.25.d
+	flavor = joi_flavor_ger.25.f
+
+	duration = 1
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "ip3_agitator_reading_manifesto"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	trigger = {
+	}
+
+	immediate = {
+		random_country = {
+			limit = { the_erbfeind_enemy_subject_trigger = yes }
+			save_scope_as = winner_scope
+		}
+		if = {
+			limit = {
+				c:GER ?= { the_erbfeind_enemy_subject_trigger = yes }
+			}
+			c:FRA ?= {
+				save_scope_as = loser_scope
+			}
+		}
+		if = {
+			limit = {
+				c:FRA ?= { the_erbfeind_enemy_subject_trigger = yes }
+			}
+			c:GER ?= {
+				save_scope_as = loser_scope
+			}
+		}
+	}
+
+	option = {
+
+		trigger = { the_erbfeind_enemy_subject_trigger = yes }
+
+		name = joi_flavor_ger.25.a
+
+		add_modifier = epic_military_achievement_modifier
+		add_loyalists = { value = 0.1 }
+		scope:loser_scope ?= {
+			add_modifier = accept_armistice_modifier
+			add_loyalists = { value = 0.05 }
+			trigger_event = { id = joi_flavor_ger.25 }
+		}
+	}
+
+	option = {
+
+		trigger = { 
+			the_erbfeind_enemy_subject_trigger = yes 
+			c:GER ?= THIS
+		}
+
+		name = joi_flavor_ger.25.b
+
+		add_modifier = epic_military_achievement_modifier
+		add_loyalists = { value = 0.05 }
+		scope:loser_scope ?= {
+			add_modifier = accept_unfair_armistice_modifier
+			add_radicals = { value = 0.1 }
+			trigger_event = { id = joi_flavor_ger.25 }
+		}
+		custom_tooltip = {
+		text = hand_over_occupied_ger_tt
+		}
+		set_global_variable = { name = unfair_armistice_var months = 3 }
+		set_global_variable = { name = unfair_armistice_ger_var months = 3 }
+		add_radicals = { value = 0.25 culture = cu:french }
+	}
+
+	option = {
+
+		trigger = { 
+			the_erbfeind_enemy_subject_trigger = yes 
+			c:FRA ?= THIS
+		}
+
+		name = joi_flavor_ger.25.c
+		default_option = yes
+
+		add_modifier = epic_military_achievement_modifier
+		add_loyalists = { value = 0.05 }
+		scope:loser_scope ?= {
+			add_modifier = accept_unfair_armistice_modifier
+			add_radicals = { value = 0.1 }
+			trigger_event = { id = joi_flavor_ger.25 }
+		}
+		custom_tooltip = {
+		text = hand_over_occupied_fra_tt
+		}
+		set_global_variable = { name = unfair_armistice_var months = 3 }
+		set_global_variable = { name = unfair_armistice_fra_var months = 3 }
+		add_radicals = { value = 0.25 culture = cu:north_german }
+		add_radicals = { value = 0.25 culture = cu:south_german }
+	}
+
+	option = {
+
+		trigger = {
+			the_erbfeind_enemy_subject_trigger = no
+		}
+
+		name = joi_flavor_ger.25.e
+
+		show_as_tooltip = {
+			if = {
+				limit = { has_global_variable = unfair_armistice_var }
+				add_modifier = accept_unfair_armistice_modifier
+			}
+			else = {
+				add_modifier = accept_armistice_modifier
+			}
+		}
+		if = {
+			limit = { has_global_variable = unfair_armistice_fra_var }
+			every_state = {
+				limit = {
+					OR = {
+						owner ?= c:FRA
+						owner ?= {
+							is_subject_of = c:FRA
+						}
+					}
+					region = sr:region_western_europe
+				}
+				set_state_owner = scope:winner_scope
+			}
+		}
+		if = {
+			limit = { has_global_variable = unfair_armistice_ger_var }
+			every_state = {
+				limit = {
+					OR = {
+						owner ?= c:GER
+						owner ?= {
+							is_subject_of = c:GER
+						}
+					}
+					OR = {
+						region = sr:region_western_europe
+						state_region = s:STATE_ELBE
+						state_region = s:STATE_HANNOVER
+						state_region = s:STATE_WESTPHALIA
+						state_region = s:STATE_HESSE
+						state_region = s:STATE_BADEN
+						state_region = s:STATE_WURTTEMBERG
+						state_region = s:STATE_BAVARIA
+						state_region = s:STATE_SCHLESWIG_HOLSTEIN
+					}
+				}
+				set_state_owner = scope:winner_scope
+			}
+		}
+	}
+}
+
+joi_flavor_ger.26 = {#占领时期的终结
+	type = country_event
+	placement = root
+	title = joi_flavor_ger.26.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = joi_flavor_ger.26.d_1
+				trigger = {
+					exists = scope:winner_scope
+					scope:winner_scope = ROOT
+				}
+			}
+			triggered_desc = {
+				desc = joi_flavor_ger.26.d_2
+				trigger = {
+					exists = scope:loser_scope
+					scope:loser_scope = ROOT 
+					has_global_variable = nontrustworthy_erbfeind_var
+				}
+			}
+			triggered_desc = {
+				desc = joi_flavor_ger.26.d_3
+				trigger = {
+					exists = scope:loser_scope
+					scope:loser_scope = ROOT
+					has_global_variable = annexation_erbfeind_var 
+				}
+			}
+			triggered_desc = {
+				desc = joi_flavor_ger.26.d_4
+				trigger = {
+					exists = scope:loser_scope
+					scope:loser_scope = ROOT
+					has_global_variable = trustworthy_erbfeind_var
+				}
+			}
+		}
+	}
+	flavor = joi_flavor_ger.26.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "ip3_official_reading_dictate"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/joi_icons/the_erbfeind.png"
+
+	trigger = {
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				OR = {
+					NOT = { exists = scope:winner_scope }
+					NOT = { exists = scope:loser_scope }
+				}
+			}
+			if = {
+				limit = { exists = c:GER exists = c:FRA c:FRA = { is_subject_of = c:GER } }
+				c:GER = { save_scope_as = winner_scope }
+				c:FRA = { save_scope_as = loser_scope }
+			}
+			else_if = {
+				limit = { exists = c:FRA exists = c:GER c:GER = { is_subject_of = c:FRA } }
+				c:FRA = { save_scope_as = winner_scope }
+				c:GER = { save_scope_as = loser_scope }
+			}
+		}
+	}
+
+	option = {
+
+		trigger = {
+			exists = scope:winner_scope
+			scope:winner_scope = ROOT 
+		}
+
+		name = joi_flavor_ger.26.a
+
+		remove_global_variable = trustworthy_erbfeind_var
+		remove_global_variable = annexation_erbfeind_var
+		set_global_variable = nontrustworthy_erbfeind_var
+		scope:loser_scope ?= {
+			change_relations = {
+				country = scope:winner_scope
+				value = -50
+			}
+			add_liberty_desire = 100
+			trigger_event = { id = joi_flavor_ger.26 }
+		}
+		add_modifier = { name = modifier_untrustworthy_country years = 10 multiplier = 10 }
+		if = {
+			limit = {
+				c:GER ?= THIS
+			}
+			add_radicals = { value = 0.25 culture = cu:french }
+			add_loyalists = { value = 0.1 culture = cu:south_german }
+			add_loyalists = { value = 0.1 culture = cu:north_german }
+		}
+		if = {
+			limit = {
+				c:FRA ?= THIS
+			}
+			add_radicals = { value = 0.25 culture = cu:north_german }
+			add_radicals = { value = 0.25 culture = cu:south_german }
+			add_loyalists = { value = 0.1 culture = cu:french }
+		}
+	}
+
+	option = {
+
+		trigger = {
+			exists = scope:winner_scope
+			scope:winner_scope = ROOT
+		}
+
+		name = joi_flavor_ger.26.b
+
+		remove_global_variable = trustworthy_erbfeind_var
+		remove_global_variable = nontrustworthy_erbfeind_var
+		set_global_variable = annexation_erbfeind_var
+
+		scope:loser_scope ?= {
+			trigger_event = { id = joi_flavor_ger.26 }
+		}
+		show_as_tooltip = {
+			scope:winner_scope ?= {
+				annex = scope:loser_scope
+				add_modifier = { name = modifier_untrustworthy_country years = 10 multiplier = 25 }
+			}
+			change_infamy = 25
+		}
+		if = {
+			limit = {
+				c:GER ?= THIS
+			}
+			add_radicals = { value = 0.25 culture = cu:french }
+		}
+		if = {
+			limit = {
+				c:FRA ?= THIS 
+			}
+			add_radicals = { value = 0.25 culture = cu:north_german }
+			add_radicals = { value = 0.25 culture = cu:south_german }
+		}
+	}
+
+	option = {
+
+		trigger = {
+			exists = scope:winner_scope
+			scope:winner_scope = ROOT 
+		}
+
+		name = joi_flavor_ger.26.c
+		default_option = yes
+		
+		remove_global_variable = nontrustworthy_erbfeind_var
+		remove_global_variable = annexation_erbfeind_var
+		set_global_variable = trustworthy_erbfeind_var
+		scope:loser_scope ?= {
+			trigger_event = { id = joi_flavor_ger.26 }
+		}
+		add_loyalists = { value = 0.1 }
+		add_modifier = { name = trustworthy_country_modifier years = 25 multiplier = 5 }
+		change_infamy = -50
+		show_as_tooltip = {
+			change_relations = {
+				country = scope:loser_scope
+				value = 100
+			}
+			scope:winner_scope ?= {
+				if = {
+					limit = { c:GER ?= THIS }
+					every_scope_state = {
+						limit = {
+							NOT = { state_region = s:STATE_ALSACE_LORRAINE }
+							NOT = { state_region = s:STATE_LORRAINE }
+							NOT = { state_region = s:STATE_FRENCH_LOW_COUNTRIES }
+							NOT = { state_region = s:STATE_SAVOY }
+							OR = {
+								region = sr:region_western_europe
+								region = sr:region_southern_europe
+							}
+							state_region = {
+								is_homeland = cu:french
+							}
+						}
+						set_state_owner = scope:loser_scope
+					}
+				}
+				if = {
+					limit = { c:FRA ?= THIS }
+					every_scope_state = {
+						limit = {
+							NOT = { state_region = s:STATE_RHINELAND }
+							NOT = { state_region = s:STATE_NORTH_RHINE }
+							OR = {
+								region = sr:region_central_europe
+								region = sr:region_southern_europe
+							}
+							state_region = {
+								OR = {
+									is_homeland = cu:north_german
+									is_homeland = cu:south_german
+								}
+							}
+						}
+						set_state_owner = scope:loser_scope
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+
+		trigger = {
+			exists = scope:loser_scope
+			scope:loser_scope = ROOT
+			has_global_variable = annexation_erbfeind_var 
+		}
+
+		name = joi_flavor_ger.26.e
+
+		scope:winner_scope ?= {
+			annex = scope:loser_scope
+			add_modifier = { name = modifier_untrustworthy_country years = 10 multiplier = 25 }
+			change_infamy = 25
+		}
+	}
+
+	option = {
+
+		trigger = {
+			exists = scope:loser_scope
+			scope:loser_scope = ROOT
+			has_global_variable = trustworthy_erbfeind_var
+		}
+
+		name = joi_flavor_ger.26.g
+
+		change_relations = {
+			country = scope:winner_scope
+			value = 100
+		}
+		scope:winner_scope ?= {
+			if = {
+				limit = { c:GER ?= THIS }
+				every_scope_state = {
+					limit = {
+						NOT = { state_region = s:STATE_ALSACE_LORRAINE }
+						NOT = { state_region = s:STATE_LORRAINE }
+						NOT = { state_region = s:STATE_FRENCH_LOW_COUNTRIES }
+						NOT = { state_region = s:STATE_SAVOY }
+						OR = {
+							region = sr:region_western_europe
+							region = sr:region_southern_europe
+						}
+						state_region = {
+							is_homeland = cu:french
+						}
+					}
+					set_state_owner = scope:loser_scope
+				}
+			}
+			if = {
+				limit = { c:FRA ?= THIS }
+				every_scope_state = {
+					limit = {
+						NOT = { state_region = s:STATE_RHINELAND }
+						NOT = { state_region = s:STATE_NORTH_RHINE }
+						OR = {
+							region = sr:region_central_europe
+							region = sr:region_southern_europe
+						}
+						state_region = {
+							OR = {
+								is_homeland = cu:north_german
+								is_homeland = cu:south_german
+							}
+						}
+					}
+					set_state_owner = scope:loser_scope
+				}
+			}
+		}
+	}
+
+	option = {
+
+		trigger = {
+			exists = scope:loser_scope
+			scope:loser_scope = ROOT
+			has_global_variable = nontrustworthy_erbfeind_var
+		}
+
+		name = joi_flavor_ger.26.x
+
+		add_radicals = { value = 0.1 }
+		add_modifier = { name = enb_avenge_arthas_mil_modifier years = 10 multiplier = 2 }
+		show_as_tooltip = {
+			scope:loser_scope ?= {
+				change_relations = {
+					country = scope:winner_scope
+					value = -50
+				}
+				add_liberty_desire = 100
+			}
+			scope:winner_scope ?= {
+				add_modifier = { name = modifier_untrustworthy_country years = 10 multiplier = 10 }
+			}
+		}
+	}
+}
+
+joi_flavor_ger.27 = {#舒曼宣言
+	type = country_event
+	placement = root
+	title = {
+		first_valid = {
+			triggered_desc = {
+				desc = joi_flavor_ger.27.t_1
+				trigger = {
+					has_variable = the_erbfeind_peace_recipient
+				}
+			}
+			triggered_desc = {
+				desc = joi_flavor_ger.27.t_2
+				trigger = {
+					NOT = { has_variable = the_erbfeind_peace_recipient }
+				}
+			}
+		}
+	}
+	desc = joi_flavor_ger.27.d
+	flavor = joi_flavor_ger.27.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "ep1_power_blocs"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	trigger = {
+	}
+
+	immediate = {
+		random_country = {
+			limit = { has_variable = the_erbfeind_peace_proposer }
+			save_scope_as = proposer_scope
+			ig:ig_intelligentsia = {
+				leader = {
+					save_scope_as = shurman_scope
+				}
+			}
+			ig:ig_petty_bourgeoisie = {
+				leader = {
+					save_scope_as = clappier_scope
+				}
+			}
+		}
+		random_country = {
+			limit = { has_variable = the_erbfeind_peace_recipient }
+			save_scope_as = recipient_scope
+		}
+	}
+
+	option = {
+
+		trigger = {
+			NOT = { has_variable = the_erbfeind_peace_recipient }
+		}
+
+		name = joi_flavor_ger.27.a
+
+		scope:recipient_scope ?= {
+			trigger_event = { id = joi_flavor_ger.27 }
+		}
+		custom_tooltip = {
+		text = proposer_scope_reason_tt
+		}
+	}
+
+	option = {
+
+		trigger = {
+			has_variable = the_erbfeind_peace_recipient
+		}
+
+		name = joi_flavor_ger.27.b
+		default_option = yes
+
+		change_relations = {
+			country = scope:proposer_scope
+			value = 100
+		}
+		custom_tooltip = {
+		text = the_erbfeind_peace_event_b_tt
+		set_global_variable = schuman_declaration_agreed_var
+		}
+		if = {
+			limit = { has_global_variable = is_processing_erbfeind_peace }
+			remove_global_variable = is_processing_erbfeind_peace
+		}
+	}
+
+	option = {
+
+		trigger = {
+			has_variable = the_erbfeind_peace_recipient
+		}
+
+		name = joi_flavor_ger.27.c
+
+		change_relations = {
+			country = scope:proposer_scope
+			value = -10
+		}
+		custom_tooltip = {
+		text = the_erbfeind_peace_event_c_tt
+		set_global_variable = { name = the_erbfeind_peace_cooldown years = 5 }
+		}
+	}
+}
+
+joi_flavor_ger.28 = {#和解的可能
+	type = country_event
+	placement = root
+	title = joi_flavor_ger.28.t
+	desc = joi_flavor_ger.28.d
+	flavor = joi_flavor_ger.28.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "ep1_printing_press"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/diplomatic_treaties_articles_icons/alliance_treaties.dds"
+
+	trigger = {
+	}
+
+	immediate = {
+		c:GER ?= {
+			save_scope_as = GER_scope
+		}
+		c:FRA ?= {
+			save_scope_as = FRA_scope
+		}
+	}
+
+	option = {
+
+		ai_chance = {
+			base = 100
+		}
+
+		name = joi_flavor_ger.28.a
+		default_option = yes
+
+		custom_tooltip = {
+		text = agree_to_join_eu_tt
+		}
+		add_loyalists = { value = 0.025 }
+		ig:ig_intelligentsia ?= {
+			leader = {
+				set_ideology = ideology:ideology_pacifist
+				add_modifier = {
+					name = popular_europeanist
+				}
+			}
+		}
+	}
+
+	option = {
+
+		trigger = {
+			NOR = {
+				c:FRA ?= THIS
+				c:GER ?= THIS
+			}
+		}
+
+		ai_chance = {
+			base = 0
+		}
+
+		name = joi_flavor_ger.28.b
+
+		custom_tooltip = {
+		text = refuse_to_join_eu_tt
+		je:european_reconciliation_main ?= {
+				remove_involved_country = ROOT
+			}
+		}
+		add_radicals = { value = 0.05 }
+		add_modifier = { name = hawkish_policies_modifier years = 10 }
+	}
+}
+
+joi_flavor_ger.29 = {#解放宣言
+	type = country_event
+	placement = scope:capital_state
+	title = {
+		first_valid = {
+			triggered_desc = {
+				desc = joi_flavor_ger.29.t_1
+				trigger = {
+					c:FRA ?= THIS
+				}
+			}
+			triggered_desc = {
+				desc = joi_flavor_ger.29.t_2
+				trigger = {
+					c:GER ?= THIS
+				}
+			}
+		}
+	}
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = joi_flavor_ger.29.d_1
+				trigger = {
+					c:FRA ?= THIS
+				}
+			}
+			triggered_desc = {
+				desc = joi_flavor_ger.29.d_2
+				trigger = {
+					c:GER ?= THIS
+				}
+			}
+		}
+	}
+	flavor = {
+		first_valid = {
+			triggered_desc = {
+				desc = joi_flavor_ger.29.f_1
+				trigger = {
+					c:FRA ?= THIS
+				}
+			}
+			triggered_desc = {
+				desc = joi_flavor_ger.29.f_2
+				trigger = {
+					c:GER ?= THIS
+				}
+			}
+		}
+	}
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "votp_agitator_speaking"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/joi_icons/the_erbfeind.png"
+
+	trigger = {
+	}
+
+	immediate = {
+		if = {
+			limit = { c:FRA ?= THIS }
+			random_state = {
+				limit = {
+					state_region = s:STATE_ILE_DE_FRANCE
+				}
+				save_scope_as = capital_state
+			}
+		}
+		if = {
+			limit = { c:GER ?= THIS }
+			random_state = {
+				limit = {
+					state_region = s:STATE_BRANDENBURG
+				}
+				save_scope_as = capital_state
+			}
+		}
+	}
+
+	option = {
+
+		trigger = {
+			c:FRA ?= THIS
+		}
+
+		name = joi_flavor_ger.29.a
+		default_option = yes
+
+		every_scope_war = {
+			limit = { the_erbfeind_war_trigger = yes }
+			add_war_war_support = { 
+				target = root 
+				value = 50 
+			}
+		}
+		add_modifier = { name = passion_of_victory_moifier years = 1 }
+		add_loyalists = { value = 0.25 }
+	}
+
+	option = {
+
+		trigger = {
+			c:GER ?= THIS
+		}
+
+		name = joi_flavor_ger.29.b
+
+		every_scope_war = {
+			limit = { the_erbfeind_war_trigger = yes }
+			add_war_war_support = { 
+				target = root 
+				value = 50 
+			}
+		}
+		add_modifier = { name = passion_of_victory_moifier years = 1 }
+		add_loyalists = { value = 0.25 }
+	}
+}
+
+joi_flavor_ger.30 = {#欧洲宣言
+	type = country_event
+	placement = root
+	title = joi_flavor_ger.30.t
+	desc = joi_flavor_ger.30.d
+	flavor = joi_flavor_ger.30.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "ep2_intellectual_writer"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/diplomatic_treaties_articles_icons/alliance_treaties.dds"
+
+	trigger = {
+	}
+
+	immediate = {
+		random_country = {
+			limit = { has_variable = treaty_of_paris_vaild_var }
+			save_scope_as = paris_scope
+		}
+		set_global_variable = treaty_of_paris_eu_global_var
+	}
+
+	option = {
+
+		ai_chance = {
+			base = 100
+		}
+
+		name = joi_flavor_ger.30.a
+		default_option = yes
+
+		set_variable = agree_treaty_of_paris_eu
+		add_modifier = treaty_of_paris_modifier
+		add_loyalists = { value = 0.025 }
+		if = {
+			limit = { has_variable = treaty_of_paris_vaild_var }
+			every_country = {
+				limit = {
+					is_involved_in_journal_entry = european_reconciliation_main
+				}
+				change_relations = {
+					country = scope:paris_scope
+					value = 25
+				}
+			}
+		}
+		else = {
+			change_relations = {
+				country = scope:paris_scope
+				value = 10
+			}
+		}
+	}
+
+	option = {
+
+		trigger = {
+			NOT = { has_variable = treaty_of_paris_vaild_var }
+		}
+
+		ai_chance = {
+			base = 0
+		}
+
+		name = joi_flavor_ger.30.b
+
+		if = {
+			limit = { has_modifier = treaty_of_rome_modifier }
+			remove_modifier = treaty_of_rome_modifier
+		}
+		if = {
+			limit = { has_modifier = defense_integration_eu_modifier }
+			remove_modifier = defense_integration_eu_modifier
+		}
+		change_relations = {
+			country = scope:paris_scope
+			value = -25
+		}
+		add_radicals = { value = 0.05 }
+		add_modifier = { name = hawkish_policies_modifier years = 5 }
+		custom_tooltip = {
+		text = leave_eu_event_tt
+			je:european_reconciliation_main ?= {
+				remove_involved_country = ROOT
+			}
+		}
+	}
+}
+
+joi_flavor_ger.31 = {#罗马条约
+	type = country_event
+	placement = root
+	title = joi_flavor_ger.31.t
+	desc = joi_flavor_ger.31.d
+	flavor = joi_flavor_ger.31.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "ep1_power_blocs"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/diplomatic_treaties_articles_icons/alliance_treaties.dds"
+
+	trigger = {
+	}
+
+	immediate = {
+		random_country = {
+			limit = { has_variable = treaty_of_rome_vaild_var }
+			save_scope_as = rome_scope
+			ruler ?= {
+				save_scope_as = ruler_scope
+			}
+		}
+		set_global_variable = treaty_of_rome_eu_global_var
+	}
+
+	option = {
+
+		ai_chance = {
+			base = 100
+		}
+
+		name = joi_flavor_ger.31.a
+		default_option = yes
+
+		set_variable = agree_treaty_of_rome_eu
+		add_modifier = treaty_of_rome_modifier
+		add_loyalists = { value = 0.025 }
+		if = {
+			limit = { has_variable = treaty_of_rome_vaild_var }
+			every_country = {
+				limit = {
+					is_involved_in_journal_entry = european_reconciliation_main
+				}
+				change_relations = {
+					country = scope:rome_scope
+					value = 25
+				}
+			}
+		}
+		else = {
+			change_relations = {
+				country = scope:rome_scope
+				value = 25
+			}
+		}
+	}
+
+	option = {
+
+		ai_chance = {
+			base = 0
+		}
+
+		trigger = {
+			NOT = { has_variable = treaty_of_rome_vaild_var }
+		}
+
+		name = joi_flavor_ger.31.b
+
+		if = {
+			limit = { has_modifier = treaty_of_paris_modifier }
+			remove_modifier = treaty_of_paris_modifier
+		}
+		if = {
+			limit = { has_modifier = defense_integration_eu_modifier }
+			remove_modifier = defense_integration_eu_modifier
+		}
+		change_relations = {
+			country = scope:rome_scope
+			value = -25
+		}
+		add_radicals = { value = 0.05 }
+		add_modifier = { name = hawkish_policies_modifier years = 5 }
+		custom_tooltip = {
+		text = leave_eu_event_tt
+		je:european_reconciliation_main ?= {
+				remove_involved_country = ROOT
+			}
+		}
+	}
+}
+
+joi_flavor_ger.32 = {#布鲁塞尔条约 多元一体
+	type = country_event
+	placement = root
+	title = joi_flavor_ger.32.t
+	desc = joi_flavor_ger.32.d
+	flavor = joi_flavor_ger.32.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "ep1_power_blocs"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/diplomatic_treaties_articles_icons/alliance_treaties.dds"
+
+	trigger = {
+	}
+
+	immediate = {
+		set_global_variable = european_reconciliation_main_completed
+		random_country = {
+			limit = { has_variable = eu_union_proposer }
+			save_scope_as = eu_leader_scope
+			ruler ?= {
+				save_scope_as = eu_ruler_scope
+			}
+		}
+		random_country = {
+			limit = { has_variable = eu_union_recipient }
+			save_scope_as = eu_recipient_scope
+			ruler ?= {
+				save_scope_as = recipient_ruler_scope
+			}
+		}
+	}
+
+	option = {
+
+		trigger = {
+			has_variable = eu_union_proposer
+		}
+
+		name = joi_flavor_ger.32.a
+		default_option = yes
+
+		custom_tooltip = {
+		text = leavepowerbloc_please_tt
+		}
+		save_scope_as = eu_union_leader_scope
+		set_variable = eu_union_bloc_founder
+		create_power_bloc = {
+			name = JOI_EUROPEAN_UNION
+			map_color = rgb { 0 51 153 }
+
+			identity = identity_trade_league
+			principle = principle_internal_trade_3
+		}
+		if = {
+			limit = {
+				has_dlc_feature = power_bloc_features
+			}
+			power_bloc ?= {
+				add_principle = principle_advanced_research_3
+				add_principle = principle_transport_3
+				add_principle = principle_companies_3
+				add_modifier = eu_union_sepcial_modifier
+			}
+		}
+		every_country = {
+			limit = {
+				OR = {
+					has_variable = eu_union_founding_participant
+					is_involved_in_journal_entry = european_reconciliation_main
+				}
+				NOT = {
+					this = scope:eu_union_leader_scope
+				}
+			}
+			trigger_event = { id = joi_flavor_ger.32 }
+		}
+		if = {
+			limit = {
+				has_variable = eu_union_founding_participant
+				OR = {
+					has_law_or_variant = law_type:law_census_voting
+					has_law_or_variant = law_type:law_universal_suffrage
+				}
+			}
+			active_law:lawgroup_distribution_of_power ?= {
+				add_amendment = {
+					type = amendment_200_franc_suffrage
+					sponsor = PREV.ig:ig_industrialists
+				}
+			}
+		}
+	}
+
+	option = {
+
+		trigger = {
+			has_variable = eu_union_proposer
+		}
+
+		name = joi_flavor_ger.32.b
+
+		custom_tooltip = {
+		text = leavepowerbloc_please_tt
+		}
+		save_scope_as = eu_union_leader_scope
+		set_variable = eu_union_bloc_founder
+		create_power_bloc = {
+			name = JOI_EUROPEAN_UNION
+			map_color = rgb { 0 51 153 }
+
+			identity = identity_cultural
+			principle = principle_shared_canon_3
+		}
+		if = {
+			limit = {
+				has_dlc_feature = power_bloc_features
+			}
+			power_bloc ?= {
+				add_principle = principle_advanced_research_3
+				add_principle = principle_transport_3
+				add_principle = principle_companies_3
+				add_modifier = eu_union_sepcial_modifier
+			}
+		}
+		every_country = {
+			limit = {
+				OR = {
+					has_variable = eu_union_founding_participant
+					is_involved_in_journal_entry = european_reconciliation_main
+				}
+				NOT = {
+					this = scope:eu_union_leader_scope
+				}
+			}
+			trigger_event = { id = joi_flavor_ger.32 }
+		}
+		if = {
+			limit = {
+				has_variable = eu_union_founding_participant
+				OR = {
+					has_law_or_variant = law_type:law_census_voting
+					has_law_or_variant = law_type:law_universal_suffrage
+				}
+			}
+			active_law:lawgroup_distribution_of_power ?= {
+				add_amendment = {
+					type = amendment_200_franc_suffrage
+					sponsor = PREV.ig:ig_industrialists
+				}
+			}
+		}
+	}
+
+	option = {
+
+		trigger = {
+			has_variable = eu_union_proposer
+		}
+
+		name = joi_flavor_ger.32.c
+
+		custom_tooltip = {
+		text = leavepowerbloc_please_tt
+		}
+		save_scope_as = eu_union_leader_scope
+		set_variable = eu_union_bloc_founder
+		create_power_bloc = {
+			name = JOI_EUROPEAN_UNION
+			map_color = rgb { 0 51 153 }
+
+			identity = identity_ideological_union
+			principle = principle_creative_legislature_3
+		}
+		if = {
+			limit = {
+				has_dlc_feature = power_bloc_features
+			}
+			power_bloc ?= {
+				add_principle = principle_advanced_research_3
+				add_principle = principle_transport_3
+				add_principle = principle_companies_3
+				add_modifier = eu_union_sepcial_modifier
+			}
+		}
+		every_country = {
+			limit = {
+				OR = {
+					has_variable = eu_union_founding_participant
+					is_involved_in_journal_entry = european_reconciliation_main
+				}
+				NOT = {
+					this = scope:eu_union_leader_scope
+				}
+			}
+			trigger_event = { id = joi_flavor_ger.32 }
+		}
+		if = {
+			limit = {
+				has_variable = eu_union_founding_participant
+				OR = {
+					has_law_or_variant = law_type:law_census_voting
+					has_law_or_variant = law_type:law_universal_suffrage
+				}
+			}
+			active_law:lawgroup_distribution_of_power ?= {
+				add_amendment = {
+					type = amendment_200_franc_suffrage
+					sponsor = PREV.ig:ig_industrialists
+				}
+			}
+		}
+	}
+
+	option = {
+
+		trigger = {
+			NOT = { has_variable = eu_union_proposer }
+		}
+
+		name = joi_flavor_ger.32.e
+
+		custom_tooltip = {
+		text = leavepowerbloc_please_tt
+		}
+		change_relations = {
+			country = scope:eu_leader_scope
+			value = 50
+		}
+		if = {
+			limit = {
+				NOT = { is_in_same_power_bloc = scope:eu_union_leader_scope }
+			}
+			join_power_bloc = scope:eu_union_leader_scope
+		}
+		if = {
+			limit = {
+				has_variable = eu_union_founding_participant
+				OR = {
+					has_law_or_variant = law_type:law_census_voting
+					has_law_or_variant = law_type:law_universal_suffrage
+				}
+			}
+			active_law:lawgroup_distribution_of_power ?= {
+				add_amendment = {
+					type = amendment_200_franc_suffrage
+					sponsor = PREV.ig:ig_industrialists
+				}
+			}
+		}
+	}
+}
+
+joi_flavor_ger.33 = {#防务一体化？
+	type = country_event
+	placement = root
+	title = joi_flavor_ger.33.t
+	desc = joi_flavor_ger.33.d
+	flavor = joi_flavor_ger.33.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "ip3_official_reading_dictate"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	trigger = {
+	}
+
+	immediate = {
+		random_country = {
+			limit = { has_variable = eu_union_proposer }
+			save_scope_as = defense_scope
+			ruler ?= {
+				save_scope_as = ruler_scope
+			}
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_ger.33.a
+		default_option = yes
+
+		set_variable = accept_defense_integration_eu_var
+		add_modifier = defense_integration_eu_modifier
+	}
+
+	option = {
+
+		name = joi_flavor_ger.33.b
+
+		change_relations = {
+			country = scope:defense_scope
+			value = -5
+		}
+	}
+}
+
+joi_flavor_ger.34 = {#法律的地位
+	type = country_event
+	placement = root
+	title = joi_flavor_ger.34.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = joi_flavor_ger.34.d_1
+				trigger = {
+					has_variable = law_integration_eu_var
+				}
+			}
+			triggered_desc = {
+				desc = joi_flavor_ger.34.d_2
+				trigger = {
+					NOT = { has_variable = law_integration_eu_var }
+				}
+			}
+		}
+	}
+	flavor = joi_flavor_ger.34.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "ep1_clandestine_meeting"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	trigger = {
+	}
+
+	immediate = {
+		random_country = {
+			limit = { has_variable = law_integration_eu_var }
+			save_scope_as = law_scope
+			ruler ?= {
+				save_scope_as = ruler_scope
+			}
+		}
+	}
+
+	option = {
+
+		trigger = {
+			has_variable = law_integration_eu_var
+		}
+
+		name = joi_flavor_ger.34.a
+
+		if = {
+			limit = {
+				has_law_or_variant = law_type:law_no_migration_controls
+			}
+			set_global_variable = { name = integrate_law_no_migration_controls years = 1 }
+		}
+		else_if = {
+			limit = {
+				has_law_or_variant = law_type:law_migration_controls
+			}
+			set_global_variable = { name = integrate_law_migration_controls years = 1 }
+		}
+		else_if = {
+			limit = {
+				has_law_or_variant = law_type:law_closed_borders
+			}
+			set_global_variable = { name = integrate_law_closed_borders years = 1 }
+		}
+		every_country = {
+			limit = {
+				is_involved_in_journal_entry = european_reconciliation_main
+				NOT = { ROOT = THIS }
+			}
+			trigger_event = { id = joi_flavor_ger.34 }
+		}
+	}
+
+	option = {
+
+		trigger = {
+			has_variable = law_integration_eu_var
+		}
+
+		name = joi_flavor_ger.34.b
+		default_option = yes
+
+		if = {
+			limit = {
+				has_law_or_variant = law_type:law_autocracy
+			}
+			set_global_variable = { name = integrate_law_autocracy years = 1 }
+		}
+		else_if = {
+			limit = {
+				has_law_or_variant = law_type:law_technocracy
+			}
+			set_global_variable = { name = integrate_law_technocracy years = 1 }
+		}
+		else_if = {
+			limit = {
+				has_law_or_variant = law_type:law_oligarchy
+			}
+			set_global_variable = { name = integrate_law_oligarchy years = 1 }
+		}
+		else_if = {
+			limit = {
+				has_law_or_variant = law_type:law_landed_voting
+			}
+			set_global_variable = { name = integrate_law_landed_voting years = 1 }
+		}
+		else_if = {
+			limit = {
+				has_law_or_variant = law_type:law_wealth_voting
+			}
+			set_global_variable = { name = integrate_law_wealth_voting years = 1 }
+		}
+		else_if = {
+			limit = {
+				has_law_or_variant = law_type:law_census_voting
+			}
+			set_global_variable = { name = integrate_law_census_voting years = 1 }
+		}
+		else_if = {
+			limit = {
+				has_law_or_variant = law_type:law_universal_suffrage
+			}
+			set_global_variable = { name = integrate_law_universal_suffrage years = 1 }
+		}
+		else_if = {
+			limit = {
+				has_law_or_variant = law_type:law_anarchy
+			}
+			set_global_variable = { name = integrate_law_anarchy years = 1 }
+		}
+		else_if = {
+			limit = {
+				has_law_or_variant = law_type:law_single_party_state
+			}
+			set_global_variable = { name = integrate_law_single_party_state years = 1 }
+		}
+		every_country = {
+			limit = {
+				is_involved_in_journal_entry = european_reconciliation_main
+				NOT = { ROOT = THIS }
+			}
+			trigger_event = { id = joi_flavor_ger.34 }
+		}
+	}
+
+	option = {
+
+		trigger = {
+			NOT = {
+				has_law_or_variant = law_type:law_ethnostate
+				has_law_or_variant = law_type:law_national_supremacy
+			}
+			has_variable = law_integration_eu_var
+		}
+
+		name = joi_flavor_ger.34.c
+
+		if = {
+			limit = {
+				has_law_or_variant = law_type:law_subjecthood
+			}
+			set_global_variable = { name = integrate_law_subjecthood years = 1 }
+		}
+		else_if = {
+			limit = {
+				has_law_or_variant = law_type:law_racial_segregation
+			}
+			set_global_variable = { name = integrate_law_racial_segregation years = 1 }
+		}
+		else_if = {
+			limit = {
+				has_law_or_variant = law_type:law_cultural_exclusion
+			}
+			set_global_variable = { name = integrate_law_cultural_exclusion years = 1 }
+		}
+		else_if = {
+			limit = {
+				has_law_or_variant = law_type:law_multicultural
+			}
+			set_global_variable = { name = integrate_law_multicultural years = 1 }
+		}
+		every_country = {
+			limit = {
+				is_involved_in_journal_entry = european_reconciliation_main
+				NOT = { ROOT = THIS }
+			}
+			trigger_event = { id = joi_flavor_ger.34 }
+		}
+	}
+
+	option = {
+
+		trigger = {
+			has_variable = law_integration_eu_var
+		}
+
+		name = joi_flavor_ger.34.e
+
+		if = {
+			limit = {
+				has_law_or_variant = law_type:law_state_religion
+			}
+			set_global_variable = { name = integrate_law_state_religion years = 1 }
+		}
+		else_if = {
+			limit = {
+				has_law_or_variant = law_type:law_freedom_of_conscience
+			}
+			set_global_variable = { name = integrate_law_freedom_of_conscience years = 1 }
+		}
+		else_if = {
+			limit = {
+				has_law_or_variant = law_type:law_total_separation
+			}
+			set_global_variable = { name = integrate_law_total_separation years = 1 }
+		}
+		every_country = {
+			limit = {
+				is_involved_in_journal_entry = european_reconciliation_main
+				NOT = { ROOT = THIS }
+			}
+			trigger_event = { id = joi_flavor_ger.34 }
+		}
+	}
+
+	option = {
+
+		trigger = {
+			has_variable = law_integration_eu_var
+		}
+
+		name = joi_flavor_ger.34.g
+
+		if = {
+			limit = {
+				has_law_or_variant = law_type:law_outlawed_dissent
+			}
+			set_global_variable = { name = integrate_law_outlawed_dissent years = 1 }
+		}
+		else_if = {
+			limit = {
+				has_law_or_variant = law_type:law_censorship
+			}
+			set_global_variable = { name = integrate_law_censorship years = 1 }
+		}
+		else_if = {
+			limit = {
+				has_law_or_variant = law_type:law_right_of_assembly
+			}
+			set_global_variable = { name = integrate_law_right_of_assembly years = 1 }
+		}
+		else_if = {
+			limit = {
+				has_law_or_variant = law_type:law_protected_speech
+			}
+			set_global_variable = { name = integrate_law_protected_speech years = 1 }
+		}
+		every_country = {
+			limit = {
+				is_involved_in_journal_entry = european_reconciliation_main
+				NOT = { ROOT = THIS }
+			}
+			trigger_event = { id = joi_flavor_ger.34 }
+		}
+	}
+
+	option = {
+
+		trigger = {
+			NOT = { has_variable = law_integration_eu_var }
+		}
+
+		ai_chance = {
+			base = 100
+		}
+
+		name = joi_flavor_ger.34.x
+
+		european_union_enact_law_effect = yes
+		change_relations = {
+			country = scope:law_scope
+			value = 10
+		}
+	}
+
+	option = {
+
+		trigger = {
+			NOT = { has_variable = law_integration_eu_var }
+		}
+
+		ai_chance = {
+			base = 0
+		}
+
+		name = joi_flavor_ger.34.z
+
+		change_relations = {
+			country = scope:law_scope
+			value = -10
+		}
+	}
+}
+
+joi_flavor_ger.35 = {#威廉老皇帝去世
+	type = country_event
+	placement = root
+	title = joi_flavor_ger.35.t
+	desc = joi_flavor_ger.35.d
+	flavor = joi_flavor_ger.35.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "southamerica_christianity"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_skull.dds"
+
+	trigger = {
+		exists = c:GER
+		NOT = { has_variable = ger35_nation_var }
+		is_country_type = recognized
+		OR = {
+			has_law_or_variant = law_type:law_monarchy
+			has_law_or_variant = law_type:law_social_monarchy
+		}
+		OR = {
+			has_global_variable = ger35_var
+			AND = {
+				has_variable = joi_wilhelm_i_heir_var
+				has_variable = joi_friedrich_iii_heir_var
+				c:GER ?= THIS
+			}
+		}
+		ruler ?= {
+			NOT = {
+				has_template = PRU_wilhelm_friedrich_ludwig_i_von_hohenzollernschen
+				has_template = pru_wilhelm_III_hohenzollern_template
+			}
+		}
+		year >= 1860
+	}
+
+	immediate = {
+		set_variable = ger35_nation_var
+
+		c:GER ?= {
+			save_scope_as = GER_scope
+		}
+
+		if = {
+			limit = {
+				NOT = {
+					has_global_variable = ger35_var
+				}
+			}
+
+			set_global_variable = ger35_var
+
+			every_country = {
+				limit = {
+					is_country_type = recognized
+					NOT = { ROOT = THIS }
+					NOT = { has_variable = ger35_nation_var }
+				}
+
+				trigger_event = {
+					id = joi_flavor_ger.35
+				}
+			}
+		}
+	}
+
+	option = {
+
+		trigger = {
+			c:GER ?= THIS
+		}
+
+		name = joi_flavor_ger.35.a
+		default_option = yes
+
+		add_modifier = { name = new_monarch_ascends_the_throne_modifier years = 1 }
+	}
+
+	option = {
+
+		trigger = {
+			NOT = { c:GER ?= THIS }
+		}
+
+		name = joi_flavor_ger.35.b
+
+		
+	}
+}
+
+joi_flavor_ger.36 = {#弗朗茨皇帝的葬礼
+	type = country_event
+	placement = root
+	title = joi_flavor_ger.36.t
+	desc = joi_flavor_ger.36.d
+	flavor = joi_flavor_ger.36.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "ep2_japanese_cityscape"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_skull.dds"
+
+	trigger = {
+		exists = c:AUS
+		NOT = { has_variable = ger36_nation_var }
+		OR = {
+			has_law_or_variant = law_type:law_monarchy
+			has_law_or_variant = law_type:law_social_monarchy
+		}
+		OR = {
+			has_global_variable = ger36_var
+			c:AUS ?= THIS
+		}
+		ruler ?= {
+			NOT = {
+				has_template = aus_ferdinand_I_habsburg_template
+				has_template = aus_franz_josef_I_habsburg_template
+			}
+		}
+		year >= 1880
+	}
+
+	immediate = {
+		set_variable = ger36_nation_var
+
+		c:AUS ?= {
+			save_scope_as = AUS_scope
+		}
+
+		if = {
+			limit = {
+				NOT = {
+					has_global_variable = ger36_var
+				}
+			}
+
+			set_global_variable = ger36_var
+
+			every_country = {
+				limit = {
+					is_country_type = recognized
+					NOT = { ROOT = THIS }
+					NOT = { has_variable = ger36_nation_var }
+				}
+
+				trigger_event = {
+					id = joi_flavor_ger.36
+				}
+			}
+		}
+	}
+
+	option = {
+
+		trigger = {
+			c:AUS ?= THIS
+		}
+
+		name = joi_flavor_ger.36.a
+		default_option = yes
+
+		add_modifier = { name = new_monarch_ascends_the_throne_modifier years = 1 }
+	}
+
+	option = {
+
+		trigger = {
+			NOT = { c:AUS ?= THIS }
+		}
+
+		name = joi_flavor_ger.36.b
+
+		
+	}
+}
+
+joi_flavor_ger.37 = {#一个时代的终结
+	type = country_event
+	placement = root
+	title = joi_flavor_ger.37.t
+	desc = joi_flavor_ger.37.d
+	flavor = joi_flavor_ger.37.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "votp_gunboat_diplomacy"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_skull.dds"
+
+	trigger = {
+		OR = {
+			exists = c:GBR
+			exists = c:IMP
+		}
+		NOT = { has_variable = ger37_nation_var }
+		OR = {
+			has_law_or_variant = law_type:law_monarchy
+			has_law_or_variant = law_type:law_social_monarchy
+		}
+		OR = {
+			has_global_variable = ger37_var
+			AND = {
+				has_variable = edward_vii_heir_var
+				OR = {
+					c:GBR ?= THIS
+					c:IMP ?= THIS
+				}
+			}
+		}
+		ruler ?= {
+			NOT = { has_template = gbr_queen_victoria_template }
+		}
+		year >= 1870
+	}
+
+	immediate = {
+		set_variable = ger37_nation_var
+
+		c:GBR ?= {
+			save_scope_as = GBR_scope
+		}
+		c:IMP ?= {
+			save_scope_as = GBR_scope
+		}
+
+		if = {
+			limit = {
+				NOT = {
+					has_global_variable = ger37_var
+				}
+			}
+
+			set_global_variable = ger37_var
+
+			every_country = {
+				limit = {
+					is_country_type = recognized
+					NOT = { ROOT = THIS }
+					NOT = { has_variable = ger37_nation_var }
+				}
+
+				trigger_event = {
+					id = joi_flavor_ger.37
+				}
+			}
+		}
+	}
+
+	option = {
+
+		trigger = {
+			OR = {
+				c:GBR ?= THIS
+				c:IMP ?= THIS
+			}
+		}
+
+		name = joi_flavor_ger.37.a
+		default_option = yes
+
+		add_modifier = { name = new_monarch_ascends_the_throne_modifier years = 1 }
+	}
+
+	option = {
+
+		trigger = {
+			NOR = {
+				c:GBR ?= THIS
+				c:IMP ?= THIS
+			}
+		}
+
+		name = joi_flavor_ger.37.b
+
+		
+	}
+}
+
+joi_flavor_ger.38 = {#谋杀案？
+	type = country_event
+	placement = root
+	title = joi_flavor_ger.38.t
+	desc = joi_flavor_ger.38.d
+	flavor = joi_flavor_ger.38.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "votp_conspiring"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_skull.dds"
+
+	trigger = {
+		c:RUS ?= THIS
+		has_law_or_variant = law_type:law_council_republic
+		OR = {
+			has_journal_entry = bolshevik_rebellion
+			has_journal_entry = reform_red_army
+		}
+		NOT = { has_global_variable = ger38_var }
+	}
+
+	immediate = {	
+		set_global_variable = ger38_var
+	}
+
+	option = {
+
+		name = joi_flavor_ger.38.a
+		default_option = yes
+
+		every_character = {
+			limit = {
+				OR = {
+					has_template = RUS_nicholas_i
+					has_template = RUS_alexander_ii
+					has_template = RUS_tsarevich_nicholas_alexandrovich
+					has_template = RUS_alexander_iii
+					has_template = RUS_nicholas_ii
+					has_template = RUS_george_i
+					has_template = RUS_michael_ii
+					has_template = RUS_alexei_ii
+				}
+			}
+			kill_character = yes
+		}
+		add_modifier = { name = regicide_romanov_family_modifier years = 10 is_decaying = yes }
+		every_interest_group = {
+			limit = {
+				law_stance = {
+					law = law_type:law_monarchy
+					value > neutral
+				}
+			}
+			add_modifier = {
+				name = regicide
+				years = 5
+			}
+		}
+		every_country = {
+			limit = {
+				has_war_with = root
+			}
+			add_modifier = { name = regicide_romanov_family_2_modifier years = 5 is_decaying = yes }
+		}
+		add_loyalists = { value = 0.25 interest_group = ig:ig_trade_unions }
+		add_radicals = { value = 0.1 interest_group = ig:ig_petty_bourgeoisie }
+		add_radicals = { value = 0.1 interest_group = ig:ig_landowners }
+		add_radicals = { value = 0.1 interest_group = ig:ig_armed_forces }
+	}
+
+	option = {
+
+		name = joi_flavor_ger.38.b
+
+		every_character = {
+			limit = {
+				OR = {
+					has_template = RUS_nicholas_i
+					has_template = RUS_alexander_ii
+					has_template = RUS_tsarevich_nicholas_alexandrovich
+					has_template = RUS_alexander_iii
+					has_template = RUS_nicholas_ii
+					has_template = RUS_george_i
+					has_template = RUS_michael_ii
+					has_template = RUS_alexei_ii
+				}
+			}
+			hidden_effect = {
+				place_character_in_void = 100000
+			}
+		}
+		custom_tooltip = {
+		text = sentenced_to_life_imprisonment_tt
+		}
+		add_modifier = { name = regicide_romanov_family_1_modifier years = 10 is_decaying = yes }
+		add_loyalists = { value = 0.1 interest_group = ig:ig_trade_unions }
+		add_radicals = { value = 0.05 interest_group = ig:ig_landowners }
+		add_radicals = { value = 0.05 interest_group = ig:ig_armed_forces }
+	}
+
+	option = {
+
+		name = joi_flavor_ger.38.c
+
+		every_character = {
+			limit = {
+				OR = {
+					has_template = RUS_nicholas_i
+					has_template = RUS_alexander_ii
+					has_template = RUS_tsarevich_nicholas_alexandrovich
+					has_template = RUS_alexander_iii
+					has_template = RUS_nicholas_ii
+					has_template = RUS_george_i
+					has_template = RUS_michael_ii
+					has_template = RUS_alexei_ii
+				}
+			}
+			exile_character = yes
+		}
+		add_modifier = { name = banner_of_restoration years = 5 }
+		add_radicals = { value = 0.25 interest_group = ig:ig_trade_unions }
+		add_loyalists = { value = 0.1 interest_group = ig:ig_petty_bourgeoisie }
+		add_loyalists = { value = 0.1 interest_group = ig:ig_landowners }
+	}
+}

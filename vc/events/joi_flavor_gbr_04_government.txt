@@ -1,0 +1,1789 @@
+﻿namespace = joi_flavor_gbr
+
+joi_flavor_gbr.102 = {#公务员
+	type = country_event
+	placement = root
+	title = joi_flavor_gbr.102.t
+	desc = joi_flavor_gbr.102.d
+	flavor = joi_flavor_gbr.102.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "ip2_telegraph_dictate"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/law_icons/appointed_bureaucrats.dds"
+
+	trigger = {
+
+	}
+
+	immediate = {
+	}
+
+	option = {
+
+		name = joi_flavor_gbr.102.a
+		default_option = yes
+
+		ig:ig_industrialists = {
+			remove_ideology = ideology_malthusian
+			add_ideology = ideology_utilitarian_millian
+		}
+		remove_modifier = civil_service_system
+		add_modifier = {
+			name = civil_service_system_1
+			months = -1
+		}
+	}
+}
+
+joi_flavor_gbr.103 = {#考拉议员
+	type = country_event
+	placement = scope:MPs_state
+	title = joi_flavor_gbr.103.t
+	desc = joi_flavor_gbr.103.d
+	flavor = joi_flavor_gbr.103.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "ep1_octopus"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/joi_icons/uk_parliament_westminster.png"
+
+	trigger = {
+		NOT = { has_variable = gbr_event_103_var }
+		NOT = { has_variable = gbr_event_law_enact_var }
+		enacting_any_law = yes
+	}
+
+	immediate = {
+		set_variable = { name = gbr_event_law_enact_var years = 2 }
+		currently_enacting_law = {
+			save_scope_as = current_law_scope
+		}
+		random_scope_state = {
+			limit = {
+				is_in_geographic_region = geographic_region_england_old
+			}
+			save_scope_as = MPs_state
+		}
+		set_variable = { name = gbr_event_103_var years = 4 }
+	}
+
+	option = {
+
+		name = joi_flavor_gbr.103.a
+		default_option = yes
+
+		add_enactment_modifier = westminster_1_1_events_modifier
+	}
+
+	option = {
+
+		name = joi_flavor_gbr.103.b
+
+		add_enactment_modifier = westminster_1_2_events_modifier
+		scope:MPs_state = {
+			add_radicals_in_state = {
+				value = 0.05
+			}
+			add_modifier = { name = vacant_seats_modifier years = 2 }
+		}
+	}
+}
+
+joi_flavor_gbr.104 = {#荒唐的隆重
+	type = country_event
+	placement = root
+	title = joi_flavor_gbr.104.t
+	desc = joi_flavor_gbr.104.d
+	flavor = joi_flavor_gbr.104.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "ep1_persian_court"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/joi_icons/uk_parliament_westminster.png"
+
+	trigger = {
+		NOT = { has_variable = gbr_event_104_var }
+		enacting_any_law = yes
+		NOT = { has_variable = gbr_event_law_enact_var }
+	}
+
+	immediate = {
+		set_variable = { name = gbr_event_law_enact_var years = 2 }
+		set_variable = { name = gbr_event_104_var years = 4 }
+		currently_enacting_law = {
+			save_scope_as = current_law_scope
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_gbr.104.a
+		default_option = yes
+
+		add_radicals = { value = 0.05 pop_type = bureaucrats }
+		add_enactment_modifier = westminster_2_1_events_modifier
+	}
+
+	option = {
+
+		name = joi_flavor_gbr.104.b
+
+		add_loyalists = { value = 0.05 pop_type = bureaucrats }
+		add_enactment_modifier = westminster_2_2_events_modifier
+	}
+}
+
+joi_flavor_gbr.105 = {#投机丑闻
+	type = country_event
+	placement = root
+	title = joi_flavor_gbr.105.t
+	desc = joi_flavor_gbr.105.d
+	flavor = joi_flavor_gbr.105.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "votp_hostile_court"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/joi_icons/uk_parliament_westminster.png"
+
+	trigger = {
+		enacting_any_law = yes
+		NOT = { has_variable = gbr_event_105_var }
+		OR = {
+			is_enacting_law = law_type:law_laissez_faire
+			is_enacting_law = law_type:law_mercantilism
+			is_enacting_law = law_type:law_protectionism
+			is_enacting_law = law_type:law_free_trade
+			is_enacting_law = law_type:law_interventionism
+			is_enacting_law = law_type:law_restricted_child_labor
+			is_enacting_law = law_type:law_compulsory_primary_school
+			is_enacting_law = law_type:law_tenant_farmers
+			is_enacting_law = law_type:law_commercialized_agriculture
+		}
+		NOT = { has_variable = gbr_event_law_enact_var }
+	}
+
+	immediate = {
+		set_variable = { name = gbr_event_law_enact_var years = 2 }
+		set_variable = { name = gbr_event_105_var years = 4 }
+		currently_enacting_law = {
+			save_scope_as = current_law_scope
+		}
+		random_active_party = {
+			limit = {
+				any_member = {
+					is_in_government = yes
+				}
+			}
+			save_scope_as = par_party
+		}
+		random_interest_group = {
+			limit = {
+				has_party = yes
+				is_in_government = yes
+			}
+			save_scope_as = par_interest_group
+		}
+		random_country = {
+			limit = {
+				is_subject = no
+				country_rank > rank_value:minor_power
+			}
+			save_scope_as = corrupt_state
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_gbr.105.a
+		default_option = yes
+
+		add_enactment_modifier = { name = westminster_3_events_modifier multiplier = 0.75 }
+		scope:par_interest_group = {
+			add_modifier = { name = westminister_speculation_scandal_modifier years = 5 }
+		}
+		if = {
+			limit = { in_election_campaign = yes }
+			scope:par_party = {
+				add_momentum = -0.1
+			}
+		}
+		change_infamy = 3
+		change_relations = {
+			country = scope:corrupt_state
+			value = -5
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_gbr.105.b
+
+		add_enactment_modifier = westminster_3_events_modifier
+		add_loyalists = { value = 0.05 interest_group = ig:ig_industrialists }
+		scope:par_interest_group = {
+			add_modifier = { name = westminister_speculation_scandal_modifier years = 5 }
+		}
+		if = {
+			limit = { in_election_campaign = yes }
+			scope:par_party = {
+				add_momentum = -0.2
+			}
+		}
+	}
+}
+
+joi_flavor_gbr.106 = {#傻瓜委员会
+	type = country_event
+	placement = root
+	title = joi_flavor_gbr.106.t
+	desc = joi_flavor_gbr.106.d
+	flavor = joi_flavor_gbr.106.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "unspecific_politicians_arguing"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/joi_icons/uk_parliament_westminster.png"
+
+	trigger = {
+		enacting_any_law = yes
+		NOT = { has_variable = gbr_event_106_var }
+		enactment_phase > 1
+		any_interest_group = {
+			is_in_government = no
+			has_party = no
+		}
+		NOT = { has_variable = gbr_event_law_enact_var }
+	}
+
+	immediate = {
+		set_variable = { name = gbr_event_law_enact_var years = 2 }
+		set_variable = { name = gbr_event_106_var years = 4 }
+		currently_enacting_law = {
+			save_scope_as = current_law_scope
+		}
+		random_active_party = {
+			limit = {
+				any_member = {
+					is_in_government = no
+				}
+			}
+			save_scope_as = par_party
+		}
+		random_interest_group = {
+			limit = {
+				is_in_government = no
+				has_party = yes
+			}
+			save_scope_as = shit_ig
+			leader = {
+				save_scope_as = shit_ig_leader
+			}
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_gbr.106.a
+		default_option = yes
+
+		add_enactment_modifier = westminster_4_events_modifier
+		scope:shit_ig = {
+			add_modifier = { name = shameful_obstruction years = 5 }
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_gbr.106.b
+
+		add_enactment_modifier = westminster_4_events_modifier
+		scope:shit_ig = {
+			add_modifier = { name = success_obstruction years = 5 }
+		}
+	}
+}
+
+joi_flavor_gbr.107 = {#缺席表决
+	type = country_event
+	placement = root
+	title = joi_flavor_gbr.107.t
+	desc = joi_flavor_gbr.107.d
+	flavor = joi_flavor_gbr.107.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "southamerica_election"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/joi_icons/uk_parliament_westminster.png"
+
+	trigger = {
+		enacting_any_law = yes
+		NOT = { has_variable = gbr_event_107_var }
+		any_interest_group = {
+			is_in_government = no
+			has_party = no
+		}
+		enactment_phase < 3
+	}
+
+	immediate = {
+		set_variable = { name = gbr_event_107_var years = 4 }
+		currently_enacting_law = {
+			save_scope_as = current_law_scope
+		}
+		random_active_party = {
+			limit = {
+				any_member = {
+					is_in_government = yes
+				}
+			}
+			save_scope_as = par_party
+		}
+		random_active_party = {
+			limit = {
+				any_member = {
+					is_in_government = no
+				}
+			}
+			save_scope_as = wid_party
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_gbr.107.a
+		default_option = yes
+
+		add_enactment_phase = 1
+		add_enactment_modifier = westminster_5_1_events_modifier
+	}
+
+	option = {
+
+		name = joi_flavor_gbr.107.b
+
+		add_enactment_setback = 1
+		add_enactment_modifier = westminster_5_2_events_modifier
+	}
+}
+
+joi_flavor_gbr.108 = {#上院的阻挠
+	type = country_event
+	placement = root
+	title = joi_flavor_gbr.108.t
+	desc = joi_flavor_gbr.108.d
+	flavor = joi_flavor_gbr.108.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "unspecific_ruler_speaking_to_people"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/joi_icons/uk_parliament_westminster.png"
+
+	trigger = {
+		enacting_any_law = yes
+		NOT = { has_variable = gbr_event_108_var }
+		NOT = { has_law_or_variant = law_type:law_universal_suffrage }
+		enactment_phase > 2
+		OR = {
+			is_enacting_law = law_type:law_laissez_faire
+			is_enacting_law = law_type:law_compulsory_primary_school
+			is_enacting_law = law_type:law_commercialized_agriculture
+			is_enacting_law = law_type:law_peasant_proprietorship
+			is_enacting_law = law_type:law_anarchy
+			is_enacting_law = law_type:law_census_voting
+			is_enacting_law = law_type:law_universal_suffrage
+			is_enacting_law = law_type:law_single_party_state
+			is_enacting_law = law_type:law_technocracy
+			is_enacting_law = law_type:law_autocracy
+			is_enacting_law = law_type:law_presidential_republic
+			is_enacting_law = law_type:law_parliamentary_republic
+			is_enacting_law = law_type:law_theocracy
+			is_enacting_law = law_type:law_council_republic
+			is_enacting_law = law_type:law_corporate_state
+			is_enacting_law = law_type:law_multicultural
+			is_enacting_law = law_type:law_total_separation
+			is_enacting_law = law_type:law_state_atheism
+			is_enacting_law = law_type:law_elected_bureaucrats
+			is_enacting_law = law_type:law_old_age_pension
+			is_enacting_law = law_type:law_graduated_taxation
+		}
+		NOT = { has_variable = gbr_event_law_enact_var }
+	}
+
+	immediate = {
+		set_variable = { name = gbr_event_law_enact_var years = 2 }
+		set_variable = { name = gbr_event_108_var years = 4 }
+		currently_enacting_law = {
+			save_scope_as = current_law_scope
+		}
+		random_active_party = {
+			limit = {
+				any_member = {
+					is_in_government = no
+				}
+			}
+			save_scope_as = wid_party
+		}
+		random_active_party = {
+			limit = {
+				any_member = {
+					is_in_government = yes
+				}
+			}
+			save_scope_as = par_party
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_gbr.108.a
+		default_option = yes
+
+		add_enactment_setback = 1
+		add_enactment_modifier = westminster_6_1_events_modifier
+		ig:ig_landowners = {
+			add_modifier = { name = house_of_lords_under_fire years = 5 }
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_gbr.108.b
+
+		add_enactment_setback = 1
+		add_enactment_modifier = westminster_6_2_events_modifier
+		ig:ig_landowners = {
+			add_modifier = { name = house_of_lords_under_fire years = 5 }
+		}
+		ig:ig_devout = {
+			add_modifier = { name = house_of_lords_under_fire years = 5 }
+		}
+	}
+}
+
+joi_flavor_gbr.109 = {#肃静
+	type = country_event
+	placement = root
+	title = joi_flavor_gbr.109.t
+	desc = joi_flavor_gbr.109.d
+	flavor = joi_flavor_gbr.109.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "unspecific_politicians_arguing"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/joi_icons/uk_parliament_westminster.png"
+
+	trigger = {
+		enacting_any_law = yes
+		NOT = { has_variable = gbr_event_109_var }
+		NOT = { has_variable = gbr_event_law_enact_var }
+	}
+
+	immediate = {
+		set_variable = { name = gbr_event_law_enact_var years = 2 }
+		set_variable = { name = gbr_event_109_var years = 4 }
+		currently_enacting_law = {
+			save_scope_as = current_law_scope
+		}
+		random_scope_state = {
+			limit = {
+				OR = {
+					is_in_geographic_region = geographic_region_england_old
+					is_in_geographic_region = geographic_region_north_sea_coast_old
+				}
+				NOR = {
+					state_region = s:STATE_ICELAND
+					state_region = s:STATE_GREENLAND
+				}
+			}
+			save_scope_as = british_state
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_gbr.109.a
+		default_option = yes
+
+		every_interest_group = {
+			limit = {
+				is_in_government = yes
+			}
+			add_modifier = { name = west_act_constrained years = 5 }
+		}
+		add_enactment_modifier = westminster_7_1_events_modifier
+	}
+
+	option = {
+
+		name = joi_flavor_gbr.109.b
+
+		every_interest_group = {
+			limit = {
+				is_in_government = yes
+			}
+			add_modifier = { name = west_act_recklessly years = 5 }
+		}
+		add_enactment_modifier = westminster_7_2_events_modifier
+	}
+}
+
+joi_flavor_gbr.110 = {#缺乏进展的改革
+	type = country_event
+	placement = root
+	title = joi_flavor_gbr.110.t
+	desc = joi_flavor_gbr.110.d
+	flavor = joi_flavor_gbr.110.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "ep1_clandestine_meeting"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/law_icons/appointed_bureaucrats.dds"
+
+	trigger = {
+
+	}
+
+	immediate = {
+		random_scope_character = {
+			limit = {
+				has_ideology = ideology:ideology_utilitarian_leader
+			}
+			save_scope_as = utilitarian_leader
+		}
+	}
+
+	option = {
+
+		trigger = {
+			has_law_or_variant = law_type:law_public_schools
+			has_law_or_variant = law_type:law_compulsory_primary_school
+			has_law_or_variant = law_type:law_appointed_bureaucrats
+		}
+
+		name = joi_flavor_gbr.110.a
+		default_option = yes
+
+		remove_modifier = civil_service_system
+		add_modifier = {
+			name = civil_service_system_1
+			months = -1
+		}
+	}
+
+	option = {
+
+		trigger = {
+			OR = {
+				NOT = { has_law_or_variant = law_type:law_public_schools }
+				NOT = { has_law_or_variant = law_type:law_compulsory_primary_school }
+				NOT = { has_law_or_variant = law_type:law_appointed_bureaucrats }
+			}
+		}
+
+		name = joi_flavor_gbr.110.b
+
+		remove_modifier = civil_service_system
+		scope:utilitarian_leader = {
+			kill_character = yes
+		}
+	}
+}
+
+joi_flavor_gbr.111 = {#透明政府？
+	type = country_event
+	placement = root
+	title = joi_flavor_gbr.111.t
+	desc = joi_flavor_gbr.111.d
+	flavor = joi_flavor_gbr.111.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	gui_window = event_window_2char
+
+	left_icon = scope:sir_humphrey_scope
+	right_icon = scope:ypm_scope
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/joi_icons/her_majestys_government.png"
+
+	trigger = {
+		NOT = { has_variable = yes_minister_event_var }
+		NOT = { has_variable = gbr_event_111_var }
+	}
+
+	immediate = {
+		set_variable = { name = yes_minister_event_var years = 5 }
+		set_variable = { name = gbr_event_111_var years = 8 }
+		random_scope_character = {
+			limit = {
+				NOR = {
+					has_role_of_type = admiral
+					has_role_of_type = general
+				}
+				interest_group = {
+					OR = {
+						is_in_government = no
+						is_strongest_ig_in_government = no
+					}
+				}
+				is_ruler_of_own_country = no
+				is_heir_of_own_country = no
+			}
+			save_scope_as = sir_humphrey_scope
+		}
+		random_interest_group = {
+			limit = {
+				is_in_government = yes
+				is_strongest_ig_in_government = no
+			}
+			leader = {
+				save_scope_as = ypm_scope
+			}
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_gbr.111.a
+		default_option = yes
+
+		scope:sir_humphrey_scope = {
+			add_modifier = { name = ypm_event_1_1_modifier years = 2 }
+		}
+		capital = {
+			add_radicals_in_state = {
+				value = 0.01
+				pop_type = bureaucrats
+			}
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_gbr.111.b
+
+		add_modifier = { name = ypm_event_1_2_modifier years = 2 }
+	}
+}
+
+joi_flavor_gbr.112 = {#经济驱动
+	type = country_event
+	placement = root
+	title = joi_flavor_gbr.112.t
+	desc = joi_flavor_gbr.112.d
+	flavor = joi_flavor_gbr.112.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	gui_window = event_window_2char
+
+	left_icon = scope:sir_humphrey_scope
+	right_icon = scope:ypm_scope
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/joi_icons/her_majestys_government.png"
+
+	trigger = {
+		NOT = { has_variable = yes_minister_event_var }
+		NOT = { has_variable = gbr_event_112_var }
+	}
+
+	immediate = {
+		set_variable = { name = yes_minister_event_var years = 5 }
+		set_variable = { name = gbr_event_112_var years = 8 }
+		random_scope_character = {
+			limit = {
+				NOR = {
+					has_role_of_type = admiral
+					has_role_of_type = general
+				}
+				interest_group = {
+					OR = {
+						is_in_government = no
+						is_strongest_ig_in_government = no
+					}
+				}
+				is_ruler_of_own_country = no
+				is_heir_of_own_country = no
+			}
+			save_scope_as = sir_humphrey_scope
+		}
+		random_interest_group = {
+			limit = {
+				is_in_government = yes
+				is_strongest_ig_in_government = yes
+			}
+			leader = {
+				save_scope_as = ypm_scope
+			}
+		}
+		random_active_party = {
+			limit = {
+				any_member = {
+					is_in_government = yes
+					is_strongest_ig_in_government = yes
+				}
+			}
+			save_scope_as = ruling_party
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_gbr.112.a
+		default_option = yes
+
+		capital = {
+			add_radicals_in_state = {
+				value = 0.01
+				pop_type = bureaucrats
+			}
+		}
+		add_modifier = { name = ypm_event_2_1_modifier years = 2 }
+	}
+
+	option = {
+
+		name = joi_flavor_gbr.112.b
+
+		scope:ypm_scope = {
+			add_modifier = { name = ypm_event_2_2_modifier years = 5 }
+		}
+		if = {
+			limit = { in_election_campaign = yes }
+			scope:ruling_party = {
+			add_momentum = 0.1
+			}
+		}
+	}
+}
+
+joi_flavor_gbr.113 = {#离校年龄
+	type = country_event
+	placement = root
+	title = joi_flavor_gbr.113.t
+	desc = joi_flavor_gbr.113.d
+	flavor = joi_flavor_gbr.113.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	gui_window = event_window_2char
+
+	left_icon = scope:sir_humphrey_scope
+	right_icon = scope:ypm_scope
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/joi_icons/her_majestys_government.png"
+
+	trigger = {
+		NOT = { has_variable = yes_minister_event_var }
+		NOT = { has_variable = gbr_event_113_var }
+	}
+
+	immediate = {
+		set_variable = { name = yes_minister_event_var years = 5 }
+		set_variable = { name = gbr_event_113_var years = 8 }
+		random_scope_character = {
+			limit = {
+				NOR = {
+					has_role_of_type = admiral
+					has_role_of_type = general
+				}
+				interest_group = {
+					OR = {
+						is_in_government = no
+						is_strongest_ig_in_government = no
+					}
+				}
+				is_ruler_of_own_country = no
+				is_heir_of_own_country = no
+			}
+			save_scope_as = sir_humphrey_scope
+		}
+		random_interest_group = {
+			limit = {
+				is_in_government = yes
+				is_strongest_ig_in_government = no
+			}
+			leader = {
+				save_scope_as = ypm_scope
+			}
+		}
+		random_active_party = {
+			limit = {
+				any_member = {
+					is_in_government = yes
+					is_strongest_ig_in_government = yes
+				}
+			}
+			save_scope_as = ruling_party
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_gbr.113.a
+		default_option = yes
+
+		scope:ypm_scope = {
+			add_modifier = { name = ypm_event_3_1_modifier years = 5 }
+		}
+		add_modifier = { name = ypm_event_3_1_b_modifier years = 2 }
+	}
+
+	option = {
+
+		name = joi_flavor_gbr.113.b
+
+		scope:ypm_scope = {
+			add_modifier = { name = ypm_event_3_2_modifier years = 5 }
+		}
+		add_modifier = { name = ypm_event_3_2_a_modifier years = 2 }
+		if = {
+			limit = { in_election_campaign = yes }
+			scope:ruling_party = {
+			add_momentum = 0.1
+			}
+		}
+	}
+}
+
+joi_flavor_gbr.114 = {#首相的宏伟设计
+	type = country_event
+	placement = root
+	title = joi_flavor_gbr.114.t
+	desc = joi_flavor_gbr.114.d
+	flavor = joi_flavor_gbr.114.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	gui_window = event_window_2char
+
+	left_icon = scope:sir_humphrey_scope
+	right_icon = scope:ypm_scope
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/joi_icons/her_majestys_government.png"
+
+	trigger = {
+		is_at_war = yes
+		any_country = {
+			has_war_with = ROOT
+			NOT = { THIS = ROOT }
+			country_rank >= rank_value:major_power
+		}
+		NOT = { has_variable = gbr_event_114_var }
+	}
+
+	immediate = {
+		set_variable = { name = gbr_event_114_var years = 5 }
+		random_scope_character = {
+			limit = {
+				NOR = {
+					has_role_of_type = admiral
+					has_role_of_type = general
+				}
+				interest_group = {
+					OR = {
+						is_in_government = no
+						is_strongest_ig_in_government = no
+					}
+				}
+				is_ruler_of_own_country = no
+				is_heir_of_own_country = no
+			}
+			save_scope_as = sir_humphrey_scope
+		}
+		random_interest_group = {
+			limit = {
+				is_in_government = yes
+				is_strongest_ig_in_government = yes
+			}
+			leader = {
+				save_scope_as = ypm_scope
+			}
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_gbr.114.a
+		default_option = yes
+
+		scope:sir_humphrey_scope = {
+			add_modifier = { name = ypm_event_4_1_modifier years = 5 }
+		}
+		add_modifier = { name = ypm_event_4_1_a_modifier years = 5 }
+	}
+
+	option = {
+
+		name = joi_flavor_gbr.114.b
+
+		scope:ypm_scope = {
+			add_modifier = { name = ypm_event_4_2_modifier years = 5 }
+		}
+		add_modifier = { name = ypm_event_4_2_a_modifier years = 5 }
+		capital = {
+			add_radicals_in_state = {
+				value = 0.05
+				pop_type = bureaucrats
+			}
+		}
+	}
+}
+
+joi_flavor_gbr.115 = {#谁读报纸？
+	type = country_event
+	placement = root
+	title = joi_flavor_gbr.115.t
+	desc = joi_flavor_gbr.115.d
+	flavor = joi_flavor_gbr.115.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	gui_window = event_window_2char
+
+	left_icon = scope:sir_humphrey_scope
+	right_icon = scope:ypm_scope
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/joi_icons/her_majestys_government.png"
+
+	trigger = {
+		NOT = { has_variable = yes_minister_event_var }
+		NOT = { has_variable = gbr_event_115_var }
+	}
+
+	immediate = {
+		set_variable = { name = yes_minister_event_var years = 5 }
+		set_variable = { name = gbr_event_115_var years = 8 }
+		random_scope_character = {
+			limit = {
+				NOR = {
+					has_role_of_type = admiral
+					has_role_of_type = general
+				}
+				interest_group = {
+					OR = {
+						is_in_government = no
+						is_strongest_ig_in_government = no
+					}
+				}
+				is_ruler_of_own_country = no
+				is_heir_of_own_country = no
+			}
+			save_scope_as = sir_humphrey_scope
+		}
+		random_interest_group = {
+			limit = {
+				is_in_government = yes
+				is_strongest_ig_in_government = yes
+			}
+			leader = {
+				save_scope_as = ypm_scope
+			}
+		}
+		random_active_party = {
+			limit = {
+				any_member = {
+					is_in_government = yes
+					is_strongest_ig_in_government = yes
+				}
+			}
+			save_scope_as = ruling_party
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_gbr.115.a
+		default_option = yes
+
+		scope:ypm_scope = {
+			add_modifier = { name = ypm_event_5_1_modifier years = 5 }
+		}
+		if = {
+			limit = { in_election_campaign = yes }
+			scope:ruling_party = {
+			add_momentum = -0.1
+			}
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_gbr.115.b
+
+		scope:ypm_scope = {
+			add_modifier = { name = ypm_event_5_2_modifier years = 5 }
+		}
+	}
+}
+
+joi_flavor_gbr.116 = {#锄强扶弱
+	type = country_event
+	placement = root
+	title = joi_flavor_gbr.116.t
+	desc = joi_flavor_gbr.116.d
+	flavor = joi_flavor_gbr.116.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	gui_window = event_window_2char
+
+	left_icon = scope:sir_humphrey_scope
+	right_icon = scope:ypm_scope
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/joi_icons/her_majestys_government.png"
+
+	trigger = {
+		NOT = { has_variable = yes_minister_event_var }
+		NOT = { has_variable = gbr_event_116_var }
+		any_country = {
+			is_at_war = yes
+			NOT = {
+				has_war_with = ROOT
+				THIS = ROOT
+			}
+		}
+	}
+
+	immediate = {
+		set_variable = { name = yes_minister_event_var years = 5 }
+		set_variable = { name = gbr_event_116_var years = 8 }
+		random_country = {
+			limit = {
+				country_rank >= rank_value:great_power
+				NOT = { THIS = ROOT }
+			}
+			save_scope_as = super_power
+		}
+		random_country = {
+			limit = {
+				country_rank < rank_value:great_power
+				is_subject = no
+			}
+			save_scope_as = major_power
+		}
+		random_country = {
+			limit = {
+				is_at_war = yes
+				NOT = {
+					has_war_with = ROOT
+					THIS = ROOT
+				}
+			}
+			save_scope_as = strong_country
+		}
+		random_country = {
+			limit = {
+				is_at_war = yes
+				has_war_with = scope:strong_country
+				NOT = {
+					has_war_with = ROOT
+					THIS = ROOT
+				}
+			}
+			save_scope_as = weak_country
+		}
+		random_scope_character = {
+			limit = {
+				NOR = {
+					has_role_of_type = admiral
+					has_role_of_type = general
+				}
+				interest_group = {
+					OR = {
+						is_in_government = no
+						is_strongest_ig_in_government = no
+					}
+				}
+				is_ruler_of_own_country = no
+				is_heir_of_own_country = no
+			}
+			save_scope_as = sir_humphrey_scope
+		}
+		random_interest_group = {
+			limit = {
+				is_in_government = yes
+				is_strongest_ig_in_government = yes
+			}
+			leader = {
+				save_scope_as = ypm_scope
+			}
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_gbr.116.a
+		default_option = yes
+
+		add_modifier = { name = ypm_event_6_1_modifier years = 2 }
+		capital = {
+			add_loyalists_in_state = {
+				value = 0.01
+				pop_type = bureaucrats
+			}
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_gbr.116.b
+
+		add_modifier = { name = ypm_event_6_2_modifier years = 2 }
+		scope:ypm_scope = {
+			add_modifier = { name = ypm_event_6_2_a_modifier years = 5 }
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_gbr.116.c
+
+		add_modifier = { name = ypm_event_6_3_modifier years = 2 }
+		if = {
+			limit = {
+					NOT = {
+						scope:ypm_scope = { has_trait = imposing }
+					}
+				}
+				scope:ypm_scope = { add_trait = imposing }
+			}
+		change_relations = {
+			country = scope:strong_country
+			value = -5
+		}
+		change_relations = {
+			country = scope:weak_country
+			value = -5
+		}
+		change_relations = {
+			country = scope:super_power
+			value = -1
+		}
+	}
+}
+
+joi_flavor_gbr.117 = {#四阶段治国
+	type = country_event
+	placement = root
+	title = joi_flavor_gbr.117.t
+	desc = joi_flavor_gbr.117.d
+	flavor = joi_flavor_gbr.117.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	gui_window = event_window_2char
+
+	left_icon = scope:sir_humphrey_scope
+	right_icon = scope:ypm_scope
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/joi_icons/her_majestys_government.png"
+
+	trigger = {
+		NOT = { has_variable = yes_minister_event_var }
+		NOT = { has_variable = gbr_event_117_var }
+		any_country = {
+			is_at_war = yes
+		}
+	}
+
+	immediate = {
+		set_variable = { name = yes_minister_event_var years = 5 }
+		set_variable = { name = gbr_event_117_var years = 8 }
+		random_scope_character = {
+			limit = {
+				NOR = {
+					has_role_of_type = admiral
+					has_role_of_type = general
+				}
+				interest_group = {
+					OR = {
+						is_in_government = no
+						is_strongest_ig_in_government = no
+					}
+				}
+				is_ruler_of_own_country = no
+				is_heir_of_own_country = no
+			}
+			save_scope_as = sir_humphrey_scope
+		}
+		random_interest_group = {
+			limit = {
+				is_in_government = yes
+				is_strongest_ig_in_government = yes
+			}
+			leader = {
+				save_scope_as = ypm_scope
+			}
+		}
+		random_country = {
+			limit = {
+				is_at_war = yes
+				NOT = {
+					has_war_with = ROOT
+					THIS = ROOT
+				}
+			}
+			save_scope_as = strong_country
+		}
+		random_country = {
+			limit = {
+				is_at_war = yes
+				has_war_with = scope:strong_country
+				NOT = {
+					has_war_with = ROOT
+					THIS = ROOT
+				}
+			}
+			save_scope_as = weak_country
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_gbr.117.a
+		default_option = yes
+
+		add_modifier = { name = ypm_event_7_1_modifier years = 2 }
+		change_relations = {
+			country = scope:strong_country
+			value = 5
+		}
+		change_relations = {
+			country = scope:weak_country
+			value = -5
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_gbr.117.b
+
+		add_modifier = { name = ypm_event_7_2_modifier years = 2 }
+		change_relations = {
+			country = scope:strong_country
+			value = -5
+		}
+		change_relations = {
+			country = scope:weak_country
+			value = 5
+		}
+	}
+}
+
+joi_flavor_gbr.118 = {#很好的计划，但不是现在
+	type = country_event
+	placement = root
+	title = joi_flavor_gbr.118.t
+	desc = joi_flavor_gbr.118.d
+	flavor = joi_flavor_gbr.118.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	gui_window = event_window_2char
+
+	left_icon = scope:sir_humphrey_scope
+	right_icon = scope:ypm_scope
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/joi_icons/her_majestys_government.png"
+
+	trigger = {
+		NOT = { has_variable = yes_minister_event_var }
+		NOT = { has_variable = gbr_event_118_var }
+	}
+
+	immediate = {
+		set_variable = { name = yes_minister_event_var years = 5 }
+		set_variable = { name = gbr_event_118_var years = 8 }
+		random_scope_character = {
+			limit = {
+				NOR = {
+					has_role_of_type = admiral
+					has_role_of_type = general
+				}
+				interest_group = {
+					OR = {
+						is_in_government = no
+						is_strongest_ig_in_government = no
+					}
+				}
+				is_ruler_of_own_country = no
+				is_heir_of_own_country = no
+			}
+			save_scope_as = sir_humphrey_scope
+		}
+		random_interest_group = {
+			limit = {
+				is_in_government = yes
+				is_strongest_ig_in_government = yes
+			}
+			leader = {
+				save_scope_as = ypm_scope
+			}
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_gbr.118.a
+		default_option = yes
+
+		if = {
+			limit = {
+					NOT = {
+						scope:ypm_scope = { has_trait = direct }
+					}
+				}
+			scope:ypm_scope = { add_trait = direct }
+		}
+		if = {
+			limit = { enacting_any_law = yes }
+			add_enactment_modifier = ypm_event_8_1_modifier
+		}
+		capital = {
+			add_radicals_in_state = {
+				value = 0.05
+				pop_type = bureaucrats
+			}
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_gbr.118.b
+
+		if = {
+			limit = {
+					NOT = {
+						scope:sir_humphrey_scope = { has_trait = master_bureaucrat }
+					}
+				}
+			scope:sir_humphrey_scope = { add_trait = master_bureaucrat }
+		}
+		capital = {
+			add_loyalists_in_state = {
+				value = 0.01
+				pop_type = bureaucrats
+			}
+		}
+		if = {
+			limit = { enacting_any_law = yes }
+			add_enactment_modifier = ypm_event_8_2_modifier
+		}
+	}
+}
+
+joi_flavor_gbr.119 = {#国家的恩人
+	type = country_event
+	placement = root
+	title = joi_flavor_gbr.119.t
+	desc = joi_flavor_gbr.119.d
+	flavor = joi_flavor_gbr.119.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	gui_window = event_window_2char
+
+	left_icon = scope:sir_humphrey_scope
+	right_icon = scope:ypm_scope
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/joi_icons/her_majestys_government.png"
+
+	trigger = {
+		NOT = { has_variable = yes_minister_traitor_event_var }
+		NOT = { has_variable = gbr_event_119_var }
+	}
+
+	immediate = {
+		set_variable = { name = yes_minister_traitor_event_var years = 8 }
+		set_variable = { name = gbr_event_119_var years = 4 }
+		random_scope_character = {
+			limit = {
+				NOR = {
+					has_role_of_type = admiral
+					has_role_of_type = general
+				}
+				interest_group = {
+					OR = {
+						is_in_government = no
+						is_strongest_ig_in_government = no
+					}
+				}
+				is_ruler_of_own_country = no
+				is_heir_of_own_country = no
+			}
+			save_scope_as = sir_humphrey_scope
+		}
+		random_interest_group = {
+			limit = {
+				is_in_government = yes
+				is_strongest_ig_in_government = yes
+			}
+			leader = {
+				save_scope_as = ypm_scope
+			}
+		}
+		g:opium = {
+			save_scope_as = tax_goods_scope
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_gbr.119.a
+		default_option = yes
+
+		add_radicals = { value = 0.05 interest_group = ig:ig_industrialists }
+		add_modifier = { name = ypm_event_9_1_a_modifier years = 5 }
+		add_modifier = { name = ypm_event_9_1_b_modifier years = 5 }
+	}
+
+	option = {
+
+		name = joi_flavor_gbr.119.b
+
+		add_loyalists = { value = 0.05 interest_group = ig:ig_industrialists }
+		add_modifier = { name = ypm_event_9_2_a_modifier years = 5 }
+		scope:sir_humphrey_scope = {
+			add_modifier = { name = ypm_event_9_2_b_modifier years = 5 }
+		}
+	}
+}
+
+joi_flavor_gbr.120 = {#我们中的一员
+	type = country_event
+	placement = root
+	title = joi_flavor_gbr.120.t
+	desc = joi_flavor_gbr.120.d
+	flavor = joi_flavor_gbr.120.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	gui_window = event_window_2char
+
+	left_icon = scope:traitor_scope
+	right_icon = scope:sir_humphrey_scope
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/joi_icons/her_majestys_government.png"
+
+	trigger = {
+		NOT = { has_variable = yes_minister_traitor_event_var }
+		NOT = { has_variable = gbr_event_120_var }
+	}
+
+	immediate = {
+		set_variable = { name = yes_minister_traitor_event_var years = 8 }
+		set_variable = { name = gbr_event_120_var years = 4 }
+		random_country = {
+			limit = {
+				country_rank >= rank_value:great_power
+				is_subject = no
+				NOT = { THIS = ROOT }
+			}
+			save_scope_as = russian_scope
+		}
+		random_scope_character = {
+			limit = {
+				NOR = {
+					has_role_of_type = admiral
+					has_role_of_type = general
+				}
+				interest_group = {
+					OR = {
+						is_in_government = no
+						is_strongest_ig_in_government = no
+					}
+				}
+				is_ruler_of_own_country = no
+				is_heir_of_own_country = no
+			}
+			save_scope_as = sir_humphrey_scope
+		}
+		random_scope_character = {
+			limit = {
+				OR = {
+					has_role_of_type = general
+					has_role_of_type = admiral
+				}
+				is_ruler_of_own_country = no
+			}
+			save_scope_as = traitor_scope
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_gbr.120.a
+		default_option = yes
+
+		scope:traitor_scope = {
+			kill_character = yes
+		}
+		change_relations = {
+			country = scope:russian_scope
+			value = -5
+		}
+		scope:sir_humphrey_scope = {
+			add_modifier = { name = ypm_event_19_1_modifier years = 5 }
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_gbr.120.b
+
+		change_relations = {
+			country = scope:russian_scope
+			value = 5
+		}
+		scope:sir_humphrey_scope = {
+			add_modifier = { name = ypm_event_19_2_modifier years = 5 }
+		}
+		scope:traitor_scope = {
+			add_modifier = { name = ypm_event_19_2_modifier years = 5 }
+		}
+		scope:russian_scope = {
+			add_modifier = { name = ypm_event_19_2_a_modifier years = 5 }
+		}
+	}
+}
+
+joi_flavor_gbr.121 = {#共同利益
+	type = country_event
+	placement = root
+	title = joi_flavor_gbr.121.t
+	desc = joi_flavor_gbr.121.d
+	flavor = joi_flavor_gbr.121.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "ip2_telegraph_dictate"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/law_icons/appointed_bureaucrats.dds"
+
+	trigger = {
+
+	}
+
+	immediate = {
+		random_active_party = {
+			limit = {
+				any_member = {
+					is_in_government = yes
+					is_strongest_ig_in_government = yes
+				}
+			}
+			save_scope_as = ruling_party
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_gbr.121.a
+
+		ig:ig_intelligentsia = {
+			add_modifier = { name = persuasive_british_public years = 30 }
+		}
+		ig:ig_petty_bourgeoisie = {
+			add_modifier = { name = persuasive_british_public years = 30 }
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_gbr.121.b
+		default_option = yes
+
+		ig:ig_industrialists = {
+			add_modifier = { name = persuasive_british_capital years = 30 }
+		}
+		ig:ig_petty_bourgeoisie = {
+			add_modifier = { name = persuasive_british_capital years = 30 }
+		}
+	}
+}
+
+joi_flavor_gbr.122 = {#帝国特惠制
+	type = country_event
+	placement = root
+	title = joi_flavor_gbr.122.t
+	desc = joi_flavor_gbr.122.d
+	flavor = joi_flavor_gbr.122.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "unspecific_signed_contract"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_trade.dds"
+
+	trigger = {
+
+	}
+
+	immediate = {
+		set_variable = imperial_preference_complete_var
+	}
+
+	option = {
+
+		name = joi_flavor_gbr.122.a
+		default_option = yes
+
+		activate_law = law_type:law_imperial_preference
+		if = {
+			limit = { has_journal_entry = uk_parliament_westminster }
+			je:uk_parliament_westminster = {
+				if = {
+					limit = { has_modifier = repeal_of_the_corn_laws }
+					remove_modifier = repeal_of_the_corn_laws
+				}
+				if = {
+					limit = { has_modifier = navigation_acts }
+					remove_modifier = navigation_acts
+				}
+				add_modifier = import_duties_act
+			}
+		}
+		if = {
+			limit = {
+				NOT = {
+					c:IMP ?= THIS
+					c:GBR ?= THIS
+				}
+				exists = c:GBR
+			}
+			change_relations = {
+				country = c:GBR
+				value = 30
+			}
+		}
+		if = {
+			limit = {
+				NOT = {
+					c:IMP ?= THIS
+					c:GBR ?= THIS
+				}
+				exists = c:IMP
+			}
+			change_relations = {
+				country = c:IMP
+				value = 30
+			}
+		}
+	}
+}

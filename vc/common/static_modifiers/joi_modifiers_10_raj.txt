@@ -1,0 +1,557 @@
+﻿###东印度公司 Brtish Raj###########################################################
+huge_british_debt = {#大量不列颠债务
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_expenses_add = 50000
+	country_gold_reserve_limit_mult = 1
+}
+
+huge_bic_debt = {#大量东印度利息
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	country_tax_income_add = 50000
+}
+
+medium_british_debt = {#中等不列颠债务
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_expenses_add = 30000
+	country_gold_reserve_limit_mult = 1
+}
+
+medium_bic_debt = {#中等东印度利息
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	country_tax_income_add = 30000
+}
+
+little_british_debt = {#少量不列颠债务
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_expenses_add = 10000
+	country_gold_reserve_limit_mult = 1
+}
+
+little_bic_debt = {#少量东印度利息
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	country_tax_income_add = 10000
+}
+
+governor_general_in_council = {#总督委员会
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_authority_mult = 0.15
+	country_legitimacy_govt_total_clout_add = 10
+	state_bureaucracy_population_base_cost_factor_mult = -0.1
+	state_tax_capacity_mult = 0.33
+}
+
+raj_payment = {#股息赎回金
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_expenses_add = 25000
+}
+
+raj_payment_to_gbr = {#东印度股息赎回金
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	country_tax_income_add = 25000
+}
+
+gbr_nationalize_payment = {#国有化补偿金
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_expenses_add = 20000
+}
+
+bic_nationalize_income = {#国有化补偿金
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	country_tax_income_add = 20000
+}
+
+gbr_selling_shares_payment = {#股权收购支出
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_expenses_add = 10000
+}
+
+bic_selling_shares_payment = {#股权出售金
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	country_tax_income_add = 10000
+}
+
+rising_company_stock = {#市场预期回暖
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_capitalists_investment_pool_efficiency_mult = 0.1
+	state_aristocrats_investment_pool_efficiency_mult = 0.1
+	state_tax_capacity_add = 50
+}
+
+require_for_parliament_help_bic = {#延期债务偿还
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_tax_income_add = 10000
+	country_liberty_desire_add = -0.1
+}
+
+require_for_parliament_help_gbr = {#延期公司债务
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	country_expenses_add = 10000
+}
+
+increasing_bic_pop_tax = {#增收人头税
+	icon = gfx/interface/icons/law_icons/land_based_taxation.dds
+	tax_per_capita_add = 0.5
+	state_radicals_from_political_movements_mult = 0.1
+	country_legitimacy_base_add = -10
+}
+
+increasing_bic_gold = {#增加铸币税
+	icon = gfx/interface/icons/law_icons/per_capita_based_taxation.dds
+	country_minting_mult = 0.5
+	state_capitalists_investment_pool_efficiency_mult = -0.1
+	state_shopkeepers_investment_pool_efficiency_mult = -0.1
+}
+
+sepcial_loyal_charter = {#国有化东印度公司
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_liberty_desire_add = -0.5
+	building_nationalization_cost_mult = -0.33
+	state_tax_capacity_mult = 0.15
+	state_migration_quota_mult = 0.25
+}
+
+bic_feel_happy = {#投资者支持
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	building_nationalization_cost_mult = -0.15
+	interest_group_ig_industrialists_approval_add = 3
+	state_capitalists_investment_pool_efficiency_mult = 0.1
+}
+
+monopoly_privilege = {#商业垄断权
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_trade_advantage_mult = 0.25
+	building_group_bg_plantations_throughput_add = 0.1
+	building_group_bg_mining_throughput_add = 0.1
+	state_construction_mult = 0.2
+}
+
+executive_privilege = {#行政治理权
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	state_tax_capacity_mult = 0.5
+	country_bureaucracy_mult = 0.1
+	country_law_enactment_speed_mult = 0.25
+}
+
+grand_loyal_charter = {#永久特许状
+	icon = gfx/interface/icons/joi_icons/her_majestys_government.png
+	country_authority_mult = 0.33
+	country_legitimacy_headofstate_add = 20
+	country_max_companies_add = 1
+}
+
+refuse_loyal_charter = {#拒绝特许状
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	country_legitimacy_base_add = -10
+	country_loyalists_from_legitimacy_mult = -0.25
+}
+
+broken_of_company_debts = {#投资者不信任
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	state_capitalists_investment_pool_efficiency_mult = -0.25
+	state_aristocrats_investment_pool_efficiency_mult = -0.25
+	state_construction_mult = -0.1
+	country_loan_interest_rate_add = 0.25
+	country_private_construction_allocation_mult = 0.5
+}
+
+english_education_act = {#1835英语教育法
+	icon = "gfx/interface/icons/law_icons/private_schools.dds"
+	state_education_access_wealth_add = 0.002
+	state_assimilation_mult = 0.125
+	interest_group_ig_landowners_approval_add = -2
+}
+
+indian_english = {#印度英语规范
+	icon = gfx/interface/icons/law_icons/public_schools.dds
+	state_assimilation_mult = 0.25
+	country_weekly_innovation_max_add = 10
+	country_bureaucracy_investment_cost_factor_mult = -0.1
+}
+
+bic_ambition_of_conquering = {#征服雄心
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	country_infamy_generation_mult = -0.25
+	country_radicals_from_conquest_mult = -0.1
+}
+
+company_equity_law_problem = {#股权争议
+	icon = gfx/interface/icons/law_icons/consumption_based_taxation.dds
+	country_law_enactment_speed_mult = -0.25
+	state_trade_advantage_mult = -0.1
+	country_diplomatic_reputation_add = -10
+}
+
+bangladesh_agriculture_region_modifier = {#孟加拉农业化
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_construction_mult = 0.1
+	state_birth_rate_mult = 0.15
+	state_market_access_price_impact = 0.025
+	state_building_construction_sector_max_level_add = 5
+}
+
+bangladesh_agriculture_region_finish_modifier = {#孟加拉农业区
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_working_adult_ratio_add = 0.05
+	building_group_bg_agriculture_throughput_add = 0.10
+	building_group_bg_plantations_throughput_add = 0.10
+	building_group_bg_plantations_employee_mult = -0.05
+	state_market_access_price_impact = 0.025
+	state_building_construction_sector_max_level_add = 10
+}
+
+panjap_agriculture_region_modifier = {#旁遮普农业化
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_construction_mult = 0.1
+	state_birth_rate_mult = 0.15
+	state_market_access_price_impact = 0.025
+	state_building_construction_sector_max_level_add = 5
+}
+
+panjap_agriculture_region_finish_modifier = {#旁遮普农业区
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_working_adult_ratio_add = 0.05
+	building_group_bg_agriculture_throughput_add = 0.1
+	building_group_bg_plantations_throughput_add = 0.1
+	building_group_bg_plantations_employee_mult = -0.05
+	state_market_access_price_impact = 0.025
+	state_building_construction_sector_max_level_add = 10
+}
+
+madras_agriculture_region_modifier = {#高韦里河农业化
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_construction_mult = 0.1
+	state_birth_rate_mult = 0.15
+	state_market_access_price_impact = 0.025
+	state_building_construction_sector_max_level_add = 5
+}
+
+madras_agriculture_region_finish_modifier = {#马德拉斯农业区
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_working_adult_ratio_add = 0.05
+	building_group_bg_agriculture_throughput_add = 0.10
+	building_group_bg_plantations_throughput_add = 0.10
+	building_group_bg_plantations_employee_mult = -0.05
+	state_market_access_price_impact = 0.025
+	state_building_construction_sector_max_level_add = 10
+}
+
+bangladesh_industrialize_region_modifier = {#孟加拉工业化
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	state_construction_mult = 0.1
+	state_migration_pull_mult = 0.15
+	state_market_access_price_impact = 0.025
+}
+
+bangladesh_industrialize_region_finish_modifier = {#孟加拉工业区
+	icon = gfx/interface/icons/invention_icons/mechanized_workshops.dds
+	building_throughput_add = 0.1
+	state_migration_pull_mult = 0.25
+	building_group_bg_manufacturing_employee_mult = -0.05
+	state_market_access_price_impact = 0.025
+}
+
+bombay_industrialize_region_modifier = {#孟买工业化
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	state_construction_mult = 0.1
+	building_group_bg_service_employee_mult = -0.05
+	state_migration_pull_mult = 0.25
+	state_market_access_price_impact = 0.025
+}
+
+bombay_industrialize_region_finish_modifier = {#孟买工业区
+	icon = gfx/interface/icons/invention_icons/elevator.dds
+	building_throughput_add = 0.1
+	building_group_bg_infrastructure_employee_mult = -0.1
+	state_migration_pull_mult = 0.33
+	building_group_bg_manufacturing_employee_mult = -0.05
+	state_market_access_price_impact = 0.025
+}
+
+conqueror_of_hinde = {#信德征服者
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	character_popularity_add = 50
+	country_legitimacy_headofstate_add = 5
+}
+
+conqueror_of_hinde_ig = {#信德的荣誉
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	interest_group_pol_str_mult = 0.5
+	interest_group_approval_add = 1
+}
+
+puppet_of_kabul = {#喀布尔的傀儡
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	country_legitimacy_headofstate_add = -10
+	country_authority_mult = -0.25
+	country_bureaucracy_mult = 0.1
+}
+
+emperor_of_india_bic = {#印度副王（印度）
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	character_popularity_add = 100
+	country_prestige_mult = 0.1
+}
+
+emperor_of_india_gbr = {#印度皇帝（英国）
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	character_popularity_add = 100
+	country_prestige_mult = 0.1
+}
+
+master_of_india_bic = {#次大陆之主
+	icon = gfx/interface/icons/joi_icons/unified_subcontinent.png
+	country_acceptance_no_shared_language_trait_add = 25
+	country_minting_mult = 0.33
+	state_conscription_rate_add = 0.03
+	interest_group_in_government_approval_add = 3
+	country_max_companies_add = 1
+}
+
+master_of_india_gbr = {#次大陆之主
+	icon = gfx/interface/icons/joi_icons/unified_subcontinent.png
+	country_prestige_mult = 0.1
+	country_max_companies_add = 1
+	country_acceptance_no_shared_language_trait_add = 20
+}
+
+convention_of_calcutta_modifier = {#西藏边界条约
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	country_prestige_mult = 0.1
+	state_trade_advantage_mult = 0.15
+	interest_group_ig_armed_forces_approval_add = 3
+}
+
+convention_of_calcutta_fail_modifier = {#西藏边界条约
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
+	country_prestige_mult = -0.1
+	interest_group_ig_armed_forces_approval_add = -2
+}
+
+bic_great_reformer_modifier = {#次大陆改革者
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	character_popularity_add = 100
+	political_movement_radicalism_add = -0.2
+}
+
+bic_reform_india = {#次大陆现代化
+	icon = gfx/interface/icons/joi_icons/reform_india.png
+	state_farmers_investment_pool_efficiency_mult = 0.1
+	state_capitalists_investment_pool_efficiency_mult = 0.1
+	state_building_conscription_center_max_level_add = 25
+	building_training_rate_mult = 0.15
+	country_tech_research_speed_mult = 0.1
+}
+
+indian_councils_act_modifier = {#印度议会法案
+	icon = gfx/interface/icons/law_icons/parliamentary_republic.dds
+	country_law_enactment_speed_mult = 0.25
+	country_legitimacy_govt_total_votes_add = 10
+	country_academics_pol_str_mult = 0.33
+	country_engineers_pol_str_mult = 0.25
+	country_farmers_pol_str_mult = 0.15
+}
+
+ganges_irrigation_modifier = {#恒河灌溉工程
+	icon = gfx/interface/icons/invention_icons/steam_turbines.dds
+	country_expenses_add = 1
+}
+
+bic_reform_mailitary_modifier = {#重组军官部门
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	interest_group_approval_add = 3
+	interest_group_pol_str_mult = 1
+	interest_group_pop_attraction_mult = 0.25
+}
+
+bic_reform_mailitary_act_modifier = {#重新集结法案
+	icon = gfx/interface/icons/law_icons/professional_army.dds
+	unit_army_offense_mult = 0.05
+	unit_army_defense_mult = 0.05
+	unit_army_experience_gain_mult = 0.25
+}
+
+consolidation_of_colonial_rule = {#帝国传统
+	icon = gfx/interface/icons/law_icons/appointed_bureaucrats.dds
+	state_turmoil_effects_mult = -0.5
+	state_radicals_from_political_movements_mult = -0.25
+	state_tax_capacity_mult = 0.25
+	country_acceptance_homeland_add = 10
+	political_movement_radicalism_add = -0.15
+}
+
+reformation_of_colonial_rule = {#自治传统
+	icon = gfx/interface/icons/law_icons/elected_bureaucrats.dds
+	state_turmoil_effects_mult = -0.33
+	country_acceptance_no_shared_heritage_trait_add = 20
+	country_loyalism_increases_full_acceptance_mult = 0.1
+	country_radicalism_increases_full_acceptance_mult = -0.1
+	political_movement_radicalism_add = -0.25
+}
+
+harnessing_the_ganges_investment = {#规划恒河投资
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_farmers_investment_pool_contribution_add = 0.2
+	state_shopkeepers_investment_pool_contribution_add = 0.2
+	state_construction_mult = 0.05
+}
+
+harnessing_the_ganges_pop = {#本地劳动力
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_pop_qualifications_mult = 0.5
+	state_construction_mult = 0.1
+}
+
+harnessing_the_ganges_state_modifier = {#新式灌溉系统
+	icon = gfx/interface/icons/invention_icons/steam_turbines.dds
+	building_group_bg_agriculture_throughput_add = 0.1
+	building_group_bg_plantations_throughput_add = 0.1
+}
+
+constitution_of_india = {#印度宪法
+	icon = gfx/interface/icons/joi_icons/constitution_of_india.png
+	country_legitimacy_govt_total_votes_add = 10
+	political_movement_radicalism_add = -0.15
+	country_prestige_mult = 0.1
+	country_acceptance_shared_heritage_trait_group_add = 10
+}
+
+governer_of_india = {#印度总督
+	icon = gfx/interface/icons/joi_icons/westminster_journal.png
+	country_legitimacy_headofstate_add = 10
+	country_legitimacy_govt_total_votes_add = 5
+	country_legitimacy_ideological_incoherence_mult = -0.1
+	country_loyalists_from_legitimacy_mult = 0.15
+	country_acceptance_shared_heritage_trait_group_add = 10
+}
+
+indian_liberies_angry = {#激进派反对
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_negative.dds
+	interest_group_ig_intelligentsia_approval_add = -10
+	interest_group_ig_rural_folk_approval_add = -10
+}
+
+indian_conservative_angry = {#保守派反对
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	interest_group_ig_landowners_approval_add = -5
+}
+
+raj_towards_independence_language_policy_hard_modifier = {#独立按钮修正
+	icon = gfx/interface/icons/law_icons/multicultural.dds
+	country_expenses_add = 500000
+	country_legitimacy_govt_total_clout_add = -10
+}
+
+raj_towards_independence_language_policy_easy_modifier = {
+	icon = gfx/interface/icons/law_icons/multicultural.dds
+	country_expenses_add = 250000
+	country_legitimacy_govt_total_clout_add = -5
+}
+
+raj_towards_independence_religious_policy_hard_modifier = {
+	icon = gfx/interface/icons/law_icons/total_separation.dds
+	country_expenses_add = 1000000
+	state_radicals_from_political_movements_mult = 0.2
+}
+
+raj_towards_independence_religious_policy_easy_modifier = {
+	icon = gfx/interface/icons/law_icons/freedom_of_conscience.dds
+	country_expenses_add = 500000
+	state_radicals_from_political_movements_mult = 0.1
+}
+
+raj_autonomous_charter = {#自治特许令一级
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_overlord_income_transfer_mult = -0.33
+	political_movement_radicalism_add = -0.25
+}
+
+india_export_policy = {#出口经济
+	icon = gfx/interface/icons/law_icons/protectionism.dds
+	state_trade_capacity_mult = 0.25
+	state_trade_advantage_mult = 0.15
+	state_building_construction_sector_max_level_add = 5
+}
+
+india_import_policy = {#进口经济
+	icon = gfx/interface/icons/law_icons/protectionism.dds
+	state_dependent_wage_mult = 0.25
+	state_subvention_import_add = 0.2
+	state_building_construction_sector_max_level_add = 5
+}
+
+raj_high_autonomous_charter = {#自治特许令二级
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_overlord_income_transfer_mult = -0.5
+	political_movement_radicalism_add = -0.25
+}
+
+liberalism_reformation = {#自由主义改革
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_loyalists_from_legitimacy_mult = 1
+	interest_group_ig_petty_bourgeoisie_approval_add = 5
+}
+
+indian_stop_polictial_movement_modifier = {#暂时的妥协
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	political_movement_radicalism_add = -0.5
+	country_acceptance_shared_heritage_trait_group_add = 10
+}
+
+raj_chaotic_collapse = {#崩溃的英国统治
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	state_bureaucracy_population_base_cost_factor_mult = 0.25
+	country_authority_mult = -1
+	country_law_enactment_success_add = -0.5
+	state_radicals_from_political_movements_mult = 1
+	political_movement_radicalism_add = 0.5
+	unit_offense_mult = -0.5
+	unit_defense_mult = -0.5
+}
+
+indian_agro_policy = {#印度式农本主义
+	icon = gfx/interface/icons/pops_icons/peasants.dds
+	goods_output_grain_mult = 0.15
+	state_birth_rate_mult = 0.05
+	country_farmers_pol_str_mult = 0.5
+	interest_group_ig_rural_folk_pol_str_mult = 1
+}
+
+raj_economic_maladjustment_modifier = {#经济不适应症
+	icon = gfx/interface/icons/law_icons/gram_swaraj.dds
+	building_group_bg_manufacturing_throughput_add = -1
+	building_group_bg_heavy_industry_construction_efficiency_add = -0.5
+	building_group_bg_light_industry_construction_efficiency_add = -0.5
+	country_loan_interest_rate_mult = 0.25
+}
+
+raj_agricultural_transformation_modifier = {#农业社区被迫转型
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	building_group_bg_agriculture_throughput_add = -0.25
+	building_group_bg_plantations_throughput_add = -0.25
+	state_tax_capacity_mult = -0.5
+	state_aristocrats_investment_pool_efficiency_mult = -1
+	state_farmers_investment_pool_efficiency_mult = -1
+}
+
+british_indian_army_je_modifier = {#军事改革
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	building_mobilization_cost_mult = 0.15
+	country_bureaucracy_mult = -0.1
+	unit_army_experience_gain_mult = 0.1
+}
+
+british_indian_army_modifier = {#英印军团
+	icon = gfx/interface/icons/invention_icons/nco_training.dds
+	unit_army_offense_mult = 0.05
+	unit_supply_consumption_mult = -0.25
+	unit_morale_loss_mult = -0.1
+	unit_morale_damage_mult = 0.1
+}
+
+bic_reform_navy_act_modifier = {#印度海军起步
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	country_ship_group_supply_ships_construction_efficiency_add = 0.25
+	country_ship_type_light_cruiser_construction_efficiency_add = 0.25
+	country_ship_construction_progress_max_add = 10
+	building_group_bg_heavy_industry_construction_efficiency_add = 0.1
+}

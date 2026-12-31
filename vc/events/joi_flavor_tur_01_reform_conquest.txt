@@ -1,0 +1,3065 @@
+﻿namespace = joi_flavor_tur
+
+joi_flavor_tur.1 = {#居尔哈内敕令
+	type = country_event
+	placement = root
+	title = joi_flavor_tur.1.t
+	desc = joi_flavor_tur.1.d
+	flavor = joi_flavor_tur.1.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	gui_window = event_window_1char_propaganda
+
+	left_icon = scope:progress_pasha_scope
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/joi_icons/tanzimat_main.png"
+
+	trigger = {
+	}
+
+	immediate = {
+		set_variable = peter_the_great_of_turkey_complete_var
+		ig:ig_intelligentsia = {
+			leader = {
+				save_scope_as = progress_pasha_scope
+			}
+		}
+		ruler = {
+			save_scope_as = progress_ruler_scope
+		}
+	}
+
+	option = {
+
+		trigger = {
+			has_law_or_variant = law_type:law_professional_army
+			has_law_or_variant = law_type:law_appointed_bureaucrats
+		}
+
+		name = joi_flavor_tur.1.a
+
+		custom_tooltip = {
+		text = edict_of_gulhane_event_1_tt
+		}
+		add_loyalists = { value = 0.1 culture = cu:turkish }
+		add_modifier = {
+			name = edict_of_gulhane_1_modifier
+			years = 10
+			multiplier = peter_the_great_of_turkey_value
+		}
+		activate_law = law_type:law_slavery_banned
+		add_modifier = {
+			name = edict_of_gulhane_2_modifier
+			years = 20
+			is_decaying = yes
+		}
+	}
+
+	option = {
+
+		trigger = {
+			has_law_or_variant = law_type:law_professional_army
+			NOT = { has_law_or_variant = law_type:law_appointed_bureaucrats }
+		}
+
+		name = joi_flavor_tur.1.b
+		default_option = yes
+
+		custom_tooltip = {
+		text = edict_of_gulhane_event_2_tt
+		}
+		add_loyalists = { value = 0.1 culture = cu:turkish }
+		add_modifier = {
+			name = edict_of_gulhane_1_modifier
+			years = 10
+			multiplier = peter_the_great_of_turkey_value
+		}
+		activate_law = law_type:law_slavery_banned
+	}
+
+	option = {
+
+		trigger = {
+			NOT = { has_law_or_variant = law_type:law_professional_army }
+			has_law_or_variant = law_type:law_appointed_bureaucrats
+		}
+
+		name = joi_flavor_tur.1.c
+
+		custom_tooltip = {
+		text = edict_of_gulhane_event_3_tt
+		}
+		add_loyalists = { value = 0.05 culture = cu:turkish }
+		add_modifier = {
+			name = edict_of_gulhane_3_modifier
+			years = 10
+			multiplier = peter_the_great_of_turkey_value
+		}
+	}
+
+	option = {
+
+		trigger = {
+			NOT = {
+				has_law_or_variant = law_type:law_appointed_bureaucrats
+				has_law_or_variant = law_type:law_professional_army
+			}
+		}
+
+		name = joi_flavor_tur.1.e
+
+		custom_tooltip = {
+		text = edict_of_gulhane_event_4_tt
+		}
+		add_radicals = { value = 0.05 culture = cu:turkish }
+		add_modifier = {
+			name = edict_of_gulhane_4_modifier
+			years = 10
+			multiplier = peter_the_great_of_turkey_value
+		}
+	}
+}
+
+joi_flavor_tur.2 = {#重新组织法令
+	type = country_event
+	placement = root
+	title = joi_flavor_tur.2.t
+	desc = joi_flavor_tur.2.d
+	flavor = joi_flavor_tur.2.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	gui_window = event_window_1char_propaganda
+
+	left_icon = scope:progress_ruler_scope
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/joi_icons/tanzimat_main.png"
+
+	trigger = {
+	}
+
+	immediate = {
+		ig:ig_intelligentsia = {
+			leader = {
+				save_scope_as = progress_pasha_scope
+			}
+		}
+		ruler = {
+			save_scope_as = progress_ruler_scope
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_tur.2.a
+
+		ig:ig_intelligentsia = {
+			remove_ideology = ideology_tanzimatism
+		}
+		ig:ig_armed_forces = {
+			remove_ideology = ideology_tanzimatism
+		}
+		ig:ig_intelligentsia = {
+			add_modifier = { name = tanzimat_powerful_interest_group years = 20 }
+		}
+		ig:ig_armed_forces = {
+			add_modifier = { name = tanzimat_powerful_interest_group years = 20 }
+		}
+		add_modifier = tanzimat_modern_army_modifier
+		s:STATE_ATTICA = {
+			add_claim = ROOT
+		}
+		s:STATE_PELOPONNESE = {
+			add_claim = ROOT
+		}
+		s:STATE_CRETE = {
+			add_claim = ROOT
+		}
+		s:STATE_WESTERN_SERBIA = {
+			add_claim = ROOT
+		}
+		s:STATE_SOUTHERN_TRANSYLVANIA = {
+			add_claim = ROOT
+		}
+		s:STATE_NORTHERN_TRANSYLVANIA = {
+			add_claim = ROOT
+		}
+		s:STATE_SLOVENIA = {
+			add_claim = ROOT
+		}
+		s:STATE_ISTRIA = {
+			add_claim = ROOT
+		}
+		s:STATE_BEKES = {
+			add_claim = ROOT
+		}
+		s:STATE_BANAT = {
+			add_claim = ROOT
+		}
+		s:STATE_DELVIDEK = {
+			add_claim = ROOT
+		}
+		s:STATE_TUNISIA = {
+			add_claim = ROOT
+		}
+	}
+
+	option = {
+
+
+		name = joi_flavor_tur.2.b
+		default_option = yes
+
+		ig:ig_intelligentsia = {
+			remove_ideology = ideology_tanzimatism
+		}
+		ig:ig_armed_forces = {
+			remove_ideology = ideology_tanzimatism
+		}
+		ig:ig_intelligentsia = {
+			add_modifier = { name = tanzimat_powerful_interest_group years = 20 }
+		}
+		ig:ig_petty_bourgeoisie = {
+			add_modifier = { name = tanzimat_powerful_interest_group years = 20 }
+		}
+		add_modifier = tanzimat_modern_laws_modifier
+		add_loyalists = { value = 0.25 }
+	}
+
+	option = {
+
+
+		name = joi_flavor_tur.2.c
+
+		ig:ig_intelligentsia = {
+			remove_ideology = ideology_tanzimatism
+		}
+		ig:ig_armed_forces = {
+			remove_ideology = ideology_tanzimatism
+		}
+		ig:ig_intelligentsia = {
+			add_modifier = { name = tanzimat_powerful_interest_group years = 20 }
+		}
+		ig:ig_industrialists = {
+			add_modifier = { name = tanzimat_powerful_interest_group years = 20 }
+		}
+		add_modifier = tanzimat_modern_economy_modifier
+		add_loyalists = { value = 0.1 }
+	}
+
+	option = {
+
+		name = joi_flavor_tur.2.e
+
+		ig:ig_intelligentsia = {
+			remove_ideology = ideology_tanzimatism
+		}
+		ig:ig_armed_forces = {
+			remove_ideology = ideology_tanzimatism
+		}
+		ig:ig_intelligentsia = {
+			add_modifier = { name = tanzimat_powerful_interest_group years = 20 }
+		}
+		ig:ig_devout = {
+			add_modifier = { name = tanzimat_powerful_interest_group years = 20 }
+		}
+		add_modifier = tanzimat_modern_education_modifier
+		add_loyalists = { value = 0.1 }
+	}
+}
+
+joi_flavor_tur.3 = {#马赫苏萨委员会
+	type = country_event
+	placement = root
+	title = joi_flavor_tur.3.t
+	desc = joi_flavor_tur.3.d
+	flavor = joi_flavor_tur.3.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	gui_window = event_window_1char_propaganda
+
+	left_icon = scope:progress_pasha_scope
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+
+	trigger = {
+	}
+
+	immediate = {
+		ig:ig_intelligentsia = {
+			leader = {
+				save_scope_as = progress_pasha_scope
+			}
+		}
+		ruler = {
+			save_scope_as = progress_ruler_scope
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_tur.3.a
+		default_option = yes
+
+		show_as_tooltip = {
+			add_journal_entry = { type = ottoman_constitutional_era }
+		}
+		ig:ig_intelligentsia = {
+			add_modifier = { name = leader_of_mahsusa_modifier years = 20 }
+		}
+		ig:ig_intelligentsia = {
+			remove_ideology = ideology_tanzimatism
+		}
+		ig:ig_armed_forces = {
+			remove_ideology = ideology_tanzimatism
+		}
+		activate_law = law_type:law_wealth_voting
+		add_radicals = { value = 0.05 }
+	}
+
+	option = {
+
+		name = joi_flavor_tur.3.b
+
+		show_as_tooltip = {
+			add_journal_entry = { type = ottoman_constitutional_era }
+		}
+		ig:ig_devout = {
+			add_modifier = { name = leader_of_mahsusa_modifier years = 20 }
+		}
+		ig:ig_intelligentsia = {
+			remove_ideology = ideology_tanzimatism
+		}
+		ig:ig_armed_forces = {
+			remove_ideology = ideology_tanzimatism
+		}
+		activate_law = law_type:law_wealth_voting
+		add_radicals = { value = 0.05 }
+	}
+}
+
+joi_flavor_tur.4 = {#欧洲死尸
+	type = country_event
+	placement = root
+	title = joi_flavor_tur.4.t
+	desc = joi_flavor_tur.4.d
+	flavor = joi_flavor_tur.4.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "ip3_angry_mob_raiding_minorities"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_skull.dds"
+
+	trigger = {
+	}
+
+	immediate = {
+		set_variable = sick_man_complete
+		remove_modifier = outmoded_bureaucracy
+		ruler = {
+			save_scope_as = ottoman_sultan
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_tur.4.a
+		default_option = yes
+
+		ig:ig_intelligentsia = {
+			remove_ideology = ideology_tanzimatism
+		}
+		ig:ig_armed_forces = {
+			remove_ideology = ideology_tanzimatism
+		}
+		if = {
+			limit = {
+				is_subject = no
+				any_subject_or_below = {
+					NOT = { any_overlord_or_above = { NOT = { ROOT = this } } }
+					NOT = {
+						is_country_type = unrecognized
+					}
+				}
+			}
+			every_subject_or_below = {
+				limit = {
+					NOT = { any_overlord_or_above = { NOT = { ROOT = this } } }
+					OR = {
+						NOT = {
+							is_country_type = unrecognized
+						}
+						is_subject_type = subject_type_protectorate
+						is_subject_type = subject_type_dominion
+						is_subject_type = subject_type_puppet
+						is_subject_type = subject_type_colony
+						is_subject_type = subject_type_chartered_company
+					}
+				}
+				make_independent = yes
+			}
+		}
+		set_country_type = unrecognized
+		ruler = {
+			kill_character = yes
+		}
+		if = { #failure of JE immediately triggers eastern_crisis, showing here
+			limit = {
+				has_dlc_feature = ip3_content
+			}
+			show_as_tooltip = {
+				add_journal_entry = {
+					type = je_great_eastern_crisis
+				}
+			}
+		}
+		custom_tooltip = {
+			text = je_sick_man_main_failure_movements_tt
+			set_variable = {
+				name = failed_tanzimat
+				years = 20
+			}
+		}
+		if = {
+			limit = {
+				has_dlc_feature = ip3_content
+			}
+			custom_tooltip = {
+				text = eastern_crisis_consequence_tt
+				set_variable = failed_sick_man_main
+			}
+		}
+		if = { #failure immediately triggers eastern_crisis
+			limit = {
+				c:TUR ?= this
+				has_dlc_feature = ip3_content
+				NOT = {
+					has_variable = eastern_crisis_happened
+				}
+			}
+			add_journal_entry = {
+				type = je_great_eastern_crisis
+			}
+		}
+		cu:albanian = {
+			remove_tradition_trait = tradition_rumelian
+		}
+		cu:bosniak = {
+			remove_tradition_trait = tradition_rumelian
+		}
+		cu:sephardic = {
+			remove_tradition_trait = tradition_rumelian
+		}
+	}
+}
+
+joi_flavor_tur.5 = {#奥斯曼民法典
+	type = country_event
+	placement = root
+	title = joi_flavor_tur.5.t
+	desc = joi_flavor_tur.5.d
+	flavor = joi_flavor_tur.5.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "ep1_persian_court"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/joi_icons/tanzimat_main.png"
+
+	trigger = {
+	}
+
+	immediate = {
+		ig:ig_devout = {
+			leader = {
+				save_scope_as = devout_pasha_scope
+			}
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_tur.5.a
+
+		ig:ig_petty_bourgeoisie = {
+			add_modifier = refuse_islamic_laws_modifier
+		}
+		add_modifier = { name = ottoman_civil_code_modifier years = 20 }
+	}
+
+	option = {
+
+		name = joi_flavor_tur.5.b
+		default_option = yes
+
+		ig:ig_devout = {
+			add_modifier = keep_islamic_laws_modifier
+		}
+		add_modifier = { name = ottoman_civil_code_modifier years = 20 }
+	}
+}
+
+joi_flavor_tur.6 = {#税务问题
+	type = country_event
+	placement = root
+	title = joi_flavor_tur.6.t
+	desc = joi_flavor_tur.6.d
+	flavor = joi_flavor_tur.6.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "middleeast_middleclass_cafe"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/joi_icons/tanzimat_main.png"
+
+	trigger = {
+	}
+
+	immediate = {
+		ig:ig_industrialists = {
+			leader = {
+				save_scope_as = progress_pasha_scope
+			}
+		}
+		ruler = {
+			save_scope_as = progress_ruler_scope
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_tur.6.a
+
+		activate_law = law_type:law_proportional_taxation
+		add_loyalists = { value = 0.1 }
+		set_variable = refuse_askeri_tax
+	}
+
+	option = {
+
+		name = joi_flavor_tur.6.b
+		default_option = yes
+
+		activate_law = law_type:law_askeri_tax
+		set_global_variable = law_askeri_tax_enable_var
+		add_radicals = { value = 0.05 }
+	}
+}
+
+joi_flavor_tur.7 = {#省级改革法
+	type = country_event
+	placement = root
+	title = joi_flavor_tur.7.t
+	desc = joi_flavor_tur.7.d
+	flavor = joi_flavor_tur.7.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "middleeast_upperclass_party"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/joi_icons/tanzimat_main.png"
+
+	trigger = {
+	}
+
+	immediate = {
+		ig:ig_intelligentsia = {
+			leader = {
+				save_scope_as = progress_pasha_scope
+			}
+		}
+		ruler = {
+			save_scope_as = progress_ruler_scope
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_tur.7.a
+
+		activate_law = law_type:law_right_of_assembly
+		add_modifier = { name = vilayet_act_event_1_modifier years = 15 }
+		ig:ig_landowners = {
+           remove_ideology = ideology_pious
+        }
+	}
+
+	option = {
+
+		name = joi_flavor_tur.7.b
+		default_option = yes
+
+		add_modifier = { name = vilayet_act_event_2_modifier years = 20 }
+		ig:ig_landowners = {
+           remove_ideology = ideology_pious
+        }
+	}
+
+	option = {
+
+		name = joi_flavor_tur.7.c
+
+		activate_law = law_type:law_outlawed_dissent
+		add_modifier = { name = vilayet_act_event_3_modifier years = 25 }
+		add_radicals = { value = 0.1 }
+		ig:ig_landowners = {
+           remove_ideology = ideology_pious
+        }
+	}
+}
+
+joi_flavor_tur.8 = {#皇家正规军
+	type = country_event
+	placement = root
+	title = joi_flavor_tur.8.t
+	desc = joi_flavor_tur.8.d
+	flavor = joi_flavor_tur.8.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "middleeast_battlefield_trenches"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/joi_icons/tanzimat_main.png"
+
+	trigger = {
+	}
+
+	immediate = {
+		ig:ig_armed_forces = {
+			leader = {
+				save_scope_as = progress_pasha_scope
+			}
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_tur.8.a
+
+		add_modifier = { name = mansur_army_1_modifier years = 15 }
+		add_loyalists = { value = 0.25 interest_group = ig:ig_armed_forces }
+	}
+
+	option = {
+
+		name = joi_flavor_tur.8.b
+		default_option = yes
+
+		add_modifier = { name = mansur_army_2_modifier years = 10 }
+		add_loyalists = { value = 0.25 interest_group = ig:ig_intelligentsia }
+		activate_law = law_type:law_mass_conscription
+	}
+}
+
+joi_flavor_tur.9 = {#一般教育条例
+	type = country_event
+	placement = root
+	title = joi_flavor_tur.9.t
+	desc = joi_flavor_tur.9.d
+	flavor = joi_flavor_tur.9.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "middleeast_islam"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/joi_icons/tanzimat_main.png"
+
+	trigger = {
+	}
+
+	immediate = {
+		ig:ig_intelligentsia = {
+			leader = {
+				save_scope_as = progress_pasha_scope
+			}
+		}
+		ruler = {
+			save_scope_as = progress_ruler_scope
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_tur.9.a
+
+		add_modifier = { name = tur_education_act_1_modifier years = 15 }
+		add_loyalists = { value = 0.1 interest_group = ig:ig_devout }
+		if = {
+			limit = { has_law = law_type:law_madrasa }
+			activate_law = law_type:law_religious_schools
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_tur.9.b
+		default_option = yes
+
+		add_modifier = { name = tur_education_act_2_modifier years = 15 }
+		add_loyalists = { value = 0.1 interest_group = ig:ig_trade_unions }
+		if = {
+			limit = { has_law = law_type:law_madrasa }
+			activate_law = law_type:law_public_schools
+		}
+	}
+}
+
+joi_flavor_tur.10 = {#土地解放法案
+	type = country_event
+	placement = root
+	title = joi_flavor_tur.10.t
+	desc = joi_flavor_tur.10.d
+	flavor = joi_flavor_tur.10.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "rp1_social_banditry"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/joi_icons/tanzimat_main.png"
+
+	trigger = {
+	}
+
+	immediate = {
+		ig:ig_intelligentsia = {
+			leader = {
+				save_scope_as = progress_pasha_scope
+			}
+		}
+		ruler = {
+			save_scope_as = progress_ruler_scope
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_tur.10.a
+
+		activate_law = law_type:law_peasant_proprietorship
+		add_loyalists = { value = 0.25 interest_group = ig:ig_rural_folk }
+		add_modifier = { name = angry_landowners_tur_modifier years = 10 }
+	}
+
+	option = {
+
+		name = joi_flavor_tur.10.b
+		default_option = yes
+
+		activate_law = law_type:law_commercialized_agriculture
+		add_loyalists = { value = 0.25 interest_group = ig:ig_industrialists }
+		add_modifier = { name = angry_farmers_tur_modifier years = 10 }
+	}
+}
+
+joi_flavor_tur.11 = {#东方铁路特许权
+	type = country_event
+	placement = root
+	title = joi_flavor_tur.11.t
+	desc = joi_flavor_tur.11.d
+	flavor = joi_flavor_tur.11.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "unspecific_trains"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/joi_icons/tanzimat_main.png"
+
+	trigger = {
+	}
+
+	immediate = {
+		ig:ig_intelligentsia = {
+			leader = {
+				save_scope_as = progress_pasha_scope
+			}
+		}
+		ruler = {
+			save_scope_as = progress_ruler_scope
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_tur.11.a
+
+		if = {
+			limit = { exists = c:FRA }
+			change_relations = {
+				country = c:FRA
+				value = 20
+			}
+		}
+		if = {
+			limit = { exists = c:AUS }
+			change_relations = {
+				country = c:AUS
+				value = 20
+			}
+		}
+		if = {
+			limit = { exists = c:BEL }
+			change_relations = {
+				country = c:BEL
+				value = 20
+			}
+		}
+		je:law_of_railway = {
+			add_modifier = great_eastern_railways_privatization
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_tur.11.b
+		default_option = yes
+
+		add_loyalists = { value = 0.1 interest_group = ig:ig_petty_bourgeoisie }
+		je:law_of_railway = {
+			add_modifier = great_eastern_railways_nationalization
+		}
+	}
+}
+
+joi_flavor_tur.12 = {#青年奥斯曼党革命
+	type = country_event
+	placement = root
+	title = joi_flavor_tur.12.t
+	desc = joi_flavor_tur.12.d
+	flavor = joi_flavor_tur.12.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "votp_agitator_speaking"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_protest.dds"
+
+	trigger = {
+	}
+
+	immediate = {
+		random_interest_group = {
+			limit = {
+				is_in_government = yes
+				is_strongest_ig_in_government = yes
+			}
+			save_scope_as = progress_ig_scope
+			leader = {
+				save_scope_as = progress_pasha_scope
+			}
+		}
+		ig:ig_armed_forces = {
+			leader = {
+				save_scope_as = army_pasha_scope
+			}
+		}
+		ruler = {
+			save_scope_as = progress_ruler_scope
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_tur.12.a
+
+		if = {
+			limit = {
+				OR = {
+					has_law_or_variant = law_type:law_census_voting
+					has_law_or_variant = law_type:law_universal_suffrage
+				}
+			}
+			activate_law = law_type:law_universal_suffrage
+		}
+		else = {
+			activate_law = law_type:law_census_voting
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_tur.12.b
+		default_option = yes
+
+		add_radicals = { value = 0.05 }
+		activate_law = law_type:law_wealth_voting
+		if = {
+			limit = { exists = heir }
+			ruler ?= {
+				kill_character = yes
+			}
+		}
+	}
+}
+
+joi_flavor_tur.13 = {#奥斯曼宪法
+	type = country_event
+	placement = root
+	title = joi_flavor_tur.13.t
+	desc = joi_flavor_tur.13.d
+	flavor = joi_flavor_tur.13.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	gui_window = event_window_1char_tabloid
+
+	left_icon = scope:progress_pasha_scope
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_election.dds"
+
+	trigger = {
+	}
+
+	immediate = {
+		ig:ig_intelligentsia = {
+			leader = {
+				save_scope_as = progress_pasha_scope
+			}
+		}
+		ruler = {
+			save_scope_as = progress_ruler_scope
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_tur.13.a
+		default_option = yes
+
+		add_loyalists = { value = 0.1 }
+		call_election = { months = 6 }
+		je:tur_sublime_porte = {
+			add_modifier = liberalism_constitution_ottoman_modifier
+		}
+		activate_law = law_type:law_universal_suffrage
+	}
+}
+
+joi_flavor_tur.14 = {#奥斯曼之剑
+	type = country_event
+	placement = root
+	title = joi_flavor_tur.14.t
+	desc = joi_flavor_tur.14.d
+	flavor = joi_flavor_tur.14.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	gui_window = event_window_1char_tabloid_halloween
+
+	left_icon = scope:progress_ruler_scope
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+
+	trigger = {
+	}
+
+	immediate = {
+		ig:ig_intelligentsia = {
+			leader = {
+				save_scope_as = progress_pasha_scope
+			}
+		}
+		ruler = {
+			save_scope_as = progress_ruler_scope
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_tur.14.a
+		default_option = yes
+
+		je:tur_sublime_porte = {
+			add_modifier = authoritarianism_constitution_ottoman_modifier
+		}
+		activate_law = law_type:law_sublime_porte_absolutism
+		activate_law = law_type:law_millet_system
+		ig:ig_armed_forces ?= {
+			remove_ideology = ideology_constitutionalist
+		}
+		set_global_variable = sublime_porte_absolutism_victory
+	}
+}
+
+joi_flavor_tur.15 = {#教法法庭的审判
+	type = country_event
+	placement = root
+	title = joi_flavor_tur.15.t
+	desc = joi_flavor_tur.15.d
+	flavor = joi_flavor_tur.15.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	gui_window = event_window_1char_tabloid
+
+	left_icon = scope:devout_pasha_scope
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/joi_icons/tanzimat_main.png"
+
+	trigger = {
+		NOT = { has_variable = event_tur_15_var }
+	}
+
+	immediate = {
+		set_variable = { name = event_tur_15_var years = 5 }
+		ig:ig_devout = {
+			leader = {
+				save_scope_as = devout_pasha_scope
+			}
+		}
+		ig:ig_intelligentsia = {
+			leader = {
+				save_scope_as = progress_pasha_scope
+			}
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_tur.15.a
+
+		ig:ig_devout = {
+			add_modifier = { name = sharia_law_loser years = 5 }
+		}
+		ig:ig_intelligentsia = {
+			add_modifier = { name = sharia_law_winner years = 5 }
+		}
+		add_radicals = { value = 0.1 interest_group = ig:ig_devout }
+	}
+
+	option = {
+
+		name = joi_flavor_tur.15.b
+		default_option = yes
+
+		scope:devout_pasha_scope = {
+			add_modifier = { name = sharia_law_leader years = 5 }
+		}
+		ig:ig_devout = {
+			add_modifier = { name = sharia_law_winner years = 5 }
+		}
+		ig:ig_intelligentsia = {
+			add_modifier = { name = sharia_law_loser years = 5 }
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_tur.15.c
+
+		scope:devout_pasha_scope = {
+			kill_character = yes
+		}
+		ig:ig_intelligentsia = {
+			add_modifier = { name = sharia_law_winner years = 5 }
+		}
+		add_radicals = { value = 0.25 interest_group = ig:ig_devout }
+	}
+}
+
+joi_flavor_tur.16 = {#通货膨胀的问题
+	type = country_event
+	placement = root
+	title = joi_flavor_tur.16.t
+	desc = joi_flavor_tur.16.d
+	flavor = joi_flavor_tur.16.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "ep1_central_asian_city"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/joi_icons/tanzimat_main.png"
+
+	trigger = {
+		NOT = { has_variable = event_tur_16_var }
+	}
+
+	immediate = {
+		set_variable = event_tur_16_var
+		ig:ig_landowners = {
+			leader = {
+				save_scope_as = landowners_pasha_scope
+			}
+		}
+		ig:ig_industrialists = {
+			leader = {
+				save_scope_as = progress_pasha_scope
+			}
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_tur.16.a
+
+		remove_modifier = gurush_devaluation_leads_inflation
+		add_modifier = { name = gurush_devaluation_leads_inflation years = 20 is_decaying = yes }
+		add_loyalists = { value = 0.25 interest_group = ig:ig_landowners }
+	}
+
+	option = {
+
+		name = joi_flavor_tur.16.b
+
+		remove_modifier = gurush_devaluation_leads_inflation
+		add_modifier = { name = acceptance_of_new_currency years = 5 is_decaying = yes }
+		add_modifier = { name = gurush_devaluation_leads_inflation years = 10 is_decaying = yes }
+	}
+
+	option = {
+
+		trigger = {
+			OR = {
+				exists = c:GBR
+				exists = c:IMP
+			}
+		}
+
+		name = joi_flavor_tur.16.c
+		default_option = yes
+
+		remove_modifier = gurush_devaluation_leads_inflation
+		add_modifier = { name = acceptance_of_new_currency_by_others years = 10 is_decaying = yes }
+		add_radicals = { value = 0.1 interest_group = ig:ig_industrialists }
+		if = {
+			limit = { exists = c:GBR }
+			change_relations = {
+				country = c:GBR
+				value = 25
+			}
+		}
+		if = {
+			limit = { exists = c:IMP }
+			change_relations = {
+				country = c:IMP
+				value = 25
+			}
+		}
+	}
+
+	option = {
+
+		trigger = {
+			exists = c:FRA
+		}
+
+		name = joi_flavor_tur.16.h
+
+		remove_modifier = gurush_devaluation_leads_inflation
+		add_modifier = { name = acceptance_of_new_currency_by_others years = 10 is_decaying = yes }
+		add_radicals = { value = 0.1 interest_group = ig:ig_industrialists }
+		if = {
+			limit = { exists = c:FRA }
+			change_relations = {
+				country = c:FRA
+				value = 25
+			}
+		}
+	}
+}
+
+joi_flavor_tur.17 = {#总督与文官
+	type = country_event
+	placement = root
+	title = joi_flavor_tur.17.t
+	desc = joi_flavor_tur.17.d
+	flavor = joi_flavor_tur.17.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "ip3_police_raid"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/joi_icons/tanzimat_main.png"
+
+	trigger = {
+		NOT = { has_variable = event_tur_17_var }
+	}
+
+	immediate = {
+		set_variable = { name = event_tur_17_var years = 5 }
+		ig:ig_intelligentsia = {
+			leader = {
+				save_scope_as = progress_pasha_scope
+			}
+		}
+		random_scope_state = {
+			limit = {
+				is_incorporated = yes
+			}
+			save_scope_as = tur_17_event_scope
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_tur.17.a
+
+		ig:ig_landowners = {
+			add_modifier = { name = ottoman_local_authority years = 5 }
+		}
+		add_modifier = { name = ottoman_lanowners_local_authority years = 5 }
+		add_radicals = { value = 0.1 interest_group = ig:ig_intelligentsia }
+	}
+
+	option = {
+
+		name = joi_flavor_tur.17.b
+		default_option = yes
+
+		ig:ig_intelligentsia = {
+			add_modifier = { name = ottoman_local_authority years = 5 }
+		}
+		add_modifier = { name = ottoman_intelligentsia_local_authority years = 5 }
+		add_radicals = { value = 0.1 interest_group = ig:ig_landowners }
+	}
+}
+
+joi_flavor_tur.18 = {#征兵抽签
+	type = country_event
+	placement = root
+	title = joi_flavor_tur.18.t
+	desc = joi_flavor_tur.18.d
+	flavor = joi_flavor_tur.18.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "votp_french_algeria"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/joi_icons/tanzimat_main.png"
+
+	trigger = {
+		NOT = { has_variable = event_tur_18_var }
+		NOT = { has_variable = refuse_askeri_tax }
+	}
+
+	immediate = {
+		set_variable = { name = event_tur_18_var years = 5 }
+		ig:ig_intelligentsia = {
+			leader = {
+				save_scope_as = progress_pasha_scope
+			}
+		}
+		random_scope_state = {
+			limit = {
+				is_incorporated = yes
+			}
+			save_scope_as = tur_18_event_scope
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_tur.18.a
+
+		scope:tur_18_event_scope = {
+			add_modifier = { name = stop_jizya_taxes years = 5 }
+			add_loyalists_in_state = {
+				value = 0.25
+				religion = rel:sunni
+			}
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_tur.18.b
+		default_option = yes
+
+		scope:tur_18_event_scope = {
+			add_modifier = { name = maintain_jizya_taxes years = 5 }
+			add_radicals_in_state = {
+				value = 0.1
+				religion = rel:sunni
+			}
+		}
+	}
+}
+
+joi_flavor_tur.19 = {#政变
+	type = country_event
+	placement = root
+	title = joi_flavor_tur.19.t
+	desc = joi_flavor_tur.19.d
+	flavor = joi_flavor_tur.19.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "votp_cops_march"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+
+	trigger = {
+	}
+
+	immediate = {
+		ig:ig_intelligentsia = {
+			leader = {
+				save_scope_as = progress_pasha_scope
+			}
+		}
+		ig:ig_landowners = {
+			leader = {
+				save_scope_as = old_pasha_scope
+			}
+		}
+		ig:ig_armed_forces = {
+			leader = {
+				save_scope_as = army_pasha_scope
+			}
+		}
+	}
+
+	option = {
+
+		trigger = {
+			var:ottoman_autocratic_rule_counter < 9
+		}
+
+		name = joi_flavor_tur.19.a
+
+		custom_tooltip = {
+		text = event_tur_19_a_tt
+		remove_variable = ottoman_constitution_stoped
+		set_variable = young_turks_revolution_success
+		}
+		activate_law = law_type:law_census_voting
+		if = {
+			limit = { exists = heir }
+			ruler ?= {
+				kill_character = yes
+			}
+		}
+		ig:ig_armed_forces = {
+			leader = {
+				kill_character = yes
+			}
+			add_modifier = { name = young_turks_revolution_success_modifier years = 10 }
+		}
+		ig:ig_intelligentsia = {
+			add_modifier = { name = young_turks_revolution_success_modifier years = 10 }
+		}
+	}
+
+	option = {
+
+		trigger = {
+			var:ottoman_autocratic_rule_counter >= 9
+		}
+
+		name = joi_flavor_tur.19.b
+		default_option = yes
+
+		custom_tooltip = {
+		text = event_tur_19_b_tt
+		set_variable = young_turks_revolution_fail
+		}
+		ig:ig_armed_forces = {
+			leader = {
+				kill_character = yes
+			}
+		}
+		ig:ig_intelligentsia = {
+			leader = {
+				kill_character = yes
+			}
+			add_modifier = { name = young_turks_revolution_fail_modifier years = 20 }
+		}
+		ig:ig_trade_unions = {
+			add_modifier = { name = young_turks_revolution_fail_modifier years = 20 }
+		}
+	}
+}
+
+joi_flavor_tur.20 = {#突袭崇高门
+	type = country_event
+	placement = root
+	title = joi_flavor_tur.20.t
+	desc = joi_flavor_tur.20.d
+	flavor = joi_flavor_tur.20.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "ip3_angry_mob_raiding_minorities"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_fire.dds"
+
+	trigger = {
+	}
+
+	immediate = {
+		ig:ig_intelligentsia = {
+			leader = {
+				save_scope_as = progress_pasha_scope
+			}
+		}
+		ig:ig_landowners = {
+			leader = {
+				save_scope_as = old_pasha_scope
+			}
+		}
+		ig:ig_armed_forces = {
+			leader = {
+				save_scope_as = army_pasha_scope
+			}
+		}
+		ruler = {
+			save_scope_as = progress_ruler_scope
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_tur.20.a
+
+		je:tur_sublime_porte = {
+			add_modifier = three_pashas_rule_modifier
+		}
+		ig:ig_intelligentsia = {
+			add_modifier = { name = raid_on_sublime_porte_modifier years = 25 }
+		}
+		ig:ig_armed_forces = {
+			add_modifier = { name = raid_on_sublime_porte_modifier years = 25 }
+			remove_ideology = ideology_constitutionalist
+			add_ideology = ideology_technocratic
+		}
+		activate_law = law_type:law_technocracy
+	}
+}
+
+joi_flavor_tur.21 = {#包围多尔玛巴赫切宫
+	type = country_event
+	placement = root
+	title = joi_flavor_tur.21.t
+	desc = joi_flavor_tur.21.d
+	flavor = joi_flavor_tur.21.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "votp_cops_march"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	trigger = {
+	}
+
+	immediate = {
+		ruler ?= {
+			set_variable = absolute_ruler
+		}
+		ig:ig_intelligentsia = {
+			leader = {
+				save_scope_as = progress_pasha_scope
+			}
+		}
+		ig:ig_landowners = {
+			leader = {
+				save_scope_as = old_pasha_scope
+			}
+		}
+		ig:ig_armed_forces = {
+			leader = {
+				save_scope_as = army_pasha_scope
+			}
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_tur.21.a
+
+		add_radicals = { value = 0.1 }
+		custom_tooltip = {
+		text = tur_event_21_a_tt
+		add_journal_entry = { type = ottoman_autocratic_rule }
+		}
+		ig:ig_intelligentsia = {
+			add_modifier = { name = stop_the_constitution_modifier years = 20 }
+		}
+		ig:ig_petty_bourgeoisie = {
+			add_modifier = { name = stop_the_constitution_modifier years = 20 }
+		}
+		ig:ig_trade_unions = {
+			add_modifier = { name = stop_the_constitution_modifier years = 20 }
+		}
+	}
+}
+
+joi_flavor_tur.22 = {#萨松叛乱
+	type = country_event
+	placement = root
+	title = joi_flavor_tur.22.t
+	desc = joi_flavor_tur.22.d
+	flavor = joi_flavor_tur.22.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "ip3_angry_mob_raiding_minorities"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_skull.dds"
+
+	trigger = {
+		has_technology_researched = nationalism
+		je:ottoman_constitutional_era ?= {
+				"scripted_bar_progress(ottoman_constitutional_era_liberty_progress_bar)" >= 250
+			}
+		any_scope_state = {
+			is_capital = no
+			any_scope_pop = {
+				has_pop_culture = armenian
+			}
+			any_scope_pop = {
+				has_pop_culture = turkish
+			}
+		}
+		NOT = { has_variable = adana_massacre_var }
+	}
+
+	immediate = {
+		set_variable = adana_massacre_var
+		random_scope_state = {
+			limit = {
+				is_capital = no
+				any_scope_pop = {
+					has_pop_culture = armenian
+				}
+				any_scope_pop = {
+					has_pop_culture = turkish
+				}
+			}
+			save_scope_as = armenian_state_scope
+		}
+		capital = {
+			save_scope_as = capital_state
+		}
+		cu:armenian = {
+			save_scope_as = armenian_scope
+		}
+		cu:turkish = {
+			save_scope_as = turkish_scope
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_tur.22.a
+		default_option = yes
+
+		scope:armenian_state_scope = {
+			kill_population_percent_in_state = {
+				percent = 0.5
+				culture = cu:armenian
+			}
+		}
+		add_radicals = { value = 0.25 culture = cu:armenian }
+		add_loyalists = { value = 0.05 culture = cu:turkish }
+		change_infamy = 20
+		show_as_tooltip = {
+			add_journal_entry = { type = armenian_massacre_issue }
+		}
+		set_variable = armenian_massacre_issue_enable_var
+	}
+
+	option = {
+
+		name = joi_flavor_tur.22.b
+
+		scope:armenian_state_scope = {
+			kill_population_percent_in_state = {
+				percent = 0.25
+				culture = cu:armenian
+			}
+		}
+		scope:armenian_state_scope = {
+			kill_population_in_state = {
+				value = 1000
+				culture = cu:turkish
+			}
+		}
+		add_radicals = { value = 0.1 culture = cu:armenian }
+		change_infamy = 10
+		show_as_tooltip = {
+			add_journal_entry = { type = armenian_massacre_issue }
+		}
+		set_variable = armenian_massacre_issue_enable_var
+	}
+}
+
+joi_flavor_tur.23 = {#巴格达-科斯坦丁尼耶铁路
+	type = country_event
+	placement = root
+	title = joi_flavor_tur.23.t
+	desc = joi_flavor_tur.23.d
+	flavor = joi_flavor_tur.23.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "unspecific_trains"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_industry.dds"
+
+	trigger = {
+	}
+
+	immediate = {
+		ig:ig_intelligentsia = {
+			leader = {
+				save_scope_as = progress_pasha_scope
+			}
+		}
+		ruler = {
+			save_scope_as = progress_ruler_scope
+		}
+		c:GBR ?= {
+			save_scope_as = GBR_scope
+		}
+		c:IMP ?= {
+			save_scope_as = GBR_scope
+		}
+		c:USA ?= {
+			save_scope_as = USA_scope
+		}
+		c:RUS ?= {
+			save_scope_as = RUS_scope
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_tur.23.a
+
+		add_modifier = { name = iraq_oil_exploration years = 10 }
+		every_scope_state = {
+			limit = {
+				OR = {
+					state_region = s:STATE_BASRA
+					state_region = s:STATE_BAGHDAD
+					state_region = s:STATE_KHUZESTAN
+				}
+			}
+			add_modifier = { name = great_baghdad_railway_imm_modifier years = 20 }
+			add_modifier = great_baghdad_railway_modifier
+		}
+		every_scope_state = {
+			limit = {
+				OR = {
+					state_region = s:STATE_DEIR_EZ_ZOR
+					state_region = s:STATE_ALEPPO
+					state_region = s:STATE_KONYA
+					state_region = s:STATE_ADANA
+					state_region = s:STATE_HUDAVENDIGAR
+				}
+			}
+			add_modifier = great_baghdad_railway_modifier
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_tur.23.b
+		default_option = yes
+
+		add_modifier = { name = iraq_oil_exploration years = 10 }
+		every_scope_state = {
+			limit = {
+				OR = {
+					state_region = s:STATE_BASRA
+					state_region = s:STATE_BAGHDAD
+					state_region = s:STATE_KHUZESTAN
+				}
+			}
+			add_modifier = { name = great_baghdad_railway_mil_modifier years = 20 }
+			add_modifier = great_baghdad_railway_modifier
+		}
+		every_scope_state = {
+			limit = {
+				OR = {
+					state_region = s:STATE_DEIR_EZ_ZOR
+					state_region = s:STATE_ALEPPO
+					state_region = s:STATE_KONYA
+					state_region = s:STATE_ADANA
+					state_region = s:STATE_HUDAVENDIGAR
+				}
+			}
+			add_modifier = great_baghdad_railway_modifier
+		}
+	}
+}
+
+joi_flavor_tur.24 = {#朝觐之路
+	type = country_event
+	placement = root
+	title = joi_flavor_tur.24.t
+	desc = joi_flavor_tur.24.d
+	flavor = joi_flavor_tur.24.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "ep1_ca_mountain_pass_civilian"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+
+	trigger = {
+	}
+
+	immediate = {
+		ig:ig_intelligentsia = {
+			leader = {
+				save_scope_as = progress_pasha_scope
+			}
+		}
+		ruler = {
+			save_scope_as = progress_ruler_scope
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_tur.24.a
+
+		add_loyalists = { value = 0.05 }
+		every_scope_state = {
+			limit = {
+				OR = {
+					state_region = s:STATE_HEDJAZ
+					state_region = s:STATE_TRANSJORDAN
+					state_region = s:STATE_PALESTINE
+					state_region = s:STATE_SYRIA
+				}
+			}
+			add_modifier = great_hejaz_railway_modifier
+		}
+		every_country = {
+			limit = {
+				OR = {
+					country_has_state_religion = rel:sunni
+					country_has_state_religion = rel:shiite
+					country_has_state_religion = rel:ibadi
+				}
+				NOT = { ROOT = THIS }
+				country_rank >= rank_value:unrecognized_regional_power
+			}
+			change_relations = {
+				country = root
+				value = 25
+			}
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_tur.24.b
+		default_option = yes
+
+		every_scope_state = {
+			limit = {
+				OR = {
+					state_region = s:STATE_HEDJAZ
+					state_region = s:STATE_TRANSJORDAN
+					state_region = s:STATE_PALESTINE
+					state_region = s:STATE_SYRIA
+				}
+			}
+			add_modifier = great_hejaz_railway_modifier
+		}
+		add_modifier = { name = great_hejaz_railway_rel_modifier years = 10 }
+	}
+}
+
+joi_flavor_tur.25 = {#埃及行省
+	type = country_event
+	placement = root
+	title = joi_flavor_tur.25.t
+	desc = joi_flavor_tur.25.d
+	flavor = joi_flavor_tur.25.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "unspecific_military_parade"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+
+	trigger = {
+	}
+
+	immediate = {
+		ig:ig_intelligentsia = {
+			leader = {
+				save_scope_as = progress_pasha_scope
+			}
+		}
+		ruler = {
+			save_scope_as = progress_ruler_scope
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_tur.25.a
+
+		if = {
+			limit = { exists = c:EGY }
+			annex = c:EGY
+		}
+		every_state = {
+			limit = {
+				OR = {
+					state_region = s:STATE_SINAI
+					state_region = s:STATE_UPPER_EGYPT
+					state_region = s:STATE_MIDDLE_EGYPT
+					state_region = s:STATE_LOWER_EGYPT
+					state_region = s:STATE_MATRUH
+					state_region = s:STATE_EGYPTIAN_DESERT
+				}
+			}
+			add_modifier = egypt_vilayet_modifier
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_tur.25.b
+		default_option = yes
+
+		if = {
+			limit = {
+				NOT = { exists = c:EGY }
+			}
+			create_country = {
+				tag = EGY
+				origin = this
+				state = s:STATE_LOWER_EGYPT.region_state:TUR
+				on_created = {
+					activate_law = law_type:law_oligarchy
+					activate_law = law_type:law_people_of_the_book
+					add_modifier = egypt_vilayet_2_modifier
+				}
+			}
+		}
+		else_if = {
+			limit = { exists = c:EGY }
+			c:EGY ?= { add_modifier = egypt_vilayet_2_modifier }
+		}
+		create_diplomatic_pact = {
+			country = c:EGY
+			type = puppet
+		}
+	}
+}
+
+joi_flavor_tur.26 = {#奥斯曼请求干预叙利亚
+	type = country_event
+	placement = root
+	title = joi_flavor_tur.26.t
+	desc = joi_flavor_tur.26.d
+	flavor = joi_flavor_tur.26.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "middleeast_courtroom_upheaval"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	trigger = {
+	}
+
+	immediate = {
+		c:EGY ?= {
+			save_scope_as = EGY_scope
+		}
+		c:TUR ?= {
+			save_scope_as = TUR_scope
+		}
+	}
+
+	option = {
+
+		ai_chance = {
+			base = 10
+			modifier = {
+				trigger = { c:TUR.relations:root <= 0 }
+				add = 10
+			}
+			modifier = {
+				trigger = { c:TUR.relations:root <= -20 }
+				add = 10
+			}
+			modifier = {
+				trigger = { c:TUR.relations:root <= -40 }
+				add = 100
+			}
+			modifier = {
+				trigger = { c:EGY.relations:root >= 20 }
+				add = 10
+			}
+			modifier = {
+				trigger = { c:EGY.relations:root >= 40 }
+				add = 100
+			}
+		}
+
+		name = joi_flavor_tur.26.a
+
+		change_relations = {
+			country = c:TUR
+			value = -20
+		}
+	}
+
+	option = {
+
+		ai_chance = {
+			base = 10
+			modifier = {
+				trigger = { c:TUR.relations:root >= 20 }
+				add = 10
+			}
+			modifier = {
+				trigger = { c:TUR.relations:root >= 40 }
+				add = 100
+			}
+			modifier = {
+				trigger = { c:EGY.relations:root <= 10 }
+				add = 10
+			}
+			modifier = {
+				trigger = { c:EGY.relations:root <= 0 }
+				add = 10
+			}
+			modifier = {
+				trigger = { c:EGY.relations:root <= -20 }
+				add = 100
+			}
+		}
+
+		name = joi_flavor_tur.26.b
+		default_option = yes
+
+		change_relations = {
+			country = c:TUR
+			value = 20
+		}
+		random_diplomatic_play = {
+			limit = {
+				is_diplomatic_play_type = dp_return_state
+				target = {
+					this ?= c:EGY
+				}
+				initiator = {
+					this ?= c:TUR
+				}
+			}
+			add_initiator_backers = { root }
+		}
+	}
+}
+
+joi_flavor_tur.27 = {#叙利亚维拉耶特
+	type = country_event
+	placement = root
+	title = joi_flavor_tur.27.t
+	desc = joi_flavor_tur.27.d
+	flavor = joi_flavor_tur.27.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "middleeast_islam"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	trigger = {
+	}
+
+	immediate = {
+		ig:ig_intelligentsia = {
+			leader = {
+				save_scope_as = progress_pasha_scope
+			}
+		}
+		ruler = {
+			save_scope_as = progress_ruler_scope
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_tur.27.a
+		default_option = yes
+
+		every_state = {
+			limit = {
+				OR = {
+					state_region = s:STATE_ALEPPO
+					state_region = s:STATE_SYRIA
+					state_region = s:STATE_LEBANON
+					state_region = s:STATE_PALESTINE
+					state_region = s:STATE_TRANSJORDAN
+					state_region = s:STATE_HEDJAZ
+					state_region = s:STATE_ADANA
+					state_region = s:STATE_CRETE
+				}
+			}
+			add_modifier = syria_vilayet_modifier
+		}
+	}
+}
+
+joi_flavor_tur.28 = {#最崇高的国度
+	type = country_event
+	placement = root
+	title = joi_flavor_tur.28.t
+	desc = joi_flavor_tur.28.d
+	flavor = joi_flavor_tur.28.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "votp_monarch_holding_court"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/joi_icons/ottoman_conquest.png"
+
+	trigger = {
+	}
+
+	immediate = {
+		ig:ig_intelligentsia = {
+			leader = {
+				save_scope_as = progress_pasha_scope
+			}
+		}
+		ruler = {
+			save_scope_as = progress_ruler_scope
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_tur.28.a
+
+		ruler = {
+			add_modifier = supreme_sublime_caesar
+		}
+		if = {
+			limit = { exists = heir }
+			heir = {
+				add_modifier = supreme_true_caesar
+			}
+		}
+		add_modifier = true_caesar_of_roman_empire
+	}
+
+	option = {
+
+		name = joi_flavor_tur.28.b
+		default_option = yes
+
+		ruler = {
+			add_modifier = supreme_sublime_caliph
+		}
+		if = {
+			limit = { exists = heir }
+			heir = {
+				add_modifier = supreme_true_caliph
+			}
+		}
+		add_modifier = true_caliph_of_islam_world
+	}
+}
+
+joi_flavor_tur.29 = {#马格里布行省
+	type = country_event
+	placement = scope:tur_event_state
+	title = joi_flavor_tur.29.t
+	desc = joi_flavor_tur.29.d
+	flavor = joi_flavor_tur.29.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "votp_french_algeria"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/joi_icons/ottoman_conquest.png"
+
+	trigger = {
+	}
+
+	immediate = {
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_TUNISIA
+			}
+			save_scope_as = tur_event_state
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_tur.29.a
+
+		every_scope_state = {
+			limit = {
+				OR = {
+					state_region = s:STATE_TRIPOLI
+					state_region = s:STATE_LIBYA
+					state_region = s:STATE_LIBYAN_DESERT
+					state_region = s:STATE_TUNISIA
+					state_region = s:STATE_CONSTANTINE
+					state_region = s:STATE_ALGIERS
+					state_region = s:STATE_ORAN
+				}
+			}
+			add_modifier = osman_vilayet_state_modifier
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_tur.29.b
+		default_option = yes
+
+		if = {
+			limit = {
+				NOT = { exists = c:TUN }
+			}
+			create_country = {
+				tag = TUN
+				origin = this
+				state = s:STATE_TUNISIA.region_state:TUR
+				on_created = {
+				activate_law = law_type:law_extraction_economy
+				add_modifier = ottoman_puppet_vilayet_modifier
+				}
+			}
+			create_diplomatic_pact = {
+				country = c:TUN
+				type = puppet
+			}
+		}
+		else_if = {
+			limit = { exists = c:TUN }
+			create_diplomatic_pact = {
+				country = c:TUN
+				type = puppet
+			}
+			c:TUN ?= {
+				add_modifier = ottoman_puppet_vilayet_modifier
+			}
+		}
+		every_scope_state = {
+			limit = {
+				OR = {
+					state_region = s:STATE_TRIPOLI
+					state_region = s:STATE_LIBYA
+					state_region = s:STATE_LIBYAN_DESERT
+					state_region = s:STATE_TUNISIA
+					state_region = s:STATE_CONSTANTINE
+					state_region = s:STATE_ALGIERS
+					state_region = s:STATE_ORAN
+				}
+			}
+			set_state_owner = c:TUN
+			set_state_type = incorporated
+		}
+	}
+}
+
+joi_flavor_tur.30 = {#特兰西瓦尼亚行省
+	type = country_event
+	placement = root
+	title = joi_flavor_tur.30.t
+	desc = joi_flavor_tur.30.d
+	flavor = joi_flavor_tur.30.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "ip3_officer_inspecting_peasant_conscripts"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/joi_icons/ottoman_conquest.png"
+
+	trigger = {
+	}
+
+	immediate = {
+		ig:ig_intelligentsia = {
+			leader = {
+				save_scope_as = progress_pasha_scope
+			}
+		}
+		ruler = {
+			save_scope_as = progress_ruler_scope
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_tur.30.a
+
+		every_scope_state = {
+			limit = {
+				OR = {
+					state_region = s:STATE_WALLACHIA
+					state_region = s:STATE_EASTERN_SERBIA
+					state_region = s:STATE_WESTERN_SERBIA
+					state_region = s:STATE_SOUTHERN_TRANSYLVANIA
+					state_region = s:STATE_NORTHERN_TRANSYLVANIA
+					state_region = s:STATE_BEKES
+					state_region = s:STATE_BANAT
+					state_region = s:STATE_RUTHENIA
+				}
+			}
+			set_state_type = incorporated
+			add_modifier = osman_vilayet_state_modifier
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_tur.30.b
+		default_option = yes
+
+		if = {
+			limit = {
+				NOT = { exists = c:TRS }
+			}
+			create_country = {
+				tag = TRS
+				origin = this
+				state = s:STATE_BEKES.region_state:TUR
+				on_created = {
+				activate_law = law_type:law_presidential_republic
+				activate_law = law_type:law_extraction_economy
+				add_modifier = ottoman_puppet_vilayet_modifier
+				}
+			}
+			create_diplomatic_pact = {
+				country = c:TRS
+				type = puppet
+			}
+		}
+		else_if = {
+			limit = { exists = c:TRS }
+			create_diplomatic_pact = {
+				country = c:TRS
+				type = puppet
+			}
+			c:TRS ?= {
+				add_modifier = ottoman_puppet_vilayet_modifier
+			}
+		}
+		every_scope_state = {
+			limit = {
+				OR = {
+					state_region = s:STATE_WALLACHIA
+					state_region = s:STATE_EASTERN_SERBIA
+					state_region = s:STATE_WESTERN_SERBIA
+					state_region = s:STATE_SOUTHERN_TRANSYLVANIA
+					state_region = s:STATE_NORTHERN_TRANSYLVANIA
+					state_region = s:STATE_BEKES
+					state_region = s:STATE_BANAT
+					state_region = s:STATE_RUTHENIA
+				}
+			}
+			set_state_owner = c:TRS
+			set_state_type = incorporated
+		}
+	}
+}
+
+joi_flavor_tur.31 = {#匈牙利领地
+	type = country_event
+	placement = scope:tur_event_state
+	title = joi_flavor_tur.31.t
+	desc = joi_flavor_tur.31.d
+	flavor = joi_flavor_tur.31.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "ip3_agitator_reading_manifesto"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/joi_icons/ottoman_conquest.png"
+
+	trigger = {
+	}
+
+	immediate = {
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_TRANSDANUBIA
+			}
+			save_scope_as = tur_event_state
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_tur.31.a
+
+		every_scope_state = {
+			limit = {
+				OR = {
+					state_region = s:STATE_SLAVONIA
+					state_region = s:STATE_DELVIDEK
+					state_region = s:STATE_CENTRAL_HUNGARY
+					state_region = s:STATE_TRANSDANUBIA
+					state_region = s:STATE_CROATIA
+					state_region = s:STATE_SLOVENIA
+					state_region = s:STATE_ISTRIA
+				}
+			}
+			set_state_type = incorporated
+			add_modifier = osman_vilayet_state_modifier
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_tur.31.b
+		default_option = yes
+
+		if = {
+			limit = {
+				NOT = { exists = c:HUN }
+			}
+			create_country = {
+				tag = HUN
+				origin = this
+				state = s:STATE_TRANSDANUBIA.region_state:TUR
+				on_created = {
+				activate_law = law_type:law_presidential_republic
+				activate_law = law_type:law_extraction_economy
+				add_modifier = ottoman_puppet_vilayet_modifier
+				}
+			}
+			create_diplomatic_pact = {
+				country = c:HUN
+				type = puppet
+			}
+		}
+		else_if = {
+			limit = { exists = c:HUN }
+			create_diplomatic_pact = {
+				country = c:HUN
+				type = puppet
+			}
+			c:HUN ?= {
+				add_modifier = ottoman_puppet_vilayet_modifier
+			}
+		}
+		every_scope_state = {
+			limit = {
+				OR = {
+					state_region = s:STATE_SLAVONIA
+					state_region = s:STATE_DELVIDEK
+					state_region = s:STATE_CENTRAL_HUNGARY
+					state_region = s:STATE_TRANSDANUBIA
+					state_region = s:STATE_CROATIA
+					state_region = s:STATE_SLOVENIA
+					state_region = s:STATE_ISTRIA
+				}
+			}
+			set_state_owner = c:HUN
+			set_state_type = incorporated
+		}
+	}
+}
+
+joi_flavor_tur.32 = {#克里米亚
+	type = country_event
+	placement = root
+	title = joi_flavor_tur.32.t
+	desc = joi_flavor_tur.32.d
+	flavor = joi_flavor_tur.32.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "ep1_persian_court"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/joi_icons/ottoman_conquest.png"
+
+	trigger = {
+	}
+
+	immediate = {
+		ig:ig_intelligentsia = {
+			leader = {
+				save_scope_as = progress_pasha_scope
+			}
+		}
+		ruler = {
+			save_scope_as = progress_ruler_scope
+		}
+		c:RUS ?= {
+			save_scope_as = RUS_scope
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_tur.32.a
+
+		every_scope_state = {
+			limit = {
+				OR = {
+					state_region = s:STATE_CRIMEA
+					state_region = s:STATE_TAURIDA
+					state_region = s:STATE_CHERSON
+				}
+			}
+			add_modifier = osman_vilayet_state_modifier
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_tur.32.b
+		default_option = yes
+
+		if = {
+			limit = {
+				NOT = { exists = c:CRI }
+			}
+			create_country = {
+				tag = CRI
+				origin = this
+				state = s:STATE_CRIMEA.region_state:TUR
+				on_created = {
+				activate_law = law_type:law_monarchy
+				activate_law = law_type:law_extraction_economy
+				add_modifier = ottoman_puppet_vilayet_modifier
+				}
+			}
+			create_diplomatic_pact = {
+				country = c:CRI
+				type = protectorate
+			}
+		}
+		else_if = {
+			limit = { exists = c:CRI }
+			create_diplomatic_pact = {
+				country = c:CRI
+				type = protectorate
+			}
+			c:CRI ?= {
+				add_modifier = ottoman_puppet_vilayet_modifier
+			}
+		}
+		every_scope_state = {
+			limit = {
+				OR = {
+					state_region = s:STATE_CRIMEA
+					state_region = s:STATE_TAURIDA
+					state_region = s:STATE_CHERSON
+				}
+			}
+			set_state_owner = c:CRI
+			set_state_type = incorporated
+		}
+	}
+}
+
+joi_flavor_tur.33 = {#高加索行政
+	type = country_event
+	placement = scope:tur_event_state
+	title = joi_flavor_tur.33.t
+	desc = joi_flavor_tur.33.d
+	flavor = joi_flavor_tur.33.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "ep1_ca_mountain_pass_civilian"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/joi_icons/ottoman_conquest.png"
+
+	trigger = {
+	}
+
+	immediate = {
+		ig:ig_intelligentsia = {
+			leader = {
+				save_scope_as = progress_pasha_scope
+			}
+		}
+		c:RUS ?= {
+			save_scope_as = RUS_scope
+		}
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_GREATER_CAUCASUS
+			}
+			save_scope_as = tur_event_state
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_tur.33.a
+
+		every_scope_state = {
+			limit = {
+				OR = {
+					state_region = s:STATE_KARS
+					state_region = s:STATE_ARMENIA
+					state_region = s:STATE_GREATER_CAUCASUS
+					state_region = s:STATE_ELIZAVETPOL
+					state_region = s:STATE_AZERBAIJAN
+				}
+			}
+			add_modifier = osman_vilayet_state_modifier
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_tur.33.b
+		default_option = yes
+
+		if = {
+			limit = {
+				NOT = { exists = c:NCA }
+			}
+			create_country = {
+				tag = NCA
+				origin = this
+				state = s:STATE_GREATER_CAUCASUS.region_state:TUR
+				on_created = {
+				activate_law = law_type:law_presidential_republic
+				activate_law = law_type:law_extraction_economy
+				add_modifier = ottoman_puppet_vilayet_modifier
+				}
+			}
+			create_diplomatic_pact = {
+				country = c:NCA
+				type = puppet
+			}
+		}
+		else_if = {
+			limit = { exists = c:NCA }
+			create_diplomatic_pact = {
+				country = c:NCA
+				type = puppet
+			}
+			c:NCA ?= {
+				add_modifier = ottoman_puppet_vilayet_modifier
+			}
+		}
+		every_scope_state = {
+			limit = {
+				OR = {
+					state_region = s:STATE_KARS
+					state_region = s:STATE_ARMENIA
+					state_region = s:STATE_GREATER_CAUCASUS
+					state_region = s:STATE_ELIZAVETPOL
+					state_region = s:STATE_AZERBAIJAN
+				}
+			}
+			set_state_owner = c:NCA
+			set_state_type = incorporated
+		}
+	}
+}
+
+joi_flavor_tur.34 = {#法提赫帕迪沙
+	type = country_event
+	placement = scope:tur_event_state
+	title = joi_flavor_tur.34.t
+	desc = joi_flavor_tur.34.d
+	flavor = joi_flavor_tur.34.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "ip3_angry_mob_raiding_minorities"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/joi_icons/ottoman_conquest.png"
+
+	trigger = {
+	}
+
+	immediate = {
+		ig:ig_armed_forces = {
+			leader = {
+				save_scope_as = progress_pasha_scope
+			}
+		}
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_LAZIO
+			}
+			save_scope_as = tur_event_state
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_tur.34.a
+
+		ruler = {
+			add_trait = special_ottoman_fatih
+		}
+		add_loyalists = { value = 0.1 culture = cu:turkish }
+		every_scope_state = {
+			limit = {
+				is_in_geographic_region = geographic_region_italy_old
+			}
+			set_state_type = incorporated
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_tur.34.b
+		default_option = yes
+
+		ruler = {
+			add_trait = special_ottoman_fatih
+		}
+		set_capital = STATE_LAZIO
+		add_loyalists = { value = 0.1 culture = cu:south_italian }
+		every_scope_state = {
+			limit = {
+				is_in_geographic_region = geographic_region_italy_old
+			}
+			set_state_type = incorporated
+		}
+	}
+}
+
+joi_flavor_tur.35 = {#平定两河
+	type = country_event
+	placement = scope:tur_event_state
+	title = joi_flavor_tur.35.t
+	desc = joi_flavor_tur.35.d
+	flavor = joi_flavor_tur.35.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "ip2_india_countryside"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+
+	trigger = {
+	}
+
+	immediate = {
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_BAGHDAD
+			}
+			save_scope_as = tur_event_state
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_tur.35.a
+
+		add_modifier = { name = mesopotamia_food_supply_1_modifier years = 20 }
+		every_scope_state = {
+			limit = {
+				OR = {
+					state_region = s:STATE_BASRA
+					state_region = s:STATE_BAGHDAD
+					state_region = s:STATE_MOSUL
+					state_region = s:STATE_DEIR_EZ_ZOR
+				}
+			}
+			if = {
+				limit = { has_modifier = mesopotamia_agriculture_development }
+				remove_modifier = mesopotamia_agriculture_development
+			}
+			add_modifier = mesopotamia_agriculture_region
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_tur.35.b
+		default_option = yes
+
+		every_scope_state = {
+			limit = {
+				OR = {
+					state_region = s:STATE_BASRA
+					state_region = s:STATE_BAGHDAD
+					state_region = s:STATE_MOSUL
+					state_region = s:STATE_DEIR_EZ_ZOR
+				}
+			}
+			if = {
+				limit = { has_modifier = mesopotamia_agriculture_development }
+				remove_modifier = mesopotamia_agriculture_development
+			}
+			add_modifier = mesopotamia_agriculture_region
+			add_modifier = { name = mesopotamia_food_supply_2_modifier years = 20 }
+		}
+	}
+}
+
+joi_flavor_tur.36 = {#众城之女皇
+	type = country_event
+	placement = root
+	title = joi_flavor_tur.36.t
+	desc = joi_flavor_tur.36.d
+	flavor = joi_flavor_tur.36.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "unspecific_world_fair"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/joi_icons/great_city_icon.png"
+
+	trigger = {
+	}
+
+	immediate = {
+		every_scope_state = {
+			limit = {
+				state_region = s:STATE_EASTERN_THRACE
+			}
+			if = {
+				limit = { has_modifier = industrialized_1_istanbul }
+				remove_modifier = industrialized_1_istanbul
+			}
+			if = {
+				limit = { has_modifier = industrialized_2_istanbul }
+				remove_modifier = industrialized_2_istanbul
+			}
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_tur.36.a
+
+		add_modifier = industrialize_istanbul_trade
+		every_scope_state = {
+			limit = {
+				state_region = s:STATE_EASTERN_THRACE
+			}
+			if = {
+				limit = { has_modifier = build_istanbul }
+				remove_modifier = build_istanbul
+			}
+			add_modifier = {
+				name = industrialized_1_istanbul
+				months = -1
+			}
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_tur.36.b
+		default_option = yes
+
+		add_modifier = industrialize_istanbul_city
+		every_scope_state = {
+			limit = {
+				state_region = s:STATE_EASTERN_THRACE
+			}
+			if = {
+				limit = { has_modifier = build_istanbul }
+				remove_modifier = build_istanbul
+			}
+			add_modifier = {
+				name = industrialized_2_istanbul
+				months = -1
+			}
+		}
+	}
+}
+
+joi_flavor_tur.37 = {#欧洲病夫
+	type = country_event
+	placement = root
+	title = joi_flavor_tur.37.t
+	desc = joi_flavor_tur.37.d
+	flavor = joi_flavor_tur.37.f
+
+	duration = 1
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "unspecific_factory_closed"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_skull.dds"
+
+	trigger = {
+	}
+
+	immediate = {
+		if = {
+            limit = {
+                NOT = { has_variable = tanzimat_main_var }
+            }
+            set_variable = { name = tanzimat_main_var value = 0 }
+        }
+	}
+
+	option = {
+
+		name = joi_flavor_tur.37.a
+		default_option = yes
+
+		hidden_effect = {
+			ruler = {
+				set_character_immortal = yes
+			}
+		}
+		s:STATE_DOBRUDJA = {
+            add_claim = ROOT
+        }
+		s:STATE_ATTICA = {
+			add_claim = ROOT
+		}
+		s:STATE_PELOPONNESE = {
+			add_claim = ROOT
+		}
+		s:STATE_WEST_AEGEAN_ISLANDS = {
+			add_claim = ROOT
+		}
+		s:STATE_WALLACHIA = {
+			add_claim = ROOT
+		}
+		s:STATE_EASTERN_SERBIA = {
+			add_claim = ROOT
+		}
+		s:STATE_WESTERN_SERBIA = {
+			add_claim = ROOT
+		}
+		s:STATE_MOLDAVIA = {
+			add_claim = ROOT
+		}
+		s:STATE_BESSARABIA = {
+			add_claim = ROOT
+		}
+		show_as_tooltip = {
+			add_journal_entry = { type = peter_the_great_of_turkey }
+			add_journal_entry = { type = ottoman_conqueror_syria }
+			add_journal_entry = { type = ottoman_conqueror_greek }
+			je:peter_the_great_of_turkey ?= {
+				add_modifier = peter_the_great_of_turkey_je_modifier
+			}
+			add_modifier = {
+				name = sick_man_of_europe
+				months = -1
+			}
+			add_modifier = {
+				name = outmoded_bureaucracy
+				months = -1
+			}
+		}
+		if = {
+            limit = {
+                NOT = { has_variable = tanzimat_main_var }
+            }
+            set_variable = { name = tanzimat_main_var value = 0 }
+        }
+	}
+}

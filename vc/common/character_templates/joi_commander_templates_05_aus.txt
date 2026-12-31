@@ -1,0 +1,777 @@
+﻿#奥地利
+REPLACE_OR_CREATE:aus_general_radetzky_von_radetz = {
+    is_general = yes
+    first_name = Josef
+    last_name = Radetzky_von_Radetz
+    historical = yes
+    culture = cu:south_german
+    dna = dna_radetzky_von_radetz
+    interest_group = ig_armed_forces
+    ideology = ideology_royalist
+	home_region = STATE_BOHEMIA
+    birth_date = 1766.11.2
+    hq = region_central_europe
+    commander_rank = commander_rank_3
+    traits = {
+        expert_offensive_planner
+		traditionalist_commander
+		surveyor
+		persistent
+		meticulous
+    }
+    on_created = {
+        add_modifier = { name = health_body multiplier = 2 }
+    }
+}
+REPLACE_OR_CREATE:aus_general_Haynan = {
+	first_name = Franz
+	last_name = Haynan
+	historical = yes
+	culture = cu:south_german
+	female = no
+	religion = rel:catholic
+	birth_date = 1802.10.4
+	traits = {
+		experienced_offensive_planner
+		stalwart_defender
+		brave
+		imperious
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:AUS
+			this = c:AUS
+		}
+		role = general
+		earliest_usage_date = 1830.1.1
+		latest_usage_date = 1850.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:aus_general_Benedek = {
+	first_name = Ludwig
+	last_name = Benedek
+	historical = yes
+	culture = cu:south_german
+	female = no
+	religion = rel:catholic
+	birth_date = 1804.7.14
+	traits = {
+		experienced_defensive_strategist
+		cautious
+		pious
+		reserved
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:AUS
+			this = c:AUS
+		}
+		role = general
+		earliest_usage_date = 1835.1.1
+		latest_usage_date = 1866.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:aus_general_Clam_Gallas = {
+	first_name = Eduard
+	last_name = Clam_Gallas
+	historical = yes
+	culture = cu:south_german
+	female = no
+	religion = rel:catholic
+	birth_date = 1805.1.14
+	traits = {
+		experienced_defensive_strategist
+		traditionalist_commander
+		arrogant
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:AUS
+			this = c:AUS
+		}
+		role = general
+		earliest_usage_date = 1836.1.1
+		latest_usage_date = 1866.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:aus_general_Schwarzenberg = {
+	first_name = Karl
+	last_name = Schwarzenberg
+	historical = yes
+	culture = cu:south_german
+	female = no
+	religion = rel:catholic
+	birth_date = 1802.6.21
+	traits = {
+		experienced_defensive_strategist
+		engineer
+		romantic
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:AUS
+			this = c:AUS
+		}
+		role = general
+		earliest_usage_date = 1836.1.1
+		latest_usage_date = 1860.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:aus_general_Gabelentz = {
+	first_name = Adolf
+	last_name = Gabelentz
+	historical = yes
+	culture = cu:north_german
+	female = no
+	religion = rel:protestant
+	birth_date = 1820.9.1
+	traits = {
+		experienced_offensive_planner
+		explorer
+		innovative
+		charismatic
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:AUS
+			this = c:AUS
+		}
+		role = general
+		earliest_usage_date = 1850.1.1
+		latest_usage_date = 1880.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:aus_admiral_archduke_friedrich = {
+    first_name = Archduke_Friedrich
+    last_name = von_Habsburg_Lothringen
+    historical = yes
+    culture = cu:south_german
+    female = no
+    ideology = ideology_reformer
+    dna = dna_archduke_friedrich
+    interest_group = ig_armed_forces
+	home_region = STATE_MORAVIA
+    birth_date = 1821.5.14
+    traits = {
+        expert_naval_commander
+        brave
+        meticulous
+    }
+    commander_usage = {
+        country_trigger = {
+            OR = {
+                AND = {
+                    exists = c:AUS
+                    c:AUS ?= THIS
+                    c:AUS ?= {
+                        country_has_monarchy_law = yes
+                    }
+                }
+                AND = {
+                    NOT = { exists = c:AUS }
+                    exists = c:GER
+                    c:GER ?= THIS
+                    c:GER ?= {
+                        owns_entire_state_region = STATE_AUSTRIA
+                        country_has_monarchy_law = yes
+                    }
+                }
+            }
+        }
+        role = admiral
+        earliest_usage_date = 1840.1.1
+        latest_usage_date = 1870.1.1
+        #guaranteed to spawn if possible
+    }
+}
+REPLACE_OR_CREATE:aus_general_von_benedek = {
+    first_name = Ludwig
+    last_name = von_Benedek
+    historical = yes
+    culture = cu:south_german
+    female = no
+    ideology = ideology_traditionalist
+    dna = dna_ludwig_von_benedek
+    interest_group = ig_armed_forces
+	home_region = STATE_TRANSDANUBIA
+    birth_date = 1804.7.14
+    traits = {
+        expert_offensive_planner
+        stalwart_defender
+        traditionalist_commander
+        direct
+    }
+    commander_usage = {
+        country_trigger = {
+            OR = {
+                AND = {
+                    exists = c:AUS
+                    c:AUS ?= THIS
+                }
+                AND = {
+                    NOT = { exists = c:AUS }
+                    exists = c:GER
+                    c:GER ?= THIS
+                    c:GER ?= { owns_entire_state_region = STATE_STYRIA }
+                }
+            }
+        }
+        role = general
+        earliest_usage_date = 1840.1.1
+        latest_usage_date = 1880.1.1
+        #guaranteed to spawn if possible
+    }
+}
+REPLACE_OR_CREATE:aus_general_von_westmeath = {
+    is_general = yes
+    first_name = Laval_Nugent
+    last_name = von_Westmeath
+    historical = yes
+    culture = cu:irish
+    interest_group = ig_armed_forces
+    ideology = ideology_royalist
+	home_region = STATE_LEINSTER
+    birth_date = 1777.11.3
+    hq = region_southern_europe
+    traits = {
+        experienced_offensive_planner
+        basic_defensive_strategist
+        tactful
+        meticulous
+    }
+}
+REPLACE_OR_CREATE:aus_general_von_hess = {
+    is_general = yes
+    first_name = Heinrich
+    last_name = von_Hess
+    historical = yes
+    birth_date = 1788.3.17
+    hq = region_southern_europe
+    interest_group = ig_armed_forces
+    ideology = ideology_royalist
+	home_region = STATE_AUSTRIA
+    traits = {
+        meticulous
+        reserved
+        resupply_commander
+        experienced_defensive_strategist
+        surveyor
+    }
+}
+REPLACE_OR_CREATE:aus_general_von_windisch_gratz = {
+    first_name = Alfred
+    last_name = von_Windisch_Gratz
+    historical = yes
+    culture = cu:south_german
+    female = no
+    ideology = ideology_traditionalist
+    interest_group = ig_landowners
+	home_region = STATE_BOHEMIA
+    birth_date = 1787.5.11
+    traits = {
+	expert_offensive_planner
+	celebrity_commander
+        meticulous
+        ambitious
+    }
+    commander_usage = {
+        country_trigger = {
+            OR = {
+                AND = {
+                    exists = c:AUS
+                    c:AUS ?= THIS
+                }
+                AND = {
+                    NOT = { exists = c:AUS }
+                    exists = c:GER
+                    c:GER ?= THIS
+                    c:GER ?= { owns_entire_state_region = STATE_AUSTRIA }
+                }
+            }
+        }
+        role = general
+        earliest_usage_date = 1836.1.1
+        latest_usage_date = 1850.1.1
+        #guaranteed to spawn if possible
+    }
+}
+REPLACE_OR_CREATE:aus_general_Urban = {
+	first_name = Ferenc
+	last_name = Urban
+	historical = yes
+	culture = cu:south_german
+	female = no
+	religion = rel:catholic
+	birth_date = 1810.3.18
+	traits = {
+		experienced_offensive_planner
+		scarred
+		resupply_commander
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:AUS
+			this = c:AUS
+		}
+		role = general
+		earliest_usage_date = 1838.1.1
+		latest_usage_date = 1870.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:aus_general_Merz = {
+	first_name = Alois
+	last_name = Merz
+	historical = yes
+	culture = cu:south_german
+	female = no
+	religion = rel:protestant
+	birth_date = 1828.2.9
+	traits = {
+		basic_offensive_planner
+		forest_commander
+		cautious
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:AUS
+			this = c:AUS
+		}
+		role = general
+		earliest_usage_date = 1855.1.1
+		latest_usage_date = 1885.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:aus_general_Perglas = {
+	first_name = Rudolf
+	last_name = Perglas
+	historical = yes
+	culture = cu:north_german
+	female = no
+	religion = rel:protestant
+	birth_date = 1832.7.7
+	traits = {
+		basic_defensive_strategist
+		surveyor
+		reserved
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:AUS
+			this = c:AUS
+		}
+		role = general
+		earliest_usage_date = 1857.1.1
+		latest_usage_date = 1887.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:aus_general_Frey = {
+	first_name = Otto
+	last_name = Frey
+	historical = yes
+	culture = cu:south_german
+	female = no
+	religion = rel:catholic
+	birth_date = 1845.11.30
+	traits = {
+		basic_offensive_planner
+		traditionalist_commander
+		popular_commander
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:AUS
+			this = c:AUS
+		}
+		role = general
+		earliest_usage_date = 1870.1.1
+		latest_usage_date = 1900.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:aus_general_Albori = {
+	first_name = Friedrich
+	last_name = Albori
+	historical = yes
+	culture = cu:south_german
+	female = no
+	religion = rel:catholic
+	birth_date = 1838.9.9
+	traits = {
+		experienced_defensive_strategist
+		meticulous
+		pious
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:AUS
+			this = c:AUS
+		}
+		role = general
+		earliest_usage_date = 1863.1.1
+		latest_usage_date = 1895.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:aus_general_Henikstein = {
+	first_name = Franz
+	last_name = Henikstein
+	historical = yes
+	culture = cu:north_german
+	female = no
+	religion = rel:protestant
+	birth_date = 1810.2.19
+	traits = {
+		experienced_defensive_strategist
+		innovative
+		romantic
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:AUS
+			this = c:AUS
+		}
+		role = general
+		earliest_usage_date = 1838.1.1
+		latest_usage_date = 1870.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:aus_general_Bechtold = {
+	first_name = Gustav
+	last_name = Bechtold
+	historical = yes
+	culture = cu:south_german
+	female = no
+	religion = rel:catholic
+	birth_date = 1835.6.4
+	traits = {
+		basic_offensive_planner
+		engineer
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:AUS
+			this = c:AUS
+		}
+		role = general
+		earliest_usage_date = 1860.1.1
+		latest_usage_date = 1890.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:aus_general_Hellinghausen = {
+	first_name = Otto
+	last_name = Hellinghausen
+	historical = yes
+	culture = cu:south_german
+	female = no
+	religion = rel:protestant
+	birth_date = 1842.1.11
+	traits = {
+		experienced_offensive_planner
+		brave
+		traditionalist_commander
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:AUS
+			this = c:AUS
+		}
+		role = general
+		earliest_usage_date = 1867.1.1
+		latest_usage_date = 1900.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:aus_general_Peterek = {
+	first_name = Karl
+	last_name = Peterek
+	historical = yes
+	culture = cu:south_german
+	female = no
+	religion = rel:catholic
+	birth_date = 1851.8.8
+	traits = {
+		basic_defensive_strategist
+		meticulous
+		cautious
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:AUS
+			this = c:AUS
+		}
+		role = general
+		earliest_usage_date = 1876.1.1
+		latest_usage_date = 1905.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:aus_general_Gundakar = {
+	first_name = Leopold
+	last_name = Gundakar
+	historical = yes
+	culture = cu:south_german
+	female = no
+	religion = rel:catholic
+	birth_date = 1833.12.3
+	traits = {
+		experienced_defensive_strategist
+		bandit
+		popular_commander
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:AUS
+			this = c:AUS
+		}
+		role = general
+		earliest_usage_date = 1858.1.1
+		latest_usage_date = 1888.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:aus_general_Kinsky = {
+	first_name = Ferdinand
+	last_name = Kinsky
+	historical = yes
+	culture = cu:north_german
+	female = no
+	religion = rel:protestant
+	birth_date = 1827.5.6
+	traits = {
+		experienced_offensive_planner
+		engineer
+		imperious
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:AUS
+			this = c:AUS
+		}
+		role = general
+		earliest_usage_date = 1852.1.1
+		latest_usage_date = 1885.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:aus_general_Salamon = {
+	first_name = Hugo
+	last_name = Salamon
+	historical = yes
+	culture = cu:south_german
+	female = no
+	religion = rel:catholic
+	birth_date = 1844.10.28
+	traits = {
+		basic_offensive_planner
+		traditionalist_commander
+		resupply_commander
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:AUS
+			this = c:AUS
+		}
+		role = general
+		earliest_usage_date = 1869.1.1
+		latest_usage_date = 1900.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:aus_general_Falk = {
+	first_name = Richard
+	last_name = Falk
+	historical = yes
+	culture = cu:north_german
+	female = no
+	religion = rel:protestant
+	birth_date = 1841.2.13
+	traits = {
+		experienced_defensive_strategist
+		meticulous
+		cautious
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:AUS
+			this = c:AUS
+		}
+		role = general
+		earliest_usage_date = 1866.1.1
+		latest_usage_date = 1895.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:aus_general_Braun = {
+	first_name = Theodor
+	last_name = Braun
+	historical = yes
+	culture = cu:south_german
+	female = no
+	religion = rel:catholic
+	birth_date = 1836.3.5
+	traits = {
+		basic_defensive_strategist
+		surveyor
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:AUS
+			this = c:AUS
+		}
+		role = general
+		earliest_usage_date = 1861.1.1
+		latest_usage_date = 1890.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:aus_admiral_Tegetthoff = {
+	first_name = Wilhelm
+	last_name = Tegetthoff
+	historical = yes
+	culture = cu:south_german
+	female = no
+	religion = rel:catholic
+	birth_date = 1827.12.23
+	traits = {
+		expert_naval_commander
+		meticulous
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:AUS
+			this = c:AUS
+		}
+		role = admiral
+		earliest_usage_date = 1855.1.1
+		latest_usage_date = 1871.4.7
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:aus_admiral_Sterneck = {
+	first_name = Maximilian
+	last_name = Sterneck
+	historical = yes
+	culture = cu:south_german
+	female = no
+	religion = rel:catholic
+	birth_date = 1829.10.13
+	traits = {
+		experienced_naval_commander
+		engineer
+		innovative
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:AUS
+			this = c:AUS
+		}
+		role = admiral
+		earliest_usage_date = 1857.1.1
+		latest_usage_date = 1897.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:aus_admiral_Kannengiesser = {
+	first_name = Ludwig
+	last_name = Kannengiesser
+	historical = yes
+	culture = cu:north_german
+	female = no
+	religion = rel:protestant
+	birth_date = 1845.6.19
+	traits = {
+		basic_naval_commander
+		imperious
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:AUS
+			this = c:AUS
+		}
+		role = admiral
+		earliest_usage_date = 1870.1.1
+		latest_usage_date = 1900.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:aus_admiral_Mayer = {
+	first_name = Otto
+	last_name = Mayer
+	historical = yes
+	culture = cu:south_german
+	female = no
+	religion = rel:catholic
+	birth_date = 1838.5.9
+	traits = {
+		experienced_naval_commander
+		honorable
+		traditionalist_commander
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:AUS
+			this = c:AUS
+		}
+		role = admiral
+		earliest_usage_date = 1863.1.1
+		latest_usage_date = 1895.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:aus_admiral_Wulff = {
+	first_name = Ernst
+	last_name = Wulff
+	historical = yes
+	culture = cu:north_german
+	female = no
+	religion = rel:protestant
+	birth_date = 1850.3.4
+	traits = {
+		basic_naval_commander
+		popular_commander
+		cautious
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:AUS
+			this = c:AUS
+		}
+		role = admiral
+		earliest_usage_date = 1875.1.1
+		latest_usage_date = 1905.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:aus_admiral_martini = {
+	first_name = Anton
+	last_name = Von_Martini
+	historical = yes
+	culture = cu:south_german
+	female = no
+	religion = rel:catholic
+	birth_date = 1792.1.1
+	traits = {
+		experienced_naval_commander
+		grifter
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:AUS
+			this = c:AUS
+		}
+		role = admiral
+		earliest_usage_date = 1836.1.1
+		latest_usage_date = 1852.1.1
+		#guaranteed to spawn if possible
+	}
+}

@@ -1,0 +1,191 @@
+﻿types joi_frankfurt_types
+{
+	type joi_frankfurt_label = textbox {
+		size = { 174 31 }
+		align = left|vcenter|nobaseline
+		elide = right
+		fontsize_min = 12
+	}
+
+	type joi_frankfurt_cell = textbox {
+		size = { 108 31 }
+		align = center|nobaseline
+		elide = right
+		fontsize_min = 12
+	}
+
+	type joi_frankfurt_risk = widget {
+		size = { 116 56 }
+		icon = {
+			size = { 32 32 }
+			parentanchor = left|vcenter
+			block "risk_icon" {}
+		}
+		textbox = {
+			size = { 84 24 }
+			parentanchor = right|top
+			align = center|nobaseline
+			elide = right
+			fontsize_min = 12
+			block "risk_label" {}
+		}
+		textbox = {
+			size = { 84 30 }
+			parentanchor = right|bottom
+			align = center|nobaseline
+			using = fontsize_large
+			block "risk_count" {}
+		}
+	}
+}
+
+flowcontainer = {
+	name = "widget_joi_frankfurt_support"
+	direction = vertical
+	parentanchor = hcenter
+	ignoreinvisible = yes
+	margin = { 8 4 }
+
+	background = {
+		visible = "[JournalEntry.GetType.GetGroup.HasIllustration]"
+		using = top_illu_properties
+		texture = "[JournalEntry.GetType.GetGroup.GetIllustration]"
+		alpha = 0.4
+	}
+	background = {
+		using = dark_area
+		alpha = 0.65
+	}
+
+	# Only liberal influence has thresholds. The journal below retains all three native bars.
+	flowcontainer = {
+		datamodel = "[JournalEntry.GetScriptedProgressBars]"
+		ignoreinvisible = yes
+		item = {
+			widget = {
+				visible = "[ScriptedProgressBar.IsDynamic]"
+				size = { 498 62 }
+
+				icon = {
+					size = { 54 54 }
+					parentanchor = left|vcenter
+					texture = "[JournalEntry.GetIcon]"
+				}
+				textbox = {
+					position = { 66 0 }
+					size = { 184 62 }
+					align = left|vcenter|nobaseline
+					default_format = "#v"
+					fontsize_min = 13
+					elide = right
+					text = "deutsch_frankfurter_nationalversammlung_liberalism_progress_bar_name"
+				}
+				textbox = {
+					position = { 250 0 }
+					size = { 100 62 }
+					align = center|nobaseline
+					using = fontsize_large
+					raw_text = "#v [JournalEntry.GetCurrentBarValue(ScriptedProgressBar.Self)|1]#!/100"
+					tooltip = "[ScriptedProgressBar.GetPeriodicProgressBreakdown]"
+				}
+				textbox = {
+					position = { 350 0 }
+					size = { 74 62 }
+					align = center|nobaseline
+					raw_text = "#N ≤ 20#!"
+					tooltip = "deutsch_frankfurter_nationalversammlung_fail_1_tt"
+				}
+				textbox = {
+					position = { 424 0 }
+					size = { 74 62 }
+					align = center|nobaseline
+					raw_text = "#P ≥ 70#!"
+					tooltip = "deutsch_frankfurter_nationalversammlung_complete_1_tt"
+				}
+			}
+		}
+	}
+
+	divider_clean = { size = { 498 2 } }
+	flowcontainer = {
+		joi_frankfurt_label = { text = "concept_ideology" default_format = "#v" }
+		joi_frankfurt_cell = { text = "concept_great_powers" default_format = "#v" }
+		joi_frankfurt_cell = { text = "concept_major_powers" default_format = "#v" }
+		joi_frankfurt_cell = { text = "OTHER" default_format = "#v" }
+	}
+
+	# These are temporary support flags shared by countries of a rank, not counts of votes.
+
+	flowcontainer = {
+		tooltip = "frankfurter_liberalism_stronger"
+		joi_frankfurt_label = { text = "deutsch_frankfurter_nationalversammlung_liberalism_progress_bar_desc" }
+		joi_frankfurt_cell = { text = "[SelectLocalization(GetGlobalVariable('great_power_support_liberalism').IsSet, 'SUPPORT', 'KEY_MINUS')]" }
+		joi_frankfurt_cell = { text = "[SelectLocalization(GetGlobalVariable('major_power_support_liberalism').IsSet, 'SUPPORT', 'KEY_MINUS')]" }
+		joi_frankfurt_cell = { text = "[SelectLocalization(GetGlobalVariable('other_power_support_liberalism').IsSet, 'SUPPORT', 'KEY_MINUS')]" }
+	}
+
+	flowcontainer = {
+		tooltip = "frankfurter_conservatism_stronger"
+		joi_frankfurt_label = { text = "deutsch_frankfurter_nationalversammlung_conservatism_progress_bar_desc" }
+		joi_frankfurt_cell = { text = "[SelectLocalization(GetGlobalVariable('great_power_support_conservatism').IsSet, 'SUPPORT', 'KEY_MINUS')]" }
+		joi_frankfurt_cell = { text = "[SelectLocalization(GetGlobalVariable('major_power_support_conservatism').IsSet, 'SUPPORT', 'KEY_MINUS')]" }
+		joi_frankfurt_cell = { text = "[SelectLocalization(GetGlobalVariable('other_power_support_conservatism').IsSet, 'SUPPORT', 'KEY_MINUS')]" }
+	}
+	divider_clean = { size = { 498 2 } }
+
+	flowcontainer = {
+		tooltip = "frankfurter_republic_stronger"
+		joi_frankfurt_label = { text = "deutsch_frankfurter_nationalversammlung_republic_progress_bar" }
+		joi_frankfurt_cell = { text = "[SelectLocalization(GetGlobalVariable('great_power_support_republic').IsSet, 'SUPPORT', 'KEY_MINUS')]" }
+		joi_frankfurt_cell = { text = "[SelectLocalization(GetGlobalVariable('major_power_support_republic').IsSet, 'SUPPORT', 'KEY_MINUS')]" }
+		joi_frankfurt_cell = { text = "[SelectLocalization(GetGlobalVariable('mother_power_support_republic').IsSet, 'SUPPORT', 'KEY_MINUS')]" }
+	}
+
+	flowcontainer = {
+		tooltip = "frankfurter_monarchy_stronger"
+		joi_frankfurt_label = { text = "deutsch_frankfurter_nationalversammlung_monarchy_progress_bar" }
+		joi_frankfurt_cell = { text = "[SelectLocalization(GetGlobalVariable('great_power_support_monarchy').IsSet, 'SUPPORT', 'KEY_MINUS')]" }
+		joi_frankfurt_cell = { text = "[SelectLocalization(GetGlobalVariable('major_power_support_monarchy').IsSet, 'SUPPORT', 'KEY_MINUS')]" }
+		joi_frankfurt_cell = { text = "[SelectLocalization(GetGlobalVariable('other_power_support_monarchy').IsSet, 'SUPPORT', 'KEY_MINUS')]" }
+	}
+}
+
+flowcontainer = {
+	name = "widget_joi_frankfurt_actions"
+	parentanchor = hcenter
+	spacing = 8
+	ignoreinvisible = yes
+
+	joi_frankfurt_risk = {
+		tooltip = "deutsch_frankfurter_nationalversammlung_fail_2_tt"
+		blockoverride "risk_icon" { texture = "gfx/interface/icons/war_goals/leave_power_bloc.dds" }
+		blockoverride "risk_label" { text = "WITHDRAW_FROM_TREATY" }
+		blockoverride "risk_count" { raw_text = "#v [GetGlobalVariable('great_power_leave_frankfurter').GetValue|0]#!/2" }
+	}
+	joi_frankfurt_risk = {
+		tooltip = "deutsch_frankfurter_nationalversammlung_fail_3_tt"
+		blockoverride "risk_icon" { texture = "gfx/interface/icons/law_icons/monarchy.dds" }
+		blockoverride "risk_label" { text = "REJECT" }
+		blockoverride "risk_count" { raw_text = "#v [GetGlobalVariable('great_power_refuse_all_crown_var').GetValue|0]#!/2" }
+	}
+
+	# The two withdrawal buttons have mutually exclusive visibility conditions.
+	flowcontainer = {
+		direction = vertical
+		ignoreinvisible = yes
+		datamodel = "[JournalEntry.GetScriptedButtons]"
+		item = {
+			widget = {
+				size = { 260 56 }
+				scripted_journal_entry_button = {
+					parentanchor = center
+					visible = "[Not(ScriptedButton.IsAutocomplete)]"
+				}
+				scripted_journal_entry_goal = {
+					parentanchor = center
+					visible = "[ScriptedButton.IsAutocomplete]"
+				}
+			}
+		}
+	}
+}

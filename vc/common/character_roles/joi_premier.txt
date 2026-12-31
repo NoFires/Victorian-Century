@@ -1,0 +1,29 @@
+﻿character_role_joi_premier = {
+	texture = "gfx/interface/icons/character_role_icons/favorite.dds"
+	type = other
+	priority = 75
+	auto_assigned = no
+	law_enactment_ideology_effect = 0.05
+	character_modifier = {
+		character_prominence_add = 50
+		character_loyalty_add = 25
+	}
+	character_background = {
+		texture = "gfx/interface/character_panel/backgrounds/char_role_politician.dds"
+	}
+}
+
+character_role_joi_chief_justice = {
+	can_be_interest_group_leader = no
+	texture = "gfx/interface/icons/character_role_icons/favorite.dds"
+	priority = 75
+	auto_assigned = no
+	law_enactment_ideology_effect = 0.05
+	character_modifier = {
+		character_prominence_add = 50
+		character_loyalty_add = 25
+	}
+	character_background = {
+		texture = "gfx/interface/character_panel/backgrounds/char_role_politician.dds"
+	}
+}
