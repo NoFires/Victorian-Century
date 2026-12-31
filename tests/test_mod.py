@@ -75,5 +75,4 @@ class ModTests(unittest.TestCase):
                 else:
                     continue
                 checked += 1
-        if not checked:
-            self.skipTest("No mod sources available")
+        self.assertGreater(checked, 0, "No mod sources available")

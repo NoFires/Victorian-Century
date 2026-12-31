@@ -14,8 +14,6 @@ def stage(root, version, output):
     if not re.fullmatch(r"v[0-9]+\.[0-9]+\.[0-9]+", version):
         raise ValueError("Expected vMAJOR.MINOR.PATCH")
     mod = root / "mod"
-    if any(p.is_symlink() or p.is_junction() for p in (mod, *mod.rglob("*"))):
-        raise ValueError("Links are not allowed in mod/")
     meta = mod / ".metadata/metadata.json"
     if not meta.is_file():
         raise ValueError("Missing mod/.metadata/metadata.json")
@@ -28,6 +26,14 @@ def stage(root, version, output):
                if s.partition("\n")[0].strip() == version]
     if len(matches) != 1 or not matches[0] or "\0" in matches[0]:
         raise ValueError(f"Expected one non-empty '## {version}' section in CHANGELOG.md")
+    count = stage_content(mod, output)
+    (output / "changenote.txt").write_bytes((version + "\n" + matches[0]).encode())
+    print(f"{version}: staged {count} files")
+
+
+def stage_content(mod, output):
+    if any(p.is_symlink() or p.is_junction() for p in (mod, *mod.rglob("*"))):
+        raise ValueError("Links are not allowed in mod/")
     if output.resolve().is_relative_to(mod.resolve()):
         raise ValueError("Output must be outside mod/")
     files = []
@@ -53,8 +59,7 @@ def stage(root, version, output):
         target = output / "content" / rel
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(mod / rel, target)
-    (output / "changenote.txt").write_bytes((version + "\n" + matches[0]).encode())
-    print(f"{version}: staged {len(files)} files")
+    return len(files)
 
 
 APP_ID = 529340

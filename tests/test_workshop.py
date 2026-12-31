@@ -1,3 +1,4 @@
+import filecmp
 import json
 import tempfile
 import unittest
@@ -5,7 +6,7 @@ from pathlib import Path
 
 from unittest.mock import Mock, patch
 
-from tools.workshop import ITEM_ID, main, stage
+from tools.workshop import ITEM_ID, main, stage, stage_content
 
 
 class WorkshopTests(unittest.TestCase):
@@ -110,10 +111,17 @@ class WorkshopTests(unittest.TestCase):
 
     def test_repository_candidate(self):
         root = Path(__file__).resolve().parents[1]
-        meta = root / "mod/.metadata/metadata.json"
-        if not meta.exists():
-            self.assertFalse(any(p.is_file() and p.name != ".gitkeep"
-                                 for p in (root / "mod").rglob("*")), "Missing metadata.json")
-            self.skipTest("VC content has not been imported")
-        version = json.loads(meta.read_text(encoding="utf-8-sig"))["version"]
-        stage(root, "v" + version, self.out)
+        mod = root / "mod"
+        meta = json.loads((mod / ".metadata/metadata.json").read_text(encoding="utf-8-sig"))
+        self.assertTrue(meta["name"].strip())
+        if meta["version"] == "":
+            # The original Workshop distribution has no release version.
+            stage_content(mod, self.out)
+            with self.assertRaisesRegex(ValueError, "mismatched metadata version"):
+                stage(root, "v0.0.0", self.root / "invalid")
+        else:
+            stage(root, "v" + meta["version"], self.out)
+        for source in mod.rglob("*"):
+            if source.is_file() and source.name != ".gitkeep":
+                target = self.out / "content" / source.relative_to(mod)
+                self.assertTrue(filecmp.cmp(source, target, shallow=False), source)
