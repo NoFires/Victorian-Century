@@ -1,13 +1,17 @@
 {
-  "name" : "Victorian Century Masic Pack",
-  "id" : "",
-  "version" : "",
+  "name": "Victorian Century Music Pack",
+  "id": "vc_music_pack_merged",
+  "version": "2.0.0",
   "picture": "thumbnail.png",
-  "supported_game_version" : "",
-  "short_description" : "",
-  "tags" : [],
-  "relationships" : [],
-  "game_custom_data" : {
-    "multiplayer_synchronized" : true
+  "supported_game_version": "1.15.*",
+  "short_description": "Victorian Century Official Merged Music Pack v2.0.0: 24 regional music packs & 620 mastered OGG tracks (-18 LUFS), combining 237 original VC classics (with broken links & duplicates repaired) and 383 deduplicated public-domain pure-instrumental tracks across 24 global regions, 24 custom art covers, and dynamic peacetime-instrumental / wartime-march weighting.",
+  "tags": [
+    "Sound",
+    "Music",
+    "Historical"
+  ],
+  "relationships": [],
+  "game_custom_data": {
+    "multiplayer_synchronized": false
   }
 }
