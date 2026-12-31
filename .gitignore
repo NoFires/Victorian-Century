@@ -1,0 +1,11 @@
+/logs/
+/dist/
+*.v3
+*.dmp
+*.log
+__pycache__/
+.pytest_cache/
+.venv/
+.env
+.DS_Store
+Thumbs.db
