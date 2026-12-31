@@ -1,0 +1,4 @@
+﻿GLOBAL = {
+	add_contextless_journal_entry = deutsch_bundestag
+	add_contextless_journal_entry = belgium_interest
+}

@@ -1,0 +1,332 @@
+﻿#意识形态相关################################################################################################
+INJECT:human_rights = { # 人权增加教会包容和小市民开明
+	on_researched = {
+			if = {
+				limit = {
+					OR = {
+						has_law = law_type:law_freedom_of_conscience
+						has_law = law_type:law_total_separation
+					}
+				}
+				ig:ig_devout = {
+					if = {
+						limit = { has_ideology = ideology:ideology_moralist }
+						remove_ideology = ideology_moralist
+						add_ideology = ideology_inclusiveness
+					}
+				}
+			}
+			if = {#改变英国的
+				limit = {
+					OR = {
+						has_law = law_type:law_freedom_of_conscience
+						has_law = law_type:law_total_separation
+					}
+				}
+				ig:ig_devout = {
+					if = {
+						limit = { has_ideology = ideology:ideology_british_anglicanism }
+						remove_ideology = ideology_british_anglicanism
+						add_ideology = ideology_ecumenical_anglicanism
+					}
+				}
+			}
+			if = {#改变美国的
+				limit = {
+					OR = {
+						has_law = law_type:law_freedom_of_conscience
+						has_law = law_type:law_total_separation
+					}
+				}
+				ig:ig_devout = {
+					if = {
+						limit = { has_ideology = ideology:ideology_puritan }
+						remove_ideology = ideology_puritan
+						add_ideology = ideology_puritan_ecumenical
+					}
+				}
+			}
+			if = {
+				limit = {
+					NOT = { has_variable = need_ideology_english_enlightlism }
+					OR = {
+						has_law = law_type:law_wealth_voting
+						has_law = law_type:law_census_voting
+						has_law = law_type:law_universal_suffrage
+					}
+				}
+				ig:ig_petty_bourgeoisie = {
+					if = {
+						limit = { has_ideology = ideology:ideology_reactionary }
+						remove_ideology = ideology_reactionary
+						add_ideology = ideology_enlightlism
+					}
+				}
+			}
+			if = {
+				limit = {
+					OR = {
+						has_law = law_type:law_right_of_assembly
+						has_law = law_type:law_protected_speech
+					}
+				}
+				ig:ig_petty_bourgeoisie = {
+					if = {
+						limit = { has_ideology = ideology:ideology_patriotic }
+						remove_ideology = ideology_patriotic
+						add_ideology = ideology_patriotism
+					}
+				}
+			}
+			if = {
+				limit = {
+					OR = {
+						has_law = law_type:law_wealth_voting
+						has_law = law_type:law_census_voting
+						has_law = law_type:law_universal_suffrage
+					}
+				}
+				ig:ig_petty_bourgeoisie = {
+					if = {
+						limit = { has_ideology = ideology:ideology_reactionary }
+						remove_ideology = ideology_reactionary
+						add_ideology = ideology_english_enlightlism
+					}
+				}
+			}
+	}
+ }
+
+REPLACE_OR_CREATE:corporatism = {
+	era = era_3
+	texture = "gfx/interface/icons/invention_icons/corporatism.dds"
+	category = society
+
+	on_researched = {
+		if = {
+			limit = {
+				NOT = { has_variable = corporatism_researched }
+			}
+			set_variable = corporatism_researched
+			ig:ig_devout ?= {
+				remove_ideology = ideology_pious
+				add_ideology = ideology_corporatist
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					country_has_primary_culture = cu:spanish # I am in Spain...
+					country_has_primary_culture = cu:catalan # ...without the S
+					country_has_primary_culture = cu:basque # ...without the A
+				}
+			}
+			custom_tooltip = {
+				text = carlist_amended_tt
+				every_character = {
+					limit = {
+						has_ideology = ideology:ideology_carlist
+						OR = {
+							owner ?= ROOT
+							home_country ?= ROOT
+						}
+					}
+					set_ideology = ideology:ideology_carlist_2
+				}
+				every_political_movement = {
+					limit = {
+						has_core_ideology = ideology:ideology_carlist_movement
+					}
+					set_core_ideology = ideology_carlist_movement_2
+				}
+				every_interest_group = {
+					limit = {
+						has_ideology = ideology:ideology_carlist_ig
+					}
+					remove_ideology = ideology_carlist_ig
+					add_ideology = ideology_carlist_ig_2
+				}
+			}
+		}
+		if = {
+			limit = {
+				country_has_primary_culture = cu:portuguese
+			}
+			custom_tooltip = {
+				text = miguelist_amended_tt
+				every_character = {
+					limit = {
+						has_ideology = ideology:ideology_miguelist
+						OR = {
+							owner ?= ROOT
+							home_country ?= ROOT
+						}
+					}
+					set_ideology = ideology:ideology_miguelist_2
+				}
+				every_political_movement = {
+					limit = {
+						has_core_ideology = ideology:ideology_miguelist_movement
+					}
+					set_core_ideology = ideology_miguelist_movement_2
+				}
+			}
+		}
+
+		ig:ig_devout = {
+				if = {
+					limit = { has_ideology = ideology:ideology_pious }
+					remove_ideology = ideology_pious
+					add_ideology = ideology_corporatist
+			}
+		}
+	
+		}
+
+	modifier = {
+		state_radicals_from_political_movements_mult = -0.1
+	}
+
+	unlocking_technologies = {
+		labor_movement
+		pan-nationalism
+	}
+
+	ai_weight = {
+		value = 1
+
+		if = {
+			limit = {
+				has_strategy = ai_strategy_egalitarian_agenda
+			}
+			add = -0.5
+		}
+		if = {
+			limit = {
+				OR = {
+					has_strategy = ai_strategy_conservative_agenda
+					has_strategy = ai_strategy_reactionary_agenda
+				}
+			}
+			add = 1.5
+		}
+	}
+}
+
+REPLACE_OR_CREATE:socialism = {
+	# Unlocks Council Republic - Governance Principles Law
+	# Unlocks Graduated Taxation - Income Taxation Law
+	# New leaders may spawn with the Social Democrat, Communist Ideologies
+	era = era_3
+	texture = "gfx/interface/icons/invention_icons/socialism.dds"
+	category = society
+
+	modifier = {
+		state_expected_sol_from_literacy = 1
+		country_institution_workplace_safety_max_investment_add = 2
+	}
+
+	on_researched = {
+		if = {
+			limit = {
+				NOT = { has_variable = socialism_researched }
+			}
+			set_variable = socialism_researched
+		}
+
+			ig:ig_industrialists = {
+				if = {
+					limit = { has_ideology = ideology:ideology_plutocratic }
+					remove_ideology = ideology_plutocratic
+					add_ideology = ideology_bourgeoisie_capitalism
+			}
+		}
+	
+		}
+
+	unlocking_technologies = {
+		labor_movement
+		dialectics
+	}
+
+	ai_weight = {
+		value = 1
+
+		if = {
+			limit = {
+				has_strategy = ai_strategy_egalitarian_agenda
+			}
+			add = -0.5
+		}
+		if = {
+			limit = {
+				OR = {
+					has_strategy = ai_strategy_conservative_agenda
+					has_strategy = ai_strategy_reactionary_agenda
+				}
+			}
+			add = 1
+		}
+	}
+}
+
+INJECT:nationalism = {#民族主义增加农民扩张主义
+	on_researched = {
+		if = {
+			limit = { country_rank >= rank_value:major_power }
+			ig:ig_rural_folk = {
+				if = {
+					limit = { has_ideology = ideology:ideology_isolationist }
+					remove_ideology = ideology_isolationist
+					add_ideology = ideology_expansionism
+				}
+			}
+		}
+	}
+}
+
+INJECT:civilizing_mission = {#开化使命增加军队帝国主义
+	on_researched = {
+		if = {
+			limit = { country_rank >= rank_value:major_power }
+			ig:ig_armed_forces = {
+				if = {
+					limit = { has_ideology = ideology:ideology_jingoist }
+					remove_ideology = ideology_jingoist
+					add_ideology = ideology_imperialism
+				}
+			}
+		}
+	}
+}
+
+INJECT:mutual_funds = {#共同基金
+	
+	modifier = {
+		country_free_charters_add = 2
+	}
+}
+
+INJECT:organized_sports = {#组织运动加影响力和权威
+	
+	modifier = {
+		country_authority_mult = 0.1
+		country_influence_mult = 0.1 
+		building_group_bg_service_employee_mult = -0.05
+	}
+}
+
+#城镇中心需要加强
+INJECT:elevator = {
+	
+	modifier = {
+		building_group_bg_service_employee_mult = -0.1
+	}	
+}
+
+INJECT:paved_roads = {
+	
+	modifier = {
+		building_group_bg_service_employee_mult = -0.1
+	}
+}

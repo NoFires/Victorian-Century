@@ -1,0 +1,19 @@
+﻿joi_can_have_grand_vizier = {
+	c:TUR ?= this
+	OR = {
+		has_law_or_variant = law_type:law_monarchy
+		has_law_or_variant = law_type:law_social_monarchy
+	}
+}
+
+joi_can_be_grand_vizier = {
+	hidden_trigger = {
+		is_character_alive = yes
+		is_in_exile_pool = no
+	}
+	owner = {
+		joi_can_have_grand_vizier = yes
+	}
+	is_ruler_of_own_country = no
+	is_heir_of_own_country = no
+}

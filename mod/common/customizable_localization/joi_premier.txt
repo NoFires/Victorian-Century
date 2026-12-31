@@ -1,0 +1,21 @@
+﻿character_role_joi_premier_custom_loc = {
+	type = character
+	text = {
+		trigger = {
+			owner = {
+				c:USA ?= this
+			}
+		}
+		localization_key = joi_chief_justice_title
+	}
+	text = {
+		trigger = {
+			owner = {
+				NOT = {
+					c:USA ?= this
+				}
+			}
+		}
+		localization_key = joi_premier_title
+	}
+}

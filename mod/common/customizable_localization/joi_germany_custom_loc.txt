@@ -1,0 +1,529 @@
+﻿reconciliation_1_checkbox = {
+	type = journal_entry
+	text = {
+		trigger = {
+			any_state = {
+				owner = c:GER
+				NOT = {
+					state_region = s:STATE_ALSACE_LORRAINE
+				}
+				state_region = {
+					is_homeland = cu:french
+				}
+			}
+		}
+		localization_key = joi_this_unticked
+	}
+	text = {
+		trigger = {
+			NOT = {
+				any_state = {
+					owner = c:GER
+					NOT = {
+						state_region = s:STATE_ALSACE_LORRAINE
+					}
+					state_region = {
+						is_homeland = cu:french
+					}
+				}
+			}
+		}
+		localization_key = joi_this_ticked
+	}
+}
+
+reconciliation_2_checkbox = {
+	type = journal_entry
+	text = {
+		trigger = {
+			any_state = {
+				owner = c:FRA
+				NOT = {
+					state_region = s:STATE_ALSACE_LORRAINE
+				}
+				state_region = {
+					OR = {
+						is_homeland = cu:north_german
+						is_homeland = cu:south_german
+					}
+				}
+			}
+		}
+		localization_key = joi_this_unticked
+	}
+	text = {
+		trigger = {
+			NOT = {
+				any_state = {
+					owner = c:FRA
+					NOT = {
+						state_region = s:STATE_ALSACE_LORRAINE
+					}
+					state_region = {
+						OR = {
+							is_homeland = cu:north_german
+							is_homeland = cu:south_german
+						}
+					}
+				}
+			}
+		}
+		localization_key = joi_this_ticked
+	}
+}
+
+reconciliation_3_checkbox = {
+	type = journal_entry
+	text = {
+		trigger = {
+			NOT = {
+				OR = {
+					AND = {
+						c:FRA = {
+							owns_entire_state_region = STATE_ALSACE_LORRAINE
+						}
+						c:GER = {
+							NOT = {
+								has_claim = s:STATE_ALSACE_LORRAINE
+							}
+						}
+					}
+					AND = {
+						c:GER = {
+							owns_entire_state_region = STATE_ALSACE_LORRAINE
+						}
+						c:FRA = {
+							NOT = {
+								has_claim = s:STATE_ALSACE_LORRAINE
+							}
+						}
+					}
+				}
+			}
+		}
+		localization_key = joi_this_unticked
+	}
+	text = {
+		trigger = {
+			OR = {
+				AND = {
+					c:FRA = {
+						owns_entire_state_region = STATE_ALSACE_LORRAINE
+					}
+					c:GER = {
+						NOT = {
+							has_claim = s:STATE_ALSACE_LORRAINE
+						}
+					}
+				}
+				AND = {
+					c:GER = {
+						owns_entire_state_region = STATE_ALSACE_LORRAINE
+					}
+					c:FRA = {
+						NOT = {
+							has_claim = s:STATE_ALSACE_LORRAINE
+						}
+					}
+				}
+			}
+		}
+		localization_key = joi_this_ticked
+	}
+}
+
+reconciliation_4_checkbox = {
+	type = journal_entry
+	text = {
+		trigger = {
+			NOT = {
+				c:FRA = {
+					OR = {
+						has_treaty_defensive_pact_with = {
+							TARGET = c:GER
+						}
+						has_treaty_alliance_with = {
+							TARGET = c:GER
+						}
+					}
+				}
+			}
+		}
+		localization_key = joi_this_unticked
+	}
+	text = {
+		trigger = {
+			c:FRA = {
+				OR = {
+					has_treaty_defensive_pact_with = {
+						TARGET = c:GER
+					}
+					has_treaty_alliance_with = {
+						TARGET = c:GER
+					}
+				}
+			}
+		}
+		localization_key = joi_this_ticked
+	}
+}
+
+reconciliation_5_checkbox = {
+	type = journal_entry
+	text = {
+		trigger = {
+			NOT = {
+				AND = {
+					c:FRA = {
+						has_treaty_trade_privilege_with = {
+							TARGET = c:GER
+						}
+					}
+					c:GER = {
+						has_treaty_trade_privilege_with = {
+							TARGET = c:FRA
+						}
+					}
+				}
+			}
+		}
+		localization_key = joi_this_unticked
+	}
+	text = {
+		trigger = {
+			c:FRA = {
+				has_treaty_trade_privilege_with = {
+					TARGET = c:GER
+				}
+			}
+			c:GER = {
+				has_treaty_trade_privilege_with = {
+					TARGET = c:FRA
+				}
+			}
+		}
+		localization_key = joi_this_ticked
+	}
+}
+
+reconciliation_6_checkbox = {
+	type = journal_entry
+	text = {
+		trigger = {
+			NOT = {
+				AND = {
+					c:FRA = {
+						has_treaty_foreign_investment_rights_with = {
+							TARGET = c:GER
+						}
+					}
+					c:GER = {
+						has_treaty_foreign_investment_rights_with = {
+							TARGET = c:FRA
+						}
+					}
+				}
+			}
+		}
+		localization_key = joi_this_unticked
+	}
+	text = {
+		trigger = {
+			c:FRA = {
+				has_treaty_foreign_investment_rights_with = {
+					TARGET = c:GER
+				}
+			}
+			c:GER = {
+				has_treaty_foreign_investment_rights_with = {
+					TARGET = c:FRA
+				}
+			}
+		}
+		localization_key = joi_this_ticked
+	}
+}
+
+reconciliation_7_checkbox = {
+	type = journal_entry
+	text = {
+		trigger = {
+			NOT = {
+				AND = {
+					c:FRA = {
+						gdp_ownership_ratio = {
+							target = c:GER
+							value >= 0.025
+						}
+					}
+					c:GER = {
+						gdp_ownership_ratio = {
+							target = c:FRA
+							value >= 0.025
+						}
+					}
+				}
+			}
+		}
+		localization_key = joi_this_unticked
+	}
+	text = {
+		trigger = {
+			c:FRA = {
+				gdp_ownership_ratio = {
+					target = c:GER
+					value >= 0.025
+				}
+			}
+			c:GER = {
+				gdp_ownership_ratio = {
+					target = c:FRA
+					value >= 0.025
+				}
+			}
+		}
+		localization_key = joi_this_ticked
+	}
+}
+
+reconciliation_8_checkbox = {
+	type = journal_entry
+	text = {
+		trigger = {
+			NOT = {
+				AND = {
+					OR = {
+						c:FRA = {
+							"goods_production_rank(g:coal)" <= 3
+						}
+						c:GER = {
+							"goods_production_rank(g:coal)" <= 3
+						}
+					}
+					OR = {
+						c:FRA = {
+							"goods_production_rank(g:iron)" <= 3
+						}
+						c:GER = {
+							"goods_production_rank(g:iron)" <= 3
+						}
+					}
+					OR = {
+						c:FRA = {
+							"goods_production_rank(g:steel)" <= 3
+						}
+						c:GER = {
+							"goods_production_rank(g:steel)" <= 3
+						}
+					}
+				}
+			}
+		}
+		localization_key = joi_this_unticked
+	}
+	text = {
+		trigger = {
+			OR = {
+				c:FRA = {
+					"goods_production_rank(g:coal)" <= 3
+				}
+				c:GER = {
+					"goods_production_rank(g:coal)" <= 3
+				}
+			}
+			OR = {
+				c:FRA = {
+					"goods_production_rank(g:iron)" <= 3
+				}
+				c:GER = {
+					"goods_production_rank(g:iron)" <= 3
+				}
+			}
+			OR = {
+				c:FRA = {
+					"goods_production_rank(g:steel)" <= 3
+				}
+				c:GER = {
+					"goods_production_rank(g:steel)" <= 3
+				}
+			}
+		}
+		localization_key = joi_this_ticked
+	}
+}
+
+reconciliation_9_checkbox = {
+	type = journal_entry
+	text = {
+		trigger = {
+			NOT = {
+				any_country = {
+					is_involved_in_journal_entry = european_reconciliation_main
+					count >= 5
+				}
+			}
+		}
+		localization_key = joi_this_unticked
+	}
+	text = {
+		trigger = {
+			any_country = {
+				is_involved_in_journal_entry = european_reconciliation_main
+				count >= 5
+			}
+		}
+		localization_key = joi_this_ticked
+	}
+}
+
+reconciliation_10_checkbox = {
+	type = journal_entry
+	text = {
+		trigger = {
+			NOT = {
+				OR = {
+					AND = {
+						c:FRA = {
+							is_involved_in_journal_entry = european_reconciliation_main
+						}
+						NOT = {
+							any_country = {
+								is_involved_in_journal_entry = european_reconciliation_main
+								OR = {
+									NOT = {
+										has_law = c:FRA.active_law:lawgroup_citizenship.type
+									}
+									NOT = {
+										has_law = c:FRA.active_law:lawgroup_distribution_of_power.type
+									}
+								}
+							}
+						}
+					}
+					AND = {
+						c:GER = {
+							is_involved_in_journal_entry = european_reconciliation_main
+						}
+						NOT = {
+							any_country = {
+								is_involved_in_journal_entry = european_reconciliation_main
+								OR = {
+									NOT = {
+										has_law = c:GER.active_law:lawgroup_citizenship.type
+									}
+									NOT = {
+										has_law = c:GER.active_law:lawgroup_distribution_of_power.type
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+		localization_key = joi_this_unticked
+	}
+	text = {
+		trigger = {
+			OR = {
+				AND = {
+					c:FRA = {
+						is_involved_in_journal_entry = european_reconciliation_main
+					}
+					NOT = {
+						any_country = {
+							is_involved_in_journal_entry = european_reconciliation_main
+							OR = {
+								NOT = {
+									has_law = c:FRA.active_law:lawgroup_citizenship.type
+								}
+								NOT = {
+									has_law = c:FRA.active_law:lawgroup_distribution_of_power.type
+								}
+							}
+						}
+					}
+				}
+				AND = {
+					c:GER = {
+						is_involved_in_journal_entry = european_reconciliation_main
+					}
+					NOT = {
+						any_country = {
+							is_involved_in_journal_entry = european_reconciliation_main
+							OR = {
+								NOT = {
+									has_law = c:GER.active_law:lawgroup_citizenship.type
+								}
+								NOT = {
+									has_law = c:GER.active_law:lawgroup_distribution_of_power.type
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+		localization_key = joi_this_ticked
+	}
+}
+
+reconciliation_11_checkbox = {
+	type = journal_entry
+	text = {
+		trigger = {
+			NOT = {
+				any_country = {
+					filter = {
+						is_involved_in_journal_entry = european_reconciliation_main
+					}
+					has_variable = agree_treaty_of_paris_eu
+					percent = 1
+				}
+			}
+		}
+		localization_key = joi_this_unticked
+	}
+	text = {
+		trigger = {
+			any_country = {
+				filter = {
+					is_involved_in_journal_entry = european_reconciliation_main
+				}
+				has_variable = agree_treaty_of_paris_eu
+				percent = 1
+			}
+		}
+		localization_key = joi_this_ticked
+	}
+}
+
+reconciliation_12_checkbox = {
+	type = journal_entry
+	text = {
+		trigger = {
+			NOT = {
+				any_country = {
+					filter = {
+						is_involved_in_journal_entry = european_reconciliation_main
+					}
+					has_variable = agree_treaty_of_rome_eu
+					percent = 1
+				}
+			}
+		}
+		localization_key = joi_this_unticked
+	}
+	text = {
+		trigger = {
+			any_country = {
+				filter = {
+					is_involved_in_journal_entry = european_reconciliation_main
+				}
+				has_variable = agree_treaty_of_rome_eu
+				percent = 1
+			}
+		}
+		localization_key = joi_this_ticked
+	}
+}

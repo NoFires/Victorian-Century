@@ -1,0 +1,86 @@
+types dlc_types {
+	type dlc_collection = flowcontainer {
+		margin_left = 20
+		spacing = 16
+
+		text_single = {
+			parentanchor = vcenter
+			max_width = 150
+			align = nobaseline
+			using = Font_Size_Medium
+			elide = right
+			text = "DLC"
+		}
+
+		flowcontainer = {
+			datamodel = "[GetDlcCollection]"
+			spacing = 10
+
+			item = {
+				container = {
+					parentanchor = vcenter
+
+					widget = {
+						visible = "[And(Dlc.IsMajor, Not(EqualTo_string(Dlc.GetName, Localize('dlc_vc'))))]"
+						size = { 75 75 }
+
+						dlc_button = {}
+					}
+
+					widget = {
+						visible = "[And(Not(Dlc.IsMajor), Not(EqualTo_string(Dlc.GetName, Localize('dlc_vc'))))]"
+						size = { 55 55 }
+						position = { 0 10 }
+
+						dlc_button = {}
+					}
+
+					widget = {
+						visible = "[EqualTo_string(Dlc.GetName, Localize('dlc_vc'))]"
+						size = { 75 75 }
+
+						vc_dlc_button = {}
+					}
+				}
+			}
+		}
+	}
+
+	type dlc_button = button {
+		size = { 100% 100% }
+		alpha = "[TransparentIfFalse( Dlc.IsEnabled )]"
+		onclick = "[Dlc.ShowInStore]"
+		tooltip = "DLC_BUTTON_TOOLTIP"
+		using = tooltip_ne
+
+		button = {
+			size = { 100% 100% }
+			alwaystransparent = yes
+
+			icon = {
+				size = { 100% 100% }
+				alwaystransparent = yes
+				parentanchor = center
+				texture = "[Dlc.GetIcon]"
+			}
+		}
+	}
+
+	type vc_dlc_button = button {
+		size = { 100% 100% }
+		tooltip = "MDF_MOD_DLC_BUTTON_TOOLTIP"
+		using = tooltip_ne
+
+		button = {
+			size = { 100% 100% }
+			alwaystransparent = yes
+
+			icon = {
+				size = { 100% 100% }
+				alwaystransparent = yes
+				parentanchor = center
+				texture = "gfx/interface/icons/dlc_icons/dlc_vc.png"
+			}
+		}
+	}
+}

@@ -1,0 +1,28 @@
+﻿joi_can_have_premier = {
+	OR = {
+		has_law_or_variant = law_type:law_presidential_republic
+		has_law_or_variant = law_type:law_council_republic
+		has_law_or_variant = law_type:law_corporate_state
+	}
+	NOR = {
+		has_law_or_variant = law_type:law_autocracy
+		has_law_or_variant = law_type:law_oligarchy
+		has_law_or_variant = law_type:law_landed_voting
+		has_law_or_variant = law_type:law_technocracy
+	}
+}
+
+joi_can_be_premier = {
+	hidden_trigger = {
+		is_character_alive = yes
+	}
+	owner = {
+		joi_can_have_premier = yes
+	}
+	OR = {
+		is_ruler_of_own_country = no
+		owner = {
+			has_law_or_variant = law_type:law_corporate_state
+		}
+	}
+}

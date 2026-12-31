@@ -1,0 +1,434 @@
+﻿usa_define_congress = { #定义最大国会山议席
+	if = {
+		limit = {
+			var:republican_party > var:democratic_party
+		}
+		set_variable = { name = usa_leader_party_in_congress value = var:republican_party }
+	}
+	else_if = {
+		limit = {
+			var:democratic_party > var:republican_party
+		}
+		set_variable = { name = usa_leader_party_in_congress value = var:democratic_party }
+	}
+	clamp_variable = { name = usa_leader_party_in_congress max = 300 min = 0 } 
+	clamp_variable = { name = republican_party max = 300 min = 0 } 
+	clamp_variable = { name = democratic_party max = 300 min = 0 } 
+}
+
+usa_weekly_pulse_from_states_progress = { #美国各州议员
+	set_variable = { name = republican_progress_from_building value = 0 }
+	set_variable = { name = republican_progress_from_igs value = 0 }
+	set_variable = { name = republican_progress_next value = 0 }
+	set_variable = { name = democratic_progress_from_building value = 0 }
+	set_variable = { name = democratic_progress_from_igs value = 0 }
+	set_variable = { name = democratic_progress_next value = 0 }
+	#制造挖矿
+	every_scope_building = {
+		limit = {
+			OR = {
+			is_building_group = bg_manufacturing
+			is_building_group = bg_mining
+			}
+			earnings >= 15
+		}
+		ROOT = {
+			change_variable = { name = republican_progress_from_building add = prev.level }
+		}
+	}
+	change_variable = { name = republican_progress_from_building divide = 750 }
+	#知识分子，小市民，实业家，工会势力
+	every_interest_group = {
+		limit = {
+			OR = {
+				is_interest_group_type = ig_industrialists
+				is_interest_group_type = ig_intelligentsia
+				is_interest_group_type = ig_petty_bourgeoisie
+				is_interest_group_type = ig_trade_unions
+			}
+		}
+		ROOT = {
+			set_variable = { name = ig_weight_gop value = prev.ig_clout }
+		}
+		ROOT = {
+			change_variable = { name = ig_weight_gop multiply = 10 }
+		}
+		ROOT = {
+			change_variable = { name = republican_progress_from_igs add = var:ig_weight_gop }
+		}
+	}
+	#种植农业
+	every_scope_building = {
+		limit = {
+			OR = {
+			is_building_group = bg_plantations
+			is_building_group = bg_agriculture
+			}
+			earnings >= 10
+			NOT = {
+				is_building_group = bg_subsistence_agriculture
+			}
+		}
+		ROOT = {
+			change_variable = { name = democratic_progress_from_building add = prev.level }
+		}
+	}
+	change_variable = { name = democratic_progress_from_building divide = 250 }
+	#地主，教会，农民，军队势力
+	every_interest_group = {
+		limit = {
+			OR = {
+				is_interest_group_type = ig_armed_forces
+				is_interest_group_type = ig_landowners
+				is_interest_group_type = ig_rural_folk	
+				is_interest_group_type = ig_devout
+			}
+		}
+		ROOT = {
+			set_variable = { name = ig_weight_dem value = prev.ig_clout }
+		}
+		ROOT = {
+			change_variable = { name = ig_weight_dem multiply = 10 }
+		}
+		ROOT = {
+			change_variable = { name = democratic_progress_from_igs add = var:ig_weight_dem }
+		}
+	}
+
+	#核算
+	change_variable = { name = democratic_progress_next add = var:democratic_progress_from_building }
+	change_variable = { name = democratic_progress_next add = var:democratic_progress_from_igs }
+	change_variable = { name = democratic_progress_next subtract = var:republican_progress_from_building }
+	change_variable = { name = democratic_progress_next subtract = var:republican_progress_from_igs }
+	change_variable = { name = republican_progress_next add = var:republican_progress_from_building }
+	change_variable = { name = republican_progress_next add = var:republican_progress_from_igs }
+	change_variable = { name = republican_progress_next subtract = var:democratic_progress_from_building }
+	change_variable = { name = republican_progress_next subtract = var:democratic_progress_from_igs }
+}
+
+usa_congress_influence_different_states = { #美国国会地区影响
+		every_scope_state = {
+			limit = {
+				OR = {
+					is_in_geographic_region = geographic_region_new_england_old
+					is_in_geographic_region = geographic_region_the_midwest_old
+					is_in_geographic_region = geographic_region_pacific_coast_old
+						}
+						is_incorporated = yes
+					}
+						if = {
+							limit = { has_modifier = policy_from_us_congress }
+							remove_modifier = policy_from_us_congress
+						}
+            			add_modifier = {
+               			 name = policy_from_us_congress
+               			 multiplier = owner.var:republican_party
+        				}
+       			}
+		every_scope_state = {
+			limit = {
+				OR = {
+					is_in_geographic_region = geographic_region_dixie_old
+					is_in_geographic_region = geographic_region_great_plains_old
+						}
+						is_incorporated = yes
+					}
+						if = {
+							limit = { has_modifier = policy_from_us_congress }
+							remove_modifier = policy_from_us_congress
+						}
+            			add_modifier = {
+               			 name = policy_from_us_congress
+               			 multiplier = owner.var:democratic_party
+        		}
+       	}
+}
+
+usa_congress_influence_different_start_states = { #美国国会地区影响开局
+		every_scope_state = {
+			limit = {
+				OR = {
+					is_in_geographic_region = geographic_region_new_england_old
+					is_in_geographic_region = geographic_region_the_midwest_old
+					is_in_geographic_region = geographic_region_pacific_coast_old
+						}
+						is_incorporated = yes
+					}
+						if = {
+							limit = { has_modifier = policy_from_us_congress }
+							remove_modifier = policy_from_us_congress
+						}
+            			add_modifier = {
+               			 name = policy_from_us_congress
+               			 multiplier = 55
+        				}
+       			}
+		every_scope_state = {
+			limit = {
+				OR = {
+					is_in_geographic_region = geographic_region_dixie_old
+					is_in_geographic_region = geographic_region_great_plains_old
+						}
+						is_incorporated = yes
+					}
+						if = {
+							limit = { has_modifier = policy_from_us_congress }
+							remove_modifier = policy_from_us_congress
+						}
+            			add_modifier = {
+               			 name = policy_from_us_congress
+               			 multiplier = 242
+        		}
+       	}
+}
+
+banana_regime_change_effect = {
+	c:USA ?= {
+		create_diplomatic_pact = {
+			country = root
+			type = protectorate
+		}
+	}
+	every_interest_group = {
+		limit = {
+			is_in_government = yes
+		}
+		remove_ruling_interest_group = yes
+	}
+	activate_law = law_type:law_presidential_republic
+	activate_law = law_type:law_laissez_faire
+	ig:ig_industrialists ?= {
+		add_ruling_interest_group = yes
+	}
+	ig:ig_armed_forces ?= {
+		add_ruling_interest_group = yes
+	}
+	add_modifier = { name = forced_regime_change years = 1 }
+	if = {
+		limit = {
+			NOT = { has_modifier = banana_republic_modifier }
+		}
+		add_modifier = banana_republic_modifier
+	}
+	ruler ?= {
+		retire_character = yes
+	}
+}
+
+usa_banana_investment_treaty_effect = {
+	create_treaty = {
+		name = usa_banana_investment_treaty
+		first_country = scope:banana_republic_adj_scope
+		second_country = c:USA
+
+		is_draft = no
+		binding_period = { years = 99 }
+
+		articles_to_create = {
+			{
+				article = trade_privilege
+				source_country = scope:banana_republic_adj_scope
+				target_country = c:USA
+			}
+		}
+
+		articles_to_create = {
+			{
+				article = foreign_investment_rights
+				source_country = scope:banana_republic_adj_scope
+				target_country = c:USA
+			}
+		}
+
+		articles_to_create = {
+			{
+				article = law_commitment
+				source_country = scope:banana_republic_adj_scope
+				target_country = c:USA
+				inputs = {
+					{ law_type = law_type:law_laissez_faire }
+				}
+			}
+		}
+
+		articles_to_create = {
+			{
+				article = law_commitment
+				source_country = scope:banana_republic_adj_scope
+				target_country = c:USA
+				inputs = {
+					{ law_type = law_type:law_free_trade }
+				}
+			}
+		}
+
+		articles_to_create = {
+			{
+				article = money_transfer
+				source_country = c:USA
+				target_country = scope:banana_republic_adj_scope
+				inputs = {
+					{ quantity = 1000 }
+				}
+			}
+		}
+	}
+}
+
+
+
+
+joi_usa_civil_war_setup_effect = {
+	set_variable = { name = joi_acw_opponent_var value = scope:joi_acw_opponent }
+	set_variable = union_side_acw
+	set_global_variable = { name = american_civil_war value = yes }
+	if = {
+		limit = {
+			scope:joi_acw_opponent = {
+				OR = {
+					c:CSA ?= this
+					var:civil_war_type_var ?= movement_type:movement_pro_slavery
+				}
+			}
+		}
+		set_variable = csa_will_spawn_var
+		scope:joi_acw_opponent = {
+			save_scope_as = csa_scope
+			activate_law = law_type:law_slave_trade
+			set_variable = acw_slave_nation_var
+			if = {
+				limit = { ROOT = { has_law_or_variant = law_type:law_slavery_banned } }
+				every_scope_state = { enslave_discriminated_farm_workers = yes }
+			}
+			add_modifier = { name = dixie_land years = 10 }
+		}
+		every_scope_character = {
+			limit = {
+				has_variable = historical_csa
+				NOR = { is_ruler_of_own_country = yes is_heir_of_own_country = yes }
+			}
+			transfer_character = scope:joi_acw_opponent
+		}
+	}
+	else = {
+		remove_variable = csa_will_spawn_var
+		set_variable = acw_slave_nation_var
+		scope:joi_acw_opponent = {
+			save_scope_as = fsa_scope
+			activate_law = law_type:law_slavery_banned
+		}
+	}
+	scope:joi_acw_opponent = {
+		every_scope_state = { state_region = { add_claim = ROOT } }
+	}
+	if = {
+		limit = { NOT = { has_journal_entry = american_civil_war } }
+		add_journal_entry = { type = american_civil_war target = scope:joi_acw_opponent }
+	}
+}
+
+joi_usa_reconstruction_start_effect = {
+	if = {
+		limit = { NOT = { has_variable = joi_usa_reconstruction_initialized } }
+		if = {
+			limit = {
+				OR = {
+					has_journal_entry = je_acw_reconstruction
+					has_journal_entry = je_acw_reincorporate
+					has_journal_entry = je_acw_equality
+					has_journal_entry = je_acw_wild_wild_west
+				}
+			}
+			set_variable = joi_usa_reconstruction_imported
+		}
+		if = {
+			limit = { NOT = { has_variable = reconstruction_var } }
+			set_variable = {
+				name = reconstruction_var
+				value = 0
+			}
+			if = {
+				limit = {
+					has_variable = csa_will_spawn_var
+				}
+				every_scope_state = {
+					limit = {
+						is_incorporated = yes
+						is_capital = no
+						state_region = {
+							is_homeland = cu:dixie
+							NOT = { is_homeland = cu:yankee }
+							NOR = {
+								s:STATE_DELAWARE = this
+								s:STATE_DISTRICT_OF_COLUMBIA = this
+								s:STATE_MARYLAND = this
+							}
+						}
+					}
+					set_state_type = unincorporated
+					if = {
+						limit = { NOT = { has_modifier = unreconstructed_state } }
+						add_modifier = {
+							name = unreconstructed_state
+							years = 5
+						}
+					}
+				}
+			}
+			else = {
+				every_scope_state = {
+					limit = {
+						is_incorporated = yes
+						is_capital = no
+						state_region = {
+							is_homeland = cu:yankee
+							NOT = { is_homeland = cu:dixie }
+							NOR = {
+								s:STATE_DELAWARE = this
+								s:STATE_DISTRICT_OF_COLUMBIA = this
+								s:STATE_MARYLAND = this
+							}
+						}
+					}
+					set_state_type = unincorporated
+					if = {
+						limit = { NOT = { has_modifier = unreconstructed_state } }
+						add_modifier = {
+							name = unreconstructed_state
+							years = 5
+						}
+					}
+				}
+			}
+		}
+		if = {
+			limit = { NOT = { has_variable = je_acw_wild_west_var } }
+			set_variable = { name = je_acw_wild_west_var value = 0 }
+		}
+		if = {
+			limit = { NOT = { has_variable = joi_usa_reconstruction_imported } }
+			add_journal_entry = { type = je_acw_reincorporate }
+			if = {
+				limit = {
+					has_law_or_variant = law_type:law_slavery_banned
+				}
+				add_journal_entry = {
+					type = je_acw_equality
+				}
+			}
+			else = {
+				change_variable = {
+					name = reconstruction_var
+					add = 1
+				}
+			}
+			add_journal_entry = {
+				type = je_acw_wild_wild_west
+			}
+		}
+		set_variable = joi_usa_reconstruction_initialized
+	}
+}
+
+
+

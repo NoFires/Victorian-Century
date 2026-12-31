@@ -1,0 +1,89 @@
+﻿french_aferican_standard_of_living_modifier_positive = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	state_french_aferican_standard_of_living_add = 1
+}
+
+french_aferican_standard_of_living_modifier_negative = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
+	state_french_aferican_standard_of_living_add = 1
+}
+
+french_aferican_cultural_acceptance_modifier_positive = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_french_aferican_cultural_acceptance_add = 1
+}
+
+french_aferican_cultural_acceptance_modifier_negative = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
+	country_french_aferican_cultural_acceptance_add = 1
+}
+
+french_aferican_fervor_target_modifier_positive = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_fervor_target_french_aferican_add = 1
+}
+
+french_aferican_fervor_target_modifier_negative = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
+	country_fervor_target_french_aferican_add = 1
+}
+
+western_japanese_standard_of_living_modifier_positive = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	state_western_japanese_standard_of_living_add = 1
+}
+
+western_japanese_standard_of_living_modifier_negative = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
+	state_western_japanese_standard_of_living_add = 1
+}
+
+western_japanese_cultural_acceptance_modifier_positive = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_western_japanese_cultural_acceptance_add = 1
+}
+
+western_japanese_cultural_acceptance_modifier_negative = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
+	country_western_japanese_cultural_acceptance_add = 1
+}
+
+western_japanese_fervor_target_modifier_positive = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_fervor_target_western_japanese_add = 1
+}
+
+western_japanese_fervor_target_modifier_negative = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
+	country_fervor_target_western_japanese_add = 1
+}
+
+rumeli_turkish_standard_of_living_modifier_positive = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	state_rumeli_turkish_standard_of_living_add = 1
+}
+
+rumeli_turkish_standard_of_living_modifier_negative = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
+	state_rumeli_turkish_standard_of_living_add = 1
+}
+
+rumeli_turkish_cultural_acceptance_modifier_positive = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_rumeli_turkish_cultural_acceptance_add = 1
+}
+
+rumeli_turkish_cultural_acceptance_modifier_negative = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
+	country_rumeli_turkish_cultural_acceptance_add = 1
+}
+
+rumeli_turkish_fervor_target_modifier_positive = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_fervor_target_rumeli_turkish_add = 1
+}
+
+rumeli_turkish_fervor_target_modifier_negative = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
+	country_fervor_target_rumeli_turkish_add = 1
+}

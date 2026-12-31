@@ -1,0 +1,102 @@
+﻿on_monthly_pulse_country = {
+	on_actions = {
+		joi_pm_update_country
+	}
+}
+
+on_government_reformed = {
+	on_actions = {
+		joi_pm_update_country
+	}
+}
+
+on_election_campaign_start = {
+	on_actions = {
+		joi_pm_update_country
+	}
+}
+
+on_election_campaign_end = {
+	on_actions = {
+		joi_pm_update_country
+	}
+}
+
+on_game_started_after_lobby = {
+	on_actions = {
+		joi_pm_initialize
+	}
+}
+
+on_new_interest_group_leader = {
+	on_actions = {
+		joi_pm_update_character_owner
+	}
+}
+
+on_character_death = {
+	on_actions = {
+		joi_pm_update_character_owner
+	}
+}
+
+on_law_activated = {
+	on_actions = {
+		joi_pm_update_law_owner
+	}
+}
+
+joi_pm_update_country = {
+	trigger = {
+		OR = {
+			joi_has_parliamentary_monarchy_trigger = yes
+			has_variable = joi_prime_minister
+		}
+	}
+	effect = {
+		joi_update_prime_minister_effect = yes
+	}
+}
+
+joi_pm_initialize = {
+	effect = {
+		every_country = {
+			limit = {
+				joi_has_parliamentary_monarchy_trigger = yes
+			}
+			joi_update_prime_minister_effect = yes
+		}
+	}
+}
+
+joi_pm_update_character_owner = {
+	effect = {
+		owner ?= {
+			if = {
+				limit = {
+					OR = {
+						joi_has_parliamentary_monarchy_trigger = yes
+						has_variable = joi_prime_minister
+					}
+				}
+				joi_update_prime_minister_effect = yes
+			}
+		}
+	}
+}
+
+joi_pm_update_law_owner = {
+	effect = {
+		owner ?= {
+			if = {
+				limit = {
+					OR = {
+						joi_has_parliamentary_monarchy_trigger = yes
+						has_variable = joi_prime_minister
+					}
+				}
+				joi_update_prime_minister_effect = yes
+			}
+		}
+	}
+}

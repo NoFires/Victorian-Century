@@ -1,0 +1,264 @@
+﻿# 日志地图判断（地区作用域）
+
+joi_extra_map_bic_owner = {
+	owner ?= {
+		c:BIC ?= this
+	}
+}
+
+joi_extra_map_bic_subject = {
+	owner ?= {
+		any_overlord_or_above = {
+			c:BIC ?= this
+		}
+	}
+}
+
+joi_extra_map_bic_empire = {
+	OR = {
+		joi_extra_map_bic_owner = yes
+		joi_extra_map_bic_subject = yes
+	}
+}
+
+joi_extra_map_fra_owner = {
+	owner ?= {
+		c:FRA ?= this
+	}
+}
+
+joi_extra_map_fra_subject = {
+	owner ?= {
+		any_overlord_or_above = {
+			c:FRA ?= this
+		}
+	}
+}
+
+joi_extra_map_fra_empire = {
+	OR = {
+		joi_extra_map_fra_owner = yes
+		joi_extra_map_fra_subject = yes
+	}
+}
+
+joi_extra_map_gbr_owner = {
+	owner ?= {
+		c:GBR ?= this
+	}
+}
+
+joi_extra_map_gbr_subject = {
+	owner ?= {
+		any_overlord_or_above = {
+			c:GBR ?= this
+		}
+	}
+}
+
+joi_extra_map_gbr_empire = {
+	OR = {
+		joi_extra_map_gbr_owner = yes
+		joi_extra_map_gbr_subject = yes
+	}
+}
+
+joi_extra_map_tur_owner = {
+	owner ?= {
+		c:TUR ?= this
+	}
+}
+
+joi_extra_map_tur_subject = {
+	owner ?= {
+		any_overlord_or_above = {
+			c:TUR ?= this
+		}
+	}
+}
+
+joi_extra_map_tur_empire = {
+	OR = {
+		joi_extra_map_tur_owner = yes
+		joi_extra_map_tur_subject = yes
+	}
+}
+
+joi_extra_map_jap_owner = {
+	owner ?= {
+		c:JAP ?= this
+	}
+}
+
+joi_extra_map_jap_subject = {
+	owner ?= {
+		any_overlord_or_above = {
+			c:JAP ?= this
+		}
+	}
+}
+
+joi_extra_map_jap_empire = {
+	OR = {
+		joi_extra_map_jap_owner = yes
+		joi_extra_map_jap_subject = yes
+	}
+}
+
+joi_extra_map_aus_owner = {
+	owner ?= {
+		c:AUS ?= this
+	}
+}
+
+joi_extra_map_aus_subject = {
+	owner ?= {
+		any_overlord_or_above = {
+			c:AUS ?= this
+		}
+	}
+}
+
+joi_extra_map_aus_empire = {
+	OR = {
+		joi_extra_map_aus_owner = yes
+		joi_extra_map_aus_subject = yes
+	}
+}
+
+joi_extra_map_unified_subcontinent_target = {
+	NOT = {
+		joi_extra_map_bic_empire = yes
+	}
+	OR = {
+		AND = {
+			c:BIC ?= {
+				has_journal_entry = bic_conqueror_burma
+			}
+			OR = {
+				state_region = s:STATE_KACHIN
+				state_region = s:STATE_SHAN_STATES
+				state_region = s:STATE_MANDALAY
+				state_region = s:STATE_PEGU
+				state_region = s:STATE_ARAKAN
+			}
+		}
+		AND = {
+			c:BIC ?= {
+				has_journal_entry = bic_conqueror_hinde
+			}
+			OR = {
+				state_region = s:STATE_SINDH
+			}
+		}
+		AND = {
+			c:BIC ?= {
+				has_journal_entry = bic_conqueror_panjap
+			}
+			OR = {
+				state_region = s:STATE_KASHMIR
+				state_region = s:STATE_PUNJAB
+				state_region = s:STATE_PASHTUNISTAN
+				state_region = s:STATE_HILL_PUNJAB
+			}
+		}
+		AND = {
+			c:BIC ?= {
+				has_journal_entry = bic_conqueror_afk
+			}
+			OR = {
+				state_region = s:STATE_BALUCHISTAN
+				state_region = s:STATE_QUETTA
+			}
+		}
+		AND = {
+			c:BIC ?= {
+				has_journal_entry = bic_conqueror_all_afk
+			}
+			OR = {
+				state_region = s:STATE_KABUL
+				state_region = s:STATE_KANDAHAR
+				state_region = s:STATE_NORTHERN_BALUCHISTAN
+				state_region = s:STATE_CENTRAL_HIGHLANDS
+				state_region = s:STATE_HERAT
+				state_region = s:STATE_BALKH
+			}
+		}
+	}
+}
+
+joi_extra_map_fra_conqueror_indochina_target = {
+	NOT = {
+		joi_extra_map_fra_owner = yes
+	}
+	OR = {
+		state_region = s:STATE_TONKIN
+		state_region = s:STATE_ANNAM
+		state_region = s:STATE_LAOS
+		state_region = s:STATE_MEKONG
+		state_region = s:STATE_CAMBODIA
+	}
+}
+
+joi_extra_map_conqueror_malaya_target = {
+	NOT = {
+		joi_extra_map_gbr_owner = yes
+	}
+	OR = {
+		state_region = s:STATE_NORTH_BORNEO
+		state_region = s:STATE_MALAYA
+	}
+}
+
+joi_extra_map_conqueror_niger_target = {
+	NOT = {
+		joi_extra_map_gbr_empire = yes
+	}
+	OR = {
+		state_region = s:STATE_NIGER_DELTA
+		state_region = s:STATE_BENIN
+		state_region = s:STATE_NIGERIA
+		state_region = s:STATE_EAST_HAUSALAND
+		state_region = s:STATE_HAUSALAND
+		state_region = s:STATE_YORUBA_STATES
+	}
+}
+
+joi_extra_map_conqueror_ghana_target = {
+	NOT = {
+		joi_extra_map_gbr_owner = yes
+	}
+	OR = {
+		state_region = s:STATE_GOLD_COAST
+	}
+}
+
+joi_extra_map_ottoman_conqueror_greek_target = {
+	NOT = {
+		joi_extra_map_tur_owner = yes
+	}
+	OR = {
+		state_region = s:STATE_THESSALIA
+		state_region = s:STATE_ATTICA
+		state_region = s:STATE_PELOPONNESE
+		state_region = s:STATE_WEST_AEGEAN_ISLANDS
+	}
+}
+
+joi_extra_map_jap_conqueror_taiwan_target = {
+	NOT = {
+		joi_extra_map_jap_owner = yes
+	}
+	OR = {
+		state_region = s:STATE_FORMOSA
+	}
+}
+
+joi_extra_map_integrate_bosnia_target = {
+	NOT = {
+		joi_extra_map_aus_owner = yes
+	}
+	OR = {
+		state_region = s:STATE_BOSNIA
+	}
+}

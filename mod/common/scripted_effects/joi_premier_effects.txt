@@ -1,0 +1,137 @@
+﻿joi_revoke_premier_effect = {
+	if = {
+		limit = {
+			owner = {
+				NOT = {
+					c:USA ?= this
+				}
+			}
+		}
+		replace_character_roles = {
+			remove = {
+				character_role_joi_premier
+			}
+			remove_all = no
+		}
+		add_modifier = {
+			name = position_revoked_modifier
+			years = 10
+		}
+	}
+}
+
+joi_cleanup_premier_effect = {
+	if = {
+		limit = {
+			c:USA ?= this
+		}
+		every_scope_character = {
+			limit = {
+				has_role = character_role_joi_premier
+				is_character_alive = yes
+				is_in_exile_pool = no
+			}
+			joi_assign_chief_justice_effect = yes
+		}
+	}
+	every_scope_character = {
+		limit = {
+			has_role = character_role_joi_premier
+			NOT = {
+				joi_can_be_premier = yes
+			}
+		}
+		replace_character_roles = {
+			remove = {
+				character_role_joi_premier
+			}
+			remove_all = no
+		}
+	}
+	every_scope_character = {
+		limit = {
+			has_role = character_role_joi_chief_justice
+			OR = {
+				is_character_alive = no
+				is_in_exile_pool = yes
+			}
+		}
+		replace_character_roles = {
+			remove = {
+				character_role_joi_chief_justice
+			}
+			remove_all = no
+		}
+	}
+}
+
+joi_assign_chief_justice_effect = {
+	if = {
+		limit = {
+			is_busy = no
+		}
+		set_character_busy_and_immortal = yes
+		set_character_busy_and_immortal = no
+	}
+
+	replace_character_roles = {
+		add = {
+			character_role_magnate
+		}
+		remove_all = no
+	}
+
+	replace_character_roles = {
+		add = {
+			character_role_joi_chief_justice
+		}
+		remove_all = no
+	}
+
+	if = {
+		limit = {
+			exists = this.commander_military_formation
+		}
+		unassign_from_formation = yes
+	}
+
+	if = {
+		limit = {
+			has_role_of_type = politician
+		}
+		remove_character_role = politician
+	}
+
+	if = {
+		limit = {
+			has_role_of_type = general
+		}
+		remove_character_role = general
+	}
+
+	if = {
+		limit = {
+			has_role_of_type = admiral
+		}
+		remove_character_role = admiral
+	}
+
+	if = {
+		limit = {
+			has_role_of_type = executive
+		}
+		remove_character_role = executive
+	}
+
+	if = {
+		limit = {
+			has_role = character_role_joi_premier
+		}
+		replace_character_roles = {
+			remove = {
+				character_role_joi_premier
+			}
+			remove_all = no
+		}
+	}
+}

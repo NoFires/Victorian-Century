@@ -1,0 +1,413 @@
+﻿french_birthrate_shared_1_checkbox = {
+	type = country
+
+	text = {
+		trigger = {
+			has_law_or_variant = law_type:law_public_health_insurance
+		}
+		localization_key = joi_this_ticked
+	}
+
+	text = {
+		trigger = {
+			NOT = { has_law_or_variant = law_type:law_public_health_insurance }
+		}
+		localization_key = joi_this_unticked
+	}
+}
+
+french_birthrate_shared_2_checkbox = {
+	type = country
+
+	text = {
+		trigger = {
+			NOT = { has_law = law_type:law_peasant_proprietorship }
+		}
+		localization_key = joi_this_ticked
+	}
+
+	text = {
+		trigger = {
+			has_law = law_type:law_peasant_proprietorship
+		}
+		localization_key = joi_this_unticked
+	}
+}
+
+french_birthrate_shared_3_checkbox = {
+	type = country
+
+	text = {
+		trigger = {
+			market_capital.market = {
+				mg:grain = { 
+					market_goods_pricier < -0.25
+				}
+			}
+		}
+		localization_key = joi_this_ticked
+	}
+
+	text = {
+		trigger = {
+			NOT = {
+				market_capital.market = {
+					mg:grain = { 
+						market_goods_pricier < -0.25
+					}
+				}
+			}
+		}
+		localization_key = joi_this_unticked
+	}
+}
+
+french_birthrate_shared_4_checkbox = {
+	type = country
+
+	text = {
+		trigger = {
+			institution_investment_level = {
+				institution = institution_health_system
+				value >= 3
+			}
+		}
+		localization_key = joi_this_ticked
+	}
+
+	text = {
+		trigger = {
+			NOT = {
+				institution_investment_level = {
+					institution = institution_health_system
+					value >= 3
+				}
+			}
+		}
+		localization_key = joi_this_unticked
+	}
+}
+
+french_birthrate_shared_5_checkbox = {
+	type = country
+
+	text = {
+		trigger = {
+			any_active_law = {
+				OR = {
+					has_amendment = amendment_type:amendment_1_des_nourrices_en_france
+					has_amendment = amendment_type:amendment_2_des_nourrices_en_france
+				}
+			}
+		}
+		localization_key = joi_this_ticked
+	}
+
+	text = {
+		trigger = {
+			NOT = { any_active_law = {
+				OR = {
+					has_amendment = amendment_type:amendment_1_des_nourrices_en_france
+					has_amendment = amendment_type:amendment_2_des_nourrices_en_france
+				}
+			} }
+		}
+		localization_key = joi_this_unticked
+	}
+}
+
+french_birthrate_shared_6_checkbox = {
+	type = country
+
+	text = {
+		trigger = {
+			has_variable = remove_amendment_partage_egal_var
+		}
+		localization_key = joi_this_ticked
+	}
+
+	text = {
+		trigger = {
+			NOT = { has_variable = remove_amendment_partage_egal_var }
+		}
+		localization_key = joi_this_unticked
+	}
+}
+
+french_birthrate_progressive_1_checkbox = {
+	type = country
+
+	text = {
+		trigger = {
+			has_law_or_variant = law_type:law_compulsory_primary_school
+		}
+		localization_key = joi_this_ticked
+	}
+
+	text = {
+		trigger = {
+			NOT = { has_law_or_variant = law_type:law_compulsory_primary_school }
+		}
+		localization_key = joi_this_unticked
+	}
+}
+
+french_birthrate_progressive_2_checkbox = {
+	type = country
+
+	text = {
+		trigger = {
+			has_law_or_variant = law_type:law_universal_suffrage
+		}
+		localization_key = joi_this_ticked
+	}
+
+	text = {
+		trigger = {
+			NOT = { has_law_or_variant = law_type:law_universal_suffrage }
+		}
+		localization_key = joi_this_unticked
+	}
+}
+
+french_birthrate_progressive_3_checkbox = {
+	type = country
+
+	text = {
+		trigger = {
+			has_law_or_variant = law_type:law_worker_protections
+		}
+		localization_key = joi_this_ticked
+	}
+
+	text = {
+		trigger = {
+			NOT = { has_law_or_variant = law_type:law_worker_protections }
+		}
+		localization_key = joi_this_unticked
+	}
+}
+
+french_birthrate_progressive_4_checkbox = {
+	type = country
+
+	text = {
+		trigger = {
+			has_law_or_variant = law_type:law_old_age_pension
+		}
+		localization_key = joi_this_ticked
+	}
+
+	text = {
+		trigger = {
+			NOT = { has_law_or_variant = law_type:law_old_age_pension }
+		}
+		localization_key = joi_this_unticked
+	}
+}
+
+french_birthrate_progressive_5_checkbox = {
+	type = country
+
+	text = {
+		trigger = {
+			institution_investment_level = {
+				institution = institution_social_security
+				value >= 3
+			}
+		}
+		localization_key = joi_this_ticked
+	}
+
+	text = {
+		trigger = {
+			NOT = {
+				institution_investment_level = {
+					institution = institution_social_security
+					value >= 3
+				}
+			}
+		}
+		localization_key = joi_this_unticked
+	}
+}
+
+french_birthrate_progressive_6_checkbox = {
+	type = country
+
+	text = {
+		trigger = {
+			any_active_law = { has_amendment = amendment_type:amendment_fra_maternity_allowance }
+		}
+		localization_key = joi_this_ticked
+	}
+
+	text = {
+		trigger = {
+			NOT = {
+				any_active_law = { has_amendment = amendment_type:amendment_fra_maternity_allowance }
+			}
+		}
+		localization_key = joi_this_unticked
+	}
+}
+
+french_birthrate_progressive_7_checkbox = {
+	type = country
+
+	text = {
+		trigger = {
+			average_sol >= 15
+		}
+		localization_key = joi_this_ticked
+	}
+
+	text = {
+		trigger = {
+			average_sol < 15
+		}
+		localization_key = joi_this_unticked
+	}
+}
+
+french_birthrate_conservative_1_checkbox = {
+	type = country
+
+	text = {
+		trigger = {
+			has_law_or_variant = law_type:law_state_religion
+		}
+		localization_key = joi_this_ticked
+	}
+
+	text = {
+		trigger = {
+			NOT = { has_law_or_variant = law_type:law_state_religion }
+		}
+		localization_key = joi_this_unticked
+	}
+}
+
+french_birthrate_conservative_2_checkbox = {
+	type = country
+
+	text = {
+		trigger = {
+			any_active_law = { has_amendment = amendment_type:amendment_fra_bachelor_tax }
+		}
+		localization_key = joi_this_ticked
+	}
+
+	text = {
+		trigger = {
+			NOT = { any_active_law = { has_amendment = amendment_type:amendment_fra_bachelor_tax } }
+		}
+		localization_key = joi_this_unticked
+	}
+}
+
+french_birthrate_conservative_3_checkbox = {
+	type = country
+
+	text = {
+		trigger = {
+			has_law_or_variant = law_type:law_religious_schools
+		}
+		localization_key = joi_this_ticked
+	}
+
+	text = {
+		trigger = {
+			NOT = { has_law_or_variant = law_type:law_religious_schools }
+		}
+		localization_key = joi_this_unticked
+	}
+}
+
+french_birthrate_conservative_4_checkbox = {
+	type = country
+
+	text = {
+		trigger = {
+			has_law_or_variant = law_type:law_no_womens_rights
+		}
+		localization_key = joi_this_ticked
+	}
+
+	text = {
+		trigger = {
+			NOT = { has_law_or_variant = law_type:law_no_womens_rights }
+		}
+		localization_key = joi_this_unticked
+	}
+}
+
+french_birthrate_conservative_5_checkbox = {
+	type = country
+
+	text = {
+		trigger = {
+			institution_investment_level = {
+				institution = institution_home_affairs
+				value >= 3
+			}
+		}
+		localization_key = joi_this_ticked
+	}
+
+	text = {
+		trigger = {
+			NOT = {
+				institution_investment_level = {
+					institution = institution_home_affairs
+					value >= 3
+				}
+			}
+		}
+		localization_key = joi_this_unticked
+	}
+}
+
+french_birthrate_conservative_6_checkbox = {
+	type = country
+
+	text = {
+		trigger = {
+			has_variable = remove_amendment_1789_decree_var
+		}
+		localization_key = joi_this_ticked
+	}
+
+	text = {
+		trigger = {
+			NOT = { has_variable = remove_amendment_1789_decree_var }
+		}
+		localization_key = joi_this_unticked
+	}
+}
+
+french_birthrate_conservative_7_checkbox = {
+	type = country
+
+	text = {
+		trigger = {
+			ig:ig_devout ?= {
+				is_powerful = yes
+				is_in_government = yes
+			}
+		}
+		localization_key = joi_this_ticked
+	}
+
+	text = {
+		trigger = {
+			NOT = {
+				ig:ig_devout ?= {
+					is_powerful = yes
+					is_in_government = yes
+				}
+			}
+		}
+		localization_key = joi_this_unticked
+	}
+}

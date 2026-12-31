@@ -1,0 +1,51 @@
+﻿french_birthrate_shared_agenda_trigger = {
+	has_law_or_variant = law_type:law_public_health_insurance
+	NOT = {
+		has_law = law_type:law_peasant_proprietorship
+	}
+	market_capital.market = {
+		mg:grain = {
+			market_goods_pricier < -0.25
+		}
+	}
+	institution_investment_level = {
+		institution = institution_health_system
+		value >= 3
+	}
+	any_active_law = {
+				OR = {
+					has_amendment = amendment_type:amendment_1_des_nourrices_en_france
+					has_amendment = amendment_type:amendment_2_des_nourrices_en_france
+				}
+			}
+	has_variable = remove_amendment_partage_egal_var
+}
+
+french_birthrate_progressive_agenda_trigger = {
+	has_law_or_variant = law_type:law_compulsory_primary_school
+	has_law_or_variant = law_type:law_universal_suffrage
+	has_law_or_variant = law_type:law_worker_protections
+	has_law_or_variant = law_type:law_old_age_pension
+	institution_investment_level = {
+		institution = institution_social_security
+		value >= 3
+	}
+	any_active_law = { has_amendment = amendment_type:amendment_fra_maternity_allowance }
+	average_sol >= 15
+}
+
+french_birthrate_conservative_agenda_trigger = {
+	has_law_or_variant = law_type:law_state_religion
+	any_active_law = { has_amendment = amendment_type:amendment_fra_bachelor_tax }
+	has_law_or_variant = law_type:law_religious_schools
+	has_law_or_variant = law_type:law_no_womens_rights
+	institution_investment_level = {
+		institution = institution_home_affairs
+		value >= 3
+	}
+	has_variable = remove_amendment_1789_decree_var
+	ig:ig_devout ?= {
+		is_powerful = yes
+		is_in_government = yes
+	}
+}

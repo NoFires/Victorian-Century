@@ -1,0 +1,78 @@
+﻿on_monthly_pulse_country = {
+	on_actions = {
+		joi_premier_cleanup_country
+	}
+}
+
+on_government_reformed = {
+	on_actions = {
+		joi_premier_cleanup_country
+	}
+}
+
+on_law_activated = {
+	on_actions = {
+		joi_premier_cleanup_law
+	}
+}
+
+on_new_ruler = {
+	on_actions = {
+		joi_premier_cleanup_character
+	}
+}
+
+joi_premier_cleanup_country = {
+	trigger = {
+		any_scope_character = {
+			OR = {
+				has_role = character_role_joi_premier
+				has_role = character_role_joi_chief_justice
+			}
+		}
+	}
+	effect = {
+		joi_cleanup_premier_effect = yes
+	}
+}
+
+joi_premier_cleanup_law = {
+	effect = {
+		owner ?= {
+			joi_cleanup_premier_effect = yes
+		}
+	}
+}
+
+joi_premier_cleanup_character = {
+	effect = {
+		owner ?= {
+			joi_cleanup_premier_effect = yes
+		}
+	}
+}
+
+on_character_spawned_in_pool = {
+	on_actions = {
+		joi_premier_exiled
+	}
+}
+
+joi_premier_exiled = {
+	trigger = {
+		OR = {
+			has_role = character_role_joi_premier
+			has_role = character_role_joi_chief_justice
+		}
+		is_in_exile_pool = yes
+	}
+	effect = {
+		replace_character_roles = {
+			remove = {
+				character_role_joi_chief_justice
+				character_role_joi_premier
+			}
+			remove_all = no
+		}
+	}
+}

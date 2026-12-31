@@ -1,0 +1,342 @@
+﻿ger_define_leading_party = { #定义最大议席
+	if = {
+		limit = {
+			var:liberalism_progress > var:conservatism_progress
+			var:liberalism_progress > var:socialism_progress
+		}
+		set_variable = { name = ger_leading_party_progress value = var:liberalism_progress }
+	}
+	else_if = {
+		limit = {
+			var:conservatism_progress > var:liberalism_progress
+			var:conservatism_progress > var:socialism_progress
+		}
+		set_variable = { name = ger_leading_party_progress value = var:conservatism_progress }
+	}
+	else_if = {
+		limit = {
+			var:socialism_progress > var:liberalism_progress
+			var:socialism_progress > var:conservatism_progress
+		}
+		set_variable = { name = ger_leading_party_progress value = var:socialism_progress }
+	}
+	clamp_variable = { name = ger_leading_party_progress max = 382 min = 0 }
+	clamp_variable = { name = liberalism_progress max = 382 min = 0 }
+	clamp_variable = { name = conservatism_progress max = 382 min = 0 }
+	clamp_variable = { name = socialism_progress max = 382 min = 0 }
+}
+
+ger_set_der_reichstag_variables = {
+	set_variable = { name = liberalism_progress value = 0 }
+	set_variable = { name = socialism_progress value = 0 }
+	set_variable = { name = conservatism_progress value = 0 }
+}
+
+ger_der_reichstag_progress_influence = { #帝国议会议席影响
+	if = {
+		limit = {
+			var:liberalism_progress > var:conservatism_progress
+			var:liberalism_progress > var:socialism_progress
+		}
+		every_scope_state = {
+			limit = {
+				OR = {
+					region = sr:region_central_europe
+					is_in_geographic_region = geographic_region_poland_old
+					is_in_geographic_region = geographic_region_rhine_old
+					state_region = s:STATE_SLOVAKIA
+					state_region = s:STATE_ISTRIA
+					state_region = s:STATE_VENETIA
+					state_region = s:STATE_SOUTH_TYROL
+					state_region = s:STATE_RUTHENIA
+						}
+						is_incorporated = yes
+						owner = ROOT
+					}
+					if = {
+						limit = { has_modifier = liberalism_occupy_der_reichstag }
+						remove_modifier = liberalism_occupy_der_reichstag
+					}
+					if = {
+						limit = { has_modifier = conservatism_occupy_der_reichstag }
+						remove_modifier = conservatism_occupy_der_reichstag
+					}
+					if = {
+						limit = { has_modifier = socialism_occupy_der_reichstag }
+						remove_modifier = socialism_occupy_der_reichstag
+					}
+					remove_modifier = liberalism_occupy_der_reichstag
+					remove_modifier = conservatism_occupy_der_reichstag
+					remove_modifier = socialism_occupy_der_reichstag
+            		add_modifier = {
+               			name = liberalism_occupy_der_reichstag
+               			multiplier = owner.var:liberalism_progress
+        			}
+        	}
+	}
+	else_if = {
+		limit = {
+			var:conservatism_progress > var:liberalism_progress
+			var:conservatism_progress > var:socialism_progress
+		}
+		every_scope_state = {
+			limit = {
+				OR = {
+					region = sr:region_central_europe
+					is_in_geographic_region = geographic_region_poland_old
+					is_in_geographic_region = geographic_region_rhine_old
+					state_region = s:STATE_SLOVAKIA
+					state_region = s:STATE_ISTRIA
+					state_region = s:STATE_VENETIA
+					state_region = s:STATE_SOUTH_TYROL
+					state_region = s:STATE_RUTHENIA
+						}
+						is_incorporated = yes
+						owner = ROOT
+					}
+					if = {
+						limit = { has_modifier = liberalism_occupy_der_reichstag }
+						remove_modifier = liberalism_occupy_der_reichstag
+					}
+					if = {
+						limit = { has_modifier = conservatism_occupy_der_reichstag }
+						remove_modifier = conservatism_occupy_der_reichstag
+					}
+					if = {
+						limit = { has_modifier = socialism_occupy_der_reichstag }
+						remove_modifier = socialism_occupy_der_reichstag
+					}
+            		add_modifier = {
+               			name = conservatism_occupy_der_reichstag
+               			multiplier = owner.var:conservatism_progress
+        	}
+        }
+	}
+	else_if = {
+		limit = {
+			var:socialism_progress > var:liberalism_progress
+			var:socialism_progress > var:conservatism_progress
+		}
+		every_scope_state = {
+			limit = {
+				OR = {
+					region = sr:region_central_europe
+					is_in_geographic_region = geographic_region_poland_old
+					is_in_geographic_region = geographic_region_rhine_old
+					state_region = s:STATE_SLOVAKIA
+					state_region = s:STATE_ISTRIA
+					state_region = s:STATE_VENETIA
+					state_region = s:STATE_SOUTH_TYROL
+					state_region = s:STATE_RUTHENIA
+						}
+						is_incorporated = yes
+						owner = ROOT
+					}
+					if = {
+						limit = { has_modifier = liberalism_occupy_der_reichstag }
+						remove_modifier = liberalism_occupy_der_reichstag
+					}
+					if = {
+						limit = { has_modifier = conservatism_occupy_der_reichstag }
+						remove_modifier = conservatism_occupy_der_reichstag
+					}
+					if = {
+						limit = { has_modifier = socialism_occupy_der_reichstag }
+						remove_modifier = socialism_occupy_der_reichstag
+					}
+            		add_modifier = {
+               			name = socialism_occupy_der_reichstag
+               			multiplier = owner.var:socialism_progress
+        	}
+        }
+	}
+}
+
+add_german_small_arms_consumption_effect = {
+	cu:north_german = {
+		add_cultural_obsession = small_arms  
+	}
+	cu:south_german = {
+		add_cultural_obsession = small_arms  
+	}
+	cu:czech = {
+		add_cultural_obsession = small_arms  
+	}
+	cu:serb = {
+		add_cultural_obsession = small_arms  
+	}
+	cu:slovak = {
+		add_cultural_obsession = small_arms  
+	}
+}
+
+the_erbfeind_return_occupation_effect = {
+	if = {
+		limit = { c:GER ?= THIS }
+		
+		c:FRA ?= { add_liberty_desire = -50 }
+		change_relations = { country = c:FRA value = 50 }
+		set_variable = the_erbfeind_occupation_returned
+	}
+	if = {
+		limit = { c:FRA ?= THIS the_erbfeind_enemy_subject_trigger = yes }
+		
+		c:GER ?= { add_liberty_desire = -50 }
+		change_relations = { country = c:GER value = 50 }
+		set_variable = the_erbfeind_occupation_returned
+	}
+}
+
+european_union_enact_law_effect = {
+	# Migration
+	if = {
+		limit = {
+			has_global_variable = integrate_law_no_migration_controls
+		}
+		activate_law = law_type:law_no_migration_controls
+	}
+	else_if = {
+		limit = {
+			has_global_variable = integrate_law_migration_controls
+		}
+		activate_law = law_type:law_migration_controls
+	}
+	else_if = {
+		limit = {
+			has_global_variable = integrate_law_closed_borders
+		}
+		activate_law = law_type:law_closed_borders
+	}
+
+
+	# Distribution of Power
+	if = {
+		limit = {
+			has_global_variable = integrate_law_autocracy
+		}
+		activate_law = law_type:law_autocracy
+	}
+	else_if = {
+		limit = {
+			has_global_variable = integrate_law_technocracy
+		}
+		activate_law = law_type:law_technocracy
+	}
+	else_if = {
+		limit = {
+			has_global_variable = integrate_law_oligarchy
+		}
+		activate_law = law_type:law_oligarchy
+	}
+	else_if = {
+		limit = {
+			has_global_variable = integrate_law_landed_voting
+		}
+		activate_law = law_type:law_landed_voting
+	}
+	else_if = {
+		limit = {
+			has_global_variable = integrate_law_wealth_voting
+		}
+		activate_law = law_type:law_wealth_voting
+	}
+	else_if = {
+		limit = {
+			has_global_variable = integrate_law_census_voting
+		}
+		activate_law = law_type:law_census_voting
+	}
+	else_if = {
+		limit = {
+			has_global_variable = integrate_law_universal_suffrage
+		}
+		activate_law = law_type:law_universal_suffrage
+	}
+	else_if = {
+		limit = {
+			has_global_variable = integrate_law_anarchy
+		}
+		activate_law = law_type:law_anarchy
+	}
+	else_if = {
+		limit = {
+			has_global_variable = integrate_law_single_party_state
+		}
+		activate_law = law_type:law_single_party_state
+	}
+
+
+	# Citizenship
+	if = {
+		limit = {
+			has_global_variable = integrate_law_subjecthood
+		}
+		activate_law = law_type:law_subjecthood
+	}
+	else_if = {
+		limit = {
+			has_global_variable = integrate_law_racial_segregation
+		}
+		activate_law = law_type:law_racial_segregation
+	}
+	else_if = {
+		limit = {
+			has_global_variable = integrate_law_cultural_exclusion
+		}
+		activate_law = law_type:law_cultural_exclusion
+	}
+	else_if = {
+		limit = {
+			has_global_variable = integrate_law_multicultural
+		}
+		activate_law = law_type:law_multicultural
+	}
+
+
+	# Church and State
+	if = {
+		limit = {
+			has_global_variable = integrate_law_state_religion
+		}
+		activate_law = law_type:law_state_religion
+	}
+	else_if = {
+		limit = {
+			has_global_variable = integrate_law_freedom_of_conscience
+		}
+		activate_law = law_type:law_freedom_of_conscience
+	}
+	else_if = {
+		limit = {
+			has_global_variable = integrate_law_total_separation
+		}
+		activate_law = law_type:law_total_separation
+	}
+
+
+	# Free Speech
+	if = {
+		limit = {
+			has_global_variable = integrate_law_outlawed_dissent
+		}
+		activate_law = law_type:law_outlawed_dissent
+	}
+	else_if = {
+		limit = {
+			has_global_variable = integrate_law_censorship
+		}
+		activate_law = law_type:law_censorship
+	}
+	else_if = {
+		limit = {
+			has_global_variable = integrate_law_right_of_assembly
+		}
+		activate_law = law_type:law_right_of_assembly
+	}
+	else_if = {
+		limit = {
+			has_global_variable = integrate_law_protected_speech
+		}
+		activate_law = law_type:law_protected_speech
+	}
+}

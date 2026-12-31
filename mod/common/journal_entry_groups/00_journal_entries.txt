@@ -1,0 +1,388 @@
+﻿##Define journal entry groups here:
+
+# journalentrygroup_mygroup = {
+
+# }
+
+## Place flavour content above generic groups
+# journalentrygroup_mygroup = {
+# context = none/country
+# }
+
+REPLACE_OR_CREATE:je_group_global_test = {
+	context = none
+}
+
+#全球日志组
+
+REPLACE_OR_CREATE:je_group_global_international_situations = {
+	context = none
+	updates_strategic_region_stances = yes
+	illustration = "gfx/interface/illustrations/journal/je_group_illu_international_situations.dds"
+	themed = yes
+}
+
+REPLACE_OR_CREATE:je_group_global_erbfeind = {
+	context = none
+	illustration = "gfx/interface/illustrations/journal/je_group_illu_german_unification.dds"
+	themed = yes
+}
+
+REPLACE_OR_CREATE:je_group_global_international_finance = {
+	context = none
+	illustration = "gfx/interface/illustrations/journal/je_group_illu_tanzimat.dds"
+	themed = yes
+}
+
+REPLACE_OR_CREATE:je_group_iberia = {
+	context = none
+	updates_strategic_region_stances = yes
+	illustration = "gfx/interface/illustrations/journal/je_group_illu_iberia.dds"
+	themed = yes
+}
+
+REPLACE_OR_CREATE:je_group_british_india_global = {
+	context = none
+	updates_strategic_region_stances = yes
+	illustration = "gfx/interface/illustrations/journal/je_group_illu_british_india.dds"
+	themed = yes
+}
+
+REPLACE_OR_CREATE:je_group_erbfeind = {
+	context = country
+	illustration = "gfx/interface/illustrations/journal/je_group_illu_german_unification.dds"
+	themed = yes
+}
+
+REPLACE_OR_CREATE:je_group_british_imperial_affairs = {
+	context = country
+	illustration = "gfx/interface/illustrations/journal/game_obj_illu_economic_dominance.dds"
+	themed = yes
+}
+
+REPLACE_OR_CREATE:je_group_napoleonic_wars = {
+	context = country
+	illustration = "gfx/interface/illustrations/journal/je_group_illu_france_expansion.dds"
+	themed = yes
+}
+
+REPLACE_OR_CREATE:je_group_japan_expansion = {
+	context = country
+	illustration = "gfx/interface/illustrations/journal/je_group_illu_foreign_affairs.dds"
+	themed = yes
+}
+
+REPLACE_OR_CREATE:je_group_ottoman_empire = {
+	context = country
+	illustration = "gfx/interface/illustrations/journal/je_group_illu_great_game.dds"
+	themed = yes
+}
+
+REPLACE_OR_CREATE:je_group_german_unification = {
+	context = country
+	updates_strategic_region_stances = yes
+	illustration = "gfx/interface/illustrations/journal/je_group_illu_german_unification.dds"
+	themed = yes
+}
+
+REPLACE_OR_CREATE:je_group_usa_manifest_destiny = {
+	context = country
+	updates_strategic_region_stances = yes
+	illustration = "gfx/interface/illustrations/journal/je_group_illu_manifest_destiny.dds"
+	themed = yes
+}
+#国家日志组
+
+REPLACE_OR_CREATE:je_group_spa_economic_regeneration = {
+	context = country
+	illustration = "gfx/interface/illustrations/journal/je_group_illu_spa_economic_regeneration.dds"
+	themed = yes
+}
+
+REPLACE_OR_CREATE:je_group_china_national_salvation = {
+	context = country
+	illustration = "gfx/interface/illustrations/journal/je_group_illu_meiji_restoration.dds"
+	themed = yes
+}
+
+REPLACE_OR_CREATE:je_group_towards_the_republic = {
+	context = country
+	illustration = "gfx/interface/illustrations/journal/je_group_illu_socialism.dds"
+	themed = yes
+}
+
+REPLACE_OR_CREATE:je_group_conquest_of_the_dark_continent = {
+	context = country
+	illustration = "gfx/interface/illustrations/journal/je_group_illu_expeditions.dds"
+	themed = yes
+}
+
+REPLACE_OR_CREATE:je_group_house_of_bonaparte = {
+	context = country
+	illustration = "gfx/interface/illustrations/journal/je_group_illu_tsarpoints.dds"
+	themed = yes
+}
+
+REPLACE_OR_CREATE:je_group_indian_national_affairs = {
+	context = country
+	illustration = "gfx/interface/illustrations/journal/je_group_illu_british_india.dds"
+	themed = yes
+}
+
+REPLACE_OR_CREATE:je_group_platz_an_der_sonne = {
+	context = country
+	illustration = "gfx/interface/illustrations/journal/je_group_illu_foreign_affairs.dds"
+	themed = yes
+}
+
+REPLACE_OR_CREATE:je_group_the_will_of_peter = {
+	context = country
+	illustration = "gfx/interface/illustrations/journal/je_group_illu_russia_expansion.dds"
+	themed = yes
+}
+
+REPLACE_OR_CREATE:je_group_movement_for_democracy = {
+	context = country
+	illustration = "gfx/interface/illustrations/journal/je_group_illu_socialism.dds"
+	themed = yes
+}
+
+REPLACE_OR_CREATE:je_group_the_shogunate = {
+	context = country
+	illustration = "gfx/interface/illustrations/journal/je_group_illu_qing.dds"
+	themed = yes
+}
+
+REPLACE_OR_CREATE:je_group_tanzimat = {
+	context = country
+	updates_strategic_region_stances = yes
+	illustration = "gfx/interface/illustrations/journal/je_group_illu_tanzimat.dds"
+	themed = yes
+}
+
+REPLACE_OR_CREATE:je_group_aus_empire = {
+	context = country
+	illustration = "gfx/interface/illustrations/journal/je_group_illu_iberia.dds"
+	themed = yes
+}
+
+REPLACE_OR_CREATE:je_group_meiji_restoration = {
+	context = country
+	updates_strategic_region_stances = yes
+	illustration = "gfx/interface/illustrations/journal/je_group_illu_meiji_restoration.dds"
+	themed = yes
+}
+
+REPLACE_OR_CREATE:je_group_british_india = {
+	context = country
+	updates_strategic_region_stances = yes
+	illustration = "gfx/interface/illustrations/journal/je_group_illu_british_india.dds"
+	themed = yes
+}
+
+REPLACE_OR_CREATE:je_group_usa_american_civil_war = {
+	context = country
+	illustration = "gfx/interface/illustrations/journal/je_group_illu_american_civil_war.dds"
+	themed = yes
+}
+
+REPLACE_OR_CREATE:je_group_poland = {
+	context = country
+	updates_strategic_region_stances = yes
+	illustration = "gfx/interface/illustrations/journal/je_group_illu_poland.dds"
+	themed = yes
+}
+
+REPLACE_OR_CREATE:je_group_qing = {
+	context = country
+	updates_strategic_region_stances = yes
+	illustration = "gfx/interface/illustrations/journal/je_group_illu_qing.dds"
+	themed = yes
+}
+
+REPLACE_OR_CREATE:je_group_brazil = {
+	context = country
+	illustration = "gfx/interface/illustrations/journal/je_group_illu_brazil.dds"
+	themed = yes
+}
+
+REPLACE_OR_CREATE:je_group_brazil_pedro = {
+	context = country
+	illustration = "gfx/interface/illustrations/journal/je_group_illu_brazil_pedro.dds"
+	themed = yes
+}
+
+REPLACE_OR_CREATE:je_group_russia_great_reformer = {
+	context = country
+	illustration = "gfx/interface/illustrations/journal/je_group_illu_russia_great_reformer.dds"
+	themed = yes
+}
+
+REPLACE_OR_CREATE:je_group_russia_expansion = {
+	context = country
+	updates_strategic_region_stances = yes
+	illustration = "gfx/interface/illustrations/journal/je_group_illu_russia_expansion.dds"
+	themed = yes
+}
+
+REPLACE_OR_CREATE:je_group_france_divided_monarchists = {
+	context = country
+	illustration = "gfx/interface/illustrations/journal/je_group_illu_france_divided_monarchies.dds"
+	themed = yes
+}
+
+REPLACE_OR_CREATE:je_group_france_expansion = {
+	context = country
+	updates_strategic_region_stances = yes
+	illustration = "gfx/interface/illustrations/journal/je_group_illu_france_expansion.dds"
+	themed = yes
+}
+
+REPLACE_OR_CREATE:je_group_parliamentary_act = {
+	context = country
+	illustration = "gfx/interface/illustrations/journal/je_group_illu_internal_affairs.dds"
+	themed = yes
+}
+
+REPLACE_OR_CREATE:je_group_civilizing_mission = {
+	context = country
+	illustration = "gfx/interface/illustrations/journal/je_group_illu_expeditions.dds"
+	themed = yes
+}
+
+REPLACE_OR_CREATE:je_group_government_leaders = {
+	context = country
+	illustration = "gfx/interface/illustrations/journal/je_group_illu_historical_content.dds"
+	themed = yes
+}
+
+REPLACE_OR_CREATE:je_group_military_institutions = {
+	context = country
+	illustration = "gfx/interface/illustrations/journal/game_obj_illu_hegemony.dds"
+	themed = yes
+}
+
+REPLACE_OR_CREATE:je_group_political_institutions = {
+	context = country
+	illustration = "gfx/interface/illustrations/journal/je_group_illu_tutorial.dds"
+	themed = yes
+}
+
+REPLACE_OR_CREATE:je_group_industrialization = {
+	context = country
+	illustration = "gfx/interface/illustrations/journal/je_group_illu_technology.dds"
+	themed = yes
+}
+
+REPLACE_OR_CREATE:je_group_agricultural_construction = {
+	context = country
+	illustration = "gfx/interface/illustrations/journal/je_group_illu_spa_economic_regeneration.dds"
+	themed = yes
+}
+
+REPLACE_OR_CREATE:je_group_resource_extraction = {
+	context = country
+	illustration = "gfx/interface/illustrations/journal/je_group_illu_spa_economic_regeneration.dds"
+	themed = yes
+}
+
+REPLACE_OR_CREATE:je_group_commercial_interests = {
+	context = country
+	illustration = "gfx/interface/illustrations/journal/je_group_illu_brazil_pedro.dds"
+	themed = yes
+}
+
+REPLACE_OR_CREATE:je_group_historical_content = {
+	context = country
+	updates_strategic_region_stances = yes
+	illustration = "gfx/interface/illustrations/journal/je_group_illu_historical_content.dds"
+	themed = yes
+}
+
+REPLACE_OR_CREATE:je_group_labors_movement = {
+	context = country
+	illustration = "gfx/interface/illustrations/journal/je_group_illu_socialism.dds"
+	themed = yes
+}
+
+REPLACE_OR_CREATE:je_group_great_massacre = {
+	context = country
+	illustration = "gfx/interface/illustrations/journal/je_group_illu_poland.dds"
+	themed = yes
+}
+
+##其他
+
+REPLACE_OR_CREATE:je_group_crises = {
+	context = country
+	updates_strategic_region_stances = yes
+	illustration = "gfx/interface/illustrations/journal/je_group_illu_crises.dds"
+	themed = yes
+}
+
+REPLACE_OR_CREATE:je_group_internal_affairs = {
+	context = country
+	illustration = "gfx/interface/illustrations/journal/je_group_illu_objectives.dds"
+	themed = yes
+}
+
+REPLACE_OR_CREATE:je_group_foreign_affairs = {
+	context = country
+	updates_strategic_region_stances = yes
+	illustration = "gfx/interface/illustrations/journal/je_group_illu_foreign_affairs.dds"
+	themed = yes
+}
+
+REPLACE_OR_CREATE:je_group_expeditions = {
+	context = country
+	updates_strategic_region_stances = yes
+	illustration = "gfx/interface/illustrations/journal/je_group_illu_expeditions.dds"
+	themed = yes
+}
+
+REPLACE_OR_CREATE:je_group_technology = {
+	context = country
+	illustration = "gfx/interface/illustrations/journal/je_group_illu_technology.dds"
+	themed = yes
+}
+
+REPLACE_OR_CREATE:je_group_objectives = {
+	context = country
+	updates_strategic_region_stances = yes
+	illustration = "gfx/interface/illustrations/journal/je_group_illu_objectives.dds"
+	themed = yes
+}
+
+REPLACE_OR_CREATE:je_group_tutorial = {
+	context = country
+	illustration = "gfx/interface/illustrations/journal/je_group_illu_tutorial.dds"
+	themed = yes
+}
+
+
+REPLACE_OR_CREATE:je_group_tsarpoints = {
+	context = country
+	illustration = "gfx/interface/illustrations/journal/je_group_illu_tsarpoints.dds"
+	themed = yes
+}
+
+
+REPLACE_OR_CREATE:je_group_great_game = {
+	context = country
+	updates_strategic_region_stances = yes
+	illustration = "gfx/interface/illustrations/journal/je_group_illu_great_game.dds"
+	themed = yes
+}
+
+
+REPLACE_OR_CREATE:je_group_socialism = {
+	context = country
+	illustration = "gfx/interface/illustrations/journal/je_group_illu_socialism.dds"
+	themed = yes
+}
+
+
+REPLACE_OR_CREATE:je_group_test = {
+	context = country
+	illustration = "gfx/interface/illustrations/journal/top_illu_journal_entries.dds"
+}

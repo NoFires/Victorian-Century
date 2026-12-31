@@ -1,0 +1,25 @@
+﻿REPLACE:je_tp_any_tsar_agenda_active_sgui = {
+    scope = country
+    is_valid = {
+        OR = {
+            has_journal_entry = je_tp_tsar_gendarme_of_europe
+            has_journal_entry = alexander_reform
+            has_journal_entry = je_tp_tsar_crown_of_perfection
+            has_journal_entry = je_tp_tsar_unshakable_autocracy
+            has_journal_entry = je_tp_tsar_heir_of_alexander
+            has_journal_entry = je_tp_pool_establish_duma
+            has_journal_entry = je_tp_pool_bureaucratic_reform
+            has_journal_entry = je_tp_pool_educational_reform
+            has_journal_entry = je_tp_pool_citizenship_reform
+            has_journal_entry = je_tp_pool_decrease_landowner_influence
+            has_journal_entry = je_tp_pool_abolish_duma
+            has_journal_entry = je_tp_pool_secret_police
+            has_journal_entry = je_tp_pool_suppress_revolts
+            has_journal_entry = je_tp_pool_develop_capital
+            has_journal_entry = je_tp_pool_cultural_dominance
+            has_journal_entry = je_tp_pool_develop_frontier
+            has_journal_entry = je_tp_pool_build_army
+            has_journal_entry = je_tp_pool_build_navy
+        }
+    }
+}

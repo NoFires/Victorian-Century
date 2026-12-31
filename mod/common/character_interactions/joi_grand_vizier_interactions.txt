@@ -1,0 +1,152 @@
+﻿joi_appoint_grand_vizier = {
+	icon = "gfx/interface/icons/character_role_icons/favorite.dds"
+	clicksound = "event:/SFX/UI/Military/command_grant"
+	potential = {
+		owner = scope:actor
+		joi_can_be_grand_vizier = yes
+		NOT = {
+			has_role = character_role_joi_grand_vizier
+		}
+	}
+	show_requirements = yes
+	possible = {
+		joi_can_be_grand_vizier = yes
+	}
+	effect = {
+		owner = {
+			every_scope_character = {
+				limit = {
+					has_role = character_role_joi_grand_vizier
+				}
+				joi_revoke_grand_vizier_effect = yes
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					any_interest_group = {
+						favorite_appointment_ig_penalty >= 1
+					}
+				}
+			}
+			custom_tooltip = joi_appoint_grand_vizier_controversy_tt
+			owner ?= {
+				every_interest_group = {
+					limit = {
+						favorite_appointment_ig_penalty >= 1
+					}
+					add_modifier = {
+						name = ontroversial_grand_vizier_modifier
+						days = normal_modifier_time
+						is_decaying = yes
+						multiplier = favorite_appointment_ig_penalty
+					}
+				}
+				every_interest_group = {
+					limit = {
+						favorite_appointment_ig_penalty >= 1
+						favorite_appointment_ig_radicals >= 0.01
+					}
+					save_temporary_scope_as = controversial_favorite_ig
+					owner = {
+						add_radicals = {
+							value = scope:controversial_favorite_ig.favorite_appointment_ig_radicals
+							interest_group = scope:controversial_favorite_ig
+						}
+					}
+				}
+			}
+		}
+		replace_character_roles = {
+			add = {
+				character_role_joi_grand_vizier
+			}
+			remove_all = no
+		}
+		if = {
+			limit = {
+				has_modifier = position_revoked_modifier
+			}
+			remove_modifier = position_revoked_modifier
+		}
+	}
+	cooldown = {
+		days = 180
+	}
+	ai_chance = {
+		value = 0
+		if = {
+			limit = {
+				owner = {
+					NOT = {
+						any_scope_character = {
+							has_role = character_role_joi_grand_vizier
+						}
+					}
+				}
+				interest_group ?= {
+					is_insurrectionary = no
+				}
+			}
+			add = 5
+			if = {
+				limit = {
+					interest_group ?= {
+						OR = {
+							is_powerful = yes
+							is_in_government = yes
+						}
+					}
+				}
+				add = 25
+			}
+			if = {
+				limit = {
+					OR = {
+						is_interest_group_leader = yes
+						has_role = character_role_general
+						has_role = character_role_admiral
+					}
+				}
+				add = 10
+			}
+			subtract = {
+				value = favorite_appointment_controversy
+				multiply = 5
+			}
+		}
+	}
+}
+
+joi_revoke_grand_vizier = {
+	icon = "gfx/interface/icons/character_role_icons/favorite.dds"
+	clicksound = "event:/SFX/UI/Military/commander_retire"
+	potential = {
+		owner = scope:actor
+		has_role = character_role_joi_grand_vizier
+	}
+	show_requirements = yes
+	possible = {
+		current_career_length = {
+			role = character_role_joi_grand_vizier
+			months = 12
+		}
+	}
+	effect = {
+		joi_revoke_grand_vizier_effect = yes
+	}
+	cooldown = {
+		days = normal_modifier_time
+	}
+	ai_chance = {
+		value = 0
+		if = {
+			limit = {
+				interest_group ?= {
+					is_insurrectionary = yes
+				}
+			}
+			add = 80
+		}
+	}
+}

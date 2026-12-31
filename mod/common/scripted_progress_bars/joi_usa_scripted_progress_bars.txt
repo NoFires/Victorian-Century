@@ -1,0 +1,26 @@
+﻿usa_united_fruit_company_progress_bar = {#香蕉共和国控制力
+	name = "usa_united_fruit_company_progress_bar"
+	desc = "usa_united_fruit_company_progress_bar_desc"
+
+	default_green = yes
+
+	monthly_progress = {
+		c:USA ?= {	
+			if = {
+ 				limit = {
+ 					company:company_united_fruit ?= {
+ 					    company_is_prosperous = yes
+ 					}
+ 				}
+ 				add = {
+ 					desc = "usa_united_fruit_company_progress_bar_tt"
+			   		value = 1
+ 				}
+ 			}
+		}
+ 	}
+
+	start_value = 0
+	min_value = 0
+	max_value = 100
+ }

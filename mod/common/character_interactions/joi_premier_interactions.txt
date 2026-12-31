@@ -1,0 +1,220 @@
+﻿joi_appoint_premier = {
+	icon = "gfx/interface/icons/character_role_icons/favorite.dds"
+	clicksound = "event:/SFX/UI/Military/command_grant"
+	potential = {
+		owner = scope:actor
+		joi_can_be_premier = yes
+		NOT = {
+			OR = {
+				has_role = character_role_joi_premier
+				has_role = character_role_joi_chief_justice
+			}
+		}
+	}
+	show_requirements = yes
+	possible = {
+		joi_can_be_premier = yes
+		trigger_if = {
+			limit = {
+				owner = {
+					c:USA ?= this
+				}
+			}
+			custom_tooltip = {
+				text = joi_chief_justice_vacancy_tt
+				owner = {
+					NOT = {
+						any_scope_character = {
+							OR = {
+								has_role = character_role_joi_premier
+								has_role = character_role_joi_chief_justice
+							}
+							is_character_alive = yes
+							is_in_exile_pool = no
+						}
+					}
+				}
+			}
+		}
+	}
+	effect = {
+		owner = {
+			if = {
+				limit = {
+					NOT = {
+						c:USA ?= this
+					}
+				}
+				every_scope_character = {
+					limit = {
+						OR = {
+							has_role = character_role_joi_premier
+							has_role = character_role_joi_chief_justice
+						}
+					}
+					joi_revoke_premier_effect = yes
+				}
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					any_interest_group = {
+						favorite_appointment_ig_penalty >= 1
+					}
+				}
+			}
+			custom_tooltip = joi_appoint_premier_controversy_tt
+			owner ?= {
+				every_interest_group = {
+					limit = {
+						favorite_appointment_ig_penalty >= 1
+					}
+					if = {
+						limit = {
+							owner = {
+								c:USA ?= this
+							}
+						}
+						add_modifier = {
+							name = ontroversial_chief_justice_modifier
+							days = normal_modifier_time
+							is_decaying = yes
+							multiplier = favorite_appointment_ig_penalty
+						}
+					}
+					else = {
+						add_modifier = {
+							name = ontroversial_prime_minister_modifier
+							days = normal_modifier_time
+							is_decaying = yes
+							multiplier = favorite_appointment_ig_penalty
+						}
+					}
+				}
+				every_interest_group = {
+					limit = {
+						favorite_appointment_ig_penalty >= 1
+						favorite_appointment_ig_radicals >= 0.01
+					}
+					save_temporary_scope_as = controversial_favorite_ig
+					owner = {
+						add_radicals = {
+							value = scope:controversial_favorite_ig.favorite_appointment_ig_radicals
+							interest_group = scope:controversial_favorite_ig
+						}
+					}
+				}
+			}
+		}
+		if = {
+			limit = {
+				owner = {
+					c:USA ?= this
+				}
+			}
+			joi_assign_chief_justice_effect = yes
+		}
+		else = {
+			replace_character_roles = {
+				add = {
+					character_role_joi_premier
+				}
+				remove_all = no
+			}
+		}
+		if = {
+			limit = {
+				has_modifier = position_revoked_modifier
+			}
+			remove_modifier = position_revoked_modifier
+		}
+	}
+	cooldown = {
+		days = 180
+	}
+	ai_chance = {
+		value = 0
+		if = {
+			limit = {
+				owner = {
+					NOT = {
+						any_scope_character = {
+							OR = {
+								has_role = character_role_joi_premier
+								has_role = character_role_joi_chief_justice
+							}
+						}
+					}
+				}
+				interest_group ?= {
+					is_insurrectionary = no
+				}
+			}
+			add = 5
+			if = {
+				limit = {
+					interest_group ?= {
+						OR = {
+							is_powerful = yes
+							is_in_government = yes
+						}
+					}
+				}
+				add = 25
+			}
+			if = {
+				limit = {
+					OR = {
+						is_interest_group_leader = yes
+						has_role = character_role_general
+						has_role = character_role_admiral
+					}
+				}
+				add = 10
+			}
+			subtract = {
+				value = favorite_appointment_controversy
+				multiply = 5
+			}
+		}
+	}
+}
+
+joi_revoke_premier = {
+	icon = "gfx/interface/icons/character_role_icons/favorite.dds"
+	clicksound = "event:/SFX/UI/Military/commander_retire"
+	potential = {
+		owner = scope:actor
+		owner = {
+			NOT = {
+				c:USA ?= this
+			}
+		}
+		has_role = character_role_joi_premier
+	}
+	show_requirements = yes
+	possible = {
+		current_career_length = {
+			role = character_role_joi_premier
+			months = 12
+		}
+	}
+	effect = {
+		joi_revoke_premier_effect = yes
+	}
+	cooldown = {
+		days = normal_modifier_time
+	}
+	ai_chance = {
+		value = 0
+		if = {
+			limit = {
+				interest_group ?= {
+					is_insurrectionary = yes
+				}
+			}
+			add = 80
+		}
+	}
+}

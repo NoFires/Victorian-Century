@@ -1,0 +1,59 @@
+﻿# 国际形势日志地图显示（地区作用域）
+
+joi_eu_map_fra = {
+	owner ?= {
+		c:FRA ?= this
+	}
+}
+
+joi_eu_map_ger = {
+	owner ?= {
+		c:GER ?= this
+	}
+}
+
+joi_eu_map_participant = {
+	owner ?= {
+		is_involved_in_journal_entry = european_reconciliation_main
+	}
+}
+
+joi_eu_map_proposer = {
+	owner ?= {
+		is_involved_in_journal_entry = european_reconciliation_main
+		has_variable = eu_union_proposer
+	}
+}
+
+joi_debt_map_debtor = {
+	owner ?= {
+		c:TUR ?= this
+	}
+}
+
+joi_debt_map_creditor = {
+	owner ?= {
+		is_involved_in_journal_entry = ottoman_public_debt
+		NOT = { c:TUR ?= this }
+	}
+}
+
+joi_banana_map_usa = {
+	owner ?= {
+		c:USA ?= this
+	}
+}
+
+joi_banana_map_subject = {
+	owner ?= {
+		any_overlord_or_above = {
+			c:USA ?= this
+		}
+	}
+}
+
+joi_banana_map_participant = {
+	owner ?= {
+		is_involved_in_journal_entry = usa_united_fruit_company
+	}
+}

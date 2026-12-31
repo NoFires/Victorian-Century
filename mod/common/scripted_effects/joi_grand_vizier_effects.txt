@@ -1,0 +1,30 @@
+﻿joi_revoke_grand_vizier_effect = {
+	replace_character_roles = {
+		remove = {
+			character_role_joi_grand_vizier
+		}
+		remove_all = no
+	}
+	add_modifier = {
+		name = position_revoked_modifier
+		years = 10
+		multiplier = 2
+	}
+}
+
+joi_cleanup_grand_vizier_effect = {
+	every_scope_character = {
+		limit = {
+			has_role = character_role_joi_grand_vizier
+			NOT = {
+				joi_can_be_grand_vizier = yes
+			}
+		}
+		replace_character_roles = {
+			remove = {
+				character_role_joi_grand_vizier
+			}
+			remove_all = no
+		}
+	}
+}

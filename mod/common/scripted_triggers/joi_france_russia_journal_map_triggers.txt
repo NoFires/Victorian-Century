@@ -1,0 +1,149 @@
+﻿# 法国与俄罗斯日志地图显示（地区作用域）
+
+joi_fra_journal_map_british_state = {
+	owner ?= {
+		c:FRA ?= this
+	}
+}
+
+joi_fra_journal_map_subject_state = {
+	owner ?= {
+		any_overlord_or_above = {
+			c:FRA ?= this
+		}
+	}
+}
+
+joi_fra_journal_map_empire_state = {
+	OR = {
+		joi_fra_journal_map_british_state = yes
+		joi_fra_journal_map_subject_state = yes
+	}
+}
+
+joi_fra_journal_map_target_state = {
+	NOT = {
+		joi_fra_journal_map_empire_state = yes
+	}
+	OR = {
+		AND = {
+			c:FRA ?= {
+				has_journal_entry = fra_conqueror_tun
+			}
+			OR = {
+				state_region = s:STATE_TUNISIA
+			}
+		}
+		AND = {
+			c:FRA ?= {
+				has_journal_entry = fra_conqueror_westaferica
+			}
+			OR = {
+				state_region = s:STATE_GUINEA
+				state_region = s:STATE_WINDWARD_COAST
+				state_region = s:STATE_IVORY_COAST
+				state_region = s:STATE_DAHOMEY
+				state_region = s:STATE_TOGO
+			}
+		}
+		AND = {
+			c:FRA ?= {
+				has_journal_entry = fra_conqueror_mor
+			}
+			OR = {
+				state_region = s:STATE_INNER_MOROCCO
+				state_region = s:STATE_MARRAKECH
+				state_region = s:STATE_FEZ
+				state_region = s:STATE_AL_RIF
+			}
+		}
+		AND = {
+			c:FRA ?= {
+				has_journal_entry = fra_conqueror_mauritania
+			}
+			OR = {
+				state_region = s:STATE_MAURITANIA
+				state_region = s:STATE_INNER_MAURITANIA
+				state_region = s:STATE_TIMBUKTU
+				state_region = s:STATE_WESTERN_MALI
+				state_region = s:STATE_EASTERN_MALI
+				state_region = s:STATE_VOLTA
+				state_region = s:STATE_SENEGAL
+				state_region = s:STATE_OUTER_HAUSALAND
+			}
+		}
+		AND = {
+			c:FRA ?= {
+				has_journal_entry = fra_conqueror_madagascar
+			}
+			OR = {
+				state_region = s:STATE_NORTH_MADAGASCAR
+				state_region = s:STATE_SOUTH_MADAGASCAR
+			}
+		}
+		AND = {
+			c:FRA ?= {
+				has_journal_entry = fra_conqueror_sahara
+			}
+			OR = {
+				state_region = s:STATE_EAST_SAHARA
+				state_region = s:STATE_SAHARA
+			}
+		}
+		AND = {
+			c:FRA ?= {
+				has_journal_entry = fra_conqueror_cameroon
+			}
+			OR = {
+				state_region = s:STATE_UBANGI_SHARI
+				state_region = s:STATE_NORTH_CAMEROON
+				state_region = s:STATE_CONGO
+				state_region = s:STATE_GABON
+				state_region = s:STATE_SOUTH_CAMEROON
+			}
+		}
+		AND = {
+			c:FRA ?= {
+				has_journal_entry = fra_conqueror_niger
+			}
+			OR = {
+				state_region = s:STATE_OUTER_HAUSALAND
+				state_region = s:STATE_NIGER
+			}
+		}
+		AND = {
+			c:FRA ?= {
+				has_journal_entry = fra_conqueror_chad
+			}
+			OR = {
+				state_region = s:STATE_CHAD
+				state_region = s:STATE_WADDAI
+			}
+		}
+	}
+}
+
+joi_rus_journal_map_british_state = {
+	owner ?= {
+		c:RUS ?= this
+	}
+}
+
+joi_rus_journal_map_subject_state = {
+	owner ?= {
+		any_overlord_or_above = {
+			c:RUS ?= this
+		}
+	}
+}
+
+joi_rus_journal_map_empire_state = {
+	OR = {
+		joi_rus_journal_map_british_state = yes
+		joi_rus_journal_map_subject_state = yes
+	}
+}
+
+joi_rus_journal_map_target_state = {
+	joi_map_peter_instruction_target = yes
+}

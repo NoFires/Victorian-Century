@@ -1,0 +1,126 @@
+joi_westminster_is_prime_minister_ig = {
+	scope = interest_group
+	is_shown = {
+		always = yes
+	}
+	is_valid = {
+		OR = {
+			AND = {
+				is_interest_group_type = ig_intelligentsia
+				owner = {
+					gbr_william_lamb_pm_trigger = yes
+				}
+			}
+			AND = {
+				is_interest_group_type = ig_petty_bourgeoisie
+				owner = {
+					gbr_bourgeoisie_pm_trigger = yes
+					NOR = {
+						gbr_william_lamb_pm_trigger = yes
+					}
+				}
+			}
+			AND = {
+				is_interest_group_type = ig_industrialists
+				owner = {
+					gbr_industrialists_pm_trigger = yes
+					NOR = {
+						gbr_william_lamb_pm_trigger = yes
+						gbr_bourgeoisie_pm_trigger = yes
+					}
+				}
+			}
+			AND = {
+				is_interest_group_type = ig_intelligentsia
+				owner = {
+					gbr_intelligentsia_pm_trigger = yes
+					NOR = {
+						gbr_william_lamb_pm_trigger = yes
+						gbr_bourgeoisie_pm_trigger = yes
+						gbr_industrialists_pm_trigger = yes
+					}
+				}
+			}
+			AND = {
+				is_interest_group_type = ig_trade_unions
+				owner = {
+					gbr_labors_pm_trigger = yes
+					NOR = {
+						gbr_william_lamb_pm_trigger = yes
+						gbr_bourgeoisie_pm_trigger = yes
+						gbr_industrialists_pm_trigger = yes
+						gbr_intelligentsia_pm_trigger = yes
+					}
+				}
+			}
+			AND = {
+				is_interest_group_type = ig_landowners
+				owner = {
+					gbr_landowners_pm_trigger = yes
+					NOR = {
+						gbr_william_lamb_pm_trigger = yes
+						gbr_bourgeoisie_pm_trigger = yes
+						gbr_industrialists_pm_trigger = yes
+						gbr_intelligentsia_pm_trigger = yes
+						gbr_labors_pm_trigger = yes
+					}
+				}
+			}
+			AND = {
+				is_interest_group_type = ig_rural_folk
+				owner = {
+					gbr_farmers_pm_trigger = yes
+					NOR = {
+						gbr_william_lamb_pm_trigger = yes
+						gbr_bourgeoisie_pm_trigger = yes
+						gbr_industrialists_pm_trigger = yes
+						gbr_intelligentsia_pm_trigger = yes
+						gbr_labors_pm_trigger = yes
+						gbr_landowners_pm_trigger = yes
+					}
+				}
+			}
+			AND = {
+				is_interest_group_type = ig_devout
+				owner = {
+					gbr_devout_pm_trigger = yes
+					NOR = {
+						gbr_william_lamb_pm_trigger = yes
+						gbr_bourgeoisie_pm_trigger = yes
+						gbr_industrialists_pm_trigger = yes
+						gbr_intelligentsia_pm_trigger = yes
+						gbr_labors_pm_trigger = yes
+						gbr_landowners_pm_trigger = yes
+						gbr_farmers_pm_trigger = yes
+					}
+				}
+			}
+			AND = {
+				is_interest_group_type = ig_armed_forces
+				owner = {
+					gbr_armyforce_pm_trigger = yes
+					NOR = {
+						gbr_william_lamb_pm_trigger = yes
+						gbr_bourgeoisie_pm_trigger = yes
+						gbr_industrialists_pm_trigger = yes
+						gbr_intelligentsia_pm_trigger = yes
+						gbr_labors_pm_trigger = yes
+						gbr_landowners_pm_trigger = yes
+						gbr_farmers_pm_trigger = yes
+						gbr_devout_pm_trigger = yes
+					}
+				}
+			}
+		}
+	}
+}
+
+joi_westminster_is_caretaker = {
+	scope = country
+	is_shown = {
+		always = yes
+	}
+	is_valid = {
+		in_election_campaign = yes
+	}
+}

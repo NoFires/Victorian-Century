@@ -1,0 +1,78 @@
+﻿joi_update_prime_minister_effect = {
+	save_scope_as = joi_pm_country
+	if = {
+		limit = {
+			joi_has_parliamentary_monarchy_trigger = yes
+		}
+		if = {
+			limit = {
+				NOT = {
+					AND = {
+						in_election_campaign = yes
+						exists = var:joi_prime_minister
+						var:joi_prime_minister = {
+							is_character_alive = yes
+							owner = scope:joi_pm_country
+							has_role = character_role_joi_prime_minister
+						}
+					}
+				}
+			}
+			remove_variable = joi_prime_minister
+			random_interest_group = {
+				limit = {
+					is_in_government = yes
+					has_party = yes
+					is_strongest_ig_in_government = yes
+					exists = leader
+					leader = {
+						is_character_alive = yes
+					}
+				}
+				leader = {
+					scope:joi_pm_country = {
+						set_variable = {
+							name = joi_prime_minister
+							value = prev
+						}
+					}
+				}
+			}
+		}
+	}
+	else = {
+		remove_variable = joi_prime_minister
+	}
+	every_scope_character = {
+		limit = {
+			has_role = character_role_joi_prime_minister
+			NOT = {
+				AND = {
+					exists = scope:joi_pm_country.var:joi_prime_minister
+					scope:joi_pm_country.var:joi_prime_minister = this
+				}
+			}
+		}
+		replace_character_roles = {
+			remove = {
+				character_role_joi_prime_minister
+			}
+			remove_all = no
+		}
+	}
+	var:joi_prime_minister ?= {
+		if = {
+			limit = {
+				NOT = {
+					has_role = character_role_joi_prime_minister
+				}
+			}
+			replace_character_roles = {
+				add = {
+					character_role_joi_prime_minister
+				}
+				remove_all = no
+			}
+		}
+	}
+}

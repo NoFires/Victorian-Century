@@ -1,0 +1,469 @@
+﻿imperial_rule_of_india = {#统治印度
+			owns_entire_state_region = STATE_KASHMIR
+			owns_entire_state_region = STATE_PASHTUNISTAN
+			owns_entire_state_region = STATE_PUNJAB
+			owns_entire_state_region = STATE_HILL_PUNJAB
+			owns_entire_state_region = STATE_DELHI
+			owns_entire_state_region = STATE_AWADH
+			owns_entire_state_region = STATE_BIHAR
+			owns_entire_state_region = STATE_WEST_BENGAL
+			owns_entire_state_region = STATE_EAST_BENGAL
+			owns_entire_state_region = STATE_AGRA
+			owns_entire_state_region = STATE_ASSAM
+			owns_entire_state_region = STATE_SINDH
+			owns_entire_state_region = STATE_RAJPUTANA
+			owns_entire_state_region = STATE_BUNDELKHAND
+			owns_entire_state_region = STATE_MALWA
+			owns_entire_state_region = STATE_CENTRAL_PROVINCES
+			owns_entire_state_region = STATE_ORISSA
+			owns_entire_state_region = STATE_GUJARAT
+			owns_entire_state_region = STATE_HYDERABAD
+			owns_entire_state_region = STATE_CIRCARS
+			owns_entire_state_region = STATE_MYSORE
+			owns_entire_state_region = STATE_BALUCHISTAN
+			owns_entire_state_region = STATE_TRAVANCORE
+			owns_entire_state_region = STATE_QUETTA
+			has_state_in_state_region = STATE_BOMBAY
+			has_state_in_state_region = STATE_MADRAS
+			has_state_in_state_region = STATE_KURNOOL
+}
+
+gbr_william_lamb_pm_trigger = {
+	always = no
+}
+
+gbr_intelligentsia_pm_trigger = {
+	ig:ig_intelligentsia = {
+		exists = leader
+		leader = {
+			has_role = character_role_joi_prime_minister
+		}
+	}
+}
+
+gbr_armyforce_pm_trigger = {
+	ig:ig_armed_forces = {
+		exists = leader
+		leader = {
+			has_role = character_role_joi_prime_minister
+		}
+	}
+}
+
+gbr_industrialists_pm_trigger = {
+	ig:ig_industrialists = {
+		exists = leader
+		leader = {
+			has_role = character_role_joi_prime_minister
+		}
+	}
+}
+
+gbr_devout_pm_trigger = {
+	ig:ig_devout = {
+		exists = leader
+		leader = {
+			has_role = character_role_joi_prime_minister
+		}
+	}
+}
+
+gbr_bourgeoisie_pm_trigger = {
+	ig:ig_petty_bourgeoisie = {
+		exists = leader
+		leader = {
+			has_role = character_role_joi_prime_minister
+		}
+	}
+}
+
+gbr_farmers_pm_trigger = {
+	ig:ig_rural_folk = {
+		exists = leader
+		leader = {
+			has_role = character_role_joi_prime_minister
+		}
+	}
+}
+
+gbr_landowners_pm_trigger = {
+	ig:ig_landowners = {
+		exists = leader
+		leader = {
+			has_role = character_role_joi_prime_minister
+		}
+	}
+}
+
+gbr_labors_pm_trigger = {
+	ig:ig_trade_unions = {
+		exists = leader
+		leader = {
+			has_role = character_role_joi_prime_minister
+		}
+	}
+}
+
+state_is_in_british_isles = {
+	OR = {
+		is_in_geographic_region = geographic_region_england_old
+		is_in_geographic_region = geographic_region_north_sea_coast_old
+	}
+	NOR = {
+		state_region = s:STATE_ICELAND
+		state_region = s:STATE_GREENLAND
+	}
+}
+
+imperial_system_can_trigger = {
+	country_or_subject_owns_entire_state_region = STATE_ONTARIO
+	country_or_subject_owns_entire_state_region = STATE_QUEBEC
+	country_or_subject_owns_entire_state_region = STATE_BRITISH_COLUMBIA
+	country_or_subject_owns_entire_state_region = STATE_NEW_BRUNSWICK
+	country_or_subject_owns_entire_state_region = STATE_NEWFOUNDLAND
+	country_or_subject_owns_entire_state_region = STATE_MANITOBA
+	country_or_subject_owns_entire_state_region = STATE_SASKATCHEWAN
+	country_or_subject_owns_entire_state_region = STATE_ALBERTA
+	country_or_subject_owns_entire_state_region = STATE_NUNAVUT
+	country_or_subject_owns_entire_state_region = STATE_NORTHWEST_TERRITORIES
+	country_or_subject_owns_entire_state_region = STATE_YUKON_TERRITORY
+}
+
+imperial_system_ast_trigger = {
+	country_or_subject_owns_entire_state_region = STATE_NEW_SOUTH_WALES
+	country_or_subject_owns_entire_state_region = STATE_VICTORIA
+	country_or_subject_owns_entire_state_region = STATE_QUEENSLAND
+	country_or_subject_owns_entire_state_region = STATE_NORTHERN_TERRITORY
+	country_or_subject_owns_entire_state_region = STATE_WESTERN_AUSTRALIA
+	country_or_subject_owns_entire_state_region = STATE_SOUTH_AUSTRALIA
+	country_or_subject_owns_entire_state_region = STATE_TASMANIA
+}
+
+imperial_system_saf_trigger = {
+	country_or_subject_owns_entire_state_region = STATE_CAPE_COLONY
+	country_or_subject_owns_entire_state_region = STATE_EASTERN_CAPE
+	country_or_subject_owns_entire_state_region = STATE_NORTHERN_CAPE
+	country_or_subject_owns_entire_state_region = STATE_VRYSTAAT
+	country_or_subject_owns_entire_state_region = STATE_TRANSVAAL
+	country_or_subject_owns_entire_state_region = STATE_ZULULAND
+}
+
+imperial_system_raj_trigger = {
+	country_or_subject_owns_entire_state_region = STATE_WEST_BENGAL
+	country_or_subject_owns_entire_state_region = STATE_EAST_BENGAL
+	country_or_subject_owns_entire_state_region = STATE_BIHAR
+	country_or_subject_owns_entire_state_region = STATE_ORISSA
+	country_or_subject_owns_entire_state_region = STATE_CIRCARS
+	country_or_subject_owns_entire_state_region = STATE_HYDERABAD
+	country_or_subject_owns_entire_state_region = STATE_CENTRAL_PROVINCES
+	country_or_subject_owns_entire_state_region = STATE_HYDERABAD
+}
+
+coa_def_british_ensign_trigger = {
+	OR = {
+		AND = {
+			exists = c:GBR
+			c:GBR ?= { save_temporary_scope_as = custom_overlord }
+			coa_def_ensign_trigger = yes
+		}
+		AND = {
+			exists = c:ENG
+			c:ENG ?= { save_temporary_scope_as = custom_overlord }
+			coa_def_ensign_trigger = yes
+		}
+		AND = {
+			exists = c:IMP
+			c:IMP ?= { save_temporary_scope_as = custom_overlord }
+			coa_def_ensign_trigger = yes
+		}
+	}
+}
+
+coa_def_imp_use_uk_flag = {
+	exists = scope:actor
+	scope:actor ?= {
+		OR = {
+			coa_controls_part_of_ireland = yes
+			any_subject_or_below = {
+				coa_controls_part_of_ireland = yes
+			}
+		}
+	}
+}
+
+REPLACE:country_has_springtime_revolution = {
+    any_civil_war = {
+        is_civil_war_type = revolution
+        civil_war_progress >= $THRESHOLD$
+        custom_tooltip = {
+            text = caused_by_liberal_or_socialist_movement_tt
+            political_movement ?= {
+                OR = {
+                    movement_is_liberal = yes
+                    movement_is_socialist = yes
+                }
+            }
+        }
+    }
+}
+
+# 统治吧！不列颠尼亚：日志地图显示（地区作用域）
+stabilize_british_empire_map_british_state = {
+	owner ?= {
+		c:GBR ?= this
+	}
+}
+
+stabilize_british_empire_map_subject_state = {
+	owner ?= {
+		any_overlord_or_above = {
+			c:GBR ?= this
+		}
+	}
+}
+
+stabilize_british_empire_map_target_state = {
+	OR = {
+		AND = {
+			NOT = {
+				owner ?= {
+					OR = {
+						c:GBR ?= this
+						any_overlord_or_above = {
+							c:GBR ?= this
+						}
+					}
+				}
+			}
+			OR = {
+				AND = {
+					c:GBR ?= {
+						has_journal_entry = conqueror_burma
+					}
+					OR = {
+						state_region = s:STATE_KACHIN
+						state_region = s:STATE_SHAN_STATES
+						state_region = s:STATE_MANDALAY
+						state_region = s:STATE_PEGU
+						state_region = s:STATE_ARAKAN
+					}
+				}
+				AND = {
+					c:GBR ?= {
+						has_journal_entry = conqueror_punjab
+					}
+					OR = {
+						state_region = s:STATE_KASHMIR
+						state_region = s:STATE_PUNJAB
+						state_region = s:STATE_HILL_PUNJAB
+						state_region = s:STATE_SINDH
+						state_region = s:STATE_PASHTUNISTAN
+					}
+				}
+				AND = {
+					c:GBR ?= {
+						has_journal_entry = conqueror_baluchistan
+					}
+					OR = {
+						state_region = s:STATE_BALUCHISTAN
+						state_region = s:STATE_QUETTA
+					}
+				}
+				AND = {
+					NOT = {
+						exists = c:BIC
+					}
+					OR = {
+						state_region = s:STATE_KASHMIR
+						state_region = s:STATE_PASHTUNISTAN
+						state_region = s:STATE_PUNJAB
+						state_region = s:STATE_HILL_PUNJAB
+						state_region = s:STATE_DELHI
+						state_region = s:STATE_AWADH
+						state_region = s:STATE_BIHAR
+						state_region = s:STATE_WEST_BENGAL
+						state_region = s:STATE_EAST_BENGAL
+						state_region = s:STATE_AGRA
+						state_region = s:STATE_SINDH
+						state_region = s:STATE_RAJPUTANA
+						state_region = s:STATE_BUNDELKHAND
+						state_region = s:STATE_MALWA
+						state_region = s:STATE_CENTRAL_PROVINCES
+						state_region = s:STATE_ORISSA
+						state_region = s:STATE_HYDERABAD
+						state_region = s:STATE_CIRCARS
+						state_region = s:STATE_CEYLON
+						state_region = s:STATE_MYSORE
+						state_region = s:STATE_BALUCHISTAN
+						state_region = s:STATE_TRAVANCORE
+						state_region = s:STATE_QUETTA
+					}
+				}
+			}
+		}
+		AND = {
+			NOT = {
+				exists = c:BIC
+			}
+			state_region = s:STATE_GUJARAT
+			NOT = {
+				c:GBR ?= {
+					any_scope_state = {
+						state_region = s:STATE_GUJARAT
+					}
+				}
+			}
+		}
+		AND = {
+			NOT = {
+				exists = c:BIC
+			}
+			state_region = s:STATE_BOMBAY
+			NOT = {
+				c:GBR ?= {
+					any_scope_state = {
+						state_region = s:STATE_BOMBAY
+					}
+				}
+			}
+		}
+		AND = {
+			NOT = {
+				exists = c:BIC
+			}
+			state_region = s:STATE_ASSAM
+			NOT = {
+				c:GBR ?= {
+					any_scope_state = {
+						state_region = s:STATE_ASSAM
+					}
+				}
+			}
+		}
+		AND = {
+			NOT = {
+				exists = c:BIC
+			}
+			state_region = s:STATE_MADRAS
+			NOT = {
+				c:GBR ?= {
+					any_scope_state = {
+						state_region = s:STATE_MADRAS
+					}
+				}
+			}
+		}
+		AND = {
+			NOT = {
+				exists = c:BIC
+			}
+			state_region = s:STATE_KURNOOL
+			NOT = {
+				c:GBR ?= {
+					any_scope_state = {
+						state_region = s:STATE_KURNOOL
+					}
+				}
+			}
+		}
+	}
+}
+
+stabilize_british_empire_map_empire_state = {
+	owner ?= {
+		OR = {
+			c:GBR ?= this
+			any_overlord_or_above = {
+				c:GBR ?= this
+			}
+		}
+	}
+}
+
+
+# 帝国路线与埃及日志的地图目标（地区作用域）
+joi_british_empire_map_target_state = {
+	NOT = {
+		stabilize_british_empire_map_empire_state = yes
+	}
+	OR = {
+		state_region = s:STATE_ONTARIO
+		state_region = s:STATE_NEW_BRUNSWICK
+		state_region = s:STATE_QUEBEC
+		state_region = s:STATE_ALBERTA
+		state_region = s:STATE_BRITISH_COLUMBIA
+		state_region = s:STATE_SASKATCHEWAN
+		state_region = s:STATE_MANITOBA
+		state_region = s:STATE_YUKON_TERRITORY
+		state_region = s:STATE_NORTHWEST_TERRITORIES
+		state_region = s:STATE_NUNAVUT
+		state_region = s:STATE_NEW_SOUTH_WALES
+		state_region = s:STATE_VICTORIA
+		state_region = s:STATE_TASMANIA
+		state_region = s:STATE_QUEENSLAND
+		state_region = s:STATE_SOUTH_AUSTRALIA
+		state_region = s:STATE_WESTERN_AUSTRALIA
+		state_region = s:STATE_NORTHERN_TERRITORY
+		state_region = s:STATE_NORTH_ISLAND
+		state_region = s:STATE_SOUTH_ISLAND
+		state_region = s:STATE_CAPE_COLONY
+		state_region = s:STATE_NORTHERN_CAPE
+		state_region = s:STATE_EASTERN_CAPE
+		state_region = s:STATE_ZULULAND
+		state_region = s:STATE_VRYSTAAT
+		state_region = s:STATE_TRANSVAAL
+		state_region = s:STATE_KASHMIR
+		state_region = s:STATE_PASHTUNISTAN
+		state_region = s:STATE_PUNJAB
+		state_region = s:STATE_HILL_PUNJAB
+		state_region = s:STATE_DELHI
+		state_region = s:STATE_AWADH
+		state_region = s:STATE_BIHAR
+		state_region = s:STATE_WEST_BENGAL
+		state_region = s:STATE_EAST_BENGAL
+		state_region = s:STATE_AGRA
+		state_region = s:STATE_SINDH
+		state_region = s:STATE_RAJPUTANA
+		state_region = s:STATE_BUNDELKHAND
+		state_region = s:STATE_MALWA
+		state_region = s:STATE_CENTRAL_PROVINCES
+		state_region = s:STATE_ORISSA
+		state_region = s:STATE_HYDERABAD
+		state_region = s:STATE_CIRCARS
+		state_region = s:STATE_MYSORE
+		state_region = s:STATE_CEYLON
+		state_region = s:STATE_BALUCHISTAN
+		state_region = s:STATE_QUETTA
+		state_region = s:STATE_TRAVANCORE
+		state_region = s:STATE_KACHIN
+		state_region = s:STATE_SHAN_STATES
+		state_region = s:STATE_MANDALAY
+		state_region = s:STATE_PEGU
+		state_region = s:STATE_ARAKAN
+		state_region = s:STATE_GUJARAT
+		state_region = s:STATE_ASSAM
+		state_region = s:STATE_KURNOOL
+		state_region = s:STATE_BOMBAY
+		state_region = s:STATE_MADRAS
+		state_region = s:STATE_NEWFOUNDLAND
+	}
+}
+
+joi_british_egypt_map_target_state = {
+	NOT = {
+		stabilize_british_empire_map_empire_state = yes
+	}
+	OR = {
+		state_region = s:STATE_SINAI
+		state_region = s:STATE_LOWER_EGYPT
+		state_region = s:STATE_MIDDLE_EGYPT
+		state_region = s:STATE_UPPER_EGYPT
+		state_region = s:STATE_MATRUH
+		state_region = s:STATE_EGYPTIAN_DESERT
+		state_region = s:STATE_DONGOLA
+		state_region = s:STATE_BLUE_NILE
+		state_region = s:STATE_KORDOFAN
+		state_region = s:STATE_DARFUR
+	}
+}
+

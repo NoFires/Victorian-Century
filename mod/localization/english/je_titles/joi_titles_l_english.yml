@@ -1,0 +1,74 @@
+﻿l_english:
+ # General
+ law_of_railway_failure_header: "#title Railway Act Repealed:\n#!"
+ carlsbad_decrees_journal_completion_header: "#title Press Censorship Permanently Maintained:\n#!"
+ carlsbad_decrees_journal_on_completion_header: "#title Carlsbad Decrees Remain in Force:\n#!$EFFECT$"
+ carlsbad_decrees_journal_failure_header: "#title Restrictions on Freedom of Expression Lifted:\n#!"
+ carlsbad_decrees_journal_on_failure_header: "#title Freedom of Expression Prevails:\n#!$EFFECT$"
+ MONARCHY_ABOLISHED_HEADER: "#title #B Monarchy#! Abolished:\n#!"
+ MONARCHY_ABOLISHED_on_failure_header: "#title When the #B Monarchy#! Collapses:\n#!$EFFECT$"
+
+ # Great Britain
+ her_majestys_government_completion_header: "#title Journal Entry Becomes Invalid:\n#!"
+ her_majestys_government_failure_header: "#title #B Monarchy#! Forced into Exile:\n#!"
+ her_majestys_government_on_failure_header: "#title #B His Majesty's Government#! Flees the Homeland:\n#!$EFFECT$"
+ her_majestys_government_failure_conclusion_desc: "His Majesty's Government Has Fled the Homeland"
+ uk_parliament_westminster_completion_header: "#title #B Monarchy Abolished:\n#!"
+ uk_parliament_westminster_on_completion_header: "#title Supporters of the #B Monarchy#! Begin Rioting:\n#!$EFFECT$"
+ uk_parliament_westminster_failure_header: "#title #B Constitutional Government#! Abolished:\n#!"
+ uk_parliament_westminster_on_failure_header: "#title Supporters of #B Constitutional Government#! Begin Rioting:\n#!$EFFECT$"
+ gbr_corn_law_completion_header: "#title Repeal of the Corn Laws:\n#!"
+ gbr_corn_law_on_completion_header: "#title Corn Laws and Mercantilist Policies Abolished:\n#!$EFFECT$"
+ gbr_corn_law_failure_header: "#title Preservation of the Corn Laws:\n#!"
+ gbr_corn_law_on_failure_header: "#title Corn Laws and Mercantilist Policies Remain in Force:\n#!$EFFECT$"
+ oak_loyal_completion_header: "#title Objectives of Naval Policy:\n#!"
+ oak_loyal_failure_header: "#title Monarchy Abolished, Royal Navy Disbanded:\n#!"
+ oak_loyal_on_completion_header: "#title Journal Entry Action Notice:\n#!$EFFECT$"
+
+ # United States
+ je_us_bank_war_completion_header: "#title #B Second Bank#! Abolished:\n#!"
+ je_us_bank_war_on_completion_header: "#title Jacksonian Democrats Triumph:\n#!$EFFECT$"
+ je_us_bank_war_completion_conclusion_desc: "The Jacksonian Democrats have prevailed in the $concept_journal_entry$, and the Second Bank of the United States has been formally abolished."
+ je_us_bank_war_failure_header: "#title #B Second Bank#! Rechartered:\n#!"
+ je_us_bank_war_on_failure_header: "#title National Republicans Triumph:\n#!$EFFECT$"
+ je_us_bank_war_failure_conclusion_desc: "The Jacksonian Democrats have been defeated in the $concept_journal_entry$, and the charter of the Second Bank of the United States has been renewed."
+ je_us_bank_war_on_timeout_header: "#title Deadlock Persists, Forcing the Jacksonian Democrats to Compromise:\n#!$EFFECT$"
+ supreme_court_failure_header: "#title Supreme Court Dissolved:\n#!"
+ united_states_congress_completion_header: "#title While Congress Exists:\n#!"
+ united_states_congress_failure_header: "#title Congress Abolished:\n#!"
+ before_us_civil_war_completion_header: "#title #B Slavery#! Abolished Before the Civil War:\n#!"
+ before_us_civil_war_on_completion_header: "#title The South Instigates a Civil War, but with Fewer Supporters:\n#!$EFFECT$"
+ before_us_civil_war_failure_header: "#title Efforts to Abolish #B Slavery#! Trigger a Civil War:\n#!"
+ before_us_civil_war_on_failure_header: "#title The South Instigates a Civil War:\n#!$EFFECT$"
+
+ # Prussia
+ general_staff_completion_header: "#title Objectives of Army Policy:\n#!"
+ general_staff_on_completion_header: "#title Journal Entry Action Notice:\n#!$EFFECT$"
+
+ # Qing China
+ grand_council_header: "#title Abolition of the Grand Council:\n#!"
+ beijing_and_state_failure_header: "#title Loss of Control over the Provinces:\n#!"
+ beijing_and_state_on_failure_header: "#title Regional Powers Gain Substantial Influence:\n#!$EFFECT$"
+ imperial_examination_system_failure_header: "#title Imperial Examination System Abolished:\n#!"
+
+ # India
+ strengthening_colonial_rule_completion_header: "#title #B Colonial Rule#! Successfully Consolidated:\n#!"
+ strengthening_colonial_rule_on_completion_header: "#title #B Indian Self-Government#! Will Become Unavailable:\n#!$EFFECT$"
+ strengthening_colonial_rule_failure_header: "#title Widespread Demands for #B Indian Self-Government#!:\n#!"
+ strengthening_colonial_rule_on_failure_header: "#title #B Indian Self-Government#! Will Become Available:\n#!$EFFECT$"
+
+ # France
+ paris_politic_completion_header: "#title #B Paris#! Falls Under the Dominance of a Single Faction:\n#!"
+ paris_politic_on_completion_header: "#title The Interest Group Controlling #B Paris#! Launches a Coup:\n#!$EFFECT$"
+
+ # Russia
+ siberian_penal_land_completion_header: "#title Journal Entry Action Notice:\n#!"
+ siberian_penal_land_on_completion_header: "#title Journal Entry Action Notice:\n#!$EFFECT$"
+ siberian_penal_land_failure_header: "#title Journal Entry Lost:\n#!"
+ moscow_patriarchate_failure_header: "#title Churches Confiscated, Religion Suppressed:\n#!"
+
+ # Japan
+ edo_period_completion_header: "#title #B Anti-Shogunate Faction#! Gains Influence:\n#!"
+ edo_period_on_completion_header: "#title The #B Bakumatsu#! Period Begins:\n#!$EFFECT$"
+ edo_period_failure_header: "#title #B Tokugawa Shogunate#! Consolidates Its Rule:\n#!"
+ edo_period_on_failure_header: "#title #B Shogunate#! Leads the Reforms:\n#!$EFFECT$"

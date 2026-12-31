@@ -1,0 +1,17 @@
+﻿joi_has_parliamentary_monarchy_trigger = {
+	NOT = {
+		c:TUR ?= this
+	}
+
+	OR = {
+		has_law_or_variant = law_type:law_monarchy
+		has_law_or_variant = law_type:law_social_monarchy
+	}
+	OR = {
+		has_law_or_variant = law_type:law_landed_voting
+		has_law_or_variant = law_type:law_wealth_voting
+		has_law_or_variant = law_type:law_census_voting
+		has_law_or_variant = law_type:law_universal_suffrage
+		has_law_or_variant = law_type:law_single_party_state
+	}
+}

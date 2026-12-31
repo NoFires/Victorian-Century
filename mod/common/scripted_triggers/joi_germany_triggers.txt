@@ -1,0 +1,293 @@
+﻿the_erbfeind_enemy_subject_trigger = {
+	has_journal_entry = the_erbfeind_main
+	OR = {
+		AND = { c:GER ?= THIS c:FRA ?= { is_subject_of = c:GER } }
+		AND = { c:FRA ?= THIS c:GER ?= { is_subject_of = c:FRA } }
+	}
+}
+
+the_erbfeind_decisive_advantage_trigger = {
+	OR = {
+		AND = {
+			c:GER ?= THIS
+			scope:journal_entry = { "scripted_bar_progress(the_the_erbfeind_main_progress_bar)" <= 250 }
+		}
+		AND = {
+			c:FRA ?= THIS
+			scope:journal_entry = { "scripted_bar_progress(the_the_erbfeind_main_progress_bar)" >= 750 }
+		}
+	}
+}
+
+the_erbfeind_war_trigger = {
+	is_war_participant = c:FRA
+	is_war_participant = c:GER
+	c:FRA ?= { has_war_with = c:GER }
+}
+
+# 政治和解
+reconciliation_political_trigger = {
+	# 德国不拥有法兰西文化本土，阿尔萨斯—洛林除外
+	NOT = {
+		any_state = {
+			owner = c:GER
+			NOT = {
+				state_region = s:STATE_ALSACE_LORRAINE
+			}
+			state_region = {
+				is_homeland = cu:french
+			}
+		}
+	}
+
+	# 法国不拥有北德意志或南德意志文化本土，阿尔萨斯—洛林除外
+	NOT = {
+		any_state = {
+			owner = c:FRA
+			NOT = {
+				state_region = s:STATE_ALSACE_LORRAINE
+			}
+			state_region = {
+				OR = {
+					is_homeland = cu:north_german
+					is_homeland = cu:south_german
+				}
+			}
+		}
+	}
+
+	# 一方完整拥有阿尔萨斯—洛林，另一方没有宣称
+	OR = {
+		AND = {
+			c:FRA = {
+				owns_entire_state_region = STATE_ALSACE_LORRAINE
+			}
+			c:GER = {
+				NOT = {
+					has_claim = s:STATE_ALSACE_LORRAINE
+				}
+			}
+		}
+		AND = {
+			c:GER = {
+				owns_entire_state_region = STATE_ALSACE_LORRAINE
+			}
+			c:FRA = {
+				NOT = {
+					has_claim = s:STATE_ALSACE_LORRAINE
+				}
+			}
+		}
+	}
+
+	# 共同防御协议或同盟
+	c:FRA = {
+		OR = {
+			has_treaty_defensive_pact_with = {
+				TARGET = c:GER
+			}
+			has_treaty_alliance_with = {
+				TARGET = c:GER
+			}
+		}
+	}
+}
+
+# 经济联盟
+reconciliation_economic_trigger = {
+	# 相互授予贸易特权
+	c:FRA = {
+		has_treaty_trade_privilege_with = {
+			TARGET = c:GER
+		}
+	}
+	c:GER = {
+		has_treaty_trade_privilege_with = {
+			TARGET = c:FRA
+		}
+	}
+
+	# 相互授予投资权
+	c:FRA = {
+		has_treaty_foreign_investment_rights_with = {
+			TARGET = c:GER
+		}
+	}
+	c:GER = {
+		has_treaty_foreign_investment_rights_with = {
+			TARGET = c:FRA
+		}
+	}
+
+	# 相互拥有对方至少 5% 的 GDP
+	c:FRA = {
+		gdp_ownership_ratio = {
+			target = c:GER
+			value >= 0.025
+		}
+	}
+	c:GER = {
+		gdp_ownership_ratio = {
+			target = c:FRA
+			value >= 0.025
+		}
+	}
+
+	# 每种商品分别由法国或德国达到世界产量前三
+	OR = {
+		c:FRA = {
+			"goods_production_rank(g:coal)" <= 3
+		}
+		c:GER = {
+			"goods_production_rank(g:coal)" <= 3
+		}
+	}
+	OR = {
+		c:FRA = {
+			"goods_production_rank(g:iron)" <= 3
+		}
+		c:GER = {
+			"goods_production_rank(g:iron)" <= 3
+		}
+	}
+	OR = {
+		c:FRA = {
+			"goods_production_rank(g:steel)" <= 3
+		}
+		c:GER = {
+			"goods_production_rank(g:steel)" <= 3
+		}
+	}
+}
+
+# 欧洲化
+reconciliation_europeanization_trigger = {
+	# 至少五个参与国
+	any_country = {
+		is_involved_in_journal_entry = european_reconciliation_main
+		count >= 5
+	}
+
+	# 以参与日志的法国或德国为参照，
+	# 所有参与国的公民权和权力分配法律均一致
+	OR = {
+		AND = {
+			c:FRA = {
+				is_involved_in_journal_entry = european_reconciliation_main
+			}
+			NOT = {
+				any_country = {
+					is_involved_in_journal_entry = european_reconciliation_main
+					OR = {
+						NOT = {
+							has_law = c:FRA.active_law:lawgroup_citizenship.type
+						}
+						NOT = {
+							has_law = c:FRA.active_law:lawgroup_distribution_of_power.type
+						}
+					}
+				}
+			}
+		}
+		AND = {
+			c:GER = {
+				is_involved_in_journal_entry = european_reconciliation_main
+			}
+			NOT = {
+				any_country = {
+					is_involved_in_journal_entry = european_reconciliation_main
+					OR = {
+						NOT = {
+							has_law = c:GER.active_law:lawgroup_citizenship.type
+						}
+						NOT = {
+							has_law = c:GER.active_law:lawgroup_distribution_of_power.type
+						}
+					}
+				}
+			}
+		}
+	}
+
+	# 全体参与国同意巴黎条约
+	any_country = {
+		filter = {
+			is_involved_in_journal_entry = european_reconciliation_main
+		}
+		has_variable = agree_treaty_of_paris_eu
+		percent = 1
+	}
+
+	# 全体参与国同意罗马条约
+	any_country = {
+		filter = {
+			is_involved_in_journal_entry = european_reconciliation_main
+		}
+		has_variable = agree_treaty_of_rome_eu
+		percent = 1
+	}
+}
+
+joi_european_union_coa_trigger = {
+	ROOT.power_bloc_leader = {
+		has_variable = eu_union_bloc_founder
+	}
+}
+
+# 大陆世仇地图显示（地区作用域）
+
+joi_erbfeind_map_fra_owner = {
+	owner ?= {
+		c:FRA ?= this
+	}
+}
+
+joi_erbfeind_map_fra_subject = {
+	owner ?= {
+		any_overlord_or_above = {
+			c:FRA ?= this
+		}
+	}
+}
+
+joi_erbfeind_map_fra_ally = {
+	owner ?= {
+		any_scope_treaty = {
+			binds = c:FRA
+			any_scope_article = {
+				OR = {
+					has_type = alliance
+					has_type = defensive_pact
+				}
+			}
+		}
+	}
+}
+
+joi_erbfeind_map_ger_owner = {
+	owner ?= {
+		c:GER ?= this
+	}
+}
+
+joi_erbfeind_map_ger_subject = {
+	owner ?= {
+		any_overlord_or_above = {
+			c:GER ?= this
+		}
+	}
+}
+
+joi_erbfeind_map_ger_ally = {
+	owner ?= {
+		any_scope_treaty = {
+			binds = c:GER
+			any_scope_article = {
+				OR = {
+					has_type = alliance
+					has_type = defensive_pact
+				}
+			}
+		}
+	}
+}
