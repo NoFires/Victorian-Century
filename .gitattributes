@@ -3,3 +3,5 @@ music-pack/** -text
 music-pack/soundtrack/** filter=lfs diff=lfs merge=lfs -text
 real-resources/** -text
 workshop/description_zh_CN.bbcode -text
+workshop/music-pack/description_zh_CN.bbcode -text
+workshop/real-resources/description_zh_CN.bbcode -text
