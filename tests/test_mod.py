@@ -3,7 +3,7 @@ import re
 import unittest
 from pathlib import Path
 
-MOD = Path(__file__).resolve().parents[1] / "mod"
+MOD = Path(__file__).resolve().parents[1] / "vc"
 
 
 def script(path):
