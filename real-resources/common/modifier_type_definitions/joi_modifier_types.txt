@@ -1,0 +1,18 @@
+﻿REPLACE_OR_CREATE:state_market_access_price_impact={
+	decimals=1
+	color=neutral
+	percent=yes
+	game_data={
+		ai_value=0
+	}
+}
+
+REPLACE_OR_CREATE:building_group_bg_ship_construction_employee_mult = {
+	decimals=1
+	color=bad
+	percent=yes
+	game_data={
+		ai_value=0
+	}
+}
+
