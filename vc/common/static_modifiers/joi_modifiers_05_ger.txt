@@ -1,0 +1,677 @@
+﻿###德意志############################################################################
+ger_auth_constitution = {#威权宪法
+	icon = gfx/interface/icons/law_icons/oligarchy.dds
+	country_legitimacy_ideological_incoherence_mult = 0.1
+	country_legitimacy_headofstate_add = 10
+	country_authority_mult = 0.25
+	state_working_adult_ratio_add = 0.025
+}
+
+ger_bismark_constitution = {#德意志帝国宪法
+	icon = gfx/interface/icons/law_icons/census_voting.dds
+	country_legitimacy_ideological_incoherence_mult = -0.2
+	country_legitimacy_govt_total_votes_add = 5
+	state_decree_cost_mult = -0.25
+	country_loyalists_from_legitimacy_mult = 0.1
+}
+
+ger_liber_constitution = {#自由主义宪法
+	icon = gfx/interface/icons/law_icons/universal_suffrage.dds
+	country_legitimacy_ideological_incoherence_mult = -0.1
+	country_legitimacy_govt_total_votes_add = 10
+	country_legitimacy_headofstate_add = 5
+	state_migration_pull_mult = 0.15
+}
+
+ger_weltpolitik = {#世界政策
+	icon = gfx/interface/icons/law_icons/colonial_resettlement.dds
+	state_colony_growth_speed_mult = 0.25
+	country_ship_construction_efficiency_add = 0.1
+	country_acceptance_no_shared_language_trait_add = 10
+	ship_naval_invasion_efficiency_mult = 0.15
+	country_liberty_desire_of_subjects_add = -0.25
+}
+
+ger_kontinentalpolitik = {#大陆政策
+	icon = gfx/interface/icons/law_icons/no_colonial_affairs.dds
+	building_railway_throughput_add = 0.15
+	state_colony_growth_speed_mult = -0.25
+	unit_supply_consumption_mult = -0.1
+	country_acceptance_shared_heritage_trait_group_add = 10
+	country_minting_mult = 0.25
+}
+
+zweibund_help_mil = {#驻奥地利军事顾问
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
+	building_training_rate_mult = -0.15
+	building_mobilization_cost_mult = 0.1
+}
+
+zweibund_help_mil_1 = {#德国军事顾问
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	building_training_rate_mult = 0.15
+	state_conscription_rate_mult = 0.25
+	unit_army_defense_mult = 0.05
+}
+
+zweibund_help_indu = {#出口工业机器
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_negative.dds
+	building_group_bg_manufacturing_throughput_add = -0.05
+	building_group_bg_agriculture_throughput_add = -0.05
+	state_capitalists_investment_pool_efficiency_mult = -0.1
+}
+
+zweibund_help_indu_1 = {#德国机器进口
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	building_group_bg_manufacturing_throughput_add = 0.05
+	state_construction_mult = 0.1
+	building_group_bg_agriculture_throughput_add = 0.05
+}
+
+dip_zweibund_dip = {#德奥友谊访问
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_influence_mult = 0.15
+	country_improve_relations_speed_mult = 0.25
+	country_authority_add = 100
+}
+
+zweibund_help_cash = {#奥地利贷款
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	country_loan_interest_rate_mult = -0.15
+	building_urban_center_throughput_add = 0.1
+}
+
+dip_zweibund_trade = {#德奥经贸协定
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	country_influence_mult = 0.1
+	state_trade_advantage_mult = 0.15
+	state_trade_capacity_mult = 0.1
+}
+
+ger_free_market_policy = {#经济自由法案
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	country_loan_interest_rate_mult = -0.15
+	state_capitalists_investment_pool_efficiency_mult = 0.1
+	state_shopkeepers_investment_pool_efficiency_mult = 0.1
+}
+
+ger_protective_policy = {#政治保守法案
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	state_bureaucrats_investment_pool_contribution_add = 0.1
+	political_movement_radicalism_add = -0.1
+	country_government_dividends_efficiency_add = 0.25
+}
+
+ger_socialism_policy = {#社会福利法案
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	building_nationalization_cost_mult = -0.5
+	state_pollution_reduction_health_mult = -0.15
+	state_mortality_mult = -0.1
+}
+
+deutsch_colonize_office = {#帝国殖民办公厅
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	building_group_bg_plantations_throughput_add = 0.1
+	building_group_bg_plantations_employee_mult = -0.1
+	state_turmoil_effects_mult = -0.5
+	country_acceptance_no_shared_heritage_trait_add = 25
+}
+
+united_gerita_mil = {#德意联合军演
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	country_prestige_from_army_power_projection_mult = 0.2
+	unit_morale_damage_mult = 0.05
+}
+
+dip_stahlpakt_modifier = {#德意友谊
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_influence_add = 600
+	interest_group_ig_landowners_approval_add = 1
+}
+
+leave_stahlpakt = {#离开得意同盟
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	country_influence_mult = -0.2
+	country_improve_relations_speed_mult = -0.5
+}
+
+deutsch_westaferica_land = {#德国西非
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	building_group_bg_agriculture_throughput_add = 0.2
+	state_infrastructure_mult = 0.1
+	state_turmoil_effects_mult = -0.25
+}
+
+deutsch_namibia_land = {#德国纳米比亚
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	building_group_bg_mining_throughput_add = 0.2
+	state_infrastructure_mult = 0.1
+	state_turmoil_effects_mult = -0.25
+}
+
+deutsch_tanzania_land = {#德国坦桑尼亚
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	building_group_bg_plantations_throughput_add = 0.2
+	state_infrastructure_mult = 0.1
+	state_turmoil_effects_mult = -0.25
+}
+
+deutsch_new_guinea_land = {#德国新几内亚
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	building_port_throughput_add = 0.1
+	state_blockade_resistance_add = 250
+}
+
+deutsch_malaya_land = {#德属东亚
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	building_group_bg_plantations_throughput_add = 0.1
+	building_group_bg_agriculture_throughput_add = 0.1
+	state_infrastructure_mult = 0.1
+	state_turmoil_effects_mult = -0.25
+	state_working_adult_ratio_add = 0.025
+}
+
+schlesien_worker_union = {#西里西亚纺织工会
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	building_group_bg_manufacturing_throughput_add = 0.15
+	state_construction_mult = 0.1
+}
+
+schlesien_good_factory = {#西里西亚新兴企业
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_positive.dds
+	interest_group_ig_industrialists_pop_attraction_mult = 0.33
+	interest_group_ig_industrialists_approval_add = 3
+	interest_group_ig_trade_unions_approval_add = -1
+}
+
+sileia_worker_strike = {#西里西亚起义
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	state_turmoil_effects_mult = 0.5
+	state_mortality_mult = 0.1
+	state_radicals_from_political_movements_mult = 1
+	state_loyalists_from_political_movements_mult = -1
+	state_construction_mult = -0.25
+}
+
+bavaria_engine_maker = {#巴伐利亚机车制造厂
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	building_automotive_industry_throughput_add = 0.1
+	building_motor_industry_throughput_add = 0.1
+	country_max_companies_add = 1
+}
+
+deutsch_rule_the_wave = {#德意志统治海洋（公海舰队）
+	icon = gfx/interface/icons/invention_icons/pre_dreadnought.dds
+	ship_supply_efficiency_add = 0.25
+	ship_critical_hit_chance_mult = 0.15
+	ship_accuracy_mult = 0.1
+	ship_detection_mult = 0.33
+}
+
+deutsch_hochseeflotte_je_modifier = {#第二海军法案
+	icon = gfx/interface/icons/invention_icons/pre_dreadnought.dds
+	country_ship_group_capital_ships_construction_efficiency_add = 0.1
+	ship_crew_experience_gain_mult = 0.15
+	country_ship_construction_progress_max_add = 5
+}
+
+build_schlesien = {#新兴的西里西亚
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	state_construction_mult = 0.15
+	state_migration_pull_mult = 0.25
+	state_market_access_price_impact = 0.025
+}
+
+industrialized_schlesien = {#西里西亚工业区
+	icon = gfx/interface/icons/invention_icons/mechanized_workshops.dds
+	building_throughput_add = 0.1
+	state_migration_pull_mult = 0.33
+	building_group_bg_manufacturing_employee_mult = -0.05
+	state_market_access_price_impact = 0.025
+}
+
+build_bavaria = {#新兴的巴伐利亚
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	state_construction_mult = 0.1
+	state_migration_pull_mult = 0.25
+	state_market_access_price_impact = 0.025
+}
+
+industrialized_bavaria = {#巴伐利亚工业区
+	icon = gfx/interface/icons/invention_icons/mechanized_workshops.dds
+	building_throughput_add = 0.1
+	state_migration_pull_mult = 0.25
+	building_group_bg_manufacturing_employee_mult = -0.05
+	state_market_access_price_impact = 0.025
+}
+
+liberalism_occupy_der_reichstag = {#自由党
+	icon = gfx/interface/icons/joi_icons/ger_congress_policy.png
+	building_construction_sector_throughput_add = 0.00038
+	state_capitalists_investment_pool_contribution_add = 0.00013
+	state_migration_pull_mult = 0.00066
+}
+
+conservatism_occupy_der_reichstag = {#保守党
+	icon = gfx/interface/icons/joi_icons/ger_congress_policy.png
+	building_training_rate_mult = 0.00041
+	state_birth_rate_mult = 0.00040
+	state_aristocrats_investment_pool_contribution_add = 0.00027
+}
+
+socialism_occupy_der_reichstag = {#社民党
+	icon = gfx/interface/icons/joi_icons/ger_congress_policy.png
+	state_working_adult_ratio_add = 0.00007
+	state_mortality_mult = -0.00040
+	building_group_bg_mining_employee_mult = -0.00027
+}
+
+dip_zweibund_modifier = {#德奥友谊
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_influence_add = 800
+	interest_group_ig_landowners_approval_add = 1
+	country_max_companies_add = 1
+	country_initiator_war_goal_maneuver_cost_mult = -0.25
+}
+
+deutsch_hochseeflotte_port = {#公海港口
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	state_fortification_bombardment_resistance_add = 500
+	state_blockade_resistance_add = 250
+	building_naval_administration_hiring_rate_mult = 0.15
+}
+
+build_berlin = {#柏林建设规划
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	state_construction_mult = 0.15
+	building_group_bg_service_employee_mult = -0.05
+	state_migration_pull_mult = 0.25
+	state_market_access_price_impact = 0.025
+}
+
+greater_berlin = {#大柏林
+	icon = gfx/interface/icons/joi_icons/great_city_icon.png
+	state_migration_pull_mult = 0.33
+	state_pop_pol_str_mult = 1
+	building_throughput_add = 0.15
+	building_group_bg_manufacturing_employee_mult = -0.05
+	building_group_bg_infrastructure_employee_mult = -0.1
+	state_market_access_price_impact = 0.025
+}
+
+the_erbfeind_je_modifier = {#外交机遇
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_improve_relations_speed_mult = 0.25
+	country_influence_add = 800
+	country_initiator_war_goal_maneuver_cost_mult = -0.15
+	country_join_power_bloc_member_in_plays_bool = yes
+	power_bloc_target_sway_cost_mult = -0.5
+}
+
+incorporated_alsace_lorraine_progree_modifier = {#整合官僚机构
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	state_contiguous_incorporation_speed_mult = 0.25
+	country_prestige_add = 100
+	country_authority_add = 100
+}
+
+assimilation_alsace_lorraine_progree_modifier = {#严苛的同化政策
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	state_assimilation_mult = 0.25
+	state_conversion_mult = 0.25
+	country_allow_assimilation_second_rate_citizen_bool = yes
+	country_allow_assimilation_open_prejudice_bool = yes
+	state_mortality_turmoil_mult = 0.003
+}
+
+assimilation_alsace_lorraine_decree_modifier = {#文化战争
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	state_decree_cost_mult = -0.75
+	state_assimilation_mult = 2.5
+	state_radicalism_increases_violent_hostility_mult = 0.5
+	state_radicalism_increases_cultural_erasure_mult = 0.4
+	state_radicalism_increases_open_prejudice_mult = 0.3
+}
+
+erbfeind_powerful_german_assimilation_policy = {#强力的德意志化政策
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	state_assimilation_mult = 0.5
+	state_birth_rate_mult = 0.1
+	country_authority_mult = 0.1
+}
+
+erbfeind_powerful_french_assimilation_policy = {#法国，法国人
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	state_assimilation_mult = 0.5
+	state_birth_rate_mult = 0.1
+	country_prestige_mult = 0.1
+}
+
+enb_avenge_arthas_mil_modifier = {#复仇主义情绪
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	battle_offense_owned_province_mult = 0.1
+	battle_defense_owned_province_mult = 0.1
+	country_war_support_casualties_mult = -0.5
+	interest_group_ig_armed_forces_pop_attraction_mult = 0.15
+}
+
+enb_avenge_arthas_dip_modifier = {#欧洲外交努力
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	country_improve_relations_speed_mult = 0.25
+	country_influence_mult = 0.1
+	country_leverage_resistance_mult = -0.1
+}
+
+shame_of_lost_alsace_lorraine = {#丢失阿尔萨斯-洛林
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_prestige_mult = -0.1
+	country_influence_mult = -0.1
+	country_legitimacy_base_add = -10
+}
+
+kaiser_wilhelm_university = {#威廉皇帝大学
+	icon = gfx/interface/icons/invention_icons/academia.dds
+	building_university_throughput_add = 0.1
+}
+
+university_of_strasbourg = {#斯特拉斯堡大学
+	icon = gfx/interface/icons/invention_icons/academia.dds
+	building_university_throughput_add = 0.1
+}
+
+shame_of_lost_alsace_lorraine_ig = {#为阿尔萨斯-洛林负责
+	interest_group_pol_str_mult = -0.5
+	interest_group_pop_attraction_mult = -0.25
+}
+
+the_erbfeind_industrial_competitio_winner_1_modifier = {#繁荣的缔造人
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_capitalists_investment_pool_efficiency_mult = 0.15
+	state_aristocrats_investment_pool_efficiency_mult = 0.15
+	country_company_construction_efficiency_bonus_add = 0.1
+}
+
+the_erbfeind_industrial_competitio_winner_2_modifier = {#战争供应链
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	country_military_goods_cost_mult = -0.25
+	unit_supply_consumption_mult = -0.1
+}
+
+the_erbfeind_industrial_competitio_loser_1_modifier = {#广泛的资本外逃
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	state_capitalists_investment_pool_efficiency_mult = -0.15
+	state_aristocrats_investment_pool_efficiency_mult = -0.15
+	state_shopkeepers_investment_pool_efficiency_mult = -0.15
+}
+
+the_erbfeind_industrial_competitio_loser_2_modifier = {#工业振兴计划
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	building_group_bg_heavy_industry_construction_efficiency_add = 0.1
+	building_group_bg_light_industry_construction_efficiency_add = 0.1
+	country_construction_goods_cost_mult = 0.025
+}
+
+the_erbfeind_industrial_competitio_loser_3_modifier = {#农业投资
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	building_group_bg_agriculture_construction_efficiency_add = 0.1
+	building_group_bg_plantations_construction_efficiency_add = 0.1
+	country_construction_goods_cost_mult = 0.025
+}
+
+erbfeind_war_hero_modifier = {#战争英雄
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	character_popularity_add = 50
+	character_prominence_add = 10
+	character_command_limit_mult = 0.25
+	unit_morale_loss_mult = -0.1
+}
+
+win_the_erbfeind_deep_into_heartland_1_modifier = {#帝国的骄傲
+	icon = gfx/interface/icons/invention_icons/war_propaganda.dds
+	country_war_support_battles_increase_mult = 0.25
+	country_legitimacy_base_add = 10
+	state_conscription_rate_add = 0.03
+}
+
+lost_the_erbfeind_deep_into_heartland_1_modifier = {#活跃的反政府情绪
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	political_movement_radicalism_add = 0.25
+	state_radicals_from_political_movements_mult = 0.5
+	country_radicals_from_legitimacy_mult = 0.25
+	country_loyalists_from_legitimacy_mult = -0.25
+}
+
+lost_the_erbfeind_deep_into_heartland_2_modifier = {#耻辱的失败
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	political_movement_radicalism_add = 0.1
+	country_radicals_from_legitimacy_mult = 0.25
+	country_loyalists_from_legitimacy_mult = -0.25
+}
+
+lost_the_erbfeind_deep_into_heartland_3_modifier = {#革命政府
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	country_legitimacy_base_add = 25
+	political_movement_radicalism_add = 0.5
+	political_movement_radicalism_from_enactment_approval_mult = 0.25
+	political_movement_radicalism_from_enactment_disapproval_mult = 0.25
+	state_radicals_and_loyalists_from_sol_change_mult = 1
+}
+
+national_humiliation_modifier = {#国耻
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	country_authority_mult = -0.25
+	country_prestige_mult = -0.5
+	country_influence_mult = -0.5
+}
+
+flanking_suppression_1_modifier = {#低地影响力
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_trade_advantage_mult = 0.25
+	state_trade_capacity_mult = 0.15
+	country_influence_mult = 0.1
+}
+
+flanking_suppression_2_modifier = {#丧失低地
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_influence_mult = -0.25
+	country_prestige_mult = -0.1
+}
+
+blame_on_foreign_affairs = {#无能的外交部
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	interest_group_pol_str_mult = -0.25
+	interest_group_pop_attraction_mult = -0.1
+	interest_group_approval_add = -3
+}
+
+blame_on_armed_forces = {#软弱的军官
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	interest_group_pol_str_mult = -0.25
+	interest_group_pop_attraction_mult = -0.1
+	interest_group_approval_add = -3
+}
+
+the_erbfeind_army_expansion_modifier = {#战无不胜的陆军
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	country_prestige_from_army_power_projection_mult = 0.25
+	building_training_rate_mult = 0.15
+	state_conscription_rate_add = 0.03
+}
+
+the_erbfeind_navy_expansion_modifier = {#海军投资
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	country_ship_construction_efficiency_add = 0.1
+	ship_crew_experience_gain_mult = 0.25
+}
+
+the_erbfeind_diplomatic_response_modifier = {#欧洲外交尝试
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_positive.dds
+	country_influence_mult = 0.1
+	country_improve_relations_speed_mult = 0.25
+}
+
+the_erbfeind_loser_army_expansion_modifier = {#广泛的征兵宣传
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	country_bureaucracy_mult = -0.1
+	building_training_rate_mult = 0.15
+	state_conscription_rate_add = 0.03
+}
+
+the_erbfeind_civilian_response_modifier = {#和平主义宣传
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_positive.dds
+	country_war_support_casualties_mult = 0.15
+	goods_output_fine_art_mult = 0.1
+	goods_output_services_mult = 0.1
+}
+
+the_erbfeind_war_propaganda_modifier = {#实施复仇主义宣传
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_authority_add = -100
+	country_bureaucracy_mult = -0.25
+	country_legitimacy_ideological_incoherence_mult = -0.1
+}
+
+epic_military_achievement_modifier = {#伟大的军事成就
+	icon = gfx/interface/icons/invention_icons/military_statistics.dds
+	country_authority_add = 300
+	country_prestige_mult = 0.25
+	country_influence_mult = 0.25
+	country_liberty_desire_of_subjects_add = -0.1
+}
+
+accept_armistice_modifier = {#接受停战协定
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_liberty_desire_add = -0.25
+	country_legitimacy_base_add = -50
+	country_legitimacy_headofstate_add = 35
+	country_officers_pol_str_mult = 2
+	country_bureaucrats_pol_str_mult = 1
+}
+
+accept_unfair_armistice_modifier = {#屈辱的停战
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_liberty_desire_add = 0.25
+	country_legitimacy_base_add = -30
+	country_legitimacy_headofstate_add = 25
+	country_officers_pol_str_mult = 1
+	country_bureaucrats_pol_str_mult = 1
+}
+
+trustworthy_country_modifier = {#守信用的国家
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_infamy_decay_mult = 0.1
+	country_diplomatic_reputation_add = 5
+}
+
+passion_of_victory_moifier = {#胜利的热情
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	unit_army_offense_mult = 0.1
+	unit_army_defense_mult = 0.1
+	character_advancement_speed_add = 3
+	unit_provinces_captured_mult = 0.5
+}
+
+european_reconciliation_main_je_modifier = {#和解的意愿
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_influence_add = 800
+	country_improve_relations_speed_mult = 0.25
+	country_infamy_decay_mult = 0.15
+	country_diplomatic_reputation_add = 10
+}
+
+popular_europeanist = {#负有盛名的欧洲主义者
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	character_popularity_add = 100
+	character_prominence_add = 25
+}
+
+hawkish_policies_modifier = {#欧洲怀疑论政府
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_opposition_ig_approval_add = -5
+	country_infamy_generation_mult = 0.1
+}
+
+treaty_of_paris_modifier = {#巴黎条约缔约国
+	icon = gfx/interface/icons/diplomatic_treaties_articles_icons/alliance_treaties.dds
+	country_prestige_mult = 0.1
+	state_trade_advantage_mult = 0.25
+}
+
+treaty_of_rome_modifier = {#罗马条约缔约国
+	icon = gfx/interface/icons/diplomatic_treaties_articles_icons/alliance_treaties.dds
+	building_group_bg_agriculture_throughput_add = 0.1
+	building_railway_throughput_add = 0.1
+	state_working_adult_ratio_add = 0.025
+}
+
+defense_integration_eu_modifier = {#欧洲军事一体化缔约国
+	icon = gfx/interface/icons/diplomatic_treaties_articles_icons/alliance_treaties.dds
+	country_join_power_bloc_member_in_plays_bool = yes
+	building_training_rate_mult = 0.1
+}
+
+eu_union_sepcial_modifier = {#欧洲一体化条约
+	icon = gfx/interface/icons/diplomatic_treaties_articles_icons/alliance_treaties.dds
+	country_leverage_resistance_mult = -3
+	country_leverage_generation_mult = -2.5
+	goods_output_coal_mult = 0.25
+	goods_output_iron_mult = 0.15
+	# tariff_import_outside_power_bloc_mult = 0.1 # 新版已移除此修正；保留原数值供后续设计参考。
+	power_bloc_allow_wider_migration_area_bool = yes
+	power_bloc_disallow_war_bool = yes
+	power_bloc_leader_can_regime_change_bool = yes
+	power_bloc_customs_union_bool = yes
+}
+
+new_monarch_ascends_the_throne_modifier = {#新君主
+	icon = gfx/interface/icons/law_icons/monarchy.dds
+	country_legitimacy_base_add = 10
+}
+
+regicide_romanov_family_modifier = {#屠杀罗曼诺夫家族
+	icon = gfx/interface/icons/event_icons/event_skull.dds
+	country_legitimacy_base_add = -10
+	state_turmoil_effects_mult = 0.25
+	country_war_support_casualties_mult = -0.15
+	political_movement_radicalism_add = -0.1
+}
+
+regicide_romanov_family_1_modifier = {#审判罗曼诺夫家族
+	icon = gfx/interface/icons/event_icons/event_skull.dds
+	country_legitimacy_base_add = 10
+	state_turmoil_effects_mult = -0.25
+	political_movement_radicalism_add = 0.1
+}
+
+regicide_romanov_family_2_modifier = {#布尔什维克的恐怖罪行
+	icon = gfx/interface/icons/event_icons/event_skull.dds
+	country_war_support_casualties_mult = -0.15
+	state_conscription_rate_mult = 0.25
+}
+
+banner_of_restoration = {#复辟的旗帜
+	icon = gfx/interface/icons/event_icons/event_skull.dds
+	country_legitimacy_headofstate_add = -10
+	country_war_support_casualties_mult = 0.15
+}
+
+ruler_of_europe_modifier = {#欧洲的统治者
+	icon = gfx/interface/icons/joi_icons/the_erbfeind.png
+	country_prestige_mult = 0.1
+	country_influence_mult = 0.1
+	goods_output_coal_mult = 0.25
+	goods_output_iron_mult = 0.15
+}
+
+soul_of_europe_modifier = {#欧洲的精神
+	icon = gfx/interface/icons/diplomatic_treaties_articles_icons/alliance_treaties.dds
+	state_migration_pull_mult = 0.33
+	country_weekly_innovation_max_add = 10
+	country_diplomatic_reputation_add = 25
+}
+
+loser_of_europe_modifier = {#大失败
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_prestige_mult = -0.25
+	country_influence_mult = -0.25
+}

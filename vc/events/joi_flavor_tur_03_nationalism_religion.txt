@@ -1,0 +1,1764 @@
+﻿namespace = joi_flavor_tur
+
+joi_flavor_tur.52 = {#亚美尼亚种族灭绝！
+	type = country_event
+	placement = root
+	title = joi_flavor_tur.52.t
+	desc = joi_flavor_tur.52.d
+	flavor = joi_flavor_tur.52.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "ip3_angry_mob_raiding_minorities"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_skull.dds"
+
+	trigger = {
+	}
+
+	immediate = {
+		cu:armenian = {
+			save_scope_as = armenian_scope
+		}
+		cu:turkish = {
+			save_scope_as = turkish_scope
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_tur.52.a
+		default_option = yes
+
+		kill_population_percent = {
+			percent = 0.90
+			culture = cu:armenian
+		}
+		add_loyalists = { value = 0.1 culture = cu:turkish }
+		add_radicals = { value = 1 culture = cu:armenian }
+		change_infamy = 20
+		every_scope_state = {
+			limit = {
+				is_incorporated = yes
+				state_region = {
+					is_homeland = cu:armenian
+				}
+			}
+			state_region = {
+				remove_homeland = cu:armenian
+				add_homeland = cu:turkish
+			}
+			add_modifier = { name = turkish_armenian_genocide years = 20 }
+		}
+	}
+}
+
+joi_flavor_tur.53 = {#亚美尼亚叛乱
+	type = country_event
+	placement = root
+	title = joi_flavor_tur.53.t
+	desc = joi_flavor_tur.53.d
+	flavor = joi_flavor_tur.53.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "ip3_angry_mob_raiding_minorities"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_fire.dds"
+
+	trigger = {
+		any_scope_state = {
+			any_scope_pop = {
+				has_pop_culture = armenian
+			}
+			state_population > 1000
+		}
+		NOT = { has_variable = event_tur_53_var }
+		NOT = { has_variable = armenian_massacre_coldown }
+	}
+
+	immediate = {
+		set_variable = event_tur_53_var
+		set_variable = { name = armenian_massacre_coldown months = 6 }
+		cu:armenian = {
+			save_scope_as = armenian_culture_scope
+		}
+		random_scope_state = {
+			limit = {
+				any_scope_pop = {
+					culture = cu:armenian
+				}
+			}
+			save_scope_as = armenian_scope
+		}
+		ig:ig_armed_forces = {
+			leader = {
+				save_scope_as = tur_pasha_scope
+			}
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_tur.53.a
+
+		custom_tooltip = {
+		text = increase_armenian_massacre_3_months_tt
+		}
+		scope:armenian_scope = {
+			kill_population_percent_in_state = {
+				percent = 0.05
+				culture = cu:turkish
+			}
+			add_modifier = { name = sasun_rebellion_1_modifier years = 5 }
+		}
+		add_radicals = { value = 0.1 culture = cu:turkish }
+	}
+
+	option = {
+
+		name = joi_flavor_tur.53.b
+		default_option = yes
+
+		custom_tooltip = {
+		text = increase_armenian_massacre_6_months_tt
+		set_variable = { name = recent_armenian_massacre_happend_var months = 12 }
+		}
+		scope:armenian_scope = {
+			kill_population_percent_in_state = {
+				percent = 0.25
+				culture = cu:armenian
+			}
+			add_modifier = { name = sasun_rebellion_2_modifier years = 5 }
+		}
+		add_radicals = { value = 0.25 culture = cu:armenian }
+		change_infamy = 5
+	}
+}
+
+joi_flavor_tur.54 = {#哈米德大屠杀
+	type = country_event
+	placement = root
+	title = joi_flavor_tur.54.t
+	desc = joi_flavor_tur.54.d
+	flavor = joi_flavor_tur.54.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "middleeast_police_breaking_door"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_skull.dds"
+
+	trigger = {
+		any_scope_state = {
+			any_scope_pop = {
+				has_pop_culture = armenian
+			}
+			state_population > 1000
+		}
+		has_variable = event_tur_53_var
+		NOT = { has_variable = event_tur_54_var }
+		NOT = { has_variable = armenian_massacre_coldown }
+	}
+
+	immediate = {
+		set_variable = event_tur_54_var
+		set_variable = { name = armenian_massacre_coldown years = 1 }
+		random_scope_state = {
+			limit = {
+				any_scope_pop = {
+					culture = cu:armenian
+				}
+			}
+			save_scope_as = armenian_scope
+		}
+		capital = {
+			save_scope_as = capital_state
+		}
+		cu:armenian = {
+			save_scope_as = armenian_culture_scope
+		}
+		ig:ig_armed_forces = {
+			leader = {
+				save_scope_as = tur_pasha_scope
+			}
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_tur.54.a
+
+		ruler ?= {
+			add_modifier = { name = rude_turkish_ruler years = 10 }
+		}
+		add_radicals = { value = 0.1 culture = cu:turkish }
+		add_loyalists = { value = 0.2 culture = cu:armenian }
+	}
+
+	option = {
+
+		name = joi_flavor_tur.54.b
+		default_option = yes
+
+		ruler ?= {
+			if = {
+				limit = {
+					NOT = { has_trait = cruel }
+				}
+				add_trait = cruel
+			}
+			else_if = {
+				limit = {
+					has_trait = cruel
+				}
+				add_trait = bigoted
+			}
+		}
+		scope:armenian_scope = {
+			kill_population_percent_in_state = {
+				percent = 0.95
+				culture = cu:armenian
+			}
+		}
+		custom_tooltip = {
+		text = increase_armenian_massacre_6_months_tt
+		set_variable = { name = recent_armenian_massacre_happend_var months = 12 }
+		}
+		add_radicals = { value = 0.25 culture = cu:armenian }
+		change_infamy = 5
+	}
+}
+
+joi_flavor_tur.55 = {#帕夏遇刺案
+	type = country_event
+	placement = root
+	title = joi_flavor_tur.55.t
+	desc = joi_flavor_tur.55.d
+	flavor = joi_flavor_tur.55.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "southamerica_public_figure_assassination"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_raiding.dds"
+
+	trigger = {
+		has_variable = event_tur_54_var
+		NOT = { has_variable = event_tur_55_var }
+		NOT = { has_variable = armenian_massacre_coldown }
+	}
+
+	immediate = {
+		set_variable = event_tur_55_var
+		set_variable = { name = armenian_massacre_coldown years = 1 }
+		cu:armenian = {
+			save_scope_as = armenian_culture_scope
+		}
+		random_scope_state = {
+			limit = {
+				any_scope_pop = {
+					culture = cu:armenian
+				}
+			}
+			save_scope_as = armenian_scope
+		}
+		ig:ig_armed_forces = {
+			leader = {
+				save_scope_as = tur_pasha_scope
+			}
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_tur.55.a
+
+		custom_tooltip = {
+		text = increase_armenian_massacre_6_months_tt
+		set_variable = { name = recent_armenian_massacre_happend_var months = 12 }
+		}
+		scope:armenian_scope = {
+			kill_population_in_state = {
+				value = 1
+				culture = cu:armenian
+			}
+		}
+		change_infamy = 10
+		kill_population_percent = {
+			percent = 0.1
+			culture = cu:armenian
+		}
+		scope:tur_pasha_scope = {
+			kill_character = yes
+		}
+		if = {
+			limit = { exists = c:GBR }
+			change_relations = {
+				country = c:GBR
+				value = -20
+			}
+		}
+		if = {
+			limit = { exists = c:IMP }
+			change_relations = {
+				country = c:IMP
+				value = -20
+			}
+		}
+		if = {
+			limit = { exists = c:FRA }
+			change_relations = {
+				country = c:FRA
+				value = -20
+			}
+		}
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = {
+				country = c:RUS
+				value = -20
+			}
+		}
+		if = {
+			limit = { exists = c:GER }
+			change_relations = {
+				country = c:GER
+				value = -20
+			}
+		}
+		if = {
+			limit = { exists = c:PRU }
+			change_relations = {
+				country = c:PRU
+				value = -20
+			}
+		}
+		if = {
+			limit = { exists = c:USA }
+			change_relations = {
+				country = c:USA
+				value = -20
+			}
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_tur.55.b
+		default_option = yes
+
+		add_loyalists = { value = 0.1 culture = cu:armenian }
+		add_radicals = { value = 0.2 culture = cu:turkish }
+		if = {
+			limit = { exists = c:GBR }
+			change_relations = {
+				country = c:GBR
+				value = 10
+			}
+		}
+		if = {
+			limit = { exists = c:IMP }
+			change_relations = {
+				country = c:IMP
+				value = 10
+			}
+		}
+		if = {
+			limit = { exists = c:FRA }
+			change_relations = {
+				country = c:FRA
+				value = 10
+			}
+		}
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = {
+				country = c:RUS
+				value = 10
+			}
+		}
+		if = {
+			limit = { exists = c:GER }
+			change_relations = {
+				country = c:GER
+				value = 10
+			}
+		}
+		if = {
+			limit = { exists = c:PRU }
+			change_relations = {
+				country = c:PRU
+				value = 10
+			}
+		}
+		if = {
+			limit = { exists = c:USA }
+			change_relations = {
+				country = c:USA
+				value = 10
+			}
+		}
+		scope:tur_pasha_scope = {
+			kill_character = yes
+		}
+	}
+}
+
+joi_flavor_tur.56 = {#xx省大屠杀
+	type = country_event
+	placement = root
+	title = joi_flavor_tur.56.t
+	desc = joi_flavor_tur.56.d
+	flavor = joi_flavor_tur.56.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "ip3_angry_mob_raiding_minorities"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_skull.dds"
+
+	trigger = {
+		any_scope_state = {
+			any_scope_pop = {
+				has_pop_culture = armenian
+			}
+			state_population > 10000
+		}
+		has_variable = event_tur_53_var
+		NOT = { has_variable = armenian_massacre_coldown }
+	}
+
+	immediate = {
+		set_variable = { name = armenian_massacre_coldown months = 9 }
+		random_scope_state = {
+			limit = {
+				any_scope_pop = {
+					culture = cu:armenian
+				}
+				state_population > 10000
+			}
+			save_scope_as = armenian_state_scope
+		}
+		capital = {
+			save_scope_as = capital_state
+		}
+		cu:armenian = {
+			save_scope_as = armenian_scope
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_tur.56.a
+
+		scope:armenian_state_scope = {
+			add_loyalists = { value = 0.25 culture = cu:armenian }
+			add_radicals = { value = 0.25 culture = cu:turkish }
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_tur.56.b
+		default_option = yes
+
+		custom_tooltip = {
+		text = increase_armenian_massacre_6_months_tt
+		set_variable = { name = recent_armenian_massacre_happend_var months = 12 }
+		}
+		scope:armenian_state_scope = {
+			kill_population_percent_in_state = {
+				percent = 0.75
+				culture = cu:armenian
+			}
+		}
+	}
+}
+
+joi_flavor_tur.57 = {#保加利亚大屠杀
+	type = country_event
+	placement = root
+	title = joi_flavor_tur.57.t
+	desc = joi_flavor_tur.57.d
+	flavor = joi_flavor_tur.57.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "middleeast_police_breaking_door"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_skull.dds"
+
+	trigger = {
+
+	}
+
+	immediate = {
+		cu:bulgarian = {
+			save_scope_as = bulgarian_scope
+		}
+		cu:turkish = {
+			save_scope_as = turkish_scope
+		}
+		capital = {
+			save_scope_as = capital_state
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_tur.57.a
+
+		kill_population_percent = {
+			percent = 0.75
+			culture = cu:bulgarian
+		}
+		add_loyalists = { value = 0.1 culture = cu:turkish }
+		add_radicals = { value = 1 culture = cu:bulgarian }
+		change_infamy = 10
+		every_scope_state = {
+			limit = {
+				is_incorporated = yes
+				state_region = {
+					is_homeland = cu:bulgarian
+				}
+			}
+			state_region = {
+				remove_homeland = cu:bulgarian
+				add_homeland = cu:turkish
+			}
+			add_modifier = { name = turkish_bulgarian_genocide years = 20 }
+		}
+	}
+}
+
+joi_flavor_tur.58 = {#塞尔维亚大屠杀
+	type = country_event
+	placement = root
+	title = joi_flavor_tur.58.t
+	desc = joi_flavor_tur.58.d
+	flavor = joi_flavor_tur.58.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "middleeast_police_breaking_door"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_skull.dds"
+
+	trigger = {
+
+	}
+
+	immediate = {
+		cu:serb = {
+			save_scope_as = serb_scope
+		}
+		cu:turkish = {
+			save_scope_as = turkish_scope
+		}
+		capital = {
+			save_scope_as = capital_state
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_tur.58.a
+
+		kill_population_percent = {
+			percent = 0.75
+			culture = cu:serb
+		}
+		add_loyalists = { value = 0.1 culture = cu:turkish }
+		add_radicals = { value = 1 culture = cu:serb }
+		change_infamy = 10
+		every_scope_state = {
+			limit = {
+				is_incorporated = yes
+				state_region = {
+					is_homeland = cu:serb
+				}
+			}
+			state_region = {
+				remove_homeland = cu:serb
+				add_homeland = cu:turkish
+			}
+			add_modifier = { name = turkish_serb_genocide years = 20 }
+		}
+	}
+}
+
+joi_flavor_tur.59 = {#亚述大屠杀
+	type = country_event
+	placement = root
+	title = joi_flavor_tur.59.t
+	desc = joi_flavor_tur.59.d
+	flavor = joi_flavor_tur.59.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "ip3_angry_mob_raiding_minorities"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_skull.dds"
+
+	trigger = {
+
+	}
+
+	immediate = {
+		cu:assyrian = {
+			save_scope_as = assyrian_scope
+		}
+		cu:turkish = {
+			save_scope_as = turkish_scope
+		}
+		capital = {
+			save_scope_as = capital_state
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_tur.59.a
+
+		kill_population_percent = {
+			percent = 0.75
+			culture = cu:assyrian
+		}
+		add_loyalists = { value = 0.1 culture = cu:turkish }
+		add_radicals = { value = 1 culture = cu:assyrian }
+		change_infamy = 10
+		every_scope_state = {
+			limit = {
+				is_incorporated = yes
+				state_region = {
+					is_homeland = cu:assyrian
+				}
+			}
+			state_region = {
+				remove_homeland = cu:assyrian
+				add_homeland = cu:turkish
+			}
+			add_modifier = { name = turkish_assyrian_genocide years = 20 }
+		}
+	}
+}
+
+joi_flavor_tur.60 = {#希腊大屠杀
+	type = country_event
+	placement = root
+	title = joi_flavor_tur.60.t
+	desc = joi_flavor_tur.60.d
+	flavor = joi_flavor_tur.60.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "ip3_angry_mob_raiding_minorities"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_skull.dds"
+
+	trigger = {
+
+	}
+
+	immediate = {
+		cu:greek = {
+			save_scope_as = greek_scope
+		}
+		cu:turkish = {
+			save_scope_as = turkish_scope
+		}
+		cu:armenian = {
+			save_scope_as = armenian_scope
+		}
+		capital = {
+			save_scope_as = capital_state
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_tur.60.a
+
+		kill_population_percent = {
+			percent = 0.75
+			culture = cu:greek
+		}
+		add_loyalists = { value = 0.1 culture = cu:turkish }
+		add_radicals = { value = 1 culture = cu:greek }
+		change_infamy = 20
+		every_scope_state = {
+			limit = {
+				is_incorporated = yes
+				state_region = {
+					is_homeland = cu:greek
+				}
+			}
+			state_region = {
+				remove_homeland = cu:greek
+				add_homeland = cu:turkish
+			}
+			add_modifier = { name = turkish_greek_genocide years = 20 }
+		}
+	}
+}
+
+joi_flavor_tur.61 = {#一种意识形态的兴起
+	type = country_event
+	placement = root
+	title = joi_flavor_tur.61.t
+	desc = joi_flavor_tur.61.d
+	flavor = joi_flavor_tur.61.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "ip3_village_school"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/joi_icons/great_ottomanism.png"
+
+	trigger = {
+	}
+
+	immediate = {
+
+	}
+
+	option = {
+
+		name = joi_flavor_tur.61.a
+
+		ig:ig_intelligentsia = {
+			add_ideology = ideology_ottomanism
+		}
+		je:great_ottomanism ?= {
+			add_modifier = against_great_ottomanism_modifier
+		}
+		add_loyalists = { value = 0.1 religion = rel:sunni }
+		add_radicals = { value = 0.25 religion = rel:orthodox }
+		add_radicals = { value = 0.25 religion = rel:catholic }
+		add_radicals = { value = 0.25 religion = rel:oriental_orthodox }
+	}
+
+	option = {
+
+		name = joi_flavor_tur.61.b
+		default_option = yes
+
+		ig:ig_armed_forces = {
+			add_ideology = ideology_ottomanism
+		}
+		ig:ig_intelligentsia = {
+			add_ideology = ideology_ottomanism
+		}
+		je:great_ottomanism ?= {
+			add_modifier = support_great_ottomanism_modifier
+		}
+		add_loyalists = { value = 0.1 religion = rel:orthodox }
+		add_loyalists = { value = 0.1 religion = rel:oriental_orthodox }
+		add_loyalists = { value = 0.1 religion = rel:catholic }
+		add_radicals = { value = 0.25 religion = rel:sunni }
+	}
+}
+
+joi_flavor_tur.62 = {#思想的破产
+	type = country_event
+	placement = root
+	title = joi_flavor_tur.62.t
+	desc = joi_flavor_tur.62.d
+	flavor = joi_flavor_tur.62.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "ip2_unruly_soldiers"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/joi_icons/great_ottomanism.png"
+
+	trigger = {
+	}
+
+	immediate = {
+
+	}
+
+	option = {
+
+		name = joi_flavor_tur.62.a
+		default_option = yes
+
+		ig:ig_armed_forces = {
+			if = {
+				limit = { has_ideology = ideology:ideology_ottomanism }
+				remove_ideology = ideology_ottomanism
+			}
+		}
+		ig:ig_intelligentsia = {
+			if = {
+				limit = { has_ideology = ideology:ideology_ottomanism }
+				remove_ideology = ideology_ottomanism
+			}
+		}
+		add_loyalists = { value = 0.1 culture = cu:turkish }
+		add_modifier = { name = legacy_of_great_ottomanism_1_modifier years = 10 }
+	}
+
+	option = {
+
+		name = joi_flavor_tur.62.b
+
+		ig:ig_armed_forces = {
+			if = {
+				limit = { has_ideology = ideology:ideology_ottomanism }
+				remove_ideology = ideology_ottomanism
+			}
+		}
+		add_radicals = { value = 0.1 culture = cu:turkish }
+		add_modifier = { name = legacy_of_great_ottomanism_2_modifier years = 10 }
+	}
+}
+
+joi_flavor_tur.63 = {#国民议会
+	type = country_event
+	placement = root
+	title = joi_flavor_tur.63.t
+	desc = joi_flavor_tur.63.d
+	flavor = joi_flavor_tur.63.f
+
+	duration = 1
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "middleeast_upperclass_party"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/joi_icons/great_ottomanism.png"
+
+	trigger = {
+	}
+
+	immediate = {
+		if = {
+			limit = { has_variable = great_ottomanism_1_event }
+			cu:bulgarian = {
+				save_scope_as = gtr_event_scope
+			}
+		}
+		if = {
+			limit = { has_variable = great_ottomanism_2_event }
+			cu:greek = {
+				save_scope_as = gtr_event_scope
+			}
+		}
+		if = {
+			limit = { has_variable = great_ottomanism_3_event }
+			cu:albanian = {
+				save_scope_as = gtr_event_scope
+			}
+		}
+		if = {
+			limit = { has_variable = great_ottomanism_4_event }
+			cu:serb = {
+				save_scope_as = gtr_event_scope
+			}
+		}
+		if = {
+			limit = { has_variable = great_ottomanism_5_event }
+			cu:romanian = {
+				save_scope_as = gtr_event_scope
+			}
+		}
+		if = {
+			limit = { has_variable = great_ottomanism_6_event }
+			cu:bosniak = {
+				save_scope_as = gtr_event_scope
+			}
+		}
+		if = {
+			limit = { has_variable = great_ottomanism_7_event }
+			cu:armenian = {
+				save_scope_as = gtr_event_scope
+			}
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_tur.63.a
+		default_option = yes
+
+		if = {
+			limit = { has_variable = great_ottomanism_1_event }
+			cu:bulgarian = {
+				add_tradition_trait = tradition_ottomans
+			}
+			every_scope_state = {
+				limit = {
+					state_region = {
+						is_homeland = cu:bulgarian
+					}
+					NOT = { has_modifier = turkish_homerule_state_modifier }
+				}
+				add_modifier = { name = turkish_homerule_state_modifier }
+			}
+			remove_variable = great_ottomanism_1_event
+		}
+		if = {
+			limit = { has_variable = great_ottomanism_2_event }
+			cu:greek = {
+				add_tradition_trait = tradition_ottomans
+			}
+			every_scope_state = {
+				limit = {
+					state_region = {
+						is_homeland = cu:greek
+					}
+					NOT = { has_modifier = turkish_homerule_state_modifier }
+				}
+				add_modifier = { name = turkish_homerule_state_modifier }
+			}
+			remove_variable = great_ottomanism_2_event
+		}
+		if = {
+			limit = { has_variable = great_ottomanism_3_event }
+			cu:albanian = {
+				add_tradition_trait = tradition_ottomans
+			}
+			every_scope_state = {
+				limit = {
+					state_region = {
+						is_homeland = cu:albanian
+					}
+					NOT = { has_modifier = turkish_homerule_state_modifier }
+				}
+				add_modifier = { name = turkish_homerule_state_modifier }
+			}
+			remove_variable = great_ottomanism_3_event
+		}
+		if = {
+			limit = { has_variable = great_ottomanism_4_event }
+			cu:serb = {
+				add_tradition_trait = tradition_ottomans
+			}
+			every_scope_state = {
+				limit = {
+					state_region = {
+						is_homeland = cu:serb
+					}
+					NOT = { state_region = s:STATE_BOSNIA }
+					NOT = { has_modifier = turkish_homerule_state_modifier }
+				}
+				add_modifier = { name = turkish_homerule_state_modifier }
+			}
+			remove_variable = great_ottomanism_4_event
+		}
+		if = {
+			limit = { has_variable = great_ottomanism_5_event }
+			cu:romanian = {
+				add_tradition_trait = tradition_ottomans
+			}
+			every_scope_state = {
+				limit = {
+					state_region = {
+						is_homeland = cu:romanian
+					}
+					NOT = { has_modifier = turkish_homerule_state_modifier }
+				}
+				add_modifier = { name = turkish_homerule_state_modifier }
+			}
+			remove_variable = great_ottomanism_5_event
+		}
+		if = {
+			limit = { has_variable = great_ottomanism_6_event }
+			cu:bosniak = {
+				add_tradition_trait = tradition_ottomans
+			}
+			every_scope_state = {
+				limit = {
+					state_region = {
+						is_homeland = cu:bosniak
+					}
+					NOT = { has_modifier = turkish_homerule_state_modifier }
+				}
+				add_modifier = { name = turkish_homerule_state_modifier }
+			}
+			remove_variable = great_ottomanism_6_event
+		}
+		if = {
+			limit = { has_variable = great_ottomanism_7_event }
+			cu:armenian = {
+				add_tradition_trait = tradition_ottomans
+			}
+			every_scope_state = {
+				limit = {
+					state_region = {
+						is_homeland = cu:armenian
+					}
+					NOT = { has_modifier = turkish_homerule_state_modifier }
+				}
+				add_modifier = { name = turkish_homerule_state_modifier }
+			}
+			remove_variable = great_ottomanism_7_event
+		}
+	}
+}
+
+joi_flavor_tur.64 = {#萨拉菲运动
+	type = country_event
+	placement = root
+	title = joi_flavor_tur.64.t
+	desc = joi_flavor_tur.64.d
+	flavor = joi_flavor_tur.64.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "middleeast_islam"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/religion_icons/sunni.dds"
+
+	trigger = {
+	}
+
+	immediate = {
+
+	}
+
+	option = {
+
+		name = joi_flavor_tur.64.a
+
+		add_modifier = { name = against_salafi_movement years = 25 is_decaying = yes }
+		add_radicals = { value = 0.25 interest_group = ig:ig_devout }
+	}
+
+	option = {
+
+		name = joi_flavor_tur.64.b
+		default_option = yes
+
+		add_modifier = { name = support_salafi_movement years = 25 is_decaying = yes }
+		ig:ig_devout = {
+			remove_ideology = ideology_moralist
+			add_ideology = ideology_salafi
+		}
+	}
+}
+
+joi_flavor_tur.65 = {#伊斯兰新世界
+	type = country_event
+	placement = root
+	title = joi_flavor_tur.65.t
+	desc = joi_flavor_tur.65.d
+	flavor = joi_flavor_tur.65.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "ep1_central_asian_city"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/religion_icons/sunni.dds"
+
+	trigger = {
+	}
+
+	immediate = {
+		set_variable = leader_of_islam_world
+	}
+
+	option = {
+
+		name = joi_flavor_tur.65.a
+		default_option = yes
+
+		activate_law = law_type:law_pan_islamism
+		activate_law = law_type:law_sublime_porte_absolutism
+		custom_tooltip = {
+		text = event_tur_65_a_tt
+		set_global_variable = law_pan_islamism_enable_var
+		}
+		every_country = {
+			limit = {
+				country_has_state_religion = rel:sunni
+				country_rank > rank_value:decentralized_power
+				is_subject = no
+			}
+			trigger_event = { id = joi_flavor_tur.70 }
+		}
+	}
+}
+
+joi_flavor_tur.66 = {#至高的民族
+	type = country_event
+	placement = root
+	title = joi_flavor_tur.66.t
+	desc = joi_flavor_tur.66.d
+	flavor = joi_flavor_tur.66.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "votp_agitator_speaking"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/religion_icons/sunni.dds"
+
+	trigger = {
+	}
+
+	immediate = {
+		cu:turkish = {
+			save_scope_as = turkish_scope
+		}
+
+	}
+
+	option = {
+
+		name = joi_flavor_tur.66.a
+
+		activate_law = law_type:law_single_party_state
+		activate_law = law_type:law_madrasa
+		activate_law = law_type:law_state_religion
+		ruler ?= {
+			exile_character_with_martyrdom = yes
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_tur.66.b
+		default_option = yes
+
+		activate_law = law_type:law_single_party_state
+		activate_law = law_type:law_national_supremacy
+		activate_law = law_type:law_total_separation
+		ruler ?= {
+			exile_character_with_martyrdom = yes
+		}
+	}
+}
+
+joi_flavor_tur.67 = {#西方的毒瘤
+	type = country_event
+	placement = root
+	title = joi_flavor_tur.67.t
+	desc = joi_flavor_tur.67.d
+	flavor = joi_flavor_tur.67.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "asia_westerners_arriving"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/religion_icons/sunni.dds"
+
+	trigger = {
+		OR = {
+			has_law_or_variant = law_type:law_freedom_of_conscience
+			has_law_or_variant = law_type:law_total_separation
+			has_law_or_variant = law_type:law_private_schools
+			has_law_or_variant = law_type:law_public_schools
+			NOT = { has_law_or_variant = law_type:law_no_womens_rights }
+			NOT = { has_law_or_variant = law_type:law_outlawed_dissent }
+			NOT = { has_law_or_variant = law_type:law_industry_banned }
+			NOT = { has_law_or_variant = law_type:law_agrarianism }
+		}
+		NOT = { has_variable = event_tur_67_var }
+	}
+
+	immediate = {
+		cu:turkish = {
+			save_scope_as = turkish_scope
+		}
+		set_variable = { name = event_tur_67_var years = 5 }
+	}
+
+	option = {
+
+		trigger = {
+			OR = {
+				has_law_or_variant = law_type:law_freedom_of_conscience
+				has_law_or_variant = law_type:law_total_separation
+			}
+		}
+
+		name = joi_flavor_tur.67.a
+
+		activate_law = law_type:law_millet_system
+		add_loyalists = { value = 0.25 interest_group = ig:ig_devout }
+		add_radicals = { value = 0.25 interest_group = ig:ig_intelligentsia }
+	}
+
+	option = {
+
+		name = joi_flavor_tur.67.b
+		default_option = yes
+
+		trigger = {
+			OR = {
+				has_law_or_variant = law_type:law_private_schools
+				has_law_or_variant = law_type:law_public_schools
+			}
+		}
+
+		activate_law = law_type:law_madrasa
+		add_loyalists = { value = 0.25 interest_group = ig:ig_devout }
+		add_radicals = { value = 0.25 interest_group = ig:ig_intelligentsia }
+	}
+
+	option = {
+
+		trigger = {
+			NOT = { has_law_or_variant = law_type:law_no_womens_rights }
+		}
+
+		name = joi_flavor_tur.67.c
+
+		activate_law = law_type:law_no_womens_rights
+		add_loyalists = { value = 0.25 interest_group = ig:ig_devout }
+		add_radicals = { value = 0.25 interest_group = ig:ig_industrialists }
+	}
+
+	option = {
+
+		trigger = {
+			NOT = { has_law_or_variant = law_type:law_outlawed_dissent }
+		}
+
+		name = joi_flavor_tur.67.e
+
+		activate_law = law_type:law_outlawed_dissent
+		add_loyalists = { value = 0.25 interest_group = ig:ig_devout }
+		add_loyalists = { value = 0.25 interest_group = ig:ig_landowners }
+		add_radicals = { value = 0.25 interest_group = ig:ig_intelligentsia }
+		add_radicals = { value = 0.25 interest_group = ig:ig_trade_unions }
+	}
+
+	option = {
+
+		trigger = {
+			NOT = { has_law_or_variant = law_type:law_industry_banned }
+		}
+
+		name = joi_flavor_tur.67.g
+
+		activate_law = law_type:law_industry_banned
+		add_loyalists = { value = 0.25 interest_group = ig:ig_devout }
+		add_loyalists = { value = 0.25 interest_group = ig:ig_landowners }
+		add_radicals = { value = 0.25 interest_group = ig:ig_industrialists }
+		add_radicals = { value = 0.25 interest_group = ig:ig_trade_unions }
+		add_radicals = { value = 0.25 interest_group = ig:ig_petty_bourgeoisie }
+	}
+
+	option = {
+
+		trigger = {
+			NOT = { has_law_or_variant = law_type:law_agrarianism }
+		}
+
+		name = joi_flavor_tur.67.k
+
+		activate_law = law_type:law_agrarianism
+		add_loyalists = { value = 0.25 interest_group = ig:ig_devout }
+		add_loyalists = { value = 0.25 interest_group = ig:ig_rural_folk }
+		add_radicals = { value = 0.25 interest_group = ig:ig_industrialists }
+		add_radicals = { value = 0.25 interest_group = ig:ig_trade_unions }
+		add_radicals = { value = 0.25 interest_group = ig:ig_petty_bourgeoisie }
+	}
+
+	option = {
+
+		name = joi_flavor_tur.67.i
+
+		add_radicals = { value = 0.1 interest_group = ig:ig_devout }
+		add_radicals = { value = 0.1 interest_group = ig:ig_rural_folk }
+		add_radicals = { value = 0.1 interest_group = ig:ig_landowners }
+	}
+}
+
+joi_flavor_tur.68 = {#恢复禁卫军？
+	type = country_event
+	placement = root
+	title = joi_flavor_tur.68.t
+	desc = joi_flavor_tur.68.d
+	flavor = joi_flavor_tur.68.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "middleeast_battlefield_trenches"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/religion_icons/sunni.dds"
+
+	trigger = {
+		NOT = { has_variable = event_tur_68_var }
+		OR = {
+			has_law_or_variant = law_type:law_debt_slavery
+			has_law_or_variant = law_type:law_slave_trade
+		}
+	}
+
+	immediate = {
+		set_variable = event_tur_68_var
+	}
+
+	option = {
+
+		name = joi_flavor_tur.68.a
+
+		add_loyalists = { value = 0.1 interest_group = ig:ig_armed_forces }
+	}
+
+	option = {
+
+		name = joi_flavor_tur.68.b
+		default_option = yes
+
+		add_journal_entry = { type = rebuild_janissary }
+		add_radicals = { value = 0.1 interest_group = ig:ig_armed_forces }
+	}
+}
+
+joi_flavor_tur.69 = {#奴隶制传统
+	type = country_event
+	placement = root
+	title = joi_flavor_tur.69.t
+	desc = joi_flavor_tur.69.d
+	flavor = joi_flavor_tur.69.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "southamerica_slave_chains"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/religion_icons/sunni.dds"
+
+	trigger = {
+		NOT = { has_variable = event_tur_69_var }
+	}
+
+	immediate = {
+		set_variable = event_tur_69_var
+	}
+
+	option = {
+
+		name = joi_flavor_tur.69.a
+
+		custom_tooltip = {
+		text = event_tur_69_a_tt
+		}
+		ig:ig_landowners = {
+			add_ideology = ideology_pro_slavery
+		}
+		ig:ig_devout = {
+			add_ideology = ideology_pro_slavery
+		}
+		add_journal_entry = { type = rebuild_muslism_slavery }
+		every_country = {
+			limit = {
+				country_rank >= rank_value:major_power
+				has_law_or_variant = law_type:law_slavery_banned
+			}
+			change_relations = {
+				country = root
+				value = -25
+			}
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_tur.69.b
+		default_option = yes
+
+		custom_tooltip = {
+		text = event_tur_69_b_tt
+		}
+		ig:ig_landowners = {
+			add_ideology = ideology_pro_slavery
+		}
+		ig:ig_devout = {
+			add_ideology = ideology_pro_slavery
+		}
+		add_journal_entry = { type = rebuild_muslism_slavery }
+		every_country = {
+			limit = {
+				country_rank >= rank_value:major_power
+				has_law_or_variant = law_type:law_slavery_banned
+			}
+			change_relations = {
+				country = root
+				value = -25
+			}
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_tur.69.c
+
+		every_country = {
+			limit = {
+				country_rank >= rank_value:major_power
+				has_law_or_variant = law_type:law_slavery_banned
+			}
+			change_relations = {
+				country = root
+				value = 10
+			}
+		}
+	}
+}
+
+joi_flavor_tur.70 = {#世界伊斯兰大会
+	type = country_event
+	placement = root
+	title = joi_flavor_tur.70.t
+	desc = joi_flavor_tur.70.d
+	flavor = joi_flavor_tur.70.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "ep1_persian_court"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/religion_icons/sunni.dds"
+
+	trigger = {
+	}
+
+	immediate = {
+		random_country = {
+			limit = {
+				has_variable = leader_of_islam_world
+			}
+			save_scope_as = leader_scope
+		}
+	}
+
+	option = {
+
+		ai_chance = {
+			base = 100
+		}
+
+		trigger = {
+			has_variable = leader_of_islam_world
+		}
+
+		name = joi_flavor_tur.70.a
+
+		add_modifier = leader_of_islam_world
+		add_loyalists = { value = 0.1 religion = rel:sunni }
+		activate_law = law_type:law_millet_system
+	}
+
+	option = {
+
+		trigger = {
+			NOT = { has_variable = leader_of_islam_world }
+		}
+
+		ai_chance = {
+			base = 100
+		}
+
+		name = joi_flavor_tur.70.b
+		default_option = yes
+
+		scope:leader_scope = {
+			create_diplomatic_pact = {
+				country = root
+				type = dominion
+			}
+			change_relations = {
+				country = root
+				value = 50
+			}
+		}
+		if = {
+			limit = { is_country_type = recognized }
+			scope:leader_scope = {
+				create_diplomatic_pact = {
+					country = root
+					type = dominion
+				}
+				change_relations = {
+					country = root
+					value = 50
+				}
+			}
+		}
+		if = {
+			limit = { is_country_type = unrecognized }
+			scope:leader_scope = {
+				create_diplomatic_pact = {
+					country = root
+					type = vassal
+				}
+				change_relations = {
+					country = root
+					value = 50
+				}
+			}
+		}
+		activate_law = law_type:law_pan_islamism
+		activate_law = law_type:law_sublime_porte_absolutism
+		activate_law = law_type:law_people_of_the_book
+	}
+
+	option = {
+
+		trigger = {
+			NOT = { has_variable = leader_of_islam_world }
+		}
+
+		ai_chance = {
+			base = 0
+		}
+
+		name = joi_flavor_tur.70.c
+
+		add_radicals = { value = 0.1 religion = rel:sunni }
+		scope:leader_scope = {
+			change_relations = {
+				country = root
+				value = -50
+			}
+		}
+	}
+}
+
+joi_flavor_tur.71 = {#奥斯曼人之国
+	type = country_event
+	placement = root
+	title = joi_flavor_tur.71.t
+	desc = joi_flavor_tur.71.d
+	flavor = joi_flavor_tur.71.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "ep1_power_blocs"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/joi_icons/great_ottomanism.png"
+
+	trigger = {
+	}
+
+	immediate = {
+		set_global_variable = great_ottomanism_finish_var
+	}
+
+	option = {
+
+		name = joi_flavor_tur.71.a
+		default_option = yes
+
+		add_primary_culture = cu:rumeli_turkish
+		cu:turkish = {
+			add_tradition_trait = tradition_ottomans
+		}
+		cu:kurdish = {
+			add_tradition_trait = tradition_ottomans
+		}
+		cu:mashriqi = {
+			add_tradition_trait = tradition_ottomans
+		}
+		cu:misri = {
+			add_tradition_trait = tradition_ottomans
+		}
+		add_modifier = all_belongs_to_ottomans_modifier
+	}
+}
+
+joi_flavor_tur.72 = {#黄金之国，奴隶海湾
+	type = country_event
+	placement = root
+	title = joi_flavor_tur.72.t
+	desc = joi_flavor_tur.72.d
+	flavor = joi_flavor_tur.72.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "ep1_central_asian_city"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_trade.dds"
+
+	trigger = {
+	}
+
+	immediate = {
+		cu:turkish = {
+			save_scope_as = turkish_scope
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_tur.72.a
+		default_option = yes
+
+		add_modifier = ottoman_slavery_modifier
+	}
+}
+
+joi_flavor_tur.73 = {#耶尼切里的鬼魂
+	type = country_event
+	placement = root
+	title = joi_flavor_tur.73.t
+	desc = joi_flavor_tur.73.d
+	flavor = joi_flavor_tur.73.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "unspecific_military_parade"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	trigger = {
+	}
+
+	immediate = {
+		cu:turkish = {
+			save_scope_as = turkish_scope
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_tur.73.a
+		default_option = yes
+
+		active_law:lawgroup_army_model ?= { #德夫希尔梅制度
+			add_amendment = {
+				type = amendment_tur_janissary
+				sponsor = PREV.ig:ig_devout
+			}
+		}
+		ig:ig_armed_forces = {
+			add_ideology = ideology_janissary
+		}
+		add_loyalists = { value = 0.25 interest_group = ig:ig_devout }
+	}
+}

@@ -1,0 +1,340 @@
+﻿joi_set_berlin_named_powers = {
+	if = {
+			limit = {
+				exists = c:BEL
+				c:BEL = { has_variable = berlin_conference_begin_bel }
+			}
+			c:BEL ?= { save_scope_as = berlin_conference_bel_power }
+			}
+	if = {
+			limit = {
+				exists = c:POR
+				c:POR = { has_variable = berlin_conference_begin_por }
+			}
+			c:POR ?= { save_scope_as = berlin_conference_por_power }
+			}
+	if = {
+			limit = {
+				exists = c:SPA
+				c:SPA = { has_variable = berlin_conference_begin_spa }
+			}
+			c:SPA ?= { save_scope_as = berlin_conference_spa_power }
+			}
+	if = {
+			limit = {
+				exists = c:GER
+				c:GER = { has_variable = berlin_conference_begin_ger }
+			}
+			c:GER ?= { save_scope_as = berlin_conference_ger_power }
+			}
+	if = {
+			limit = {
+				exists = c:FRA
+				c:FRA = { has_variable = berlin_conference_begin_fra }
+			}
+			c:FRA ?= { save_scope_as = berlin_conference_fra_power }
+			}
+	if = {
+			limit = {
+				exists = c:GBR
+				c:GBR = { has_variable = berlin_conference_begin_gbr }
+			}
+			c:GBR ?= { save_scope_as = berlin_conference_gbr_power }
+			}
+}
+
+set_berilin_conference_player_scope_effect = {#设定柏林会议起始参会国
+	joi_set_berlin_named_powers = yes
+	every_country = {
+		limit = {
+			has_variable = berlin_conference_begin
+			global_country_ranking <= 9
+			NOR = {
+				c:BEL ?= THIS
+				c:POR ?= THIS
+				c:SPA ?= THIS
+				c:GBR ?= THIS
+				c:FRA ?= THIS
+				c:GER ?= THIS
+			}
+		}
+		if = { limit = { global_country_ranking = 1 } save_scope_as = berlin_conference_1_power }
+		if = { limit = { global_country_ranking = 2 } save_scope_as = berlin_conference_2_power }
+		if = { limit = { global_country_ranking = 3 } save_scope_as = berlin_conference_3_power }
+		if = { limit = { global_country_ranking = 4 } save_scope_as = berlin_conference_4_power }
+		if = { limit = { global_country_ranking = 5 } save_scope_as = berlin_conference_5_power }
+		if = { limit = { global_country_ranking = 6 } save_scope_as = berlin_conference_6_power }
+		if = { limit = { global_country_ranking = 7 } save_scope_as = berlin_conference_7_power }
+		if = { limit = { global_country_ranking = 8 } save_scope_as = berlin_conference_8_power }
+		if = { limit = { global_country_ranking = 9 } save_scope_as = berlin_conference_9_power }
+	}
+}
+
+set_berilin_conference_proposal_scope_effect = {#设定各个议程参加国票数变量
+	if = {
+		limit = {
+			NOT = { has_global_variable = berilin_conference_support_gbr_proposal }
+		}
+		set_global_variable = { name = berilin_conference_support_gbr_proposal value = 0 }
+	}
+	if = {
+		limit = {
+			NOT = { has_global_variable = berilin_conference_support_fra_proposal }
+		}
+		set_global_variable = { name = berilin_conference_support_fra_proposal value = 0 }
+	}
+	if = {
+		limit = {
+			NOT = { has_global_variable = berilin_conference_support_bel_proposal }
+		}
+		set_global_variable = { name = berilin_conference_support_bel_proposal value = 0 }
+	}
+	if = {
+		limit = {
+			NOT = { has_global_variable = berilin_conference_support_por_proposal }
+		}
+		set_global_variable = { name = berilin_conference_support_por_proposal value = 0 }
+	}
+	if = {
+		limit = {
+			NOT = { has_global_variable = berilin_conference_support_spa_proposal }
+		}
+		set_global_variable = { name = berilin_conference_support_spa_proposal value = 0 }
+	}
+	if = {
+		limit = {
+			NOT = { has_global_variable = berilin_conference_support_ger_proposal }
+		}
+		set_global_variable = { name = berilin_conference_support_ger_proposal value = 0 }
+	}
+	if = {
+		limit = {
+			NOT = { has_global_variable = berilin_conference_support_1_proposal }
+		}
+		set_global_variable = { name = berilin_conference_support_1_proposal value = 0 }
+	}
+	if = {
+		limit = {
+			NOT = { has_global_variable = berilin_conference_support_2_proposal }
+		}
+		set_global_variable = { name = berilin_conference_support_2_proposal value = 0 }
+	}
+	if = {
+		limit = {
+			NOT = { has_global_variable = berilin_conference_support_3_proposal }
+		}
+		set_global_variable = { name = berilin_conference_support_3_proposal value = 0 }
+	}
+	if = {
+		limit = {
+			NOT = { has_global_variable = berilin_conference_support_4_proposal }
+		}
+		set_global_variable = { name = berilin_conference_support_4_proposal value = 0 }
+	}
+	if = {
+		limit = {
+			NOT = { has_global_variable = berilin_conference_support_5_proposal }
+		}
+		set_global_variable = { name = berilin_conference_support_5_proposal value = 0 }
+	}
+	if = {
+		limit = {
+			NOT = { has_global_variable = berilin_conference_support_6_proposal }
+		}
+		set_global_variable = { name = berilin_conference_support_6_proposal value = 0 }
+	}
+	if = {
+		limit = {
+			NOT = { has_global_variable = berilin_conference_support_7_proposal }
+		}
+		set_global_variable = { name = berilin_conference_support_7_proposal value = 0 }
+	}
+	if = {
+		limit = {
+			NOT = { has_global_variable = berilin_conference_support_8_proposal }
+		}
+		set_global_variable = { name = berilin_conference_support_8_proposal value = 0 }
+	}
+	if = {
+		limit = {
+			NOT = { has_global_variable = berilin_conference_support_9_proposal }
+		}
+		set_global_variable = { name = berilin_conference_support_9_proposal value = 0 }
+	}
+}
+
+remove_berilin_conference_proposal_scope_effect = {#移除各国本轮会议的选票
+	if = {
+		limit = { has_global_variable = berilin_conference_support_gbr_proposal }
+		remove_global_variable = berilin_conference_support_gbr_proposal
+	}
+	if = {
+		limit = { has_global_variable = berilin_conference_support_fra_proposal }
+		remove_global_variable = berilin_conference_support_fra_proposal
+	}
+	if = {
+		limit = { has_global_variable = berilin_conference_support_bel_proposal }
+		remove_global_variable = berilin_conference_support_bel_proposal
+	}
+	if = {
+		limit = { has_global_variable = berilin_conference_support_por_proposal }
+		remove_global_variable = berilin_conference_support_por_proposal
+	}
+	if = {
+		limit = { has_global_variable = berilin_conference_support_spa_proposal }
+		remove_global_variable = berilin_conference_support_spa_proposal
+	}
+	if = {
+		limit = { has_global_variable = berilin_conference_support_ger_proposal }
+		remove_global_variable = berilin_conference_support_ger_proposal
+	}
+	if = {
+		limit = { has_global_variable = berilin_conference_support_1_proposal }
+		remove_global_variable = berilin_conference_support_1_proposal
+	}
+	if = {
+		limit = { has_global_variable = berilin_conference_support_2_proposal }
+		remove_global_variable = berilin_conference_support_2_proposal
+	}
+	if = {
+		limit = { has_global_variable = berilin_conference_support_3_proposal }
+		remove_global_variable = berilin_conference_support_3_proposal
+	}
+	if = {
+		limit = { has_global_variable = berilin_conference_support_4_proposal }
+		remove_global_variable = berilin_conference_support_4_proposal
+	}
+	if = {
+		limit = { has_global_variable = berilin_conference_support_5_proposal }
+		remove_global_variable = berilin_conference_support_5_proposal
+	}
+	if = {
+		limit = { has_global_variable = berilin_conference_support_6_proposal }
+		remove_global_variable = berilin_conference_support_6_proposal
+	}
+	if = {
+		limit = { has_global_variable = berilin_conference_support_7_proposal }
+		remove_global_variable = berilin_conference_support_7_proposal
+	}
+	if = {
+		limit = { has_global_variable = berilin_conference_support_8_proposal }
+		remove_global_variable = berilin_conference_support_8_proposal
+	}
+	if = {
+		limit = { has_global_variable = berilin_conference_support_9_proposal }
+		remove_global_variable = berilin_conference_support_9_proposal
+	}
+}
+
+# 各国可能在不同日签署上一轮章程，数字席位跟本轮投票一起到期。
+joi_open_berlin_round = {
+	if = {
+		limit = { has_global_variable = joi_berlin_$ROUND$_seats }
+		joi_set_berlin_named_powers = yes
+		global_var:joi_berlin_$ROUND$_seat_1 ?= { save_scope_as = berlin_conference_1_power }
+		global_var:joi_berlin_$ROUND$_seat_2 ?= { save_scope_as = berlin_conference_2_power }
+		global_var:joi_berlin_$ROUND$_seat_3 ?= { save_scope_as = berlin_conference_3_power }
+		global_var:joi_berlin_$ROUND$_seat_4 ?= { save_scope_as = berlin_conference_4_power }
+		global_var:joi_berlin_$ROUND$_seat_5 ?= { save_scope_as = berlin_conference_5_power }
+		global_var:joi_berlin_$ROUND$_seat_6 ?= { save_scope_as = berlin_conference_6_power }
+		global_var:joi_berlin_$ROUND$_seat_7 ?= { save_scope_as = berlin_conference_7_power }
+		global_var:joi_berlin_$ROUND$_seat_8 ?= { save_scope_as = berlin_conference_8_power }
+		global_var:joi_berlin_$ROUND$_seat_9 ?= { save_scope_as = berlin_conference_9_power }
+	}
+	else = {
+		# 旧档可能只有计时器，沿用原来分配席位的方式，不重置票数或期限。
+		set_berilin_conference_player_scope_effect = yes
+		if = {
+			limit = {
+				NOR = {
+					has_global_variable = berlin_conference_$ROUND$_timer
+					has_global_variable = berlin_conference_$ROUND$_var
+					has_global_variable = all_berlin_conference_has_finished
+					has_global_variable = berilin_conference_support_gbr_proposal
+				}
+			}
+			set_berilin_conference_proposal_scope_effect = yes
+			set_global_variable = { name = berlin_conference_$ROUND$_timer days = 60 }
+			set_global_variable = { name = joi_berlin_$ROUND$_seats days = 60 }
+			scope:berlin_conference_1_power ?= { set_global_variable = { name = joi_berlin_$ROUND$_seat_1 value = this days = 60 } }
+			scope:berlin_conference_2_power ?= { set_global_variable = { name = joi_berlin_$ROUND$_seat_2 value = this days = 60 } }
+			scope:berlin_conference_3_power ?= { set_global_variable = { name = joi_berlin_$ROUND$_seat_3 value = this days = 60 } }
+			scope:berlin_conference_4_power ?= { set_global_variable = { name = joi_berlin_$ROUND$_seat_4 value = this days = 60 } }
+			scope:berlin_conference_5_power ?= { set_global_variable = { name = joi_berlin_$ROUND$_seat_5 value = this days = 60 } }
+			scope:berlin_conference_6_power ?= { set_global_variable = { name = joi_berlin_$ROUND$_seat_6 value = this days = 60 } }
+			scope:berlin_conference_7_power ?= { set_global_variable = { name = joi_berlin_$ROUND$_seat_7 value = this days = 60 } }
+			scope:berlin_conference_8_power ?= { set_global_variable = { name = joi_berlin_$ROUND$_seat_8 value = this days = 60 } }
+			scope:berlin_conference_9_power ?= { set_global_variable = { name = joi_berlin_$ROUND$_seat_9 value = this days = 60 } }
+		}
+	}
+}
+
+# 本轮投票时保存的席位决定候选国，仅在同票时比较结算当刻的国际排名。
+joi_consider_berlin_proposal = {
+	$COUNTRY$ ?= {
+		if = {
+			limit = {
+				has_journal_entry = berlin_conference
+				# 日志预览只检查条件，不会初始化本轮计票变量。
+				has_global_variable = joi_berlin_best_votes
+				global_var:berilin_conference_support_$SLOT$_proposal > 0
+				OR = {
+					global_var:berilin_conference_support_$SLOT$_proposal > global_var:joi_berlin_best_votes
+					AND = {
+						global_var:berilin_conference_support_$SLOT$_proposal = global_var:joi_berlin_best_votes
+						global_country_ranking < scope:joi_berlin_leader.global_country_ranking
+					}
+				}
+			}
+			save_scope_as = joi_berlin_leader
+			set_global_variable = { name = joi_berlin_best_votes value = global_var:berilin_conference_support_$SLOT$_proposal }
+		}
+	}
+}
+
+# 每个参会国都触发结果事件，只有最先结束本轮的日志负责计票。
+joi_settle_berlin_round = {
+	if = {
+		limit = {
+			NOR = {
+				has_global_variable = berlin_conference_$ROUND$_var
+				has_global_variable = all_berlin_conference_has_finished
+			}
+		}
+		set_global_variable = berlin_conference_$ROUND$_var
+		set_global_variable = { name = joi_berlin_best_votes value = 0 }
+		save_scope_as = joi_berlin_leader
+		joi_consider_berlin_proposal = { SLOT = gbr COUNTRY = c:GBR }
+		joi_consider_berlin_proposal = { SLOT = fra COUNTRY = c:FRA }
+		joi_consider_berlin_proposal = { SLOT = bel COUNTRY = c:BEL }
+		joi_consider_berlin_proposal = { SLOT = spa COUNTRY = c:SPA }
+		joi_consider_berlin_proposal = { SLOT = por COUNTRY = c:POR }
+		joi_consider_berlin_proposal = { SLOT = ger COUNTRY = c:GER }
+		joi_consider_berlin_proposal = { SLOT = 1 COUNTRY = scope:berlin_conference_1_power }
+		joi_consider_berlin_proposal = { SLOT = 2 COUNTRY = scope:berlin_conference_2_power }
+		joi_consider_berlin_proposal = { SLOT = 3 COUNTRY = scope:berlin_conference_3_power }
+		joi_consider_berlin_proposal = { SLOT = 4 COUNTRY = scope:berlin_conference_4_power }
+		joi_consider_berlin_proposal = { SLOT = 5 COUNTRY = scope:berlin_conference_5_power }
+		joi_consider_berlin_proposal = { SLOT = 6 COUNTRY = scope:berlin_conference_6_power }
+		joi_consider_berlin_proposal = { SLOT = 7 COUNTRY = scope:berlin_conference_7_power }
+		joi_consider_berlin_proposal = { SLOT = 8 COUNTRY = scope:berlin_conference_8_power }
+		joi_consider_berlin_proposal = { SLOT = 9 COUNTRY = scope:berlin_conference_9_power }
+		if = {
+			limit = {
+				has_global_variable = joi_berlin_best_votes
+				global_var:joi_berlin_best_votes > 0
+			}
+			scope:joi_berlin_leader = { set_variable = berlin_conference_$ROUND$_winner }
+		}
+		remove_global_variable = joi_berlin_best_votes
+		remove_berilin_conference_proposal_scope_effect = yes
+		if = {
+			limit = { has_global_variable = berlin_conference_$ROUND$_timer }
+			remove_global_variable = berlin_conference_$ROUND$_timer
+		}
+		every_country = {
+			limit = { has_journal_entry = berlin_conference }
+			remove_variable = you_can_now_start_to_vote
+		}
+	}
+}

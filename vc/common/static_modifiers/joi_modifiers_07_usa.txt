@@ -1,0 +1,591 @@
+﻿#美利坚合众国#######################################################
+supreme_court_palace = {#联邦法院
+	icon = gfx/interface/icons/joi_icons/usa_supreme_court.png
+	country_authority_mult = 0.0125
+	state_decree_cost_mult = -0.0165
+	state_radicals_from_political_movements_mult = -0.005
+}
+
+american_reconstraction_modifier = {#重建时期
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_law_enactment_speed_mult = 0.25
+	country_construction_goods_cost_mult = -0.1
+	political_movement_radicalism_from_enactment_approval_mult = 0.5
+	political_movement_radicalism_from_enactment_disapproval_mult = -0.5
+}
+
+before_us_civil_war_modifier = {#奴隶制问题
+	icon = gfx/interface/icons/law_icons/legacy_slavery.dds
+	political_movement_radicalism_add = 0.25
+	state_radicals_from_political_movements_mult = 0.1
+}
+
+failed_assassination_on_aj_president = {#针对总统的刺杀未遂
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_authority_mult = 0.1
+	country_legitimacy_headofstate_add = 10
+}
+
+great_supreme_court = {#三权分立
+	icon = gfx/interface/icons/joi_icons/usa_three_power_system.png
+	state_turmoil_effects_mult = -0.25
+	interest_group_in_government_approval_add = 3
+	country_law_enactment_speed_mult = -0.1
+	country_legitimacy_min_add = 25
+}
+
+constitution_of_usa = {#美利坚合众国宪法
+	icon = gfx/interface/icons/joi_icons/constitution_of_usa.png
+	country_legitimacy_govt_total_votes_add = 10
+	country_legitimacy_headofstate_add = 5
+	country_acceptance_shared_religious_trait_add = 10
+	country_acceptance_state_religion_add = 10
+}
+
+policy_from_us_congress = {#本州的国会议员
+	icon = gfx/interface/icons/joi_icons/united_states_congress.png
+	state_education_access_add = 0.00017
+	state_construction_mult = 0.00034
+	state_pop_pol_str_mult = 0.00084
+}
+
+usa_government_budget = {#财政预算案
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_capitalists_investment_pool_efficiency_mult = 0.1
+	state_shopkeepers_investment_pool_efficiency_mult = 0.1
+	country_bureaucracy_mult = -0.05
+}
+
+usa_government_loan = {#政府贷款
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	country_loan_interest_rate_mult = -0.15
+	country_minting_mult = -0.1
+	interest_group_ig_industrialists_approval_add = -1
+	interest_group_ig_industrialists_pol_str_mult = 0.25
+}
+
+usa_congress_enact = {#国会审查
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_law_enactment_speed_mult = -0.15
+	country_law_enactment_success_add = 0.1
+}
+
+usa_whole_nation_mobilize = {#美国动员
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	building_training_rate_mult = 0.25
+	unit_army_defense_mult = 0.1
+	state_conscription_rate_mult = 0.33
+	unit_supply_consumption_mult = -0.15
+}
+
+us_second_bank = {#美国第二银行
+	icon = gfx/interface/icons/invention_icons/central_banking.dds
+	country_loan_interest_rate_add = -0.1
+	country_authority_add = 100
+	state_construction_mult = 0.05
+	interest_group_ig_industrialists_approval_add = -2
+	country_government_dividends_efficiency_add = 0.1
+}
+
+loss_the_congressional_testimony = {#有罪宣判
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	interest_group_pol_str_mult = -1
+	interest_group_pop_attraction_mult = -0.25
+}
+
+loss_president_position = {#总统下台
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	interest_group_pop_attraction_mult = -0.5
+	interest_group_pol_str_mult = -1
+	interest_group_approval_add = -3
+}
+
+fully_prepared_union = {#废奴主义热情
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	state_conscription_rate_mult = 0.5
+	unit_army_offense_mult = 0.1
+	unit_army_defense_mult = 0.1
+	building_mobilization_cost_mult = -0.25
+	country_diplomatic_reputation_add = 10
+}
+
+enact_emancipation_proclamation = {#解放奴隶
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_positive.dds
+	interest_group_approval_add = 3
+	interest_group_pol_str_mult = 0.5
+}
+
+usa_dream_of_liberity = {#自由理想
+	icon = gfx/interface/icons/joi_icons/usa_freedom.png
+	country_acceptance_no_shared_heritage_trait_add = 10
+	state_migration_pull_mult = 0.5
+	country_diplomatic_reputation_add = 20
+	country_prestige_mult = 0.1
+}
+
+dixie_land = {#迪克西的土地
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	battle_defense_owned_province_mult = 0.1
+	battle_offense_owned_province_mult = 0.1
+	building_training_rate_mult = 0.25
+	state_conscription_rate_add = 0.03
+	country_tax_income_add = 30000
+	country_military_goods_cost_mult = -0.25
+}
+
+csa_slave = {#南方奴隶制
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_prestige_mult = -0.25
+	state_conscription_rate_mult = -0.5
+}
+
+go_west_boys = {#去西部吧
+	icon = gfx/interface/icons/event_icons/event_map.dds
+	state_colony_growth_speed_mult = 0.1
+	state_colony_growth_creation_factor = 0.1
+}
+
+great_abolitionist_president = {#伟大的废奴者
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	character_popularity_add = 50
+}
+
+president_assassin = {#总统遇刺
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	interest_group_pol_str_mult = -0.25
+	country_opposition_ig_approval_add = -1
+}
+
+pendleton_civil_service_reform_act = {#美国公务员
+	icon = gfx/interface/icons/law_icons/elected_bureaucrats.dds
+	country_bureaucracy_mult = 0.1
+	state_tax_capacity_mult = 0.25
+	country_bureaucrats_pol_str_mult = 0.33
+	state_decree_cost_mult = -0.15
+}
+
+privatization_of_second_bank = {#私有化中央银行
+	icon = gfx/interface/icons/invention_icons/central_banking.dds
+	interest_group_ig_industrialists_approval_add = 1
+	building_minimum_wage_mult = -0.1
+	country_max_companies_add = 1
+	state_tax_capacity_mult = -0.25
+}
+
+usa_trust_company = {#本地托拉斯
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	building_minimum_wage_mult = -0.1
+	building_group_bg_manufacturing_throughput_add = 0.1
+}
+
+usa_middle_class = {#中产阶级
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	state_birth_rate_mult = 0.05
+	country_loyalism_increases_full_acceptance_mult = 0.1
+	state_pop_pol_str_mult = 0.25
+}
+
+usa_middle_class_party = {#中产阶级政治
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	interest_group_pop_attraction_mult = 0.5
+	interest_group_approval_add = 3
+}
+
+usa_free_beacon = {#自由的国度，勇敢的家园
+	icon = gfx/interface/icons/joi_icons/usa_freedom.png
+	country_acceptance_no_shared_religious_trait_add = 10
+	country_acceptance_shared_religious_trait_group_add = 10
+	unit_morale_loss_mult = -0.25
+	unit_army_offense_mult = 0.1
+}
+
+usa_dream_of_freedom = {#自由灯塔
+	icon = gfx/interface/icons/joi_icons/usa_freedom.png
+	country_acceptance_no_shared_heritage_trait_add = 20
+	state_migration_pull_mult = 1
+	country_prestige_mult = 0.25
+}
+
+build_greatlakes = {#五大湖工业化
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	state_construction_mult = 0.1
+	state_migration_pull_mult = 0.25
+	state_market_access_price_impact = 0.025
+}
+
+industrialized_greatlakes = {#铁锈地带
+	icon = gfx/interface/icons/invention_icons/open_hearth_process.dds
+	building_throughput_add = 0.1
+	state_migration_pull_mult = 0.25
+	building_group_bg_manufacturing_employee_mult = -0.05
+	state_market_access_price_impact = 0.025
+}
+
+build_eastcoast = {#东海岸工业化
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	state_construction_mult = 0.1
+	state_migration_pull_mult = 0.25
+	state_market_access_price_impact = 0.025
+}
+
+industrialized_eastcoast = {#东海岸城市群
+	icon = gfx/interface/icons/invention_icons/elevator.dds
+	building_throughput_add = 0.1
+	building_group_bg_manufacturing_employee_mult = -0.05
+	state_migration_pull_mult = 0.25
+	state_market_access_price_impact = 0.025
+}
+
+newyork_city = {#曼哈顿
+	icon = gfx/interface/icons/joi_icons/great_city_icon.png
+	state_migration_pull_mult = 0.33
+	state_pop_pol_str_mult = 0.5
+	building_throughput_add = 0.15
+	building_group_bg_manufacturing_employee_mult = -0.05
+	building_group_bg_infrastructure_employee_mult = -0.1
+	state_market_access_price_impact = 0.025
+}
+
+build_westcoast = {#西海岸工业化
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	state_construction_mult = 0.1
+	state_migration_pull_mult = 0.25
+	state_market_access_price_impact = 0.025
+}
+
+industrialized_westcoast = {#西海岸城市群
+	icon = gfx/interface/icons/invention_icons/elevator.dds
+	building_throughput_add = 0.1
+	building_group_bg_manufacturing_employee_mult = -0.05
+	state_migration_pull_mult = 0.25
+	state_market_access_price_impact = 0.025
+}
+
+declare_inde_csa = {#南北战争
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_negative.dds
+	interest_group_pol_str_mult = -3
+}
+
+progressive_1_era_modifier = {#进步主义
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	state_education_access_wealth_add = 0.003
+	state_trade_advantage_mult = 0.15
+}
+
+progressive_era_modifier = {#进步主义
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_max_companies_add = 1
+	state_education_access_add = 0.2
+	state_working_adult_ratio_add = 0.025
+}
+
+good_local_business = {#商业繁荣
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	state_standard_of_living_add = 1
+	building_group_bg_service_throughput_add = 0.1
+	building_construction_sector_throughput_add = 0.1
+}
+
+us_steel = {#钢铁之都
+	icon = gfx/interface/icons/company_icons/historical_company_icons/american_carnegie_steel.dds
+	country_max_companies_add = 1
+	building_construction_sector_throughput_add = 0.25
+}
+
+american_imperialism = {#美帝国主义
+	icon = gfx/interface/icons/joi_icons/manifest_destiny.png
+	country_diplomatic_play_maneuvers_add = 25
+	country_influence_mult = 0.33
+	country_ship_construction_progress_max_add = 5
+	country_liberty_desire_of_subjects_add = -0.1
+	country_max_companies_add = 1
+	ship_naval_invasion_efficiency_mult = 0.33
+}
+
+us_investment_usa_1 = {#增加在英投资
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	state_capitalists_investment_pool_efficiency_mult = -0.2
+	state_shopkeepers_investment_pool_efficiency_mult = -0.1
+}
+
+us_investment_gbr_1 = {#美国投资
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_capitalists_investment_pool_efficiency_mult = 0.1
+	state_shopkeepers_investment_pool_efficiency_mult = 0.05
+}
+
+usa_investment_usa_2 = {#强化本地（美国）
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_capitalists_investment_pool_efficiency_mult = 0.1
+	interest_group_ig_industrialists_approval_add = 1
+}
+
+gbr_help_adm = {#英国工业
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	state_construction_mult = 0.1
+	state_trade_advantage_mult = 0.15
+}
+
+gbr_help_mil = {#英国军事基地
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	ship_naval_invasion_efficiency_mult = 0.1
+	unit_supply_consumption_mult = -0.25
+	unit_army_defense_mult = 0.1
+}
+
+loyal_navy_rent = {#英国军舰
+	icon = gfx/interface/icons/invention_icons/dreadnought.dds
+	unit_offense_mult = 0.05
+	ship_detection_mult = 0.25
+	ship_critical_hit_multiplier_mult = 0.1
+	country_war_support_battles_decrease_mult = -0.33
+}
+
+usa_cash_1 = {#给美国贷款
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	country_expenses_add = 2500000
+}
+
+gbr_cash_1 = {#英国贷款
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	country_tax_income_add = 2500000
+}
+
+anglo_american_special_relationship_modifier = {#英美特殊关系
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_influence_add = 800
+	interest_group_ig_industrialists_approval_add = 1
+	country_company_throughput_bonus_add = 0.1
+	country_acceptance_shared_heritage_trait_group_add = 5
+}
+
+usa_impeachment_president = {#弹劾总统
+	icon = gfx/interface/icons/law_icons/parliamentary_republic.dds
+	political_movement_radicalism_add = 0.1
+	country_legitimacy_ideological_incoherence_mult = 0.25
+}
+
+us_philippines = {#美属菲律宾
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	state_turmoil_effects_mult = -0.25
+	building_group_bg_plantations_throughput_add = 0.1
+	state_market_access_price_impact = 0.025
+}
+
+gilded_destiny = {#镀金天命
+	icon = gfx/interface/icons/joi_icons/gilded_destiny.png
+	country_weekly_innovation_max_add = 10
+	state_trade_advantage_mult = 0.25
+	state_birth_rate_mult = 0.1
+	state_capitalists_investment_pool_efficiency_mult = 0.1
+}
+
+nationalism_against_mex = {#反墨西哥战争热情
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	unit_army_offense_mult = 0.1
+	building_training_rate_mult = 0.25
+	state_conscription_rate_mult = 0.5
+	building_mobilization_cost_mult = -0.15
+}
+
+territories_of_us_modifier = {#美国海外领地
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	building_group_bg_plantations_throughput_add = 0.1
+	state_market_access_price_impact = 0.025
+	state_pop_pol_str_mult = -0.25
+}
+
+usa_united_fruit_company_je_modifier = {#香蕉产业吸引力
+	icon = gfx/interface/icons/goods_icons/prestige_goods/gros_michel_banana_prestige.dds
+	goods_output_fruit_mult = 0.35
+	country_infamy_generation_mult = 0.15
+}
+
+usa_usa_united_fruit_company_2_button_1_modifier = {#开拓中美洲
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_bureaucracy_add = -100
+}
+
+usa_usa_united_fruit_company_2_button_2_modifier = {#不受约束的开拓
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	building_group_bg_plantations_laborers_mortality_mult = 0.1
+	building_group_bg_plantations_throughput_add = 0.15
+}
+
+banana_obsession_1_modifier = {#炙手可热的香蕉
+	icon = gfx/interface/icons/goods_icons/prestige_goods/gros_michel_banana_prestige.dds
+	state_capitalists_investment_pool_efficiency_mult = 0.2
+	state_farmers_investment_pool_efficiency_mult = 0.2
+	country_company_construction_efficiency_bonus_add = 0.1
+	country_mass_migration_attraction_mult = 0.1
+}
+
+banana_obsession_2_modifier = {#公司的影响
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_negative.dds
+	country_capitalists_pol_str_mult = 0.3
+	interest_group_ig_industrialists_pol_str_mult = 1
+	country_electoral_confidence_impact_mult = -0.2
+}
+
+usa_foreign_economic_influence = {#公司经济影响
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_leverage_resistance_mult = -0.5
+	country_force_privatization_bool = yes
+	country_disable_nationalization_bool = yes
+	country_higher_leverage_from_economic_dependence_bool = yes
+	building_group_bg_plantations_construction_efficiency_add = 0.25
+	building_group_bg_infrastructure_construction_efficiency_add = 0.25
+	building_group_bg_plantations_mortality_mult = 0.1
+	building_group_bg_infrastructure_mortality_mult = 0.1
+}
+
+suc_usa_foreign_economic_influence = {#海外经济影响力
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	country_leverage_generation_mult = 0.25
+	state_capitalists_investment_pool_efficiency_mult = 0.1
+	state_shopkeepers_investment_pool_efficiency_mult = 0.1
+}
+
+usa_invest_on_shipping_modifier = {#投资船运行业
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	building_shipyard_throughput_add = 0.1
+	building_port_throughput_add = 0.1
+	country_ship_group_supply_ships_construction_efficiency_add = 0.25
+}
+
+usa_invest_on_railway_modifier = {#投资铁路行业
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	building_railway_throughput_add = 0.05
+	building_group_bg_infrastructure_construction_efficiency_add = 0.1
+	building_group_bg_plantations_construction_efficiency_add = 0.1
+}
+
+banana_lobby_1_modifier = {#政治腐败
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_electoral_confidence_impact_mult = -0.25
+	country_bureaucracy_mult = -0.1
+	country_legitimacy_govt_total_clout_add = 5
+}
+
+banana_lobby_2_modifier = {#公司影响力受损
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_legitimacy_govt_total_votes_add = 5
+	state_capitalists_investment_pool_efficiency_mult = -0.1
+}
+
+corrupt_lobby_character_1_modifier = {#强大的保护伞
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	character_popularity_add = 25
+}
+
+corrupt_lobby_character_2_modifier = {#腐败丑闻
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	character_popularity_add = -50
+}
+
+usa_banana_hot_modifier = {#香蕉热
+	icon = gfx/interface/icons/goods_icons/prestige_goods/gros_michel_banana_prestige.dds
+	goods_output_fruit_mult = 0.15
+	state_peasants_consumption_multiplier_add = 0.1
+	country_standard_of_living_full_acceptance_add = 0.5
+	country_standard_of_living_second_rate_citizen_add = 0.5
+	state_pollution_reduction_health_mult = 0.25
+}
+
+usa_no_banana_hot_modifier = {#阻止虚假宣传
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_opposition_ig_approval_add = 1
+	state_mortality_mult = -0.03
+}
+
+industrialists_lobby_angry_modifier = {#软弱无能的政府
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	interest_group_approval_add = -10
+}
+
+industrialists_lobby_happy_modifier = {#保护我们的利益
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	interest_group_approval_add = 5
+}
+
+industrialists_lobby_happy_2_modifier = {#展示威严
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_prestige_add = 100
+	country_company_throughput_bonus_add = 0.1
+	country_company_construction_efficiency_bonus_add = 0.1
+}
+
+usa_overseas_assets_nationalized = {#海外资产遭到国有化
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_negative.dds
+	country_prestige_add = -25
+	country_company_throughput_bonus_add = -0.05
+	country_company_construction_efficiency_bonus_add = -0.05
+}
+
+receive_banana_compensation = {#接受国有化赔偿金
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	country_tax_income_add = 2500
+}
+
+pay_banana_compensation = {#支付国有化赔偿金
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_expenses_add = 2500
+}
+
+usa_united_fruit_company_3_button_modifier = {#国有化种植园
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	building_nationalization_cost_mult = -1
+}
+
+usa_overseas_assets_attacked = {#海外资产遭到攻击
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_negative.dds
+	country_prestige_add = -10
+	interest_group_ig_industrialists_approval_add = -1
+}
+
+attack_overseas_assets = {#破坏果品公司的资产
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	state_mortality_mult = -0.05
+	building_working_conditions_mult = -0.25
+	state_capitalists_investment_pool_efficiency_mult = 0.1
+	state_aristocrats_investment_pool_efficiency_mult = 0.1
+}
+
+banana_republic_modifier = {#香蕉共和国
+	icon = gfx/interface/icons/goods_icons/prestige_goods/gros_michel_banana_prestige.dds
+	goods_output_fruit_mult = 0.1
+	state_working_adult_ratio_add = 0.05
+	country_legitimacy_base_add = -20
+	country_legitimacy_ideological_incoherence_mult = 0.33
+	country_liberty_desire_add = -1
+	country_overlord_income_transfer_mult = 1
+	country_economic_dependence_on_overlord_add = 2.5
+}
+
+banana_king_modifier = {#香蕉国王
+	icon = gfx/interface/icons/goods_icons/prestige_goods/gros_michel_banana_prestige.dds
+	goods_output_fruit_mult = 0.15
+	country_prestige_mult = 0.1
+	country_influence_mult = 0.1
+	building_group_bg_plantations_employee_mult = -0.1
+}
+
+united_fruit_panic = {#果品恐慌
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	state_capitalists_investment_pool_efficiency_mult = -0.1
+	state_farmers_investment_pool_efficiency_mult = -0.1
+	country_loan_interest_rate_mult = 0.15
+}
+
+defend_economic_sovereignty_modifier = {#保卫经济主权
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	state_capitalists_investment_pool_efficiency_mult = 0.25
+	state_farmers_investment_pool_efficiency_mult = 0.25
+	state_construction_mult = 0.1
+}
+
+joi_acw_reincorporate_modifier = {#整合进程
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	state_contiguous_incorporation_speed_mult = 0.25
+	state_welfare_payments_mult = 0.1
+}

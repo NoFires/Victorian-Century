@@ -1,0 +1,318 @@
+﻿# 与 tsarpoints_widgets.gui 的 agenda_filter 同步，折叠状态不影响标题可见性。
+joi_has_agendas_alexander_reform = {
+	scope = country
+	is_valid = {
+		OR = {
+			has_journal_entry = alexander_reform_army
+			has_journal_entry = alexander_reform_slave
+			has_journal_entry = alexander_reform_bera
+			has_journal_entry = alexander_reform_noble
+		}
+	}
+}
+
+joi_has_agendas_peter_instruction = {
+	scope = country
+	is_valid = {
+		OR = {
+			has_journal_entry = peter_instruction_cenasia
+			has_journal_entry = peter_instruction_neareast
+			has_journal_entry = peter_instruction_persia
+			has_journal_entry = peter_instruction_fareast
+			has_journal_entry = peter_instruction_easteurope
+			has_journal_entry = peter_instruction_northeurope
+			has_journal_entry = peter_instruction_constantinople
+			has_journal_entry = peter_instruction_euphrates
+			has_journal_entry = peter_instruction_threatindia
+			has_journal_entry = peter_instruction_conqueror_mongolia
+			has_journal_entry = peter_instruction_vladivostok
+			has_journal_entry = peter_instruction_yellowrussia
+			has_journal_entry = peter_instruction_germanproblem
+		}
+	}
+}
+
+joi_has_agendas_stabilize_british_empire = {
+	scope = country
+	is_valid = {
+		OR = {
+			has_journal_entry = conqueror_burma
+			has_journal_entry = conqueror_punjab
+			has_journal_entry = conqueror_baluchistan
+		}
+	}
+}
+
+joi_has_agendas_manifest_destiny = {
+	scope = country
+	is_valid = {
+		OR = {
+			has_journal_entry = manifest_destiny_mex
+			has_journal_entry = manifest_destiny_frontier_wars
+			has_journal_entry = manifest_destiny_cuba
+			has_journal_entry = manifest_destiny_philippines
+			has_journal_entry = manifest_destiny_hawai
+		}
+	}
+}
+
+joi_has_agendas_british_dominion_act = {
+	scope = country
+	is_valid = {
+		OR = {
+			has_journal_entry = british_dominion_canada
+			has_journal_entry = british_dominion_australia
+			has_journal_entry = british_dominion_aferica
+			has_journal_entry = british_dominion_india
+			has_journal_entry = british_empire_ireland
+		}
+	}
+}
+
+joi_has_agendas_british_empire = {
+	scope = country
+	is_valid = {
+		OR = {
+			has_journal_entry = british_empire_canada
+			has_journal_entry = british_empire_australia
+			has_journal_entry = british_empire_aferica
+			has_journal_entry = british_empire_india
+			has_journal_entry = british_empire_ireland
+			has_journal_entry = pacification_of_canada
+			has_journal_entry = solving_quebec
+			has_journal_entry = developing_upper_canada
+			has_journal_entry = pacification_of_australia
+			has_journal_entry = appeasing_the_aborigine
+			has_journal_entry = develop_the_east_nsw
+			has_journal_entry = pacification_of_south_africa
+		}
+	}
+}
+
+joi_has_agendas_conservative_order_prussia = {
+	scope = country
+	is_valid = {
+		OR = {
+			has_journal_entry = conservative_order_prussia_religious
+			has_journal_entry = conservative_order_prussia_constitution
+			has_journal_entry = conservative_order_prussia_industy
+		}
+	}
+}
+
+joi_has_agendas_memories_of_the_old = {
+	scope = country
+	is_valid = {
+		OR = {
+			has_journal_entry = memories_of_the_old_silesia
+			has_journal_entry = memories_of_the_old_lowland
+			has_journal_entry = memories_of_the_old_italy
+			has_journal_entry = memories_of_the_old_spain
+		}
+	}
+}
+
+joi_has_agendas_napoleonic_wars = {
+	scope = country
+	is_valid = {
+		OR = {
+			has_journal_entry = napoleonic_wars_germany
+			has_journal_entry = napoleonic_wars_spain
+			has_journal_entry = napoleonic_wars_italy
+			has_journal_entry = napoleonic_wars_poland
+			has_journal_entry = napoleonic_wars_russia
+			has_journal_entry = napoleonic_wars_austria
+			has_journal_entry = napoleonic_wars_egypt
+		}
+	}
+}
+
+joi_has_agendas_tanzimat_main = {
+	scope = country
+	is_valid = {
+		OR = {
+			has_journal_entry = tanzimat_religious_modernization
+			has_journal_entry = tanzimat_fiscal_modernization
+			has_journal_entry = tanzimat_centralisation
+			has_journal_entry = tanzimat_military_modernization
+			has_journal_entry = tanzimat_reform_education
+			has_journal_entry = tanzimat_economic_modernization
+			has_journal_entry = tanzimat_build_railways
+		}
+	}
+}
+
+joi_has_agendas_ottoman_conquest = {
+	scope = country
+	is_valid = {
+		OR = {
+			has_journal_entry = ottoman_conquest_north_africa
+			has_journal_entry = ottoman_conquest_morocco
+			has_journal_entry = ottoman_conquest_transylvania
+			has_journal_entry = ottoman_conquest_hungary
+			has_journal_entry = ottoman_conquest_persia
+			has_journal_entry = ottoman_conquest_caucasus
+			has_journal_entry = ottoman_conquest_southern_italy
+		}
+	}
+}
+
+joi_has_agendas_reform_east_india = {
+	scope = country
+	is_valid = {
+		OR = {
+			has_journal_entry = bic_reform_government
+			has_journal_entry = bic_reform_economic
+			has_journal_entry = bic_reform_mailitary
+		}
+	}
+}
+
+joi_has_agendas_unified_subcontinent = {
+	scope = country
+	is_valid = {
+		OR = {
+			has_journal_entry = bic_conqueror_burma
+			has_journal_entry = bic_conqueror_hinde
+			has_journal_entry = bic_conqueror_panjap
+			has_journal_entry = bic_conqueror_afk
+			has_journal_entry = bic_conqueror_all_afk
+		}
+	}
+}
+
+joi_has_agendas_western_affairs_movement = {
+	scope = country
+	is_valid = {
+		OR = {
+			has_journal_entry = western_diplomatic_affairs_movement
+			has_journal_entry = western_industry_affairs_movement
+			has_journal_entry = western_railway_affairs_movement
+			has_journal_entry = western_army_affairs_movement
+			has_journal_entry = western_navy_affairs_movement
+			has_journal_entry = western_education_affairs_movement
+		}
+	}
+}
+
+joi_has_agendas_hundred_days_reform = {
+	scope = country
+	is_valid = {
+		OR = {
+			has_journal_entry = hundred_days_reform_examination
+			has_journal_entry = hundred_days_reform_council
+			has_journal_entry = hundred_days_advisory_council
+		}
+	}
+}
+
+joi_has_agendas_meiji_restoration = {
+	scope = country
+	is_valid = {
+		OR = {
+			has_journal_entry = meiji_restoration_mil
+			has_journal_entry = meiji_restoration_dip
+			has_journal_entry = meiji_restoration_eco
+			has_journal_entry = meiji_restoration_law
+			has_journal_entry = meiji_restoration_lad
+			has_journal_entry = meiji_restoration_ray
+		}
+	}
+}
+
+joi_has_agendas_american_reconstraction = {
+	scope = country
+	is_valid = {
+		OR = {
+			has_journal_entry = je_acw_reincorporate
+			has_journal_entry = je_acw_equality
+			has_journal_entry = je_acw_wild_wild_west
+		}
+	}
+}
+
+joi_has_agendas_uk_parliament_westminster = {
+	scope = country
+	is_valid = {
+		OR = {
+			has_journal_entry = poor_law_act
+			has_journal_entry = elementary_education_1870_act
+			has_journal_entry = great_1867_parliament_reform
+			has_journal_entry = great_1918_parliament_reform
+			has_journal_entry = great_1922_parliament_reform
+			has_journal_entry = gbr_corn_law
+			has_journal_entry = rebuild_westminster
+		}
+	}
+}
+
+joi_has_agendas_fra_aferican_empire = {
+	scope = country
+	is_valid = {
+		OR = {
+			has_journal_entry = fra_conqueror_tun
+			has_journal_entry = fra_conqueror_westaferica
+			has_journal_entry = fra_conqueror_mor
+			has_journal_entry = fra_conqueror_mauritania
+			has_journal_entry = fra_conqueror_madagascar
+			has_journal_entry = fra_conqueror_sahara
+			has_journal_entry = fra_conqueror_cameroon
+			has_journal_entry = fra_conqueror_niger
+			has_journal_entry = fra_north_aferica_province
+			has_journal_entry = fra_conqueror_chad
+			has_journal_entry = fra_west_aferica_province
+			has_journal_entry = fra_mid_aferica_province
+		}
+	}
+}
+
+joi_has_agendas_the_erbfeind_main = {
+	scope = country
+	is_valid = {
+		OR = {
+			has_journal_entry = the_erbfeind_control_alsace_lorraine
+			has_journal_entry = incorporated_alsace_lorraine
+			has_journal_entry = the_erbfeind_industrial_competition
+			has_journal_entry = the_erbfeind_deep_into_heartland
+			has_journal_entry = the_erbfeind_contest_lowlands
+			has_journal_entry = the_erbfeind_army_competition
+			has_journal_entry = the_erbfeind_capital_competition
+		}
+	}
+}
+
+joi_has_agendas_deutsch_bundestag = {
+	scope = country
+	is_valid = {
+		OR = {
+			has_journal_entry = carlsbad_decrees_journal
+		}
+	}
+}
+
+joi_has_agendas_deutsch_reich = {
+	scope = country
+	is_valid = {
+		OR = {
+			has_journal_entry = claim_cameroon
+			has_journal_entry = claim_namibia
+			has_journal_entry = claim_tanzania
+			has_journal_entry = claim_new_guinea
+			has_journal_entry = claim_malaya
+		}
+	}
+}
+
+joi_has_agendas_wind_of_liberalism = {
+	scope = country
+	is_valid = {
+		OR = {
+			has_journal_entry = aus_political_liberalism
+			has_journal_entry = aus_economic_liberalism
+			has_journal_entry = aus_social_liberalism
+			has_journal_entry = aus_political_conservatism
+			has_journal_entry = aus_economic_conservatism
+			has_journal_entry = aus_social_conservatism
+		}
+	}
+}

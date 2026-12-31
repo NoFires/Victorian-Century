@@ -1,0 +1,1555 @@
+﻿namespace = joi_flavor_tur
+
+joi_flavor_tur.93 = {#海盗帝国的复活
+	type = country_event
+	placement = root
+	title = joi_flavor_tur.93.t
+	desc = joi_flavor_tur.93.d
+	flavor = joi_flavor_tur.93.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "votp_gunboat_diplomacy"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/joi_icons/ottoman_corsairs.png"
+
+	trigger = {
+	}
+
+	immediate = {
+		random_country = {
+			limit = {
+				has_variable = restore_ottoman_corsairs_var
+			}
+			save_scope_as = corsairs_scope
+		}
+		random_state = {
+			limit = {
+				state_region = s:STATE_TRIPOLI
+			}
+			save_scope_as = TRIPOLI_state_scope
+		}
+		random_state = {
+			limit = {
+				state_region = s:STATE_CRETE
+			}
+			save_scope_as = CRETE_state_scope
+		}
+	}
+
+	option = {
+
+		trigger = {
+			has_variable = restore_ottoman_corsairs_var
+		}
+
+		name = joi_flavor_tur.93.a
+		default_option = yes
+
+		custom_tooltip = {
+		text = event_tur_93_a_tt
+		}
+		add_modifier = ottoman_corsairs_modifier
+		change_infamy = 25
+	}
+
+	option = {
+
+		trigger = {
+			NOT = { has_variable = restore_ottoman_corsairs_var }
+		}
+
+		name = joi_flavor_tur.93.b
+
+		custom_tooltip = {
+		text = event_tur_93_b_tt
+		}
+		show_as_tooltip = {
+			scope:corsairs_scope ?= {
+				add_modifier = ottoman_corsairs_modifier
+				change_infamy = 25
+			}
+		}
+	}
+}
+
+joi_flavor_tur.94 = {# 劫掠西地中海
+	type = country_event
+	placement = root
+	title = joi_flavor_tur.94.t
+	desc = joi_flavor_tur.94.d
+	flavor = joi_flavor_tur.94.f
+
+	duration = 1
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "southamerica_slave_chains"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/joi_icons/ottoman_corsairs.png"
+
+	trigger = {
+	}
+
+	immediate = {
+		random_country = {
+			limit = { has_variable = ottoman_corsairs_2_button_var }
+			save_scope_as = TUR_scope
+		}
+		if = {
+			limit = {
+				OR = {
+					c:TUR ?= THIS
+					c:MGB ?= THIS
+				}
+			}
+			random_scope_state = {
+				limit = {
+					is_coastal = yes
+					state_region = {
+						OR = {
+							is_homeland = cu:turkish
+							is_homeland = cu:maghrebi
+						}
+					}
+					is_incorporated = yes
+				}
+				save_scope_as = corsairs_state
+			}
+		}
+	}
+
+	option = {
+
+		trigger = {
+			has_variable = ottoman_corsairs_2_button_var
+		}
+
+		name = joi_flavor_tur.94.a
+		default_option = yes
+
+		change_infamy = 3
+		if = {
+			limit = {
+				je:ottoman_corsairs ?= {
+					"scripted_bar_progress(ottoman_corsairs_progress_bar)" >= 100
+				}
+			}
+			add_modifier = { name = recent_ottoman_corsairs_action_modifier months = 3 multiplier = corsairs_multiplier_money_huge }
+		}
+		else_if = {
+			limit = {
+				je:ottoman_corsairs ?= {
+					"scripted_bar_progress(ottoman_corsairs_progress_bar)" >= 70
+				}
+			}
+			add_modifier = { name = recent_ottoman_corsairs_action_modifier months = 3 multiplier = corsairs_multiplier_money_medium }
+		}
+		else_if = {
+			limit = {
+				je:ottoman_corsairs ?= {
+					"scripted_bar_progress(ottoman_corsairs_progress_bar)" >= 40
+				}
+			}
+			add_modifier = { name = recent_ottoman_corsairs_action_modifier months = 3 multiplier = corsairs_multiplier_money_small }
+		}
+		else_if = {
+			limit = {
+				je:ottoman_corsairs ?= {
+					"scripted_bar_progress(ottoman_corsairs_progress_bar)" >= 0
+				}
+			}
+			add_modifier = { name = recent_ottoman_corsairs_action_modifier months = 3 multiplier = corsairs_multiplier_money_very_small }
+		}
+		scope:corsairs_state = {
+			create_pop = {
+				culture = spanish
+				size = 20000
+			}
+			create_pop = {
+				culture = french
+				size = 10000
+			}
+		}
+		every_state = {
+			limit = {
+				OR = {
+					state_region = s:STATE_CATALONIA
+					state_region = s:STATE_VALENCIA
+					state_region = s:STATE_BALEARIC_ISLANDS
+					state_region = s:STATE_MURCIA
+					state_region = s:STATE_UPPER_ANDALUSIA
+				}
+				NOT = { owner = root }
+			}
+			add_devastation = 10
+			add_modifier = { name = recent_ottoman_corsairs_attack_modifier months = 3 }
+			kill_population_in_state = {
+				value = 1500
+				culture = cu:spanish
+			}
+		}
+		every_state = {
+			limit = {
+				OR = {
+					state_region = s:STATE_PROVENCE
+					state_region = s:STATE_LANGUEDOC
+				}
+				NOT = { owner = root }
+			}
+			add_devastation = 10
+			add_modifier = { name = recent_ottoman_corsairs_attack_modifier months = 3 }
+			kill_population_in_state = {
+				value = 1500
+				culture = cu:french
+			}
+		}
+		every_country = {
+			limit = {
+				any_scope_state = {
+					OR = {
+						state_region = s:STATE_CATALONIA
+						state_region = s:STATE_VALENCIA
+						state_region = s:STATE_MURCIA
+						state_region = s:STATE_UPPER_ANDALUSIA
+						state_region = s:STATE_PROVENCE
+						state_region = s:STATE_LANGUEDOC
+					}
+				}
+				NOT = { ROOT = THIS }
+			}
+			trigger_event = { id = joi_flavor_tur.94 }
+		}
+	}
+
+	option = {
+
+		trigger = {
+			NOT = { has_variable = ottoman_corsairs_2_button_var }
+		}
+
+		name = joi_flavor_tur.94.b
+
+		change_relations = {
+			country = scope:TUR_scope
+			value = -10
+		}
+		show_as_tooltip = {
+			scope:TUR_scope ?= {
+				if = {
+					limit = {
+						je:ottoman_corsairs ?= {
+							"scripted_bar_progress(ottoman_corsairs_progress_bar)" >= 100
+						}
+					}
+					add_modifier = { name = recent_ottoman_corsairs_action_modifier months = 3 multiplier = corsairs_multiplier_money_huge }
+				}
+				else_if = {
+					limit = {
+						je:ottoman_corsairs ?= {
+							"scripted_bar_progress(ottoman_corsairs_progress_bar)" >= 70
+						}
+					}
+					add_modifier = { name = recent_ottoman_corsairs_action_modifier months = 3 multiplier = corsairs_multiplier_money_medium }
+				}
+				else_if = {
+					limit = {
+						je:ottoman_corsairs ?= {
+							"scripted_bar_progress(ottoman_corsairs_progress_bar)" >= 40
+						}
+					}
+					add_modifier = { name = recent_ottoman_corsairs_action_modifier months = 3 multiplier = corsairs_multiplier_money_small }
+				}
+				else_if = {
+					limit = {
+						je:ottoman_corsairs ?= {
+							"scripted_bar_progress(ottoman_corsairs_progress_bar)" >= 0
+						}
+					}
+					add_modifier = { name = recent_ottoman_corsairs_action_modifier months = 3 multiplier = corsairs_multiplier_money_very_small }
+				}
+				change_infamy = 3
+			}
+			every_scope_state = {
+				limit = {
+					OR = {
+						state_region = s:STATE_CATALONIA
+						state_region = s:STATE_VALENCIA
+						state_region = s:STATE_BALEARIC_ISLANDS
+						state_region = s:STATE_MURCIA
+						state_region = s:STATE_UPPER_ANDALUSIA
+					}
+					owner = root
+				}
+				add_devastation = 10
+				add_modifier = { name = recent_ottoman_corsairs_attack_modifier months = 3 }
+				kill_population_in_state = {
+					value = 1500
+					culture = cu:spanish
+				}
+			}
+			every_scope_state = {
+				limit = {
+					OR = {
+						state_region = s:STATE_PROVENCE
+						state_region = s:STATE_LANGUEDOC
+					}
+					owner = root
+				}
+				add_devastation = 10
+				add_modifier = { name = recent_ottoman_corsairs_attack_modifier months = 3 }
+				kill_population_in_state = {
+					value = 1500
+					culture = cu:french
+				}
+			}
+		}
+	}
+}
+
+joi_flavor_tur.95 = {# 劫掠中地中海
+	type = country_event
+	placement = root
+	title = joi_flavor_tur.95.t
+	desc = joi_flavor_tur.95.d
+	flavor = joi_flavor_tur.95.f
+
+	duration = 1
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "unspecific_whaling"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/joi_icons/ottoman_corsairs.png"
+
+	trigger = {
+	}
+
+	immediate = {
+		random_country = {
+			limit = { has_variable = ottoman_corsairs_3_button_var }
+			save_scope_as = TUR_scope
+		}
+		if = {
+			limit = {
+				OR = {
+					c:TUR ?= THIS
+					c:MGB ?= THIS
+				}
+			}
+			random_scope_state = {
+				limit = {
+					is_coastal = yes
+					state_region = {
+						OR = {
+							is_homeland = cu:turkish
+							is_homeland = cu:maghrebi
+						}
+					}
+					is_incorporated = yes
+				}
+				save_scope_as = corsairs_state
+			}
+		}
+	}
+
+	option = {
+
+		trigger = {
+			has_variable = ottoman_corsairs_3_button_var
+		}
+
+		name = joi_flavor_tur.95.a
+		default_option = yes
+
+		change_infamy = 5
+		if = {
+			limit = {
+				je:ottoman_corsairs ?= {
+					"scripted_bar_progress(ottoman_corsairs_progress_bar)" >= 100
+				}
+			}
+			add_modifier = { name = recent_ottoman_corsairs_action_modifier months = 3 multiplier = corsairs_multiplier_money_huge }
+		}
+		else_if = {
+			limit = {
+				je:ottoman_corsairs ?= {
+					"scripted_bar_progress(ottoman_corsairs_progress_bar)" >= 70
+				}
+			}
+			add_modifier = { name = recent_ottoman_corsairs_action_modifier months = 3 multiplier = corsairs_multiplier_money_medium }
+		}
+		else_if = {
+			limit = {
+				je:ottoman_corsairs ?= {
+					"scripted_bar_progress(ottoman_corsairs_progress_bar)" >= 40
+				}
+			}
+			add_modifier = { name = recent_ottoman_corsairs_action_modifier months = 3 multiplier = corsairs_multiplier_money_small }
+		}
+		else_if = {
+			limit = {
+				je:ottoman_corsairs ?= {
+					"scripted_bar_progress(ottoman_corsairs_progress_bar)" >= 0
+				}
+			}
+			add_modifier = { name = recent_ottoman_corsairs_action_modifier months = 3 multiplier = corsairs_multiplier_money_very_small }
+		}
+		scope:corsairs_state = {
+			create_pop = {
+				culture = north_italian
+				size = 12500
+			}
+			create_pop = {
+				culture = south_italian
+				size = 12500
+			}
+			create_pop = {
+				culture = croat
+				size = 5000
+			}
+		}
+		every_state = {
+			limit = {
+				OR = {
+					state_region = s:STATE_PIEDMONT
+					state_region = s:STATE_EMILIA
+					state_region = s:STATE_TUSCANY
+					state_region = s:STATE_ROMAGNA
+					state_region = s:STATE_VENETIA
+				}
+				NOT = { owner = root }
+			}
+			add_devastation = 10
+			add_modifier = { name = recent_ottoman_corsairs_attack_modifier months = 3 }
+			kill_population_in_state = {
+				value = 1000
+				culture = cu:north_italian
+			}
+		}
+		every_state = {
+			limit = {
+				OR = {
+					state_region = s:STATE_LAZIO
+					state_region = s:STATE_UMBRIA
+					state_region = s:STATE_ABRUZZO
+					state_region = s:STATE_CAMPANIA
+					state_region = s:STATE_APULIA
+					state_region = s:STATE_CALABRIA
+					state_region = s:STATE_SICILY
+				}
+				NOT = { owner = root }
+			}
+			add_devastation = 10
+			add_modifier = { name = recent_ottoman_corsairs_attack_modifier months = 3 }
+			kill_population_in_state = {
+				value = 1000
+				culture = cu:south_italian
+			}
+		}
+		every_state = {
+			limit = {
+				OR = {
+					state_region = s:STATE_ISTRIA
+					state_region = s:STATE_CROATIA
+					state_region = s:STATE_DALMATIA
+				}
+				NOT = { owner = root }
+			}
+			add_devastation = 10
+			add_modifier = { name = recent_ottoman_corsairs_attack_modifier months = 3 }
+			kill_population_in_state = {
+				value = 1000
+				culture = cu:croat
+			}
+		}
+		every_country = {
+			limit = {
+				any_scope_state = {
+					OR = {
+						state_region = s:STATE_PIEDMONT
+						state_region = s:STATE_EMILIA
+						state_region = s:STATE_TUSCANY
+						state_region = s:STATE_ROMAGNA
+						state_region = s:STATE_VENETIA
+						state_region = s:STATE_LAZIO
+						state_region = s:STATE_UMBRIA
+						state_region = s:STATE_ABRUZZO
+						state_region = s:STATE_CAMPANIA
+						state_region = s:STATE_APULIA
+						state_region = s:STATE_CALABRIA
+						state_region = s:STATE_SICILY
+						state_region = s:STATE_ISTRIA
+						state_region = s:STATE_CROATIA
+						state_region = s:STATE_DALMATIA
+					}
+				}
+				NOT = { ROOT = THIS }
+			}
+			trigger_event = { id = joi_flavor_tur.95 }
+		}
+	}
+
+	option = {
+
+		trigger = {
+			NOT = { has_variable = ottoman_corsairs_3_button_var }
+		}
+
+		name = joi_flavor_tur.95.b
+
+		change_relations = {
+			country = scope:TUR_scope
+			value = -10
+		}
+		show_as_tooltip = {
+			scope:TUR_scope ?= {
+				if = {
+					limit = {
+						je:ottoman_corsairs ?= {
+							"scripted_bar_progress(ottoman_corsairs_progress_bar)" >= 100
+						}
+					}
+					add_modifier = { name = recent_ottoman_corsairs_action_modifier months = 3 multiplier = corsairs_multiplier_money_huge }
+				}
+				else_if = {
+					limit = {
+						je:ottoman_corsairs ?= {
+							"scripted_bar_progress(ottoman_corsairs_progress_bar)" >= 70
+						}
+					}
+					add_modifier = { name = recent_ottoman_corsairs_action_modifier months = 3 multiplier = corsairs_multiplier_money_medium }
+				}
+				else_if = {
+					limit = {
+						je:ottoman_corsairs ?= {
+							"scripted_bar_progress(ottoman_corsairs_progress_bar)" >= 40
+						}
+					}
+					add_modifier = { name = recent_ottoman_corsairs_action_modifier months = 3 multiplier = corsairs_multiplier_money_small }
+				}
+				else_if = {
+					limit = {
+						je:ottoman_corsairs ?= {
+							"scripted_bar_progress(ottoman_corsairs_progress_bar)" >= 0
+						}
+					}
+					add_modifier = { name = recent_ottoman_corsairs_action_modifier months = 3 multiplier = corsairs_multiplier_money_very_small }
+				}
+				change_infamy = 5
+			}
+			every_scope_state = {
+				limit = {
+					OR = {
+						state_region = s:STATE_PIEDMONT
+						state_region = s:STATE_EMILIA
+						state_region = s:STATE_TUSCANY
+						state_region = s:STATE_ROMAGNA
+						state_region = s:STATE_VENETIA
+					}
+					owner = root
+				}
+				add_devastation = 10
+				add_modifier = { name = recent_ottoman_corsairs_attack_modifier months = 3 }
+				kill_population_in_state = {
+					value = 1000
+					culture = cu:north_italian
+				}
+			}
+			every_scope_state = {
+				limit = {
+					OR = {
+						state_region = s:STATE_LAZIO
+						state_region = s:STATE_UMBRIA
+						state_region = s:STATE_ABRUZZO
+						state_region = s:STATE_CAMPANIA
+						state_region = s:STATE_APULIA
+						state_region = s:STATE_CALABRIA
+						state_region = s:STATE_SICILY
+					}
+					owner = root
+				}
+				add_devastation = 10
+				add_modifier = { name = recent_ottoman_corsairs_attack_modifier months = 3 }
+				kill_population_in_state = {
+					value = 1000
+					culture = cu:south_italian
+				}
+			}
+			every_scope_state = {
+				limit = {
+					OR = {
+						state_region = s:STATE_ISTRIA
+						state_region = s:STATE_CROATIA
+						state_region = s:STATE_DALMATIA
+					}
+					owner = root
+				}
+				add_devastation = 10
+				add_modifier = { name = recent_ottoman_corsairs_attack_modifier months = 3 }
+				kill_population_in_state = {
+					value = 1000
+					culture = cu:croat
+				}
+			}
+		}
+	}
+}
+
+joi_flavor_tur.96 = {# 劫掠黑海
+	type = country_event
+	placement = root
+	title = joi_flavor_tur.96.t
+	desc = joi_flavor_tur.96.d
+	flavor = joi_flavor_tur.96.f
+
+	duration = 1
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "unspecific_naval_battle"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/joi_icons/ottoman_corsairs.png"
+
+	trigger = {
+	}
+
+	immediate = {
+		random_country = {
+			limit = { has_variable = ottoman_corsairs_4_button_var }
+			save_scope_as = TUR_scope
+		}
+		if = {
+			limit = {
+				OR = {
+					c:TUR ?= THIS
+					c:MGB ?= THIS
+				}
+			}
+			random_scope_state = {
+				limit = {
+					is_coastal = yes
+					state_region = {
+						OR = {
+							is_homeland = cu:turkish
+							is_homeland = cu:maghrebi
+						}
+					}
+					is_incorporated = yes
+				}
+				save_scope_as = corsairs_state
+			}
+		}
+	}
+
+	option = {
+
+		trigger = {
+			has_variable = ottoman_corsairs_4_button_var
+		}
+
+		name = joi_flavor_tur.96.a
+		default_option = yes
+
+		if = {
+			limit = {
+				je:ottoman_corsairs ?= {
+					"scripted_bar_progress(ottoman_corsairs_progress_bar)" >= 100
+				}
+			}
+			add_modifier = { name = recent_ottoman_corsairs_action_modifier months = 3 multiplier = corsairs_multiplier_money_huge }
+		}
+		else_if = {
+			limit = {
+				je:ottoman_corsairs ?= {
+					"scripted_bar_progress(ottoman_corsairs_progress_bar)" >= 70
+				}
+			}
+			add_modifier = { name = recent_ottoman_corsairs_action_modifier months = 3 multiplier = corsairs_multiplier_money_medium }
+		}
+		else_if = {
+			limit = {
+				je:ottoman_corsairs ?= {
+					"scripted_bar_progress(ottoman_corsairs_progress_bar)" >= 40
+				}
+			}
+			add_modifier = { name = recent_ottoman_corsairs_action_modifier months = 3 multiplier = corsairs_multiplier_money_small }
+		}
+		else_if = {
+			limit = {
+				je:ottoman_corsairs ?= {
+					"scripted_bar_progress(ottoman_corsairs_progress_bar)" >= 0
+				}
+			}
+			add_modifier = { name = recent_ottoman_corsairs_action_modifier months = 3 multiplier = corsairs_multiplier_money_very_small }
+		}
+		change_infamy = 2
+		scope:corsairs_state = {
+			create_pop = {
+				culture = ukrainian
+				size = 10000
+			}
+			create_pop = {
+				culture = russian
+				size = 15000
+			}
+			create_pop = {
+				culture = circassian
+				size = 5000
+			}
+		}
+		every_state = {
+			limit = {
+				OR = {
+					state_region = s:STATE_BESSARABIA
+					state_region = s:STATE_CHERSON
+					state_region = s:STATE_TAURIDA
+				}
+				NOT = { owner = root }
+			}
+			add_devastation = 10
+			add_modifier = { name = recent_ottoman_corsairs_attack_modifier months = 3 }
+			kill_population_in_state = {
+				value = 2000
+				culture = cu:ukrainian
+			}
+		}
+		every_state = {
+			limit = {
+				OR = {
+					state_region = s:STATE_CRIMEA
+					state_region = s:STATE_ROSTOV
+				}
+				NOT = { owner = root }
+			}
+			add_devastation = 10
+			add_modifier = { name = recent_ottoman_corsairs_attack_modifier months = 3 }
+			kill_population_in_state = {
+				value = 2000
+				culture = cu:russian
+			}
+		}
+		every_state = {
+			limit = {
+				state_region = s:STATE_KUBAN
+				NOT = { owner = root }
+			}
+			add_devastation = 10
+			add_modifier = { name = recent_ottoman_corsairs_attack_modifier months = 3 }
+			kill_population_in_state = {
+				value = 2000
+				culture = cu:circassian
+			}
+		}
+		every_country = {
+			limit = {
+				any_scope_state = {
+					OR = {
+						state_region = s:STATE_BESSARABIA
+						state_region = s:STATE_CHERSON
+						state_region = s:STATE_TAURIDA
+						state_region = s:STATE_CRIMEA
+						state_region = s:STATE_ROSTOV
+						state_region = s:STATE_KUBAN
+					}
+				}
+				NOT = { ROOT = THIS }
+			}
+			trigger_event = { id = joi_flavor_tur.96 }
+		}
+	}
+
+	option = {
+
+		trigger = {
+			NOT = { has_variable = ottoman_corsairs_4_button_var }
+		}
+
+		name = joi_flavor_tur.96.b
+
+		change_relations = {
+			country = scope:TUR_scope
+			value = -10
+		}
+		show_as_tooltip = {
+			scope:TUR_scope ?= {
+				if = {
+					limit = {
+						je:ottoman_corsairs ?= {
+							"scripted_bar_progress(ottoman_corsairs_progress_bar)" >= 100
+						}
+					}
+					add_modifier = { name = recent_ottoman_corsairs_action_modifier months = 3 multiplier = corsairs_multiplier_money_huge }
+				}
+				else_if = {
+					limit = {
+						je:ottoman_corsairs ?= {
+							"scripted_bar_progress(ottoman_corsairs_progress_bar)" >= 70
+						}
+					}
+					add_modifier = { name = recent_ottoman_corsairs_action_modifier months = 3 multiplier = corsairs_multiplier_money_medium }
+				}
+				else_if = {
+					limit = {
+						je:ottoman_corsairs ?= {
+							"scripted_bar_progress(ottoman_corsairs_progress_bar)" >= 40
+						}
+					}
+					add_modifier = { name = recent_ottoman_corsairs_action_modifier months = 3 multiplier = corsairs_multiplier_money_small }
+				}
+				else_if = {
+					limit = {
+						je:ottoman_corsairs ?= {
+							"scripted_bar_progress(ottoman_corsairs_progress_bar)" >= 0
+						}
+					}
+					add_modifier = { name = recent_ottoman_corsairs_action_modifier months = 3 multiplier = corsairs_multiplier_money_very_small }
+				}
+				change_infamy = 2
+			}
+			every_scope_state = {
+				limit = {
+					OR = {
+						state_region = s:STATE_BESSARABIA
+						state_region = s:STATE_CHERSON
+						state_region = s:STATE_TAURIDA
+					}
+					owner = root
+				}
+				add_devastation = 10
+				add_modifier = { name = recent_ottoman_corsairs_attack_modifier months = 3 }
+				kill_population_in_state = {
+					value = 2000
+					culture = cu:ukrainian
+				}
+			}
+			every_scope_state = {
+				limit = {
+					OR = {
+						state_region = s:STATE_CRIMEA
+						state_region = s:STATE_ROSTOV
+					}
+					owner = root
+				}
+				add_devastation = 10
+				add_modifier = { name = recent_ottoman_corsairs_attack_modifier months = 3 }
+				kill_population_in_state = {
+					value = 2000
+					culture = cu:russian
+				}
+			}
+			every_scope_state = {
+				limit = {
+					state_region = s:STATE_KUBAN
+					owner = root
+				}
+				add_devastation = 10
+				add_modifier = { name = recent_ottoman_corsairs_attack_modifier months = 3 }
+				kill_population_in_state = {
+					value = 2000
+					culture = cu:circassian
+				}
+			}
+		}
+	}
+}
+
+joi_flavor_tur.97 = {# 劫掠商船
+	type = country_event
+	placement = root
+	title = joi_flavor_tur.97.t
+	desc = joi_flavor_tur.97.d
+	flavor = joi_flavor_tur.97.f
+
+	duration = 1
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "unspecific_factory_closed"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/joi_icons/ottoman_corsairs.png"
+
+	trigger = {
+		NOT = { has_variable = status_ottoman_corsairs_ship }
+		OR = {
+			has_variable = status_ottoman_corsairs_enable_var
+			has_variable = status_ottoman_corsairs_unlcky
+		}
+	}
+
+	immediate = {
+		set_variable = { name = status_ottoman_corsairs_timer years = 2 }
+		set_variable = { name = status_ottoman_corsairs_ship months = 6 }
+		random_country = {
+			limit = { has_variable = status_ottoman_corsairs_enable_var }
+			save_scope_as = TUR_scope
+		}
+		if = {
+			limit = {
+				OR = {
+					c:TUR ?= THIS
+					c:MGB ?= THIS
+				}
+			}
+			random_country = {
+				limit = {
+					NOT = {
+						has_variable = status_ottoman_corsairs_enable_var
+						has_variable = status_ottoman_corsairs_timer
+					}
+					has_journal_entry = ottoman_corsairs
+					any_scope_state = {
+						is_coastal = yes
+					}
+				}
+				set_variable = { name = status_ottoman_corsairs_unlcky months = 3 }
+			}
+		}
+		random_country = {
+			limit = {
+				has_variable = status_ottoman_corsairs_unlcky
+				has_journal_entry = ottoman_corsairs
+			}
+			save_scope_as = unlcky_scope
+		}
+	}
+
+	option = {
+
+		trigger = {
+			has_variable = status_ottoman_corsairs_enable_var
+		}
+
+		name = joi_flavor_tur.97.a
+		default_option = yes
+
+		if = {
+			limit = {
+				je:ottoman_corsairs ?= {
+					"scripted_bar_progress(ottoman_corsairs_progress_bar)" >= 100
+				}
+			}
+			add_modifier = { name = recent_ottoman_corsairs_action_modifier months = 3 multiplier = corsairs_multiplier_money_huge }
+		}
+		else_if = {
+			limit = {
+				je:ottoman_corsairs ?= {
+					"scripted_bar_progress(ottoman_corsairs_progress_bar)" >= 70
+				}
+			}
+			add_modifier = { name = recent_ottoman_corsairs_action_modifier months = 3 multiplier = corsairs_multiplier_money_medium }
+		}
+		else_if = {
+			limit = {
+				je:ottoman_corsairs ?= {
+					"scripted_bar_progress(ottoman_corsairs_progress_bar)" >= 40
+				}
+			}
+			add_modifier = { name = recent_ottoman_corsairs_action_modifier months = 3 multiplier = corsairs_multiplier_money_small }
+		}
+		else_if = {
+			limit = {
+				je:ottoman_corsairs ?= {
+					"scripted_bar_progress(ottoman_corsairs_progress_bar)" >= 0
+				}
+			}
+			add_modifier = { name = recent_ottoman_corsairs_action_modifier months = 3 multiplier = corsairs_multiplier_money_very_small }
+		}
+		change_infamy = 1
+		scope:unlcky_scope = {
+			trigger_event = { id = joi_flavor_tur.97 }
+		}
+		if = {
+			limit = {
+				scope:unlcky_scope = {
+					has_variable = ottoman_corsairs_5_button_var
+				}
+			}
+			custom_tooltip = {
+			text = event_tur_97_a_1_tt
+			}
+			add_modifier = { name = merchant_ships_looted_unlcky_modifier years = 1 is_decaying = yes multiplier = 0.5 }
+		}
+		else_if = {
+			limit = {
+				scope:unlcky_scope = {
+					NOT = { has_variable = ottoman_corsairs_5_button_var }
+				}
+			}
+			custom_tooltip = {
+			text = event_tur_97_a_2_tt
+			}
+			add_modifier = { name = merchant_ships_looted_unlcky_modifier years = 1 is_decaying = yes }
+		}
+	}
+
+	option = {
+
+		trigger = {
+			NOT = { has_variable = status_ottoman_corsairs_enable_var }
+		}
+
+		name = joi_flavor_tur.97.b
+
+		change_relations = {
+			country = scope:TUR_scope
+			value = -5
+		}
+		show_as_tooltip = {
+			if = {
+				limit = {
+					has_variable = ottoman_corsairs_5_button_var
+				}
+				custom_tooltip = {
+				text = event_tur_97_b_1_tt
+				}
+				add_modifier = { name = merchant_ships_looted_unlcky_modifier years = 1 is_decaying = yes multiplier = 0.5 }
+			}
+			else_if = {
+				limit = {
+					NOT = { has_variable = ottoman_corsairs_5_button_var }
+				}
+				custom_tooltip = {
+				text = event_tur_97_b_2_tt
+				}
+				add_modifier = { name = merchant_ships_looted_unlcky_modifier years = 1 is_decaying = yes }
+			}
+			scope:TUR_scope = {
+				if = {
+					limit = {
+						je:ottoman_corsairs ?= {
+							"scripted_bar_progress(ottoman_corsairs_progress_bar)" >= 100
+						}
+					}
+					add_modifier = { name = recent_ottoman_corsairs_action_modifier months = 3 multiplier = corsairs_multiplier_money_huge }
+				}
+				else_if = {
+					limit = {
+						je:ottoman_corsairs ?= {
+							"scripted_bar_progress(ottoman_corsairs_progress_bar)" >= 70
+						}
+					}
+					add_modifier = { name = recent_ottoman_corsairs_action_modifier months = 3 multiplier = corsairs_multiplier_money_medium }
+				}
+				else_if = {
+					limit = {
+						je:ottoman_corsairs ?= {
+							"scripted_bar_progress(ottoman_corsairs_progress_bar)" >= 40
+						}
+					}
+					add_modifier = { name = recent_ottoman_corsairs_action_modifier months = 3 multiplier = corsairs_multiplier_money_small }
+				}
+				else_if = {
+					limit = {
+						je:ottoman_corsairs ?= {
+							"scripted_bar_progress(ottoman_corsairs_progress_bar)" >= 0
+						}
+					}
+					add_modifier = { name = recent_ottoman_corsairs_action_modifier months = 3 multiplier = corsairs_multiplier_money_very_small }
+				}
+				change_infamy = 1
+			}
+		}
+	}
+}
+
+joi_flavor_tur.98 = {# 穆哈雷姆法令
+	type = country_event
+	placement = root
+	title = joi_flavor_tur.98.t
+	desc = joi_flavor_tur.98.d
+	flavor = joi_flavor_tur.98.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "ep1_power_blocs"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/invention_icons/banking.dds"
+
+	trigger = {
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				NOT = { country_has_primary_culture = cu:turkish }
+			}
+			change_variable = { name = ottoman_public_debt_counter add = 1 }
+		}
+		c:TUR ?= {
+			save_scope_as = TUR_scope
+		}
+		cu:turkish = {
+			save_scope_as = turkish_scope
+		}
+	}
+
+	option = {
+
+		trigger = {
+			c:TUR ?= THIS
+		}
+
+		name = joi_flavor_tur.98.a
+		default_option = yes
+
+		ai_chance = {
+			base = 100
+		}
+
+		custom_tooltip = {
+		text = tur_clear_debt_tt
+		c:TUR ?= {
+				clear_debt = yes
+			}
+		}
+		add_treasury = 10000000
+		add_modifier = ottoman_public_debt_administration
+		add_modifier = { name = ottoman_public_debt_interest_modifier multiplier = ottoman_public_debt }
+		custom_tooltip = {
+		text = event_tur_98_a_tt
+		}
+		every_country = {
+			limit = {
+				has_journal_entry = ottoman_public_debt
+				OR = {
+					c:GBR ?= THIS
+					c:FRA ?= THIS
+					country_rank >= rank_value:major_power
+				}
+				NOT = { c:TUR ?= THIS }
+			}
+			trigger_event = { id = joi_flavor_tur.98 }
+		}
+	}
+
+	option = {
+
+		trigger = {
+			NOT = { c:TUR ?= THIS }
+		}
+
+		name = joi_flavor_tur.98.b
+
+		change_global_variable = { name = ottoman_public_debt_amount add = 1 }
+		add_treasury = -1000000
+		add_modifier = { name = ottoman_public_credit_interest_modifier multiplier = ottoman_public_debt_interest }
+		show_as_tooltip = {
+			c:TUR ?= {
+				custom_tooltip = {
+				text = tur_clear_debt_tt
+				clear_debt = yes
+				}
+			}
+		}
+		c:TUR ?= {
+			if = {
+				limit = { has_modifier = ottoman_public_debt_interest_modifier }
+				remove_modifier = ottoman_public_debt_interest_modifier
+				add_modifier = { name = ottoman_public_debt_interest_modifier multiplier = ottoman_public_debt }
+			}
+		}
+	}
+
+	option = {
+
+		trigger = {
+			c:TUR ?= THIS
+		}
+
+		name = joi_flavor_tur.98.c
+
+		custom_tooltip = {
+		text = tur_refuse_debt_tt
+		set_global_variable = tur_refuse_debt_event_var
+		}
+		add_radicals = { value = 0.1 interest_group = ig:ig_industrialists }
+	}
+}
+
+joi_flavor_tur.99 = {# 一笔新的公共债务？
+	type = country_event
+	placement = root
+	title = joi_flavor_tur.99.t
+	desc = joi_flavor_tur.99.d
+	flavor = joi_flavor_tur.99.f
+
+	duration = 1
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "ep1_clandestine_meeting"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/invention_icons/banking.dds"
+
+	trigger = {
+	}
+
+	immediate = {
+		set_variable = { name = ottoman_public_debt_1_button_var years = 1 }
+		set_variable = { name = debt_lender_var months = 1 }
+		random_country = {
+			limit = {
+				has_variable = debt_lender_var
+				NOT = { country_has_primary_culture = cu:turkish }
+			}
+			save_scope_as = debt_lender_scope
+		}
+		c:TUR ?= {
+			save_scope_as = TUR_scope
+		}
+		cu:turkish = {
+			save_scope_as = turkish_scope
+		}
+	}
+
+	option = {
+
+		trigger = {
+			c:TUR ?= THIS
+			NOT = { has_variable = lender_agree_var }
+		}
+
+		name = joi_flavor_tur.99.a
+		default_option = yes
+
+		custom_tooltip = {
+		text = event_tur_99_a_tt
+		}
+		show_as_tooltip = {
+			scope:debt_lender_scope ?= {
+				change_relations = {
+					country = c:TUR
+					value = -5
+				}
+			}
+		}
+	}
+
+	option = {
+
+		trigger = {
+			c:TUR ?= THIS
+			has_variable = lender_agree_var
+		}
+
+		name = joi_flavor_tur.99.b
+
+		custom_tooltip = {
+		text = event_tur_99_b_tt
+		}
+		custom_tooltip = {
+		text = tur_clear_debt_tt
+		c:TUR ?= {
+				clear_debt = yes
+			}
+		}
+		if = {
+			limit = { has_modifier = ottoman_public_debt_interest_modifier }
+			remove_modifier = ottoman_public_debt_interest_modifier
+			add_modifier = { name = ottoman_public_debt_interest_modifier multiplier = ottoman_public_debt }
+		}
+	}
+
+	option = {
+
+		trigger = {
+			NOT = { c:TUR ?= THIS }
+		}
+
+		name = joi_flavor_tur.99.c
+
+		ai_chance = {
+			base = 0
+			modifier = {
+				trigger = {
+					ROOT = {
+						can_take_on_scaled_debt = {
+							who = scope:TUR_scope
+							value = 0.1
+						}
+					}
+				}
+				add = 100
+			}
+		}
+
+		custom_tooltip = {
+		text = reduce_building_gold_reserves_tt
+		}
+		take_on_scaled_debt = {
+			who = scope:TUR_scope
+			value = 0.062
+		}
+		change_global_variable = { name = ottoman_public_debt_amount add = 1 }
+		custom_tooltip = {
+		text = event_tur_99_c_tt
+		change_variable = { name = ottoman_public_debt_counter add = 1 }
+		}
+		if = {
+			limit = { has_modifier = ottoman_public_credit_interest_modifier }
+			remove_modifier = ottoman_public_credit_interest_modifier
+			add_modifier = { name = ottoman_public_credit_interest_modifier multiplier = ottoman_public_debt_interest }
+		}
+		c:TUR ?= {
+			set_variable = { name = lender_agree_var months = 3 }
+			trigger_event = { id = joi_flavor_tur.99 }
+		}
+		show_as_tooltip = {
+			c:TUR ?= {
+				if = {
+					limit = { has_modifier = ottoman_public_debt_interest_modifier }
+					remove_modifier = ottoman_public_debt_interest_modifier
+					add_modifier = { name = ottoman_public_debt_interest_modifier multiplier = ottoman_public_debt }
+				}
+				custom_tooltip = {
+				text = tur_clear_debt_tt
+				clear_debt = yes
+				}
+			}
+		}
+	}
+
+	option = {
+
+		trigger = {
+			NOT = { c:TUR ?= THIS }
+		}
+
+		name = joi_flavor_tur.99.e
+
+		ai_chance = {
+			base = 50
+		}
+
+		custom_tooltip = {
+		text = event_tur_99_e_tt
+		}
+		change_relations = {
+			country = c:TUR
+			value = -5
+		}
+		c:TUR ?= {
+			trigger_event = { id = joi_flavor_tur.99 }
+		}
+	}
+}
+
+joi_flavor_tur.100 = {# 主权债务法令
+	type = country_event
+	placement = root
+	title = joi_flavor_tur.100.t
+	desc = joi_flavor_tur.100.d
+	flavor = joi_flavor_tur.100.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "europenorthamerica_capitalists_meeting"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/invention_icons/banking.dds"
+
+	trigger = {
+	}
+
+	immediate = {
+		c:TUR ?= {
+			save_scope_as = TUR_scope
+		}
+		cu:turkish = {
+			save_scope_as = turkish_scope
+		}
+	}
+
+	option = {
+
+		trigger = {
+			c:TUR ?= THIS
+		}
+
+		name = joi_flavor_tur.100.a
+		default_option = yes
+
+		add_modifier = { name = tur_payoff_debt years = 10 }
+		if = {
+			limit = { has_modifier = ottoman_public_debt_interest_modifier }
+			remove_modifier = ottoman_public_debt_interest_modifier
+		}
+		if = {
+			limit = { has_modifier = ottoman_public_debt_administration }
+			remove_modifier = ottoman_public_debt_administration
+		}
+	}
+
+	option = {
+
+		trigger = {
+			NOT = { c:TUR ?= THIS }
+		}
+
+		name = joi_flavor_tur.100.b
+
+		add_modifier = { name = tur_payoff_debt_else years = 10 }
+		if = {
+			limit = { has_modifier = ottoman_public_credit_interest_modifier }
+			remove_modifier = ottoman_public_credit_interest_modifier
+		}
+	}
+}
+
+joi_flavor_tur.101 = {# 阿塔图尔克
+	type = country_event
+	placement = root
+	title = joi_flavor_tur.101.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = joi_flavor_tur.101.d_1
+				trigger = {
+					has_variable = liberalism_of_turkey_completed
+				}
+			}
+			triggered_desc = {
+				desc = joi_flavor_tur.101.d_2
+				trigger = {
+					NOT = {
+						has_variable = liberalism_of_turkey_completed
+					}
+				}
+			}
+		}
+	}
+	flavor = joi_flavor_tur.101.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "ip3_official_reading_dictate"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/ideology_icons/liberal.dds"
+
+	trigger = {
+	}
+
+	immediate = {
+		random_character = {
+			limit = {
+				has_variable = liberalism_leader_var
+			}
+			save_scope_as = liberalism_leader
+		}
+	}
+
+	option = {
+
+		trigger = {
+			OR = {
+				AND = {
+					var:liberalism_of_turkey_var >= 0
+					var:liberalism_of_turkey_var < 3
+				}
+				NOT = { has_variable = liberalism_of_turkey_var }
+			}
+		}
+
+		name = joi_flavor_tur.101.a
+		default_option = yes
+
+		add_modifier = { name = liberalism_of_turkey_complete_modifier multiplier = 0.2 years = 10 }
+		add_radicals = { value = 0.1 interest_group = ig:ig_devout }
+	}
+
+	option = {
+
+		trigger = {
+			var:liberalism_of_turkey_var >= 3
+			var:liberalism_of_turkey_var < 5
+		}
+
+		name = joi_flavor_tur.101.b
+
+		add_modifier = { name = liberalism_of_turkey_complete_modifier multiplier = 0.4 years = 15 }
+		add_radicals = { value = 0.15 interest_group = ig:ig_devout }
+	}
+
+	option = {
+
+		trigger = {
+			var:liberalism_of_turkey_var >= 5
+			var:liberalism_of_turkey_var < 7
+		}
+
+		name = joi_flavor_tur.101.c
+
+		add_modifier = { name = liberalism_of_turkey_complete_modifier multiplier = 0.6 years = 20 }
+		add_radicals = { value = 0.2 interest_group = ig:ig_devout }
+	}
+
+	option = {
+
+		trigger = {
+			var:liberalism_of_turkey_var >= 7
+			var:liberalism_of_turkey_var < 9
+		}
+
+		name = joi_flavor_tur.101.e
+
+		add_modifier = { name = liberalism_of_turkey_complete_modifier multiplier = 0.8 years = 25 }
+		add_radicals = { value = 0.25 interest_group = ig:ig_devout }
+	}
+
+	option = {
+
+		trigger = {
+			var:liberalism_of_turkey_var = 9
+		}
+
+		name = joi_flavor_tur.101.g
+
+		add_modifier = { name = liberalism_of_turkey_complete_modifier years = 30 }
+		add_radicals = { value = 0.3 interest_group = ig:ig_devout }
+		add_loyalists = { value = 0.1 }
+	}
+}

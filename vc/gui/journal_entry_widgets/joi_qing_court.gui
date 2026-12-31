@@ -1,0 +1,123 @@
+﻿types joi_qing_court_types
+{
+	type joi_qing_influence_row = widget {
+		size = { 330 39 }
+		textbox = {
+			position = { 22 0 }
+			size = { 238 23 }
+			align = left|vcenter|nobaseline
+			fontsize_min = 12
+			elide = right
+			block "requirement" {}
+		}
+		textbox = {
+			visible = "[Not(Scope.IsSet)]"
+			parentanchor = right|top
+			size = { 70 23 }
+			align = right|vcenter|nobaseline
+			raw_text = "—"
+		}
+
+		# Only the intervention threshold is marked here. The journal resolves the leading faction and ties.
+		widget = {
+			visible = "[Scope.IsSet]"
+			size = { 100% 100% }
+			icon = {
+				visible = "[GreaterThanOrEqualTo_CFixedPoint(Scope.GetValue, '(CFixedPoint)300')]"
+				position = { 0 2 }
+				size = { 19 19 }
+				texture = "gfx/interface/icons/generic_icons/green_checkmark.dds"
+			}
+			textbox = {
+				parentanchor = right|top
+				size = { 70 23 }
+				align = right|vcenter|nobaseline
+				fontsize_min = 13
+				raw_text = "#v [Scope.GetValue|2]#!"
+			}
+			gold_progressbar_horizontal = {
+				position = { 0 25 }
+				size = { 330 10 }
+				blockoverride "values" {
+					min = 0
+					max = 1000
+					value = "[FixedPointToFloat(Min_CFixedPoint('(CFixedPoint)1000', Max_CFixedPoint('(CFixedPoint)0', Scope.GetValue)))]"
+				}
+				icon = {
+					parentanchor = left|vcenter
+					widgetanchor = center
+					position = { 99 0 }
+					size = { 2 14 }
+					texture = "gfx/interface/progressbar/bar_horizontal_marker_line.dds"
+				}
+			}
+		}
+	}
+}
+
+flowcontainer = {
+	name = "widget_joi_qing_court"
+	widget = {
+		size = { 540 180 }
+		background = {
+			using = top_illu_properties
+			texture = "gfx/interface/illustrations/journal/je_group_illu_qing.dds"
+			alpha = 0.7
+		}
+		widget = {
+			size = { 160 180 }
+			parentanchor = left|vcenter
+			datacontext = "[AccessPlayer.AccessRuler]"
+
+			character_portrait_medium_torso_tsarpoint = {
+				parentanchor = center
+				visible = "[And(Character.IsValid, Not(Character.IsHistorical))]"
+			}
+			character_portrait_medium_torso_tsarpoint_historical_info_link = {
+				parentanchor = center
+				visible = "[And3(Character.IsValid, Character.IsHistorical, Not(StringIsEmpty(Character.GetHistoricalUrl)))]"
+			}
+			character_portrait_medium_torso_tsarpoint_historical_no_info_link = {
+				parentanchor = center
+				visible = "[And3(Character.IsValid, Character.IsHistorical, StringIsEmpty(Character.GetHistoricalUrl))]"
+			}
+			icon = {
+				visible = "[Not(Character.IsValid)]"
+				parentanchor = center
+				size = { 96 96 }
+				texture = "[JournalEntry.GetIcon]"
+			}
+		}
+
+		flowcontainer = {
+			parentanchor = right|vcenter
+			position = { -12 0 }
+			direction = vertical
+			margin = { 12 8 }
+			background = {
+				using = entry_bg_fancy_dark
+				alpha = 0.85
+			}
+			joi_qing_influence_row = {
+				datacontext = "[JournalEntry.GetCountry.MakeScope.Var('chinsese_royal_court_bureaucrat_var')]"
+				blockoverride "requirement" { text = "chinsese_royal_court_1_button_tt" }
+				tooltip = "chinsese_royal_court_1_button_effect_tt"
+			}
+			joi_qing_influence_row = {
+				datacontext = "[JournalEntry.GetCountry.MakeScope.Var('chinsese_royal_court_emperor_var')]"
+				blockoverride "requirement" { text = "chinsese_royal_court_2_button_tt" }
+				tooltip = "chinsese_royal_court_2_button_effect_tt"
+			}
+			joi_qing_influence_row = {
+				datacontext = "[JournalEntry.GetCountry.MakeScope.Var('chinsese_royal_court_eunuch_var')]"
+				blockoverride "requirement" { text = "chinsese_royal_court_3_button_tt" }
+				tooltip = "chinsese_royal_court_3_button_effect_tt"
+			}
+			joi_qing_influence_row = {
+				datacontext = "[JournalEntry.GetCountry.MakeScope.Var('chinsese_royal_court_woman_var')]"
+				blockoverride "requirement" { text = "chinsese_royal_court_4_button_tt" }
+				tooltip = "chinsese_royal_court_4_button_effect_tt"
+			}
+		}
+	}
+}

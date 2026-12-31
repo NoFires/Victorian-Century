@@ -1,0 +1,2035 @@
+﻿#英国
+REPLACE_OR_CREATE:gbr_general_smith = {
+    first_name = Sir_Henry
+    last_name = Wakelyn_Smith
+    historical = yes
+    culture = cu:british
+    female = no
+    religion = rel:protestant
+    ideology = ideology_moderate
+    interest_group = ig_armed_forces
+    home_region = STATE_EAST_ANGLIA
+    birth_date = 1787.6.28
+    traits = {
+        meticulous
+        tactful
+        experienced_colonial_administrator
+        experienced_defensive_strategist
+    }
+    commander_usage = {
+        country_trigger = {
+            exists = c:GBR
+            c:GBR ?= THIS
+        }
+        role = general
+        earliest_usage_date = 1836.1.1
+        latest_usage_date = 1850.1.1
+        #guaranteed to spawn if possible
+    }
+    on_created = {
+        add_modifier = { name = health_body multiplier = 2 }
+    }
+}
+REPLACE_OR_CREATE:gbr_general_kitchener = {
+    first_name = Herbert
+    last_name = Kitchener
+    historical = yes
+    culture = cu:british
+    female = no
+    dna = dna_herbert_kitchener
+    religion = rel:protestant
+    ideology = ideology_jingoist_leader
+    home_region = STATE_MUNSTER
+    interest_group = ig_armed_forces
+    birth_date = 1850.6.24
+    traits = {
+        expert_offensive_planner
+        experienced_colonial_administrator
+        resupply_commander
+        popular_commander
+        imposing
+        direct
+    }
+    commander_usage = {
+        country_trigger = {
+            OR = {
+                AND = {
+                    exists = c:GBR
+                    c:GBR ?= THIS
+                }
+                AND = {
+                    exists = c:IMP
+                    c:IMP ?= THIS
+                }
+            }
+        }
+        role = general
+        earliest_usage_date = 1868.10.1
+        latest_usage_date = 1920.1.1
+        #guaranteed to spawn if possible
+    }
+}
+REPLACE_OR_CREATE:gbr_general_french = {
+    first_name = John
+    last_name = French
+    historical = yes
+    culture = cu:british
+    female = no
+    religion = rel:protestant
+    ideology = ideology_market_liberal
+    home_region = STATE_HOME_COUNTIES
+    interest_group = ig_armed_forces
+    birth_date = 1852.9.28
+    traits = {
+        resupply_commander
+        hedonist
+        expert_defensive_strategist
+        defense_in_depth_specialist
+    }
+    commander_usage = {
+        country_trigger = {
+            OR = {
+                AND = {
+                    exists = c:GBR
+                    c:GBR ?= THIS
+                }
+                AND = {
+                    exists = c:IMP
+                    c:IMP ?= THIS
+                }
+            }
+        }
+        role = general
+        earliest_usage_date = 1871.1.1
+        latest_usage_date = 1910.1.1
+        #guaranteed to spawn if possible
+    }
+}
+REPLACE_OR_CREATE:gbr_general_baden_powell = {
+    first_name = Robert
+    last_name = Baden_Powell
+    historical = yes
+    culture = cu:british
+    female = no
+    religion = rel:protestant
+    ideology = ideology_reformer
+    home_region = STATE_HOME_COUNTIES
+    interest_group = ig_armed_forces
+    birth_date = 1857.2.22
+    traits = {
+        surveyor
+        innovative
+        basic_defensive_strategist
+        stalwart_defender
+    }
+    commander_usage = {
+        country_trigger = {
+            OR = {
+                AND = {
+                    exists = c:GBR
+                    c:GBR ?= THIS
+                }
+                AND = {
+                    exists = c:IMP
+                    c:IMP ?= THIS
+                }
+            }
+        }
+        role = general
+        earliest_usage_date = 1876.1.4
+        latest_usage_date = 1920.1.1
+        #guaranteed to spawn if possible
+    }
+}
+REPLACE_OR_CREATE:gbr_general_prince_george = {
+    first_name = Prince_George
+    last_name = of_Hanover
+    historical = yes
+    culture = cu:north_german
+    female = no
+    religion = rel:protestant
+    ideology = ideology_traditionalist
+    home_region = STATE_HOME_COUNTIES
+    interest_group = ig_armed_forces
+    birth_date = 1819.4.26
+    traits = {
+        arrogant
+        cautious
+        experienced_artillery_commander
+        expert_offensive_planner
+        traditionalist_commander
+    }
+    commander_usage = {
+        country_trigger = {
+            OR = {
+                AND = {
+                    exists = c:GBR
+                    c:GBR ?= THIS
+                }
+                AND = {
+                    exists = c:IMP
+                    c:IMP ?= THIS
+                }
+            }
+            c:GBR ?= { has_law = law_type:law_monarchy }
+        }
+        role = general
+        earliest_usage_date = 1854.1.4
+        latest_usage_date = 1904.1.1
+        #guaranteed to spawn if possible
+    }
+}
+REPLACE_OR_CREATE:GBR_fitzroy_somerset = {
+    first_name = FitzRoy
+    last_name = Somerset
+    historical = yes
+    culture = cu:british
+    female = no
+    religion = rel:protestant
+    interest_group = ig_landowners
+    ideology = ideology_jingoist_leader
+    home_region = STATE_WALES
+    birth_date = 1788.9.30
+    traits = {
+        experienced_defensive_strategist
+        cautious
+        trench_rat
+    }
+    commander_usage = {
+        country_trigger = {
+            exists = c:GBR
+            this = c:GBR
+            has_dlc_feature = ep1_content
+        }
+        role = general
+        earliest_usage_date = 1838.1.1
+        latest_usage_date = 1855.1.1
+        #guaranteed to spawn if possible
+    }
+}
+REPLACE_OR_CREATE:GBR_frederick_roberts = {
+    first_name = Frederick
+    last_name = Roberts
+    historical = yes
+    culture = cu:british
+    female = no
+    religion = rel:protestant
+    interest_group = ig_armed_forces
+    ideology = ideology_jingoist_leader
+    home_region = STATE_MUNSTER
+    birth_date = 1832.9.30
+    traits = {
+        experienced_artillery_commander
+        experienced_offensive_planner
+        cruel
+        brave
+    }
+    commander_usage = {
+        country_trigger = {
+            exists = c:GBR
+            this = c:GBR
+            has_dlc_feature = ep1_content
+        }
+        role = general
+        earliest_usage_date = 1868.1.1
+        latest_usage_date = 1892.1.1
+        #guaranteed to spawn if possible
+    }
+}
+REPLACE_OR_CREATE:GBR_william_bellairs = {
+    first_name = William
+    last_name = Bellairs
+    historical = yes
+    culture = cu:british
+    female = no
+    religion = rel:protestant
+    interest_group = ig_armed_forces
+    ideology = ideology_moderate
+    home_region = STATE_EAST_ANGLIA
+    birth_date = 1828.8.28
+    traits = {
+        experienced_colonial_administrator
+        resupply_commander
+        experienced_defensive_strategist
+    }
+    commander_usage = {
+        country_trigger = {
+            exists = c:GBR
+            this = c:GBR
+            has_dlc_feature = ep1_content
+        }
+        role = general
+        earliest_usage_date = 1860.1.1
+        latest_usage_date = 1890.1.1
+        #guaranteed to spawn if possible
+    }
+}
+REPLACE_OR_CREATE:GBR_douglas_haig = {
+    first_name = Douglas
+    last_name = Haig
+    historical = yes
+    culture = cu:scottish
+    female = no
+    religion = rel:protestant
+    interest_group = ig_armed_forces
+    ideology = ideology_moderate
+    home_region = STATE_LOWLANDS
+    birth_date = 1861.6.19
+    dna = dna_douglas_haig
+    traits = {
+        meticulous
+        cruel
+        expert_offensive_planner
+        expert_artillery_commander
+    }
+    commander_usage = {
+        country_trigger = {
+            exists = c:GBR
+            this = c:GBR
+            has_dlc_feature = ep1_content
+        }
+        role = general
+        earliest_usage_date = 1880.1.1
+        latest_usage_date = 1920.1.1
+        #guaranteed to spawn if possible
+    }
+}
+REPLACE_OR_CREATE:gbr_general_campbell = {#印度陆军总司令，镇压印度兵变
+    first_name = Colin
+    last_name = Campbell
+    historical = yes
+    culture = cu:scottish
+    female = no
+    religion = rel:protestant
+    birth_date = 1792.10.20
+    interest_group = ig_armed_forces
+    traits = {
+        expert_defensive_strategist
+        meticulous
+        trench_rat
+        pious
+        resupply_commander
+    }
+    commander_usage = {
+        country_trigger = {
+            OR = {
+                AND = {
+                    exists = c:GBR
+                    this = c:GBR
+                }
+                AND = {
+                    exists = c:IMP
+                    this = c:IMP
+                }
+            }
+        }
+        role = general
+        earliest_usage_date = 1836.1.1
+        latest_usage_date = 1865.1.1
+        #guaranteed to spawn if possible
+    }
+    on_created = {
+        add_modifier = { name = health_body multiplier = 1 }
+    }
+}
+REPLACE_OR_CREATE:gbr_general_wolseley = {
+    first_name = Garnet
+    last_name = Wolseley
+    historical = yes
+    culture = cu:anglo_canadian
+    female = no
+    religion = rel:protestant
+    birth_date = 1833.6.4
+    interest_group = ig_armed_forces
+    traits = {
+        expert_offensive_planner
+        resupply_commander
+        engineer
+        cautious
+    }
+    commander_usage = {
+        country_trigger = {
+            OR = {
+                AND = {
+                    exists = c:GBR
+                    this = c:GBR
+                }
+                AND = {
+                    exists = c:IMP
+                    this = c:IMP
+                }
+            }
+        }
+        role = general
+        earliest_usage_date = 1858.1.1
+        latest_usage_date = 1900.1.1
+        #guaranteed to spawn if possible
+    }
+}
+REPLACE_OR_CREATE:gbr_general_napier = {
+    first_name = Charles
+    last_name = Napier
+    historical = yes
+    culture = cu:british
+    female = no
+    religion = rel:protestant
+    birth_date = 1782.8.10
+    interest_group = ig_industrialists
+    traits = {
+        experienced_offensive_planner
+        experienced_colonial_administrator
+        pillager
+        direct
+        plains_commander
+    }
+    commander_usage = {
+        country_trigger = {
+            OR = {
+                AND = {
+                    exists = c:GBR
+                    this = c:GBR
+                }
+                AND = {
+                    exists = c:IMP
+                    this = c:IMP
+                }
+            }
+        }
+        role = general
+        earliest_usage_date = 1836.1.1
+        latest_usage_date = 1853.8.29
+        #guaranteed to spawn if possible
+    }
+    on_created = {
+        add_modifier = { name = health_body multiplier = 1 }
+    }
+}
+REPLACE_OR_CREATE:gbr_general_buller = {
+    first_name = Redvers
+    last_name = Buller
+    historical = yes
+    culture = cu:british
+    female = no
+    religion = rel:protestant
+    birth_date = 1839.12.7
+    interest_group = ig_armed_forces
+    traits = {
+        expert_defensive_strategist
+        brave
+        stalwart_defender
+        persistent
+    }
+    commander_usage = {
+        country_trigger = {
+            OR = {
+                AND = {
+                    exists = c:GBR
+                    this = c:GBR
+                }
+                AND = {
+                    exists = c:IMP
+                    this = c:IMP
+                }
+            }
+        }
+        role = general
+        earliest_usage_date = 1858.1.1
+        latest_usage_date = 1904.1.1
+        #guaranteed to spawn if possible
+    }
+}
+REPLACE_OR_CREATE:gbr_general_roberts = {
+    first_name = Frederick
+    last_name = Roberts
+    historical = yes
+    culture = cu:british
+    female = no
+    religion = rel:protestant
+    birth_date = 1832.9.30
+    traits = {
+        expert_offensive_planner
+        expert_artillery_commander
+        brave
+        honorable
+        mountain_commander
+    }
+    commander_usage = {
+        country_trigger = {
+            OR = {
+                AND = {
+                    exists = c:GBR
+                    this = c:GBR
+                }
+                AND = {
+                    exists = c:IMP
+                    this = c:IMP
+                }
+            }
+        }
+        role = general
+        earliest_usage_date = 1858.1.1
+        latest_usage_date = 1904.1.1
+        #guaranteed to spawn if possible
+    }
+}
+REPLACE_OR_CREATE:gbr_general_wood = {
+    first_name = Evelyn
+    last_name = Wood
+    historical = yes
+    culture = cu:british
+    female = no
+    religion = rel:protestant
+    birth_date = 1838.2.9
+    traits = {
+        experienced_offensive_planner
+        resupply_commander
+        cautious
+        traditionalist_commander
+    }
+    commander_usage = {
+        country_trigger = {
+            OR = {
+                AND = {
+                    exists = c:GBR
+                    this = c:GBR
+                }
+                AND = {
+                    exists = c:IMP
+                    this = c:IMP
+                }
+            }
+        }
+        role = general
+        earliest_usage_date = 1863.1.1
+        latest_usage_date = 1905.1.1
+        #guaranteed to spawn if possible
+    }
+}
+REPLACE_OR_CREATE:gbr_general_havelock = {
+    first_name = Henry
+    last_name = Havelock
+    historical = yes
+    culture = cu:british
+    female = no
+    religion = rel:protestant
+    birth_date = 1795.4.5
+    interest_group = ig_petty_bourgeoisie
+    traits = {
+        expert_offensive_planner
+        direct
+        plains_commander
+        meticulous
+    }
+    commander_usage = {
+        country_trigger = {
+            OR = {
+                AND = {
+                    exists = c:GBR
+                    this = c:GBR
+                }
+                AND = {
+                    exists = c:IMP
+                    this = c:IMP
+                }
+            }
+        }
+        role = general
+        earliest_usage_date = 1836.1.1
+        latest_usage_date = 1857.1.1
+        #guaranteed to spawn if possible
+    }
+}
+REPLACE_OR_CREATE:gbr_general_gatacre = {
+    first_name = William
+    last_name = Gatacre
+    historical = yes
+    culture = cu:british
+    female = no
+    religion = rel:protestant
+    birth_date = 1843.12.3
+    interest_group = ig_armed_forces
+    traits = {
+        expert_defensive_strategist
+        imposing
+        trench_rat
+        traditionalist_commander
+    }
+    commander_usage = {
+        country_trigger = {
+            OR = {
+                AND = {
+                    exists = c:GBR
+                    this = c:GBR
+                }
+                AND = {
+                    exists = c:IMP
+                    this = c:IMP
+                }
+            }
+        }
+        role = general
+        earliest_usage_date = 1863.1.1
+        latest_usage_date = 1906.1.1
+        #guaranteed to spawn if possible
+    }
+}
+REPLACE_OR_CREATE:gbr_general_macdonald = {
+    first_name = Hector
+    last_name = MacDonald
+    historical = yes
+    culture = cu:scottish
+    female = no
+    religion = rel:protestant
+    birth_date = 1853.3.4
+    traits = {
+        experienced_defensive_strategist
+        surveyor
+        tactful
+        pious
+    }
+    commander_usage = {
+        country_trigger = {
+            OR = {
+                AND = {
+                    exists = c:GBR
+                    this = c:GBR
+                }
+                AND = {
+                    exists = c:IMP
+                    this = c:IMP
+                }
+            }
+        }
+        role = general
+        earliest_usage_date = 1873.1.1
+        latest_usage_date = 1903.1.1
+        #guaranteed to spawn if possible
+    }
+}
+REPLACE_OR_CREATE:gbr_general_lockhart = {
+    first_name = William
+    last_name = Lockhart
+    historical = yes
+    culture = cu:british
+    female = no
+    religion = rel:protestant
+    birth_date = 1841.9.2
+    traits = {
+        expert_defensive_strategist
+        mountain_commander
+        engineer
+        cautious
+    }
+    commander_usage = {
+        country_trigger = {
+            OR = {
+                AND = {
+                    exists = c:GBR
+                    this = c:GBR
+                }
+                AND = {
+                    exists = c:IMP
+                    this = c:IMP
+                }
+            }
+        }
+        role = general
+        earliest_usage_date = 1868.1.1
+        latest_usage_date = 1900.1.1
+        #guaranteed to spawn if possible
+    }
+}
+REPLACE_OR_CREATE:gbr_general_hardinge = {
+    first_name = Henry
+    last_name = Hardinge
+    historical = yes
+    culture = cu:british
+    female = no
+    religion = rel:protestant
+    birth_date = 1785.3.30
+    traits = {
+        experienced_defensive_strategist
+        tactful
+        meticulous
+        basic_colonial_administrator
+    }
+    commander_usage = {
+        country_trigger = {
+            OR = {
+                AND = {
+                    exists = c:GBR
+                    this = c:GBR
+                }
+                AND = {
+                    exists = c:IMP
+                    this = c:IMP
+                }
+            }
+        }
+        role = general
+        earliest_usage_date = 1838.1.1
+        latest_usage_date = 1848.1.1
+        #guaranteed to spawn if possible
+    }
+}
+REPLACE_OR_CREATE:gbr_general_clarke = {
+    first_name = Andrew
+    last_name = Clarke
+    historical = yes
+    culture = cu:australian
+    female = no
+    religion = rel:protestant
+    birth_date = 1824.7.27
+    traits = {
+        experienced_offensive_planner
+        experienced_colonial_administrator
+        direct
+        meticulous
+        surveyor
+    }
+    commander_usage = {
+        country_trigger = {
+            OR = {
+                AND = {
+                    exists = c:GBR
+                    this = c:GBR
+                }
+                AND = {
+                    exists = c:IMP
+                    this = c:IMP
+                }
+            }
+        }
+        role = general
+        earliest_usage_date = 1850.1.1
+        latest_usage_date = 1878.1.1
+        #guaranteed to spawn if possible
+    }
+}
+REPLACE_OR_CREATE:gbr_general_keane = {
+    first_name = John
+    last_name = Keane
+    historical = yes
+    culture = cu:british
+    female = no
+    religion = rel:protestant
+    birth_date = 1781.2.6
+    traits = {
+        experienced_offensive_planner
+        resupply_commander
+        brave
+        direct
+    }
+    commander_usage = {
+        country_trigger = {
+            OR = {
+                AND = {
+                    exists = c:GBR
+                    this = c:GBR
+                }
+                AND = {
+                    exists = c:IMP
+                    this = c:IMP
+                }
+            }
+        }
+        role = general
+        earliest_usage_date = 1836.1.1
+        latest_usage_date = 1844.8.24
+        #guaranteed to spawn if possible
+    }
+}
+REPLACE_OR_CREATE:gbr_general_nott = {
+    first_name = William
+    last_name = Nott
+    historical = yes
+    culture = cu:british
+    female = no
+    religion = rel:protestant
+    birth_date = 1782.6.20
+    traits = {
+        experienced_offensive_planner
+        expert_artillery_commander
+        brave
+        meticulous
+    }
+    commander_usage = {
+        country_trigger = {
+            OR = {
+                AND = {
+                    exists = c:GBR
+                    this = c:GBR
+                }
+                AND = {
+                    exists = c:IMP
+                    this = c:IMP
+                }
+            }
+        }
+        role = general
+        earliest_usage_date = 1838.1.1
+        latest_usage_date = 1848.1.1
+        #guaranteed to spawn if possible
+    }
+}
+REPLACE_OR_CREATE:gbr_admiral_symes = {
+    first_name = Thomas
+    last_name = Symonds
+    historical = yes
+    culture = cu:british
+    female = no
+    religion = rel:protestant
+    birth_date = 1811.2.28
+    traits = {
+        experienced_naval_commander
+        resupply_commander
+        imperious
+        popular_commander
+    }
+    commander_usage = {
+        country_trigger = {
+            OR = {
+                AND = {
+                    exists = c:GBR
+                    this = c:GBR
+                }
+                AND = {
+                    exists = c:IMP
+                    this = c:IMP
+                }
+            }
+        }
+        role = admiral
+        earliest_usage_date = 1840.1.1
+        latest_usage_date = 1875.1.1
+        #guaranteed to spawn if possible
+    }
+}
+REPLACE_OR_CREATE:gbr_admiral_keppel = {
+    first_name = Henry
+    last_name = Keppel
+    historical = yes
+    culture = cu:british
+    female = no
+    religion = rel:protestant
+    birth_date = 1809.6.14
+    interest_group = ig_armed_forces
+    traits = {
+        experienced_naval_commander
+        brave
+        basic_colonial_administrator
+    }
+    commander_usage = {
+        country_trigger = {
+            OR = {
+                AND = {
+                    exists = c:GBR
+                    this = c:GBR
+                }
+                AND = {
+                    exists = c:IMP
+                    this = c:IMP
+                }
+            }
+        }
+        role = admiral
+        earliest_usage_date = 1841.1.1
+        latest_usage_date = 1879.1.1
+        #guaranteed to spawn if possible
+    }
+}
+REPLACE_OR_CREATE:gbr_admiral_elliot = {
+    first_name = George
+    last_name = Elliot
+    historical = yes
+    culture = cu:british
+    female = no
+    religion = rel:protestant
+    birth_date = 1784.1.1
+    interest_group = ig_armed_forces
+    traits = {
+        expert_naval_commander
+        dockyard_master
+        pious
+    }
+    commander_usage = {
+        country_trigger = {
+            OR = {
+                AND = {
+                    exists = c:GBR
+                    this = c:GBR
+                }
+                AND = {
+                    exists = c:IMP
+                    this = c:IMP
+                }
+            }
+        }
+        role = admiral
+        earliest_usage_date = 1836.1.1
+        latest_usage_date = 1852.1.1
+        #guaranteed to spawn if possible
+    }
+}
+REPLACE_OR_CREATE:gbr_admiral_sirhouston = {
+    first_name = William
+    last_name = Stewart
+    historical = yes
+    culture = cu:scottish
+    female = no
+    religion = rel:protestant
+    birth_date = 1822.3.6
+    traits = {
+        experienced_naval_commander
+        engineer
+        innovative
+        meticulous
+    }
+    commander_usage = {
+        country_trigger = {
+            OR = {
+                AND = {
+                    exists = c:GBR
+                    this = c:GBR
+                }
+                AND = {
+                    exists = c:IMP
+                    this = c:IMP
+                }
+            }
+        }
+        role = admiral
+        earliest_usage_date = 1850.1.1
+        latest_usage_date = 1888.1.1
+        #guaranteed to spawn if possible
+    }
+}
+REPLACE_OR_CREATE:gbr_admiral_frederick = {
+    first_name = Charles
+    last_name = Frederick
+    historical = yes
+    culture = cu:british
+    female = no
+    religion = rel:protestant
+    birth_date = 1797.4.7
+    interest_group = ig_industrialists
+    traits = {
+        expert_naval_commander
+        traditionalist_commander
+        cautious
+        honorable
+    }
+    commander_usage = {
+        country_trigger = {
+            OR = {
+                AND = {
+                    exists = c:GBR
+                    this = c:GBR
+                }
+                AND = {
+                    exists = c:IMP
+                    this = c:IMP
+                }
+            }
+        }
+        role = admiral
+        earliest_usage_date = 1836.1.1
+        latest_usage_date = 1862.1.1
+        #guaranteed to spawn if possible
+    }
+}
+REPLACE_OR_CREATE:gbr_admiral_beresford = {
+    first_name = Charles
+    last_name = Beresford
+    historical = yes
+    culture = cu:anglo_canadian
+    female = no
+    religion = rel:protestant
+    birth_date = 1846.2.10
+    traits = {
+        experienced_naval_commander
+        celebrity_commander
+        firebrand
+        charismatic
+    }
+    commander_usage = {
+        country_trigger = {
+            OR = {
+                AND = {
+                    exists = c:GBR
+                    this = c:GBR
+                }
+                AND = {
+                    exists = c:IMP
+                    this = c:IMP
+                }
+            }
+        }
+        role = admiral
+        earliest_usage_date = 1871.1.1
+        latest_usage_date = 1910.1.1
+        #guaranteed to spawn if possible
+    }
+}
+REPLACE_OR_CREATE:gbr_admiral_commere = {
+    first_name = James
+    last_name = Commerell
+    historical = yes
+    culture = cu:british
+    female = no
+    religion = rel:protestant
+    birth_date = 1829.1.13
+    traits = {
+        basic_naval_commander
+        brave
+        imposing
+    }
+    commander_usage = {
+        country_trigger = {
+            OR = {
+                AND = {
+                    exists = c:GBR
+                    this = c:GBR
+                }
+                AND = {
+                    exists = c:IMP
+                    this = c:IMP
+                }
+            }
+        }
+        role = admiral
+        earliest_usage_date = 1855.1.1
+        latest_usage_date = 1890.1.1
+        #guaranteed to spawn if possible
+    }
+}
+REPLACE_OR_CREATE:gbr_admiral_tryon = {
+    first_name = George
+    last_name = Tryon
+    historical = yes
+    culture = cu:british
+    female = no
+    religion = rel:protestant
+    birth_date = 1832.1.4
+    traits = {
+        experienced_naval_commander
+        cautious
+        traditionalist_commander
+        resupply_commander
+    }
+    commander_usage = {
+        country_trigger = {
+            OR = {
+                AND = {
+                    exists = c:GBR
+                    this = c:GBR
+                }
+                AND = {
+                    exists = c:IMP
+                    this = c:IMP
+                }
+            }
+        }
+        role = admiral
+        earliest_usage_date = 1857.1.1
+        latest_usage_date = 1893.1.1
+        #guaranteed to spawn if possible
+    }
+}
+REPLACE_OR_CREATE:gbr_admiral_watson = {
+    first_name = George
+    last_name = Watson
+    historical = yes
+    culture = cu:british
+    female = no
+    religion = rel:protestant
+    birth_date = 1827.1.5
+    traits = {
+        experienced_naval_commander
+        cautious
+        dockyard_master
+    }
+    commander_usage = {
+        country_trigger = {
+            OR = {
+                AND = {
+                    exists = c:GBR
+                    this = c:GBR
+                }
+                AND = {
+                    exists = c:IMP
+                    this = c:IMP
+                }
+            }
+        }
+        role = admiral
+        earliest_usage_date = 1855.1.1
+        latest_usage_date = 1890.1.1
+        #guaranteed to spawn if possible
+    }
+}
+REPLACE_OR_CREATE:gbr_admiral_hamilton = {
+    first_name = Richard
+    last_name = Hamilton
+    historical = yes
+    culture = cu:irish
+    female = no
+    religion = rel:protestant
+    birth_date = 1829.5.28
+    traits = {
+        expert_naval_commander
+        engineer
+        meticulous
+        traditionalist_commander
+    }
+    commander_usage = {
+        country_trigger = {
+            OR = {
+                AND = {
+                    exists = c:GBR
+                    this = c:GBR
+                }
+                AND = {
+                    exists = c:IMP
+                    this = c:IMP
+                }
+            }
+        }
+        role = admiral
+        earliest_usage_date = 1855.1.1
+        latest_usage_date = 1895.1.1
+        #guaranteed to spawn if possible
+    }
+}
+REPLACE_OR_CREATE:gbr_admiral_salmon = {
+    first_name = Nowell
+    last_name = Salmon
+    historical = yes
+    culture = cu:british
+    female = no
+    religion = rel:protestant
+    birth_date = 1835.2.20
+    traits = {
+        experienced_naval_commander
+        brave
+        pious
+    }
+    commander_usage = {
+        country_trigger = {
+            OR = {
+                AND = {
+                    exists = c:GBR
+                    this = c:GBR
+                }
+                AND = {
+                    exists = c:IMP
+                    this = c:IMP
+                }
+            }
+        }
+        role = admiral
+        earliest_usage_date = 1860.1.1
+        latest_usage_date = 1905.1.1
+        #guaranteed to spawn if possible
+    }
+}
+REPLACE_OR_CREATE:gbr_admiral_dowell = {
+    first_name = William
+    last_name = Dowell
+    historical = yes
+    culture = cu:british
+    female = no
+    religion = rel:protestant
+    birth_date = 1825.7.21
+    traits = {
+        experienced_naval_commander
+        resupply_commander
+        dockyard_master
+        reserved
+    }
+    commander_usage = {
+        country_trigger = {
+            OR = {
+                AND = {
+                    exists = c:GBR
+                    this = c:GBR
+                }
+                AND = {
+                    exists = c:IMP
+                    this = c:IMP
+                }
+            }
+        }
+        role = admiral
+        earliest_usage_date = 1852.1.1
+        latest_usage_date = 1885.1.1
+        #guaranteed to spawn if possible
+    }
+}
+REPLACE_OR_CREATE:gbr_admiral_hobart = {
+    first_name = Edward
+    last_name = Hobart
+    historical = yes
+    culture = cu:british
+    female = no
+    religion = rel:protestant
+    birth_date = 1840.4.30
+    traits = {
+        experienced_naval_commander
+        explorer
+        imposing
+        convoy_raider_commander
+    }
+    commander_usage = {
+        country_trigger = {
+            OR = {
+                AND = {
+                    exists = c:GBR
+                    this = c:GBR
+                }
+                AND = {
+                    exists = c:IMP
+                    this = c:IMP
+                }
+            }
+        }
+        role = admiral
+        earliest_usage_date = 1866.1.1
+        latest_usage_date = 1906.1.1
+        #guaranteed to spawn if possible
+    }
+}
+REPLACE_OR_CREATE:gbr_admiral_randolph = {
+    first_name = George
+    last_name = Randolph
+    historical = yes
+    culture = cu:british
+    female = no
+    religion = rel:protestant
+    birth_date = 1838.11.19
+    traits = {
+        experienced_naval_commander
+        erudite
+        innovative
+        meticulous
+    }
+    commander_usage = {
+        country_trigger = {
+            OR = {
+                AND = {
+                    exists = c:GBR
+                    this = c:GBR
+                }
+                AND = {
+                    exists = c:IMP
+                    this = c:IMP
+                }
+            }
+        }
+        role = admiral
+        earliest_usage_date = 1860.1.1
+        latest_usage_date = 1900.1.1
+        #guaranteed to spawn if possible
+    }
+}
+REPLACE_OR_CREATE:gbr_admiral_richards = {
+    first_name = Frederick
+    last_name = Richards
+    historical = yes
+    culture = cu:british
+    female = no
+    religion = rel:protestant
+    birth_date = 1833.11.30
+    traits = {
+        expert_naval_commander
+        engineer
+        traditionalist_commander
+        meticulous
+    }
+    commander_usage = {
+        country_trigger = {
+            OR = {
+                AND = {
+                    exists = c:GBR
+                    this = c:GBR
+                }
+                AND = {
+                    exists = c:IMP
+                    this = c:IMP
+                }
+            }
+        }
+        role = admiral
+        earliest_usage_date = 1858.1.1
+        latest_usage_date = 1903.1.1
+        #guaranteed to spawn if possible
+    }
+}
+REPLACE_OR_CREATE:gbr_admiral_fisher_jr = {
+    first_name = John
+    last_name = Fisher
+    historical = yes
+    culture = cu:scottish
+    female = no
+    religion = rel:protestant
+    birth_date = 1861.12.12
+    traits = {
+        experienced_naval_commander
+        innovative
+        firebrand
+        engineer
+    }
+    commander_usage = {
+        country_trigger = {
+            OR = {
+                AND = {
+                    exists = c:GBR
+                    this = c:GBR
+                }
+                AND = {
+                    exists = c:IMP
+                    this = c:IMP
+                }
+            }
+        }
+        role = admiral
+        earliest_usage_date = 1886.1.1
+        latest_usage_date = 1910.1.1
+        #guaranteed to spawn if possible
+    }
+}
+REPLACE_OR_CREATE:gbr_admiral_cumming = {
+    first_name = Arthur
+    last_name = Cumming
+    historical = yes
+    culture = cu:british
+    female = no
+    religion = rel:protestant
+    birth_date = 1817.2.7
+    traits = {
+        experienced_naval_commander
+        dockyard_master
+        brave
+        pillager
+    }
+    commander_usage = {
+        country_trigger = {
+            OR = {
+                AND = {
+                    exists = c:GBR
+                    this = c:GBR
+                }
+                AND = {
+                    exists = c:IMP
+                    this = c:IMP
+                }
+            }
+        }
+        role = admiral
+        earliest_usage_date = 1843.1.1
+        latest_usage_date = 1880.1.1
+        #guaranteed to spawn if possible
+    }
+}
+REPLACE_OR_CREATE:gbr_admiral_parker = {
+    first_name = William
+    last_name = Parker
+    historical = yes
+    culture = cu:british
+    female = no
+    religion = rel:protestant
+    birth_date = 1781.12.1
+    traits = {
+        experienced_naval_commander
+        dockyard_master
+        arrogant
+    }
+    commander_usage = {
+        country_trigger = {
+            OR = {
+                AND = {
+                    exists = c:GBR
+                    this = c:GBR
+                }
+                AND = {
+                    exists = c:IMP
+                    this = c:IMP
+                }
+            }
+        }
+        role = admiral
+        earliest_usage_date = 1836.1.1
+        latest_usage_date = 1846.1.1
+        #guaranteed to spawn if possible
+    }
+}
+REPLACE_OR_CREATE:gbr_admiral_jellicoe = {
+    first_name = John
+    last_name = Jellicoe
+    historical = yes
+    culture = cu:british
+    female = no
+    religion = rel:protestant
+    birth_date = 1859.12.5
+    traits = {
+        expert_naval_commander
+        meticulous
+        cautious
+    }
+    commander_usage = {
+        country_trigger = {
+            OR = {
+                AND = {
+                    exists = c:GBR
+                    this = c:GBR
+                }
+                AND = {
+                    exists = c:IMP
+                    this = c:IMP
+                }
+            }
+        }
+        role = admiral
+        earliest_usage_date = 1878.8.1
+        latest_usage_date = 1919.1.1
+        #guaranteed to spawn if possible
+    }
+}
+REPLACE_OR_CREATE:gbr_admiral_keyes = {
+    first_name = Roger
+    last_name = Keyes
+    historical = yes
+    culture = cu:british
+    female = no
+    religion = rel:protestant
+    birth_date = 1872.10.26
+    traits = {
+        expert_naval_commander
+        direct
+        dockyard_master
+    }
+    commander_usage = {
+        country_trigger = {
+            OR = {
+                AND = {
+                    exists = c:GBR
+                    this = c:GBR
+                }
+                AND = {
+                    exists = c:IMP
+                    this = c:IMP
+                }
+            }
+        }
+        role = admiral
+        earliest_usage_date = 1900.1.1
+        latest_usage_date = 1919.1.1
+        #guaranteed to spawn if possible
+    }
+}
+REPLACE_OR_CREATE:gbr_admiral_hay = {
+    first_name = John
+    last_name = Hay
+    historical = yes
+    culture = cu:british
+    female = no
+    religion = rel:protestant
+    birth_date = 1827.8.23
+    traits = {
+        experienced_naval_commander
+        engineer
+        meticulous
+        experienced_political_operator
+    }
+    commander_usage = {
+        country_trigger = {
+            OR = {
+                AND = {
+                    exists = c:GBR
+                    this = c:GBR
+                }
+                AND = {
+                    exists = c:IMP
+                    this = c:IMP
+                }
+            }
+        }
+        role = admiral
+        earliest_usage_date = 1852.1.1
+        latest_usage_date = 1895.1.1
+        #guaranteed to spawn if possible
+    }
+}
+REPLACE_OR_CREATE:gbr_admiral_mcclintock = {
+    first_name = Francis
+    last_name = McClintock
+    historical = yes
+    culture = cu:irish
+    female = no
+    religion = rel:protestant
+    birth_date = 1819.7.8
+    traits = {
+        experienced_naval_commander
+        explorer
+        meticulous
+        cautious
+    }
+    commander_usage = {
+        country_trigger = {
+            OR = {
+                AND = {
+                    exists = c:GBR
+                    this = c:GBR
+                }
+                AND = {
+                    exists = c:IMP
+                    this = c:IMP
+                }
+            }
+        }
+        role = admiral
+        earliest_usage_date = 1845.1.1
+        latest_usage_date = 1885.1.1
+        #guaranteed to spawn if possible
+    }
+}
+REPLACE_OR_CREATE:GBR_general_allenby = { #一战中东总司令-艾伦比-公牛
+    first_name = Edmund
+    last_name = Allenby
+    historical = yes
+    culture = cu:british
+    female = no
+    religion = protestant
+    interest_group = ig_armed_forces
+    dna = dna_edmund_allenby
+    ideology = ideology_moderate
+    birth_date = 1861.4.23
+    traits = {
+        celebrity_commander
+        expert_offensive_planner
+        innovative
+        special_character_colonial_military
+    }
+    commander_usage = {
+        country_trigger = {
+            OR = {
+                AND = {
+                    exists = c:GBR
+                    c:GBR ?= THIS
+                }
+                AND = {
+                    exists = c:IMP
+                    c:IMP ?= THIS
+                }
+            }
+        }
+    role = general
+    earliest_usage_date = 1884.1.4
+    latest_usage_date = 1936.5.14
+    #guaranteed to spawn if possible
+    }
+}
+REPLACE_OR_CREATE:GBR_general_birdwood = { #陆军-伯德伍德
+    first_name = William
+    last_name = Birdwood
+    historical = yes
+    culture = cu:british
+    female = no
+    religion = protestant
+    birth_date = 1865.9.13
+    interest_group = ig_armed_forces
+    dna = dna_william_birdwood
+    ideology = ideology_royalist
+    traits = {
+        trench_rat
+        innovative
+        resupply_commander
+        celebrity_commander
+    }
+    commander_usage = {
+        country_trigger = {
+            OR = {
+                AND = {
+                    exists = c:GBR
+                    c:GBR ?= THIS
+                }
+                AND = {
+                    exists = c:IMP
+                    c:IMP ?= THIS
+                }
+            }
+        }
+    role = general
+    earliest_usage_date = 1887.1.4
+    latest_usage_date = 1951.5.17
+    #guaranteed to spawn if possible
+    }
+}
+REPLACE_OR_CREATE:GBR_stanley_character_template = { #斯坦利，比利时雇佣
+    first_name = Henry
+    last_name = Stanley
+    historical = yes
+    culture = cu:welsh
+    female = no
+    religion = rel:protestant
+    ideology = ideology_ethno_nationalist
+    interest_group = ig_rural_folk
+    dna = ecchi_dna_henry_morgan_stanley
+    birth_date = 1841.1.28
+    traits = {
+        bigoted
+        explorer
+        cruel
+        experienced_offensive_planner
+        expert_colonial_administrator #顶级的刚果殖民王
+    }
+    commander_usage = {
+        country_trigger = {
+            OR = {
+                AND = {
+                    exists = c:GBR
+                    c:GBR ?= THIS
+                }
+                AND = {
+                    exists = c:IMP
+                    c:IMP ?= THIS
+                }
+            }
+        }
+    role = general
+    earliest_usage_date = 1868.1.1
+    latest_usage_date = 1904.5.10
+    #guaranteed to spawn if possible
+    }
+}
+REPLACE_OR_CREATE:gbr_general_gordon = {#戈登
+    first_name = Charles_George
+    last_name = Gordon
+    historical = yes
+    culture = cu:british
+    female = no
+    religion = rel:protestant
+    ideology = ideology_abolitionist # actively fought against slave traders in the Sudan
+    interest_group = ig_armed_forces
+    home_region = STATE_HOME_COUNTIES
+    is_general = yes
+    dna = dna_ecchi_gbr_general_gordon
+    birth_date = 1833.1.28
+    traits = {
+        explorer
+        expert_offensive_planner
+        charismatic
+        brave
+        expert_defensive_strategist
+        defense_in_depth_specialist
+    }
+    commander_usage = {
+        country_trigger = {
+            OR = {
+                AND = {
+                    exists = c:GBR
+                    c:GBR ?= THIS
+                }
+                AND = {
+                    exists = c:IMP
+                    c:IMP ?= THIS
+                }
+            }
+        }
+        role = general
+        earliest_usage_date = 1858.1.1
+        latest_usage_date = 1910.1.1
+        #guaranteed to spawn if possible
+    }
+}
+#提督
+
+REPLACE_OR_CREATE:gbr_admiral_beatty = {
+    first_name = David
+    last_name = Beatty
+    historical = yes
+    culture = cu:british
+    female = no
+    dna = dna_david_beatty
+    religion = rel:protestant
+    ideology = ideology_moderate
+    home_region = STATE_LEINSTER
+    interest_group = ig_armed_forces
+    birth_date = 1871.1.17
+    traits = {
+        expert_naval_commander
+        reckless
+        charismatic
+        dockyard_master
+        brave
+    }
+    commander_usage = {
+        country_trigger = {
+            OR = {
+                AND = {
+                    exists = c:GBR
+                    c:GBR ?= THIS
+                }
+                AND = {
+                    exists = c:IMP
+                    c:IMP ?= THIS
+                }
+            }
+        }
+        role = admiral
+        earliest_usage_date = 1890.8.1
+        latest_usage_date = 1936.1.1
+        #guaranteed to spawn if possible
+    }
+}
+REPLACE_OR_CREATE:gbr_admiral_fisher = {
+    first_name = John
+    last_name = Fisher
+    historical = yes
+    culture = cu:british
+    female = no
+    religion = rel:protestant
+    dna = dna_john_fisher
+    ideology = ideology_reformer
+    home_region = STATE_MIDLANDS
+    interest_group = ig_armed_forces
+    birth_date = 1841.1.25
+    traits = {
+        expert_naval_commander
+        engineer
+        innovative
+        traditionalist_commander
+    }
+    commander_usage = {
+        country_trigger = {
+            OR = {
+                AND = {
+                    exists = c:GBR
+                    c:GBR ?= THIS
+                }
+                AND = {
+                    exists = c:IMP
+                    c:IMP ?= THIS
+                }
+            }
+        }
+        role = admiral
+        earliest_usage_date = 1860.2.5
+        latest_usage_date = 1925.1.1
+        #guaranteed to spawn if possible
+    }
+}
+REPLACE_OR_CREATE:gbr_admiral_mountbatten = { # Louis Alexander Mountbatten
+    first_name = Prince_Louis
+    last_name = of_Battenberg
+    historical = yes
+    culture = cu:north_german
+    female = no
+    religion = rel:protestant
+    ideology = ideology_royalist
+    home_region = STATE_HESSE
+    dna = dna_prince_louis_of_battenberg
+    interest_group = ig_landowners
+    birth_date = 1854.1.25
+    traits = {
+        expert_naval_commander
+        tactful
+    }
+    commander_usage = {
+        country_trigger = {
+            OR = {
+                AND = {
+                    exists = c:GBR
+                    c:GBR ?= THIS
+                }
+                AND = {
+                    exists = c:IMP
+                    c:IMP ?= THIS
+                }
+            }
+            c:GBR ?= { has_law = law_type:law_monarchy }
+        }
+        role = admiral
+        earliest_usage_date = 1885.2.5
+        latest_usage_date = 1924.1.1
+        #guaranteed to spawn if possible
+    }
+}
+REPLACE_OR_CREATE:gbr_admiral_milne = {
+    first_name = Sir_Alexander
+    last_name = Milne
+    historical = yes
+    culture = cu:british
+    female = no
+    religion = rel:protestant
+    ideology = ideology_abolitionist # famous for hunting down slavers on the high seas
+    home_region = STATE_LOWLANDS
+    interest_group = ig_armed_forces
+    birth_date = 1806.11.10
+    traits = {
+        expert_naval_commander
+        persistent
+        tactful
+    }
+    commander_usage = {
+        country_trigger = {
+            OR = {
+                AND = {
+                    exists = c:GBR
+                    c:GBR ?= THIS
+                }
+                AND = {
+                    exists = c:IMP
+                    c:IMP ?= THIS
+                }
+            }
+        }
+        role = admiral
+        earliest_usage_date = 1839.1.30
+        latest_usage_date = 1876.1.1
+        #guaranteed to spawn if possible
+    }
+}
+REPLACE_OR_CREATE:gbr_admiral_seymour = {
+    first_name = Edward
+    last_name = Seymour
+    historical = yes
+    culture = cu:british
+    female = no
+    dna = dna_edward_seymour
+    religion = rel:protestant
+    ideology = ideology_moderate
+    home_region = STATE_MIDLANDS
+    interest_group = ig_armed_forces
+    birth_date = 1840.4.30
+    traits = {
+        expert_naval_commander
+        brave
+        popular_commander
+        firebrand
+    }
+    commander_usage = {
+        country_trigger = {
+            OR = {
+                AND = {
+                    exists = c:GBR
+                    c:GBR ?= THIS
+                }
+                AND = {
+                    exists = c:IMP
+                    c:IMP ?= THIS
+                }
+            }
+        }
+        role = admiral
+        earliest_usage_date = 1862.3.13
+        latest_usage_date = 1910.1.1
+        #guaranteed to spawn if possible
+    }
+}
+REPLACE_OR_CREATE:GBR_algernon_percy = {
+    first_name = Algernon
+    last_name = Percy
+    historical = yes
+    culture = cu:british
+    female = no
+    religion = rel:protestant
+    interest_group = ig_armed_forces
+    ideology = ideology_moderate
+    home_region = STATE_YORKSHIRE
+    birth_date = 1792.2.12
+    traits = {
+        explorer
+        basic_naval_commander
+    }
+    commander_usage = {
+        country_trigger = {
+            exists = c:GBR
+            this = c:GBR
+            has_dlc_feature = ep1_content
+        }
+        role = admiral
+        earliest_usage_date = 1845.1.1
+        latest_usage_date = 1865.1.1
+        #guaranteed to spawn if possible
+    }
+}
+REPLACE_OR_CREATE:GBR_provo_wallis = {
+    first_name = Provo
+    last_name = Wallis
+    historical = yes
+    culture = cu:anglo_canadian
+    female = no
+    religion = rel:protestant
+    interest_group = ig_armed_forces
+    ideology = ideology_moderate
+    home_region = STATE_NEW_BRUNSWICK
+    birth_date = 1791.4.12
+    dna = dna_provo_wallis
+    traits = {
+        persistent
+        cautious
+    }
+    commander_usage = {
+        country_trigger = {
+            exists = c:GBR
+            this = c:GBR
+            has_dlc_feature = ep1_content
+        }
+        role = admiral
+        earliest_usage_date = 1845.1.1
+        latest_usage_date = 1875.1.1
+        #guaranteed to spawn if possible
+    }
+}
+REPLACE_OR_CREATE:GBR_john_edmund_commerell = {
+    first_name = John
+    last_name = Commerell
+    historical = yes
+    culture = cu:british
+    female = no
+    religion = rel:protestant
+    interest_group = ig_armed_forces
+    ideology = ideology_moderate
+    home_region = STATE_HOME_COUNTIES
+    birth_date = 1829.1.13
+    traits = {
+        experienced_naval_commander
+        brave
+    }
+    commander_usage = {
+        country_trigger = {
+            exists = c:GBR
+            this = c:GBR
+            has_dlc_feature = ep1_content
+        }
+        role = admiral
+        earliest_usage_date = 1870.1.1
+        latest_usage_date = 1890.1.1
+        #guaranteed to spawn if possible
+    }
+}
+REPLACE_OR_CREATE:GBR_james_elphinstone_erskine = {
+    first_name = James
+    last_name = Erskine
+    historical = yes
+    culture = cu:scottish
+    female = no
+    religion = rel:protestant
+    interest_group = ig_armed_forces
+    ideology = ideology_jingoist_leader
+    home_region = STATE_LOWLANDS # Born in Bombay
+    birth_date = 1838.12.2
+    traits = {
+        basic_colonial_administrator
+        explorer
+        ambitious
+    }
+    commander_usage = {
+        country_trigger = {
+            exists = c:GBR
+            this = c:GBR
+            has_dlc_feature = ep1_content
+        }
+        role = admiral
+        earliest_usage_date = 1880.1.1
+        latest_usage_date = 1905.1.1
+        #guaranteed to spawn if possible
+    }
+}
+REPLACE_OR_CREATE:GBR_charles_ogle = {
+    first_name = Charles
+    last_name = Ogle
+    historical = yes
+    culture = cu:british
+    female = no
+    religion = rel:protestant
+    interest_group = ig_armed_forces
+    ideology = ideology_moderate
+    home_region = STATE_HOME_COUNTIES
+    birth_date = 1775.5.24
+    traits = {
+        brave
+        experienced_convoy_raider
+    }
+    commander_usage = {
+        country_trigger = {
+            exists = c:GBR
+            this = c:GBR
+            has_dlc_feature = ep1_content
+        }
+        role = admiral
+        earliest_usage_date = 1840.1.1
+        latest_usage_date = 1858.1.1
+        #guaranteed to spawn if possible
+    }
+}
+REPLACE_OR_CREATE:GBR_augustus_leopold_kuper = {
+    first_name = Augustus
+    last_name = Kuper
+    historical = yes
+    culture = cu:british
+    female = no
+    religion = rel:protestant
+    interest_group = ig_armed_forces
+    ideology = ideology_jingoist_leader
+    home_region = STATE_HOME_COUNTIES
+    birth_date = 1809.8.16
+    traits = {
+        experienced_naval_commander
+        direct
+    }
+    commander_usage = {
+        country_trigger = {
+            exists = c:GBR
+            this = c:GBR
+            has_dlc_feature = ep1_content
+        }
+        role = admiral
+        earliest_usage_date = 1860.1.1
+        latest_usage_date = 1875.1.1
+        #guaranteed to spawn if possible
+    }
+}
+REPLACE_OR_CREATE:GBR_admiral_jellicoe = { #日德兰海战总司令-杰里科
+    first_name = John
+    last_name = Jellicoe
+    historical = yes
+    culture = cu:british
+    female = no
+    religion = protestant
+    interest_group = ig_armed_forces
+    dna = dna_john_jellicoe
+    birth_date = 1859.12.5
+    ideology = ideology_moderate
+    is_admiral = yes
+    commander_rank = commander_rank_5
+    traits = {
+        popular_commander
+        expert_naval_commander
+        special_character_colonial_military
+        cautious
+        meticulous
+        dockyard_master
+    }
+    interest_group_leader_usage = {
+        country_trigger = {
+            OR = {
+                AND = {
+                    exists = c:GBR
+                    c:GBR ?= THIS
+                }
+                AND = {
+                    exists = c:IMP
+                    c:IMP ?= THIS
+                }
+            }
+        }
+    interest_group_trigger = {
+            is_interest_group_type = ig_armed_forces
+    }
+    earliest_usage_date = 1880.3.13
+    latest_usage_date = 1935.11.20
+    #guaranteed to spawn if possible
+    }
+}

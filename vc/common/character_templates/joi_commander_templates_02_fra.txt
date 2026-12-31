@@ -1,0 +1,843 @@
+﻿REPLACE_OR_CREATE:fra_general_pelissier = {#法国
+	first_name = Aimable
+	last_name = Pelissier
+	historical = yes
+	culture = cu:french
+	female = no
+	religion = rel:catholic
+	birth_date = 1794.11.6
+	dna = dna_aimable_pelissier #DNA
+	traits = {
+		stalwart_defender
+		expert_defensive_strategist
+		mountain_commander
+		reserved
+		honorable
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:FRA
+			this = c:FRA
+		}
+		role = general
+		earliest_usage_date = 1836.1.1
+		latest_usage_date = 1864.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:fra_general_foch = {
+    first_name = Ferdinand
+    last_name = Foch
+    historical = yes
+    culture = cu:french
+    female = no
+    religion = rel:catholic
+    ideology = ideology_reformer
+    commander_rank = default
+    interest_group = ig_armed_forces
+    birth_date = 1851.8.2
+    home_region = STATE_LANGUEDOC
+    traits = {
+        persistent
+        expert_offensive_planner
+        plains_commander
+        ambitious
+        popular_commander
+        surveyor
+    }
+    commander_usage = {
+        country_trigger = {
+            exists = c:FRA
+            c:FRA ?= THIS
+        }
+        role = general
+        earliest_usage_date = 1870.1.1
+        latest_usage_date = 1927.1.1
+        #guaranteed to spawn if possible
+    }
+}
+REPLACE_OR_CREATE:FRA_honore-charles_reille = {
+	is_general = yes
+	first_name = Honore_Charles
+	last_name = Reille
+	historical = yes
+	culture = primary_culture
+	dna = dna_honore_charles_reille
+	birth_date = 1775.9.1
+	interest_group = ig_armed_forces
+	ideology = ideology_moderate
+	home_region = STATE_PROVENCE
+	traits = {
+		brave
+		resupply_commander
+		ambitious
+		experienced_offensive_planner
+	}
+}
+REPLACE_OR_CREATE:FRA_guillaume_dode_de_la_brunerie = {
+	is_general = yes
+	first_name = Guillaume
+	last_name = Dode_de_la_Brunerie
+	historical = yes
+	culture = primary_culture
+	birth_date = 1775.4.30
+	interest_group = ig_armed_forces
+	ideology = ideology_reformer
+	home_region = STATE_RHONE
+	traits = {
+		innovative
+		trench_rat
+		experienced_defensive_strategist
+	}
+}
+REPLACE_OR_CREATE:FRA_thomas_bugeaud = {#托马斯-比诺 征服阿尔及尔的法军指挥官，第一任阿尔及尔总督
+	is_general = yes
+	first_name = Thomas
+	last_name = Bugeaud
+	historical = yes
+	culture = primary_culture
+	dna = dna_thomas_robert_bugeaud
+	birth_date = 1784.10.15
+	interest_group = ig_armed_forces
+	ideology = ideology_authoritarian
+	home_region = STATE_GUYENNE
+	traits = {
+		resupply_commander
+		expert_offensive_planner
+		experienced_colonial_administrator
+		ambitious
+		cruel
+		mountain_commander
+	}
+}
+REPLACE_OR_CREATE:FRA_bertrand_clauzel = {
+	is_general = yes
+	first_name = Bertrand
+	last_name = Clauzel
+	historical = yes
+	culture = primary_culture
+	dna = dna_bertrand_clauzel
+	birth_date = 1772.12.12
+	interest_group = ig_armed_forces
+	ideology = ideology_traditionalist
+	home_region = STATE_AQUITAINE
+	traits = {
+		experienced_offensive_planner
+		surveyor
+		wrathful
+		direct
+	}
+}
+REPLACE_OR_CREATE:fra_general_niel = {
+	first_name = Adolphe
+	last_name = Niel
+	historical = yes
+	culture = cu:french
+	female = no
+	religion = rel:catholic
+	birth_date = 1802.10.4
+	dna = dna_alphonse_niel #DNA
+	traits = {
+		engineer
+		meticulous
+		experienced_defensive_strategist
+		traditionalist_commander
+		brave
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:FRA
+			this = c:FRA
+		}
+		role = general
+		earliest_usage_date = 1840.1.1
+		latest_usage_date = 1869.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:fra_georges_boulanger_character_template = {
+	first_name = Georges
+	last_name = Boulanger
+	historical = yes
+	culture = cu:french
+	female = no
+	religion = rel:catholic
+	birth_date = 1837.4.29
+	dna = dna_boulanger
+	traits = {
+		celebrity_commander
+		innovative
+		expert_offensive_planner
+		wrathful
+		special_character_general_revanche
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:FRA
+			this = c:FRA
+		}
+		role = general
+		earliest_usage_date = 1858.1.1
+		latest_usage_date = 1891.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:fra_general_forey = {
+	first_name = Elie
+	last_name = Forey
+	historical = yes
+	culture = cu:french
+	female = no
+	religion = rel:catholic
+	birth_date = 1804.1.10
+	traits = {
+		experienced_artillery_commander
+		experienced_offensive_planner
+		traditionalist_commander
+		cautious
+		honorable
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:FRA
+			this = c:FRA
+		}
+		role = general
+		earliest_usage_date = 1842.1.1
+		latest_usage_date = 1869.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:fra_general_canrobert = {
+	first_name = Francois
+	last_name = Canrobert
+	historical = yes
+	culture = cu:french
+	female = no
+	religion = rel:catholic
+	birth_date = 1809.6.27
+	dna = dna_marechal_canrobert #DNA
+	traits = {
+		brave
+		resupply_commander
+		experienced_defensive_strategist
+		trench_rat
+		imperious
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:FRA
+			this = c:FRA
+		}
+		role = general
+		earliest_usage_date = 1843.1.1
+		latest_usage_date = 1870.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:fra_general_ladmirault = {
+	first_name = Paul
+	last_name = Ladmirault
+	historical = yes
+	culture = cu:french
+	female = no
+	religion = rel:catholic
+	birth_date = 1808.2.17
+	traits = {
+		meticulous
+		experienced_defensive_strategist
+		surveyor
+		reserved
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:FRA
+			this = c:FRA
+		}
+		role = general
+		earliest_usage_date = 1846.1.1
+		latest_usage_date = 1879.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:fra_general_douay = {
+	first_name = Felix
+	last_name = Douay
+	historical = yes
+	culture = cu:french
+	female = no
+	religion = rel:catholic
+	birth_date = 1816.8.14
+	traits = {
+		innovative
+		engineer
+		experienced_offensive_planner
+		direct
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:FRA
+			this = c:FRA
+		}
+		role = general
+		earliest_usage_date = 1855.1.1
+		latest_usage_date = 1883.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:fra_general_joseph_joffre = {
+    first_name = Joseph
+    last_name = Joffre
+    historical = yes
+    culture = cu:french
+    female = no
+    religion = rel:catholic
+    birth_date = 1852.1.12
+    traits = {
+        expert_defensive_strategist
+        expert_offensive_planner
+        meticulous
+        surveyor
+        brave
+        resupply_commander
+    }
+    commander_usage = {
+        country_trigger = {
+            exists = c:FRA
+            this = c:FRA
+        }
+        role = general
+        earliest_usage_date = 1872.1.1
+        latest_usage_date = 1931.1.3
+        #guaranteed to spawn if possible
+    }
+}
+REPLACE_OR_CREATE:fra_general_philippe_petain = {
+    first_name = Philippe
+    last_name = Petain
+    historical = yes
+    culture = cu:french
+    female = no
+    religion = rel:catholic
+    birth_date = 1856.4.24
+    traits = {
+        expert_defensive_strategist
+        defense_in_depth_specialist
+        bigoted
+        brave
+        cautious
+    }
+    commander_usage = {
+        country_trigger = {
+            exists = c:FRA
+            this = c:FRA
+        }
+        role = general
+        earliest_usage_date = 1875.1.1
+        latest_usage_date = 1936.1.1
+        #guaranteed to spawn if possible
+    }
+}
+REPLACE_OR_CREATE:fra_general_failly = {
+	first_name = Pierre
+	last_name = Failly
+	historical = yes
+	culture = cu:french
+	female = no
+	religion = rel:catholic
+	birth_date = 1810.3.21
+	traits = {
+		experienced_offensive_planner
+		plains_commander
+		cautious
+		arrogant
+		popular_commander
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:FRA
+			this = c:FRA
+		}
+		role = general
+		earliest_usage_date = 1857.1.1
+		latest_usage_date = 1875.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:fra_general_laperrine = {
+	first_name = Henri
+	last_name = Laperrine
+	historical = yes
+	culture = cu:french
+	female = no
+	religion = rel:catholic
+	birth_date = 1860.9.6
+	traits = {
+		surveyor
+		resupply_commander
+		experienced_defensive_strategist
+		experienced_colonial_administrator
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:FRA
+			this = c:FRA
+		}
+		role = general
+		earliest_usage_date = 1890.1.1
+		latest_usage_date = 1910.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:fra_general_brugere = {
+	first_name = Joseph
+	last_name = Brugere
+	historical = yes
+	culture = cu:french
+	female = no
+	religion = rel:catholic
+	birth_date = 1841.6.29
+	traits = {
+		expert_defensive_strategist
+		trench_rat
+		pious
+		honorable
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:FRA
+			this = c:FRA
+		}
+		role = general
+		earliest_usage_date = 1871.1.1
+		latest_usage_date = 1906.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:fra_general_laveaucoupet = {
+	first_name = Jules
+	last_name = Laveaucoupet
+	historical = yes
+	culture = cu:french
+	female = no
+	religion = rel:catholic
+	birth_date = 1815.12.8
+	traits = {
+		erudite
+		traditionalist_commander
+		experienced_offensive_planner
+		meticulous
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:FRA
+			this = c:FRA
+		}
+		role = general
+		earliest_usage_date = 1855.1.1
+		latest_usage_date = 1885.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:fra_general_castelnau = {
+	first_name = Noel
+	last_name = Castelnau
+	historical = yes
+	culture = cu:french
+	female = no
+	religion = rel:catholic
+	birth_date = 1851.11.24
+	traits = {
+		expert_offensive_planner
+		meticulous
+		surveyor
+		honorable
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:FRA
+			this = c:FRA
+		}
+		role = general
+		earliest_usage_date = 1872.1.1
+		latest_usage_date = 1910.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:fra_general_faidherbe = {
+	first_name = Louis
+	last_name = Faidherbe
+	historical = yes
+	culture = cu:french
+	female = no
+	religion = rel:catholic
+	birth_date = 1818.6.3
+	traits = {
+		experienced_colonial_administrator
+		mountain_commander
+		innovative
+		engineer
+		experienced_defensive_strategist
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:FRA
+			this = c:FRA
+		}
+		role = general
+		earliest_usage_date = 1846.1.1
+		latest_usage_date = 1889.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:fra_general_gallieni = {
+	first_name = Joseph
+	last_name = Gallieni
+	historical = yes
+	culture = cu:french
+	female = no
+	religion = rel:catholic
+	birth_date = 1849.4.24
+	traits = {
+		experienced_colonial_administrator
+		surveyor
+		meticulous
+		expert_offensive_planner
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:FRA
+			this = c:FRA
+		}
+		role = general
+		earliest_usage_date = 1870.1.1
+		latest_usage_date = 1910.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:fra_general_marchand = {
+	first_name = Jean
+	last_name = Marchand
+	historical = yes
+	culture = cu:french
+	female = no
+	religion = rel:catholic
+	birth_date = 1863.11.22
+	traits = {
+		explorer
+		experienced_colonial_administrator
+		brave
+		pillager
+		expert_offensive_planner
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:FRA
+			this = c:FRA
+		}
+		role = general
+		earliest_usage_date = 1889.1.1
+		latest_usage_date = 1910.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:fra_general_mangin = {
+	first_name = Charles
+	last_name = Mangin
+	historical = yes
+	culture = cu:french
+	female = no
+	religion = rel:catholic
+	birth_date = 1866.7.6
+	traits = {
+		popular_commander
+		firebrand
+		experienced_offensive_planner
+		imperious
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:FRA
+			this = c:FRA
+		}
+		role = general
+		earliest_usage_date = 1892.1.1
+		latest_usage_date = 1910.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:fra_general_dodds = {
+	first_name = Alfred
+	last_name = Dodds
+	historical = yes
+	culture = cu:french
+	female = no
+	religion = rel:catholic
+	birth_date = 1842.2.6
+	traits = {
+		experienced_colonial_administrator
+		charismatic
+		plains_commander
+		experienced_offensive_planner
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:FRA
+			this = c:FRA
+		}
+		role = general
+		earliest_usage_date = 1865.1.1
+		latest_usage_date = 1908.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:fra_admiral_baudin = {
+	first_name = Charles
+	last_name = Baudin
+	historical = yes
+	culture = cu:french
+	female = no
+	religion = rel:catholic
+	birth_date = 1784.7.21
+	traits = {
+		experienced_naval_commander
+		dockyard_master
+		traditionalist_commander
+		cautious
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:FRA
+			this = c:FRA
+		}
+		role = admiral
+		earliest_usage_date = 1840.1.1
+		latest_usage_date = 1854.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:fra_admiral_charner = {
+	first_name = Leonard
+	last_name = Charner
+	historical = yes
+	culture = cu:french
+	female = no
+	religion = rel:catholic
+	birth_date = 1797.2.13
+	traits = {
+		experienced_naval_commander
+		resupply_commander
+		popular_commander
+		imposing
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:FRA
+			this = c:FRA
+		}
+		role = admiral
+		earliest_usage_date = 1843.1.1
+		latest_usage_date = 1869.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:fra_admiral_genouilly = {
+	first_name = Charles
+	last_name = Genouilly
+	historical = yes
+	culture = cu:french
+	female = no
+	religion = rel:catholic
+	birth_date = 1807.4.12
+	traits = {
+		experienced_naval_commander
+		convoy_raider_commander
+		expensive_tastes
+		imposing
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:FRA
+			this = c:FRA
+		}
+		role = admiral
+		earliest_usage_date = 1836.1.1
+		latest_usage_date = 1870.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:fra_admiral_benjamin_jaures = {
+	first_name = Benjamin
+	last_name = Jaures
+	historical = yes
+	culture = cu:french
+	female = no
+	religion = rel:catholic
+	birth_date = 1823.2.3
+	traits = {
+		basic_naval_commander
+		experienced_diplomat
+		charismatic
+		erudite
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:FRA
+			this = c:FRA
+		}
+		role = admiral
+		earliest_usage_date = 1850.1.1
+		latest_usage_date = 1895.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:fra_admiral_besnard = {
+	first_name = Gustave
+	last_name = Besnard
+	historical = yes
+	culture = cu:french
+	female = no
+	religion = rel:catholic
+	birth_date = 1833.4.3
+	traits = {
+		experienced_naval_commander
+		engineer
+		innovative
+		meticulous
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:FRA
+			this = c:FRA
+		}
+		role = admiral
+		earliest_usage_date = 1860.1.1
+		latest_usage_date = 1903.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:fra_admiral_aube = {
+	first_name = Theophile
+	last_name = Aube
+	historical = yes
+	culture = cu:french
+	female = no
+	religion = rel:catholic
+	birth_date = 1826.11.22
+	traits = {
+		experienced_naval_commander
+		traditionalist_commander
+		firebrand
+		innovative
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:FRA
+			this = c:FRA
+		}
+		role = admiral
+		earliest_usage_date = 1855.1.1
+		latest_usage_date = 1891.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:fra_admiral_montjoyeux = {
+	first_name = Francois
+	last_name = Montjoyeux
+	historical = yes
+	culture = cu:french
+	female = no
+	religion = rel:catholic
+	birth_date = 1806.9.16
+	traits = {
+		experienced_naval_commander
+		convoy_raider_commander
+		cautious
+		wrathful
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:FRA
+			this = c:FRA
+		}
+		role = admiral
+		earliest_usage_date = 1835.1.1
+		latest_usage_date = 1866.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:fra_admiral_rieunier = {
+	first_name = Henri
+	last_name = Rieunier
+	historical = yes
+	culture = cu:french
+	female = no
+	religion = rel:catholic
+	birth_date = 1833.3.6
+	traits = {
+		basic_naval_commander
+		experienced_colonial_administrator
+		pious
+		reserved
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:FRA
+			this = c:FRA
+		}
+		role = admiral
+		earliest_usage_date = 1859.1.1
+		latest_usage_date = 1898.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:fra_admiral_lanoury = {
+	first_name = Camille
+	last_name = Lanoury
+	historical = yes
+	culture = cu:french
+	female = no
+	religion = rel:catholic
+	birth_date = 1822.1.24
+	traits = {
+		experienced_naval_commander
+		imposing
+		traditionalist_commander
+		scarred
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:FRA
+			this = c:FRA
+		}
+		role = admiral
+		earliest_usage_date = 1850.1.1
+		latest_usage_date = 1885.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:fra_admiral_pottier = {
+	first_name = Edouard
+	last_name = Pottier
+	historical = yes
+	culture = cu:french
+	female = no
+	religion = rel:catholic
+	birth_date = 1839.7.8
+	traits = {
+		basic_naval_commander
+		convoy_raider_commander
+		pillager
+		brave
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:FRA
+			this = c:FRA
+		}
+		role = admiral
+		earliest_usage_date = 1860.1.1
+		latest_usage_date = 1903.1.1
+		#guaranteed to spawn if possible
+	}
+}

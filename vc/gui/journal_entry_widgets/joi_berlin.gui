@@ -1,0 +1,44 @@
+﻿flowcontainer = {
+	name = "widget_joi_berlin"
+	parentanchor = hcenter
+	direction = vertical
+	ignoreinvisible = yes
+	datamodel = "[AccessPlayer.GetGroupsForActiveJournalEntries]"
+
+	item = {
+		flowcontainer = {
+			visible = "[ObjectsEqual(JournalEntryGroup.Self, GetJournalEntryGroup('je_group_civilizing_mission').Self)]"
+			direction = vertical
+			ignoreinvisible = yes
+			datamodel = "[JournalEntryGroup.GetActiveJournalEntryTypes(GetPlayer.Self)]"
+
+			item = {
+				# 议程标题和投票按钮共同使用本轮分项日志的作用域。
+				flowcontainer = {
+					datacontext = "[AccessPlayer.GetJournalEntry(JournalEntryType.Self)]"
+					visible = "[Or(Or(Or(Or(EqualTo_string(JournalEntry.GetType.GetKey, 'berlin_conference_north_africa'), EqualTo_string(JournalEntry.GetType.GetKey, 'berlin_conference_west_africa')), Or(EqualTo_string(JournalEntry.GetType.GetKey, 'berlin_conference_equatorial_africa'), EqualTo_string(JournalEntry.GetType.GetKey, 'berlin_conference_cameroon'))), Or(Or(EqualTo_string(JournalEntry.GetType.GetKey, 'berlin_conference_niger'), EqualTo_string(JournalEntry.GetType.GetKey, 'berlin_conference_togo')), Or(EqualTo_string(JournalEntry.GetType.GetKey, 'berlin_conference_congo'), EqualTo_string(JournalEntry.GetType.GetKey, 'berlin_conference_angola')))), Or(Or(Or(EqualTo_string(JournalEntry.GetType.GetKey, 'berlin_conference_mozambique'), EqualTo_string(JournalEntry.GetType.GetKey, 'berlin_conference_namibia')), Or(EqualTo_string(JournalEntry.GetType.GetKey, 'berlin_conference_east_africa'), EqualTo_string(JournalEntry.GetType.GetKey, 'berlin_conference_kenya'))), Or(Or(EqualTo_string(JournalEntry.GetType.GetKey, 'berlin_conference_south_africa'), EqualTo_string(JournalEntry.GetType.GetKey, 'berlin_conference_zambia')), EqualTo_string(JournalEntry.GetType.GetKey, 'berlin_conference_libya'))))]"
+					direction = vertical
+					spacing = 4
+
+					joi_agenda_entry = {}
+
+					dynamicgridbox = {
+						parentanchor = hcenter
+						flipdirection = yes
+						datamodel_wrap = 2
+						datamodel = "[JournalEntry.GetScriptedButtons]"
+
+						item = {
+							widget = {
+								size = { 260 56 }
+								scripted_journal_entry_button = {
+									parentanchor = center
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}

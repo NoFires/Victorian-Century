@@ -1,0 +1,3189 @@
+﻿namespace = joi_flavor_tur
+
+joi_flavor_tur.74 = {#纳赫达运动
+	type = country_event
+	placement = root
+	title = joi_flavor_tur.74.t
+	desc = joi_flavor_tur.74.d
+	flavor = joi_flavor_tur.74.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "ip2_india_protest"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/invention_icons/nationalism.dds"
+
+	trigger = {
+	}
+
+	immediate = {
+		cu:turkish = {
+			save_scope_as = turkish_scope
+		}
+		cu:bedouin = {
+			save_scope_as = bedouin_scope
+		}
+		c:TUR ?= {
+			save_scope_as = TUR_scope
+		}
+		set_global_variable = { name = foreign_support_arab_var value = 0 }
+		set_global_variable = { name = foreign_support_tur_var value = 0 }
+	}
+
+	option = {
+
+		trigger = {
+			c:TUR ?= THIS
+		}
+
+		name = joi_flavor_tur.74.a
+		default_option = yes
+
+		custom_tooltip = {
+		text = the_unruly_arabs_tur_start_tt
+		}
+		show_as_tooltip = {
+			add_modifier = unruly_arabs_influence
+			custom_tooltip = {
+				text = the_unruly_arabs_modifier_activated_tt
+					if = {
+						limit = {
+							any_political_movement = {
+								is_political_movement_type = movement_cultural_minority
+							}
+						}
+						every_political_movement = {
+							limit = {
+								is_political_movement_type = movement_cultural_minority
+							}
+							set_variable = unruly_arabs_has_modifiers_var
+							add_modifier = {
+								name = arabic_nations_wakeup_modifier
+						}
+					}
+				}
+			}
+		}
+		every_country = {
+			limit = {
+				OR = {
+					country_has_primary_culture = cu:bedouin
+					country_has_primary_culture = cu:mashriqi
+				}
+				NOT = {
+					country_has_primary_culture = cu:fur
+				}
+			}
+			add_modifier = arabic_nations_wakeup_subject_modifier
+		}
+	}
+
+	option = {
+
+		trigger = {
+			NOT = {
+				c:TUR ?= THIS
+				country_has_primary_culture = cu:bedouin
+				country_has_primary_culture = cu:mashriqi
+			}
+		}
+
+		name = joi_flavor_tur.74.b
+
+		ai_chance = {
+			base = 10
+			modifier = {
+				trigger = { c:TUR.relations:root >= 40 }
+				add = -10
+			}
+			modifier = {
+				trigger = { c:TUR.relations:root >= 60 }
+				add = -100
+			}
+			modifier = {
+				trigger = { c:GBR ?= THIS }
+				add = 100
+			}
+			modifier = {
+				trigger = { c:FRA ?= THIS }
+				add = 100
+			}
+		}
+
+		custom_tooltip = {
+		text = foreign_support_arab_enable_tt
+		change_global_variable = { name = foreign_support_arab_var add = 1 }
+		set_variable = araje_ara_supporter
+		}
+		change_relations = {
+			country = c:TUR
+			value = -20
+		}
+		every_country = {
+			limit = {
+				OR = {
+					country_has_primary_culture = cu:bedouin
+					country_has_primary_culture = cu:mashriqi
+				}
+				NOT = {
+					country_has_primary_culture = cu:fur
+				}
+			}
+			change_relations = {
+				country = ROOT
+				value = 10
+			}
+		}
+	}
+
+	option = {
+
+		trigger = {
+			NOT = {
+				c:TUR ?= THIS
+				country_has_primary_culture = cu:bedouin
+				country_has_primary_culture = cu:mashriqi
+			}
+		}
+
+		name = joi_flavor_tur.74.c
+
+		ai_chance = {
+			base = 10
+			modifier = {
+				trigger = { c:TUR.relations:root >= 40 }
+				add = 10
+			}
+			modifier = {
+				trigger = { c:TUR.relations:root >= 60 }
+				add = 10
+			}
+		}
+
+		custom_tooltip = {
+		text = foreign_support_arab_stay_tt
+		change_global_variable = { name = foreign_support_tur_var add = 1 }
+		set_variable = araje_tur_supporter
+		}
+		change_relations = {
+			country = c:TUR
+			value = 20
+		}
+		every_country = {
+			limit = {
+				OR = {
+					country_has_primary_culture = cu:bedouin
+					country_has_primary_culture = cu:mashriqi
+				}
+				NOT = {
+					country_has_primary_culture = cu:fur
+				}
+			}
+			change_relations = {
+				country = ROOT
+				value = -10
+			}
+		}
+	}
+
+	option = {
+
+		trigger = {
+			OR = {
+				country_has_primary_culture = cu:mashriqi
+				country_has_primary_culture = cu:bedouin
+			}
+		}
+
+		name = joi_flavor_tur.74.e
+
+		ai_chance = {
+			base = 20
+			modifier = {
+				trigger = { c:TUR.relations:root >= 40 }
+				add = -5
+			}
+			modifier = {
+				trigger = { c:TUR.relations:root >= 60 }
+				add = -5
+			}
+			modifier = {
+				trigger = { c:TUR.relations:root >= 80 }
+				add = -10
+			}
+		}
+
+		if = {
+			limit = {
+				ROOT = { is_subject = yes }
+			}
+			add_liberty_desire = 25
+		}
+		custom_tooltip = {
+		text = foreign_support_arab_rise_tt
+		set_variable = araje_ara_supporter
+		}
+		show_as_tooltip = {
+			every_country = {
+				limit = {
+					OR = {
+						country_has_primary_culture = cu:bedouin
+						country_has_primary_culture = cu:mashriqi
+					}
+					NOT = {
+						country_has_primary_culture = cu:fur
+					}
+				}
+				add_modifier = arabic_nations_wakeup_subject_modifier
+			}
+		}
+	}
+
+	option = {
+
+		trigger = {
+			OR = {
+				country_has_primary_culture = cu:mashriqi
+				country_has_primary_culture = cu:bedouin
+			}
+		}
+
+		name = joi_flavor_tur.74.i
+
+		ai_chance = {
+			base = 10
+		}
+
+		if = {
+			limit = {
+				ROOT = { is_subject = yes }
+			}
+			add_liberty_desire = -25
+		}
+		custom_tooltip = {
+		text = foreign_support_arab_fall_tt
+		set_variable = araje_tur_supporter
+		}
+		add_radicals = { value = 0.1 }
+		if = {
+			limit = { has_modifier = arabic_nations_wakeup_subject_modifier }
+			remove_modifier = arabic_nations_wakeup_subject_modifier
+		}
+	}
+
+	option = {
+
+		trigger = {
+			NOT = {
+				c:TUR ?= THIS
+				country_has_primary_culture = cu:bedouin
+				country_has_primary_culture = cu:mashriqi
+			}
+		}
+
+		name = joi_flavor_tur.74.g
+
+		ai_chance = {
+			base = 10
+		}
+
+		custom_tooltip = {
+		text = foreign_support_arab_neutral_tt
+		}
+	}
+}
+
+joi_flavor_tur.75 = {#沉睡的沙漠
+	type = country_event
+	placement = root
+	title = joi_flavor_tur.75.t
+	desc = joi_flavor_tur.75.d
+	flavor = joi_flavor_tur.75.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "votp_french_algeria"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/invention_icons/nationalism.dds"
+
+	trigger = {
+	}
+
+	immediate = {
+		cu:turkish = {
+			save_scope_as = turkish_scope
+		}
+		cu:bedouin = {
+			save_scope_as = bedouin_scope
+		}
+		c:TUR ?= {
+			save_scope_as = TUR_scope
+		}
+	}
+
+	option = {
+
+		trigger = {
+			c:TUR ?= THIS
+		}
+
+		name = joi_flavor_tur.75.a
+
+		add_modifier = pacifying_the_arab_modifier
+		add_primary_culture = cu:bedouin
+		custom_tooltip = {
+		text = the_unruly_arabs_tur_victory_tt
+		}
+	}
+
+	option = {
+
+		trigger = {
+			OR = {
+				country_has_primary_culture = cu:mashriqi
+				country_has_primary_culture = cu:bedouin
+			}
+		}
+
+		name = joi_flavor_tur.75.b
+		default_option = yes
+
+		custom_tooltip = {
+		text = the_unruly_arabs_arb_fail_tt
+		}
+		add_liberty_desire = -100
+		show_as_tooltip = {
+			c:TUR ?= {
+				custom_tooltip = {
+				text = the_unruly_arabs_tur_victory_tt
+				}
+			}
+		}
+		add_radicals = { value = 0.1 }
+		if = {
+			limit = { has_modifier = arabic_nations_wakeup_subject_modifier }
+			remove_modifier = arabic_nations_wakeup_subject_modifier
+		}
+	}
+
+	option = {
+
+		trigger = {
+			NOT = {
+				c:TUR ?= THIS
+				country_has_primary_culture = cu:bedouin
+				country_has_primary_culture = cu:mashriqi
+			}
+		}
+
+		name = joi_flavor_tur.75.c
+
+		custom_tooltip = {
+		text = the_unruly_arabs_tur_victory_other_tt
+		}
+		show_as_tooltip = {
+			c:TUR ?= {
+				add_modifier = pacifying_the_arab_modifier
+				custom_tooltip = {
+					text = the_unruly_arabs_tur_victory_tt
+				}
+			}
+		}
+	}
+}
+
+joi_flavor_tur.76 = {#阿拉伯大起义
+	type = country_event
+	placement = root
+	title = joi_flavor_tur.76.t
+	desc = joi_flavor_tur.76.d
+	flavor = joi_flavor_tur.76.f
+
+	duration = 1
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "ip2_india_protest"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/invention_icons/nationalism.dds"
+
+	trigger = {
+	}
+
+	immediate = {
+		if = {
+			limit = { c:TUR ?= THIS }
+			every_state = {
+				limit = {
+					state_region = s:STATE_HEDJAZ
+				}
+				set_state_owner = c:TUR
+			}
+		}
+		cu:turkish = {
+			save_scope_as = turkish_scope
+		}
+		cu:bedouin = {
+			save_scope_as = bedouin_scope
+		}
+		c:TUR ?= {
+			save_scope_as = TUR_scope
+			ruler = {
+				save_scope_as = tur_ruler
+			}
+		}
+		create_ara_reb_effect = yes
+		if = {
+			limit = { c:TUR ?= THIS }
+			every_country = {
+				limit = {
+					OR = {
+						country_has_primary_culture = cu:bedouin
+						country_has_primary_culture = cu:mashriqi
+					}
+					NOT = { c:ARA ?= THIS }
+				}
+				trigger_event = { id = joi_flavor_tur.77 }
+			}
+		}
+		random_character = {
+			limit = {
+				has_template = ara_hussein_ali_template
+			}
+			save_scope_as = holy_ruler
+		}
+	}
+
+	option = {
+
+		trigger = {
+			c:TUR ?= THIS
+		}
+
+		name = joi_flavor_tur.76.a
+		default_option = yes
+
+		add_modifier = { name = ara_desert_bettle_modifier years = 5 }
+		show_as_tooltip = {
+			c:TUR ?= {
+				create_diplomatic_play = {
+					name = france_invasion_of_algiers
+
+					escalation = 0
+
+					target_state = s:STATE_HEDJAZ.region_state:ARA
+
+					war = no
+
+					type = dp_annex_war
+				}
+			}
+			every_country = {
+				limit = {
+					OR = {
+						country_has_primary_culture = cu:bedouin
+						country_has_primary_culture = cu:mashriqi
+					}
+				}
+				trigger_event = { id = joi_flavor_tur.77 }
+			}
+		}
+	}
+
+	option = {
+
+		trigger = {
+			NOT = { c:TUR ?= THIS }
+		}
+
+		name = joi_flavor_tur.76.b
+
+		show_as_tooltip = {
+			c:TUR ?= {
+				create_diplomatic_play = {
+					name = france_invasion_of_algiers
+
+					escalation = 0
+
+					target_state = s:STATE_HEDJAZ.region_state:ARA
+
+					war = no
+
+					type = dp_annex_war
+				}
+			}
+		}
+		trigger_event = { id = joi_flavor_tur.78 }
+	}
+
+	option = {
+
+		trigger = {
+			c:TUR ?= THIS
+		}
+
+		name = joi_flavor_tur.76.c
+
+		add_modifier = { name = ara_desert_bettle_modifier years = 5 }
+		show_as_tooltip = {
+			c:TUR ?= {
+				create_diplomatic_play = {
+					name = france_invasion_of_algiers
+
+					escalation = 0
+
+					target_state = s:STATE_HEDJAZ.region_state:ARA
+
+					war = no
+
+					type = dp_annex_war
+				}
+			}
+			every_country = {
+				limit = {
+					OR = {
+						country_has_primary_culture = cu:bedouin
+						country_has_primary_culture = cu:mashriqi
+					}
+				}
+				trigger_event = { id = joi_flavor_tur.77 }
+			}
+		}
+		play_as = c:ARA
+	}
+}
+
+joi_flavor_tur.77 = {#独立宣言
+	type = country_event
+	placement = root
+	title = joi_flavor_tur.77.t
+	desc = joi_flavor_tur.77.d
+	flavor = joi_flavor_tur.77.f
+
+	duration = 1
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "votp_agitator_speaking"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/invention_icons/nationalism.dds"
+
+	trigger = {
+	}
+
+	immediate = {
+		cu:turkish = {
+			save_scope_as = turkish_scope
+		}
+		cu:bedouin = {
+			save_scope_as = bedouin_scope
+		}
+		random_character = {
+			limit = {
+				has_template = ara_hussein_ali_template
+			}
+			save_scope_as = holy_ruler
+		}
+		c:ARA ?= {
+			save_scope_as = ARA_scope
+		}
+		c:TUR ?= {
+			save_scope_as = TUR_scope
+			ruler = {
+				save_scope_as = tur_ruler
+			}
+		}
+	}
+
+	option = {
+
+		ai_chance = {
+			base = 50
+			modifier = {
+				trigger = {
+					c:TUR.relations:root >= 80
+				}
+				add = -20
+			}
+			modifier = {
+				trigger = {
+					c:TUR.relations:root >= 60
+				}
+				add = -20
+			}
+			modifier = {
+				trigger = {
+					c:TUR.relations:root >= 40
+				}
+				add = -10
+			}
+
+			modifier = {
+				trigger = {
+					c:TUR.relations:root >= 20
+				}
+				add = -10
+			}
+		}
+
+		name = joi_flavor_tur.77.a
+		default_option = yes
+
+		change_relations = {
+			country = c:TUR
+			value = -25
+		}
+		change_relations = {
+			country = c:ARA
+			value = 25
+		}
+		random_diplomatic_play = {
+			limit = {
+				is_diplomatic_play_type = dp_annex_war
+				target = {
+					c:ARA ?= this
+				}
+			}
+			add_target_backers = { ROOT }
+		}
+		c:ARA ?= {
+			set_owes_obligation_to = {
+				country = root
+				setting = yes
+			}
+		}
+		add_modifier = { name = ara_new_reb_modifier years = 5 }
+		add_modifier = { name = ara_local_arms_modifier years = 5 }
+	}
+
+	option = {
+
+		ai_chance = {
+			base = 10
+		}
+
+		name = joi_flavor_tur.77.b
+
+		change_relations = {
+			country = c:TUR
+			value = 25
+		}
+		change_relations = {
+			country = c:ARA
+			value = -25
+		}
+		random_diplomatic_play = {
+			limit = {
+				is_diplomatic_play_type = dp_annex_war
+				target = {
+					c:ARA ?= this
+				}
+			}
+			add_initiator_backers = { ROOT }
+		}
+		add_modifier = { name = the_arab_khedive_modifier years = 10 }
+	}
+}
+
+joi_flavor_tur.78 = {#阿拉伯危机
+	type = country_event
+	placement = root
+	title = joi_flavor_tur.78.t
+	desc = joi_flavor_tur.78.d
+	flavor = joi_flavor_tur.78.f
+
+	duration = 1
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "ep1_clandestine_meeting"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/invention_icons/nationalism.dds"
+
+	trigger = {
+	}
+
+	immediate = {
+		cu:turkish = {
+			save_scope_as = turkish_scope
+		}
+		cu:bedouin = {
+			save_scope_as = bedouin_scope
+		}
+		random_character = {
+			limit = {
+				has_template = ara_hussein_ali_template
+			}
+			save_scope_as = holy_ruler
+		}
+		c:ARA ?= {
+			save_scope_as = ARA_scope
+		}
+		c:TUR ?= {
+			save_scope_as = TUR_scope
+			ruler = {
+				save_scope_as = tur_ruler
+			}
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_tur.78.a
+		default_option = yes
+
+		change_relations = {
+			country = c:TUR
+			value = -50
+		}
+		change_relations = {
+			country = c:ARA
+			value = 50
+		}
+		c:ARA ?= {
+			set_owes_obligation_to = {
+				country = root
+				setting = yes
+			}
+		}
+		random_diplomatic_play = {
+			limit = {
+				is_diplomatic_play_type = dp_annex_war
+				target = {
+					c:ARA ?= this
+				}
+			}
+			add_target_backers = { ROOT }
+		}
+		if = {
+			limit = {
+				OR = {
+					c:GBR ?= THIS
+					c:IMP ?= THIS
+				}
+			}
+			trigger_event = { id = joi_flavor_tur.79 }
+		}
+		else_if = {
+			limit = {
+				c:FRA ?= THIS
+			}
+			trigger_event = { id = joi_flavor_tur.80 }
+		}
+		else = {
+			set_variable = support_ara_reb
+			trigger_event = { id = joi_flavor_tur.81 }
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_tur.78.b
+
+		change_relations = {
+			country = c:TUR
+			value = 25
+		}
+		change_relations = {
+			country = c:ARA
+			value = -25
+		}
+		c:TUR ?= {
+			set_owes_obligation_to = {
+				country = root
+				setting = yes
+			}
+		}
+		random_diplomatic_play = {
+			limit = {
+				is_diplomatic_play_type = dp_annex_war
+				target = {
+					c:ARA ?= this
+				}
+			}
+			add_initiator_backers = { ROOT }
+		}
+		set_variable = support_tur_reb
+		trigger_event = { id = joi_flavor_tur.81 }
+	}
+
+	option = {
+
+		name = joi_flavor_tur.78.c
+
+
+	}
+
+	option = {
+
+		name = joi_flavor_tur.78.e
+
+		change_relations = {
+			country = c:TUR
+			value = 20
+		}
+		change_relations = {
+			country = c:ARA
+			value = -10
+		}
+		c:TUR ?= {
+			set_owes_obligation_to = {
+				country = root
+				setting = yes
+			}
+		}
+		c:TUR ?= {
+			add_modifier = { name = tur_foreign_military_aid_modifier years = 5 }
+		}
+		set_variable = support_tur_reb
+		trigger_event = { id = joi_flavor_tur.81 }
+	}
+
+	option = {
+
+		name = joi_flavor_tur.78.i
+
+		change_relations = {
+			country = c:TUR
+			value = -10
+		}
+		change_relations = {
+			country = c:ARA
+			value = 20
+		}
+		c:ARA ?= {
+			add_modifier = { name = ara_foreign_military_aid_modifier years = 5 }
+		}
+		if = {
+			limit = {
+				OR = {
+					c:GBR ?= THIS
+					c:IMP ?= THIS
+				}
+			}
+			trigger_event = { id = joi_flavor_tur.79 }
+		}
+		else_if = {
+			limit = {
+				c:FRA ?= THIS
+			}
+			trigger_event = { id = joi_flavor_tur.80 }
+		}
+		else = {
+			set_variable = support_ara_reb
+			trigger_event = { id = joi_flavor_tur.81 }
+		}
+	}
+}
+
+joi_flavor_tur.79 = {#阿拉伯的劳伦斯
+	type = country_event
+	placement = root
+	title = joi_flavor_tur.79.t
+	desc = joi_flavor_tur.79.d
+	flavor = joi_flavor_tur.79.f
+
+	duration = 1
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "votp_garibaldi"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_carlist_beret.dds"
+
+	trigger = {
+	}
+
+	immediate = {
+		cu:turkish = {
+			save_scope_as = turkish_scope
+		}
+		cu:bedouin = {
+			save_scope_as = bedouin_scope
+		}
+		c:TUR ?= {
+			save_scope_as = TUR_scope
+			ruler = {
+				save_scope_as = tur_ruler
+			}
+		}
+		c:GBR ?= {
+			save_scope_as = GBR_scope
+		}
+		c:IMP ?= {
+			save_scope_as = GBR_scope
+		}
+		random_character = {
+			limit = {
+				has_template = ara_hussein_ali_template
+			}
+			save_scope_as = holy_ruler
+		}
+		if = {
+			limit = {
+				OR = {
+					c:GBR ?= THIS
+					c:IMP ?= THIS
+				}
+			}
+			create_character = {
+				template = gbr_te_lawrence_template
+			}
+		}
+		random_character = {
+			limit = {
+				has_template = gbr_te_lawrence_template
+			}
+			save_scope_as = te_lawrence_scope
+		}
+	}
+
+	option = {
+
+		trigger = {
+			c:ARA ?= THIS
+		}
+
+		name = joi_flavor_tur.79.a
+		default_option = yes
+
+		random_character = {
+			limit = {
+				has_template = gbr_te_lawrence_template
+			}
+			save_scope_as = te_lawrence_scope
+		}
+		scope:te_lawrence_scope = {
+			transfer_character = c:ARA
+			add_modifier = {
+				name = lawrence_of_arabia_modifier
+			}
+		}
+		if = {
+			limit = {
+				exists = c:GBR
+			}
+			ROOT = {
+				change_relations = {
+					country = c:GBR
+					value = 20
+				}
+			}
+		}
+		if = {
+			limit = {
+				exists = c:IMP
+			}
+			ROOT = {
+				change_relations = {
+					country = c:IMP
+					value = 20
+				}
+			}
+		}
+		create_military_formation = {
+			type = army
+			hq_region = sr:region_arabia
+			name = Imperial_Camel_Corps
+		}
+	}
+
+	option = {
+
+		trigger = {
+			NOT = { c:ARA ?= THIS }
+		}
+
+		name = joi_flavor_tur.79.b
+
+		c:ARA ?= {
+			trigger_event = { id = joi_flavor_tur.79 }
+		}
+		random_character = {
+			limit = {
+				has_template = gbr_te_lawrence_template
+			}
+			save_scope_as = te_lawrence_scope
+		}
+		show_as_tooltip = {
+			scope:te_lawrence_scope = {
+				transfer_character = c:ARA
+			}
+		}
+		if = {#帝国军事代表团
+            limit = {
+                exists = c:GBR
+            }
+            create_treaty = {
+            name = imperial_military_delegation
+            first_country = c:GBR
+            second_country = c:ARA
+
+            is_draft = no
+            binding_period = { years = 10 }
+
+            articles_to_create = {
+                { # Defensive Pact
+                    article = defensive_pact
+                }
+                { # British Military Assistance
+					article = military_assistance
+					source_country = c:GBR
+					target_country = c:ARA
+				}
+                {
+					article = goods_transfer
+					source_country = c:GBR
+					target_country = c:ARA
+					inputs = {
+						{ goods = g:small_arms }
+						{ quantity = 2500 }
+					}
+				}
+				{
+					article = goods_transfer
+					source_country = c:GBR
+					target_country = c:ARA
+					inputs = {
+						{ goods = g:ammunition }
+						{ quantity = 1000 }
+					}
+				}
+				{
+					article = goods_transfer
+					source_country = c:GBR
+					target_country = c:ARA
+					inputs = {
+						{ goods = g:artillery }
+						{ quantity = 100 }
+					}
+				}
+				{
+					article = trade_privilege
+					source_country = c:ARA
+					target_country = c:GBR
+				}
+				{
+					article = foreign_investment_rights
+					source_country = c:ARA
+					target_country = c:GBR
+				}
+                }
+            }
+        }
+        if = {#帝国军事代表团
+            limit = {
+                exists = c:IMP
+            }
+            create_treaty = {
+            name = imperial_military_delegation
+            first_country = c:IMP
+            second_country = c:ARA
+
+            is_draft = no
+            binding_period = { years = 10 }
+
+            articles_to_create = {
+                { # Defensive Pact
+                    article = defensive_pact
+                }
+                { # British Military Assistance
+					article = military_assistance
+					source_country = c:IMP
+					target_country = c:ARA
+				}
+                {
+					article = goods_transfer
+					source_country = c:IMP
+					target_country = c:ARA
+					inputs = {
+						{ goods = g:small_arms }
+						{ quantity = 2500 }
+					}
+				}
+				{
+					article = goods_transfer
+					source_country = c:IMP
+					target_country = c:ARA
+					inputs = {
+						{ goods = g:ammunition }
+						{ quantity = 1000 }
+					}
+				}
+				{
+					article = goods_transfer
+					source_country = c:IMP
+					target_country = c:ARA
+					inputs = {
+						{ goods = g:artillery }
+						{ quantity = 100 }
+					}
+				}
+				{
+					article = trade_privilege
+					source_country = c:ARA
+					target_country = c:IMP
+				}
+				{
+					article = foreign_investment_rights
+					source_country = c:ARA
+					target_country = c:IMP
+				}
+                }
+            }
+        }
+	}
+}
+
+joi_flavor_tur.80 = {#阿拉伯的布雷蒙德
+	type = country_event
+	placement = root
+	title = joi_flavor_tur.80.t
+	desc = joi_flavor_tur.80.d
+	flavor = joi_flavor_tur.80.f
+
+	duration = 1
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "votp_garibaldi"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_carlist_beret.dds"
+
+	trigger = {
+	}
+
+	immediate = {
+		cu:turkish = {
+			save_scope_as = turkish_scope
+		}
+		cu:bedouin = {
+			save_scope_as = bedouin_scope
+		}
+		c:TUR ?= {
+			save_scope_as = TUR_scope
+			ruler = {
+				save_scope_as = tur_ruler
+			}
+		}
+		c:FRA ?= {
+			save_scope_as = FRA_scope
+		}
+		random_character = {
+			limit = {
+				has_template = ara_hussein_ali_template
+			}
+			save_scope_as = holy_ruler
+		}
+		if = {
+			limit = { c:FRA ?= THIS }
+			create_character = {
+				template = fra_eduard_bremond_template
+			}
+		}
+		random_character = {
+			limit = {
+				has_template = fra_eduard_bremond_template
+			}
+			save_scope_as = fra_bremond_scope
+		}
+	}
+
+	option = {
+
+		trigger = {
+			c:ARA ?= THIS
+		}
+
+		name = joi_flavor_tur.80.a
+		default_option = yes
+
+		random_character = {
+			limit = {
+				has_template = fra_eduard_bremond_template
+			}
+			save_scope_as = fra_bremond_scope
+		}
+		scope:fra_bremond_scope = {
+			transfer_character = c:ARA
+		}
+		if = {
+			limit = {
+				exists = c:FRA
+			}
+			ROOT = {
+				change_relations = {
+					country = c:FRA
+					value = 20
+				}
+			}
+		}
+	}
+
+	option = {
+
+		trigger = {
+			NOT = { c:ARA ?= THIS }
+		}
+
+		name = joi_flavor_tur.80.b
+
+		c:ARA ?= {
+			trigger_event = { id = joi_flavor_tur.80 }
+		}
+		random_character = {
+			limit = {
+				has_template = fra_eduard_bremond_template
+			}
+			save_scope_as = fra_bremond_scope
+		}
+		show_as_tooltip = {
+			scope:fra_bremond_scope = {
+				transfer_character = c:ARA
+			}
+		}
+	}
+}
+
+joi_flavor_tur.81 = {#志愿军事顾问团
+	type = country_event
+	placement = root
+	title = joi_flavor_tur.81.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = joi_flavor_tur.81.d_1
+				trigger = {
+					OR = {
+						c:ARA ?= THIS
+						c:TUR ?= THIS
+					}
+				}
+			}
+			triggered_desc = {
+				desc = joi_flavor_tur.81.d_2
+				trigger = {
+					NOT = {
+						OR = {
+							c:ARA ?= THIS
+							c:TUR ?= THIS
+						}
+					}
+				}
+			}
+		}
+	}
+	flavor = joi_flavor_tur.81.f
+
+	duration = 1
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "ip3_officer_inspecting_peasant_conscripts"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_carlist_beret.dds"
+
+	trigger = {
+	}
+
+	immediate = {
+		cu:turkish = {
+			save_scope_as = turkish_scope
+		}
+		cu:bedouin = {
+			save_scope_as = bedouin_scope
+		}
+		c:TUR ?= {
+			save_scope_as = TUR_scope
+			ruler = {
+				save_scope_as = tur_ruler
+			}
+		}
+		random_character = {
+			limit = {
+				has_template = ara_hussein_ali_template
+			}
+			save_scope_as = holy_ruler
+		}
+		if = {
+			limit = {
+				NOT = {
+					OR = {
+						c:ARA ?= THIS
+						c:TUR ?= THIS
+					}
+				}
+			}
+			random_scope_character = {
+				limit = {
+					has_role_of_type = general
+					is_ruler_of_own_country = no
+				}
+				set_variable = aid_general
+				save_scope_as = general_scope
+			}
+		}
+	}
+
+	option = {
+
+		trigger = {
+			OR = {
+				c:ARA ?= THIS
+				c:TUR ?= THIS
+			}
+		}
+
+		name = joi_flavor_tur.81.a
+		default_option = yes
+
+		show_as_tooltip = {
+			random_scope_character = {
+				limit = {
+					has_variable = aid_general
+				}
+				save_scope_as = general_scope
+			}
+			scope:general_scope = {
+				transfer_character = root
+			}
+		}
+		scope:general_scope = {
+			add_character_role = general
+		}
+	}
+
+	option = {
+
+		trigger = {
+			has_variable = support_ara_reb
+		}
+
+		name = joi_flavor_tur.81.b
+
+		scope:general_scope = {
+			transfer_character = c:ARA
+			add_character_role = general
+		}
+		c:ARA ?= {
+			trigger_event = { id = joi_flavor_tur.81 }
+		}
+	}
+
+	option = {
+
+		trigger = {
+			has_variable = support_tur_reb
+		}
+
+		name = joi_flavor_tur.81.c
+
+		scope:general_scope = {
+			transfer_character = c:TUR
+			add_character_role = general
+		}
+		c:TUR ?= {
+			trigger_event = { id = joi_flavor_tur.81 }
+		}
+	}
+}
+
+joi_flavor_tur.82 = {#阿拉伯袭掠
+	type = country_event
+	placement = root
+	title = joi_flavor_tur.82.t
+	desc = joi_flavor_tur.82.d
+	flavor = joi_flavor_tur.82.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "ep1_cossacks"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_raiding.dds"
+
+	trigger = {
+	}
+
+	immediate = {
+		cu:turkish = {
+			save_scope_as = turkish_scope
+		}
+		cu:bedouin = {
+			save_scope_as = bedouin_scope
+		}
+		c:TUR ?= {
+			save_scope_as = TUR_scope
+		}
+		random_country = {
+			limit = {
+				has_variable = raid_tur_ara_var
+			}
+			save_scope_as = button_scope
+		}
+		c:TUR ?= {
+			random_scope_state = {
+				limit = {
+					region = sr:region_arabia
+				}
+				save_scope_as = arabic_state
+			}
+		}
+		c:TUR ?= {
+			random_state = {
+				limit = {
+					has_modifier = under_ara_raiding_modifier
+				}
+			save_scope_as = tooltip_state
+			}
+		}
+	}
+
+	option = {
+
+		trigger = {
+			c:TUR ?= THIS
+		}
+
+		name = joi_flavor_tur.82.a
+
+		add_treasury = -50000
+		scope:arabic_state = {
+			add_modifier = { name = under_ara_raiding_modifier months = 6 }
+			add_devastation = 25
+		}
+		scope:button_scope = {
+			trigger_event = { id = joi_flavor_tur.82 }
+		}
+	}
+
+	option = {
+
+		trigger = {
+			NOT = { c:TUR ?= THIS }
+		}
+
+		name = joi_flavor_tur.82.b
+		default_option = yes
+
+		add_treasury = 50000
+		show_as_tooltip = {
+			c:TUR ?= {
+				scope:tooltip_state = {
+					add_modifier = { name = under_ara_raiding_modifier months = 6 }
+					add_devastation = 25
+				}
+			}
+		}
+	}
+}
+
+joi_flavor_tur.83 = {#麦克马洪-侯赛因通信
+	type = country_event
+	placement = root
+	title = joi_flavor_tur.83.t
+	desc = joi_flavor_tur.83.d
+	flavor = joi_flavor_tur.83.f
+
+	duration = 1
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "ep1_clandestine_meeting"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+
+	trigger = {
+	}
+
+	immediate = {
+		cu:turkish = {
+			save_scope_as = turkish_scope
+		}
+		cu:bedouin = {
+			save_scope_as = bedouin_scope
+		}
+		c:TUR ?= {
+			save_scope_as = TUR_scope
+		}
+		random_country = {
+			limit = {
+				has_variable = is_in_arabs_7_button_var
+			}
+			save_scope_as = great_power_scope
+			ig:ig_armed_forces = {
+				leader = {
+					save_scope_as = great_power_politician
+				}
+			}
+		}
+		random_country = {
+			limit = {
+				has_variable = is_in_arabs_7_trying_var
+			}
+			save_scope_as = ara_scope
+			random_scope_character = {
+				limit = {
+					is_ruler_of_own_country = yes
+				}
+				save_scope_as = ara_ruler
+			}
+		}
+	}
+
+	option = {
+
+		trigger = {
+			NOT = {
+				OR = {
+					country_has_primary_culture = cu:bedouin
+					country_has_primary_culture = cu:mashriqi
+				}
+			}
+		}
+
+		name = joi_flavor_tur.83.a
+		default_option = yes
+
+		ai_chance = {
+			base = 100
+			modifier = {
+				trigger = {
+					c:TUR.relations:root >= 20
+				}
+				add = -50
+			}
+			modifier = {
+				trigger = {
+					c:TUR.relations:root >= 40
+				}
+				add = -50
+			}
+			modifier = {
+				trigger = {
+					c:TUR ?= {
+						is_diplomatic_play_enemy_of = root
+					}
+				}
+				add = 100
+			}
+		}
+
+		set_global_variable = { name = ara_button_7_agree_var months = 2 }
+		set_variable = accept_the_unruly_arabs_7_button_var
+		add_modifier = { name = provide_support_for_ara_7_modifier years = 10 }
+		scope:ara_scope = {
+			trigger_event = { id = joi_flavor_tur.83 }
+		}
+		show_as_tooltip = {
+			scope:ara_scope = {
+				add_modifier = { name = get_support_of_ara_7_modifier years = 10 }
+			}
+			change_relations = {
+				country = scope:ara_scope
+				value = 20
+			}
+		}
+		custom_tooltip = {
+		text = the_unruly_arabs_ara_act_benifit_3_tt
+		c:TUR ?= {
+			set_variable = { name = the_unruly_arabs_ara_action_3_var years = 5 }
+			}
+		}
+	}
+
+	option = {
+
+		trigger = {
+			NOT = {
+				OR = {
+					country_has_primary_culture = cu:bedouin
+					country_has_primary_culture = cu:mashriqi
+				}
+			}
+		}
+
+		name = joi_flavor_tur.83.b
+
+		ai_chance = {
+			base = 10
+		}
+
+		scope:ara_scope = {
+			trigger_event = { id = joi_flavor_tur.83 }
+		}
+		show_as_tooltip = {
+			change_relations = {
+				country = scope:ara_scope
+				value = -10
+			}
+		}
+	}
+
+
+	option = {
+
+		trigger = {
+			has_global_variable = ara_button_7_agree_var
+			OR = {
+				country_has_primary_culture = cu:bedouin
+				country_has_primary_culture = cu:mashriqi
+			}
+		}
+
+		name = joi_flavor_tur.83.c
+
+		add_modifier = { name = get_support_of_ara_7_modifier years = 10 }
+		add_treasury = 1000000
+		change_relations = {
+			country = scope:great_power_scope
+			value = 20
+		}
+		show_as_tooltip = {
+			scope:great_power_scope = {
+				add_modifier = { name = provide_support_for_ara_7_modifier years = 10 }
+			}
+			custom_tooltip = {
+			text = the_unruly_arabs_ara_act_benifit_3_tt
+			c:TUR ?= {
+				set_variable = { name = the_unruly_arabs_ara_action_3_var years = 5 }
+				}
+			}
+		}
+	}
+
+	option = {
+
+		trigger = {
+			NOT = { has_global_variable = ara_button_7_agree_var }
+			OR = {
+				country_has_primary_culture = cu:bedouin
+				country_has_primary_culture = cu:mashriqi
+			}
+		}
+
+		name = joi_flavor_tur.83.e
+
+		change_relations = {
+			country = scope:great_power_scope
+			value = -10
+		}
+	}
+}
+
+joi_flavor_tur.84 = {#麦克马洪-侯赛因通信
+	type = country_event
+	placement = root
+	title = joi_flavor_tur.84.t
+	desc = joi_flavor_tur.84.d
+	flavor = joi_flavor_tur.84.f
+
+	duration = 1
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "ep1_clandestine_meeting"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+
+	trigger = {
+	}
+
+	immediate = {
+		cu:turkish = {
+			save_scope_as = turkish_scope
+		}
+		cu:bedouin = {
+			save_scope_as = bedouin_scope
+		}
+		c:TUR ?= {
+			save_scope_as = TUR_scope
+		}
+		random_country = {
+			limit = {
+				has_variable = is_in_arabs_8_button_var
+			}
+			save_scope_as = ara_scope
+			random_scope_character = {
+				limit = {
+					is_ruler_of_own_country = yes
+				}
+				save_scope_as = ara_ruler
+			}
+		}
+		random_country = {
+			limit = {
+				has_variable = is_in_arabs_8_trying_var
+			}
+			save_scope_as = great_power_scope
+			ig:ig_armed_forces = {
+				leader = {
+					save_scope_as = great_power_politician
+				}
+			}
+		}
+	}
+
+	option = {
+
+		trigger = {
+			OR = {
+				country_has_primary_culture = cu:bedouin
+				country_has_primary_culture = cu:mashriqi
+			}
+		}
+
+		name = joi_flavor_tur.84.a
+		default_option = yes
+
+		ai_chance = {
+			base = 100
+			modifier = {
+				trigger = {
+					c:TUR.relations:root >= 40
+				}
+				add = -50
+			}
+			modifier = {
+				trigger = {
+					c:TUR.relations:root >= 80
+				}
+				add = -50
+			}
+			modifier = {
+				trigger = {
+					c:TUR ?= {
+						is_diplomatic_play_enemy_of = root
+					}
+				}
+				add = 100
+			}
+		}
+
+		set_global_variable = { name = ara_button_8_agree_var months = 2 }
+		set_variable = accept_the_unruly_arabs_8_button_var
+		add_modifier = { name = get_support_of_ara_7_modifier years = 10 }
+		add_treasury = 1000000
+		scope:great_power_scope = {
+			trigger_event = { id = joi_flavor_tur.84 }
+		}
+		show_as_tooltip = {
+			scope:great_power_scope = {
+				add_modifier = { name = provide_support_for_ara_7_modifier years = 10 }
+			}
+			change_relations = {
+				country = scope:great_power_scope
+				value = 20
+			}
+		}
+		custom_tooltip = {
+		text = the_unruly_arabs_ara_act_benifit_4_tt
+		c:TUR ?= {
+			set_variable = { name = the_unruly_arabs_ara_action_4_var years = 5 }
+			}
+		}
+	}
+
+	option = {
+
+		trigger = {
+			OR = {
+				country_has_primary_culture = cu:bedouin
+				country_has_primary_culture = cu:mashriqi
+			}
+		}
+
+		name = joi_flavor_tur.84.b
+
+		ai_chance = {
+			base = 10
+		}
+
+		scope:great_power_scope = {
+			trigger_event = { id = joi_flavor_tur.84 }
+		}
+		show_as_tooltip = {
+			change_relations = {
+				country = scope:great_power_scope
+				value = -10
+			}
+		}
+	}
+
+
+	option = {
+
+		trigger = {
+			has_global_variable = ara_button_8_agree_var
+			NOT = {
+				OR = {
+					country_has_primary_culture = cu:bedouin
+					country_has_primary_culture = cu:mashriqi
+				}
+			}
+		}
+
+		name = joi_flavor_tur.84.c
+
+		set_variable = sign_the_unruly_arabs_8_button_var
+		add_modifier = { name = provide_support_for_ara_7_modifier years = 10 }
+		change_relations = {
+			country = scope:ara_scope
+			value = 20
+		}
+		show_as_tooltip = {
+			scope:ara_scope = {
+				add_modifier = { name = get_support_of_ara_7_modifier years = 10 }
+			}
+			add_treasury = 1000000
+			custom_tooltip = {
+			text = the_unruly_arabs_ara_act_benifit_4_tt
+			c:TUR ?= {
+				set_variable = { name = the_unruly_arabs_ara_action_4_var years = 5 }
+				}
+			}
+		}
+	}
+
+	option = {
+
+		trigger = {
+			NOT = { has_global_variable = ara_button_8_agree_var }
+			NOT = {
+				OR = {
+					country_has_primary_culture = cu:bedouin
+					country_has_primary_culture = cu:mashriqi
+				}
+			}
+		}
+
+		name = joi_flavor_tur.84.e
+
+		change_relations = {
+			country = scope:ara_scope
+			value = -10
+		}
+	}
+}
+
+joi_flavor_tur.85 = {#联合宣言
+	type = country_event
+	placement = root
+	title = joi_flavor_tur.85.t
+	desc = joi_flavor_tur.85.d
+	flavor = joi_flavor_tur.85.f
+
+	duration = 1
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "ep1_clandestine_meeting"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+
+	trigger = {
+	}
+
+	immediate = {
+		cu:turkish = {
+			save_scope_as = turkish_scope
+		}
+		cu:bedouin = {
+			save_scope_as = bedouin_scope
+		}
+		c:TUR ?= {
+			save_scope_as = TUR_scope
+		}
+		random_country = {
+			limit = {
+				has_variable = ara_unruly_arabs_10_var
+			}
+			save_scope_as = ara_scope
+			random_scope_character = {
+				limit = {
+					is_ruler_of_own_country = yes
+				}
+				save_scope_as = ara_ruler
+			}
+		}
+		random_country = {
+			limit = {
+				has_variable = great_power_unruly_arabs_10_var
+			}
+			save_scope_as = great_power_scope
+			ig:ig_armed_forces = {
+				leader = {
+					save_scope_as = great_power_politician
+				}
+			}
+		}
+	}
+
+	option = {
+
+		trigger = {
+			c:TUR ?= THIS
+		}
+
+		name = joi_flavor_tur.85.a
+		default_option = yes
+
+		change_relations = {
+			country = scope:great_power_scope
+			value = -25
+		}
+		change_relations = {
+			country = scope:ara_scope
+			value = -50
+		}
+		show_as_tooltip = {
+			scope:ara_scope = {
+				set_country_type = recognized
+				add_modifier = { name = ara_nation_promise_modifier years = 5 }
+				change_relations = {
+					country = scope:great_power_scope
+					value = 25
+				}
+			}
+		}
+	}
+
+	option = {
+
+		trigger = {
+			OR = {
+				country_has_primary_culture = cu:bedouin
+				country_has_primary_culture = cu:mashriqi
+			}
+			NOT = { has_variable = ara_unruly_arabs_10_var }
+		}
+
+		name = joi_flavor_tur.85.b
+
+		show_as_tooltip = {
+			scope:ara_scope = {
+				set_country_type = recognized
+				add_modifier = { name = ara_nation_promise_modifier years = 5 }
+				change_relations = {
+					country = scope:great_power_scope
+					value = 25
+				}
+			}
+		}
+		change_relations = {
+			country = scope:great_power_scope
+			value = 10
+		}
+	}
+
+
+	option = {
+
+		trigger = {
+			NOT = {
+				c:TUR ?= THIS
+				country_has_primary_culture = cu:bedouin
+				country_has_primary_culture = cu:mashriqi
+				has_variable = great_power_unruly_arabs_10_var
+			}
+		}
+
+		name = joi_flavor_tur.85.c
+
+		show_as_tooltip = {
+			scope:ara_scope = {
+				set_country_type = recognized
+				add_modifier = { name = ara_nation_promise_modifier years = 5 }
+				change_relations = {
+					country = scope:great_power_scope
+					value = 25
+				}
+			}
+		}
+	}
+
+	option = {
+
+		trigger = {
+			has_variable = great_power_unruly_arabs_10_var
+		}
+
+		name = joi_flavor_tur.85.e
+
+		show_as_tooltip = {
+			scope:ara_scope = {
+				add_modifier = { name = ara_nation_promise_modifier years = 5 }
+				set_country_type = recognized
+			}
+		}
+		change_relations = {
+			country = scope:ara_scope
+			value = 25
+		}
+	}
+
+	option = {
+
+		trigger = {
+			has_variable = ara_unruly_arabs_10_var
+		}
+
+		name = joi_flavor_tur.85.i
+
+		set_country_type = recognized
+		add_modifier = { name = ara_nation_promise_modifier years = 5 }
+		show_as_tooltip = {
+			change_relations = {
+				country = scope:great_power_scope
+				value = 25
+			}
+		}
+	}
+}
+
+joi_flavor_tur.86 = {#驻奥斯曼军事代表团
+	type = country_event
+	placement = root
+	title = joi_flavor_tur.86.t
+	desc = joi_flavor_tur.86.d
+	flavor = joi_flavor_tur.86.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "ep1_persian_court"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	trigger = {
+	}
+
+	immediate = {
+		cu:turkish = {
+			save_scope_as = turkish_scope
+		}
+		cu:bedouin = {
+			save_scope_as = bedouin_scope
+		}
+		c:TUR ?= {
+			save_scope_as = TUR_scope
+			ruler = {
+				save_scope_as = tur_ruler
+			}
+		}
+		random_country = {
+			limit = {
+				has_variable = the_unruly_arabs_12_button_var
+			}
+			save_scope_as = great_power_scope
+			ig:ig_armed_forces = {
+				leader = {
+					save_scope_as = great_power_politician
+				}
+			}
+			random_scope_character = {
+				limit = {
+					has_role_of_type = general
+					is_ruler_of_own_country = no
+				}
+				set_variable = aid_general
+				save_scope_as = general_scope
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					c:PRU ?= THIS
+					c:GER ?= THIS
+				}
+			}
+			create_character = {
+				template = ger_colmar_freiherr_goltz_template
+				save_scope_as = general_scope
+			}
+		}
+	}
+
+	option = {
+
+		trigger = {
+			c:TUR ?= THIS
+		}
+
+		name = joi_flavor_tur.86.a
+		default_option = yes
+
+		show_as_tooltip = {
+			scope:general_scope = {
+				transfer_character = c:TUR
+				add_character_role = general
+			}
+		}
+		add_modifier = { name = tur_foreign_military_support_modifier years = 10 }
+		change_relations = {
+			country = scope:great_power_scope
+			value = 25
+		}
+	}
+
+	option = {
+
+		trigger = {
+			NOT = { c:TUR ?= THIS }
+			NOT = {
+				OR = {
+					c:PRU ?= THIS
+					c:GER ?= THIS
+				}
+			}
+		}
+
+		name = joi_flavor_tur.86.b
+
+		scope:general_scope = {
+			transfer_character = c:TUR
+			add_character_role = general
+		}
+		c:TUR ?= {
+			trigger_event = { id = joi_flavor_tur.86 }
+			show_as_tooltip = {
+				add_modifier = { name = tur_foreign_military_support_modifier years = 10 }
+				change_relations = {
+					country = scope:great_power_scope
+					value = 25
+				}
+			}
+		}
+	}
+
+	option = {
+
+		trigger = {
+			OR = {
+				c:PRU ?= THIS
+				c:GER ?= THIS
+			}
+		}
+
+		name = joi_flavor_tur.86.c
+
+		random_character = {
+			limit = { has_template = ger_colmar_freiherr_goltz_template }
+			transfer_character = c:TUR
+			add_character_role = general
+		}
+		c:TUR ?= {
+			trigger_event = { id = joi_flavor_tur.86 }
+			show_as_tooltip = {
+				add_modifier = { name = tur_german_military_support_modifier years = 10 }
+				change_relations = {
+					country = scope:great_power_scope
+					value = 25
+				}
+			}
+		}
+	}
+}
+
+joi_flavor_tur.87 = {#阿拉伯戒严！
+	type = country_event
+	placement = root
+	title = joi_flavor_tur.87.t
+	desc = joi_flavor_tur.87.d
+	flavor = joi_flavor_tur.87.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "middleeast_police_breaking_door"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_protest.dds"
+
+	trigger = {
+	}
+
+	immediate = {
+		cu:turkish = {
+			save_scope_as = turkish_scope
+		}
+		cu:bedouin = {
+			save_scope_as = bedouin_scope
+		}
+		c:TUR ?= {
+			save_scope_as = TUR_scope
+			ruler = {
+				save_scope_as = tur_ruler
+			}
+		}
+	}
+
+	option = {
+
+		trigger = {
+			c:TUR ?= THIS
+		}
+
+		name = joi_flavor_tur.87.a
+		default_option = yes
+
+		show_as_tooltip = {
+			add_modifier = { name = the_unruly_arabs_4_button_1_modifier years = 5 }
+		}
+		every_scope_state = {
+			limit = {
+				region = sr:region_arabia
+			}
+			add_modifier = { name = the_unruly_arabs_4_button_modifier years = 5 }
+		}
+		every_country = {
+			limit = {
+				has_journal_entry = the_unruly_arabs
+				NOT = { ROOT = THIS }
+			}
+			trigger_event = { id = joi_flavor_tur.87 }
+		}
+	}
+
+	option = {
+
+		trigger = {
+			NOT = {
+				c:TUR ?= THIS
+				country_has_primary_culture = cu:bedouin
+				country_has_primary_culture = cu:mashriqi
+			}
+		}
+
+		name = joi_flavor_tur.87.b
+
+		show_as_tooltip = {
+			c:TUR ?= {
+				custom_tooltip = {
+				text = the_unruly_arabs_tur_act_benifit_3_tt
+				}
+				add_modifier = { name = the_unruly_arabs_4_button_1_modifier years = 5 }
+				every_scope_state = {
+					limit = {
+						region = sr:region_arabia
+					}
+					add_modifier = { name = the_unruly_arabs_4_button_modifier years = 5 }
+				}
+			}
+		}
+	}
+
+	option = {
+
+		trigger = {
+			NOT = { c:TUR ?= THIS }
+			OR = {
+				country_has_primary_culture = cu:mashriqi
+				country_has_primary_culture = cu:bedouin
+			}
+		}
+
+		name = joi_flavor_tur.87.c
+
+		show_as_tooltip = {
+			c:TUR ?= {
+				custom_tooltip = {
+				text = the_unruly_arabs_tur_act_benifit_3_tt
+				}
+				add_modifier = { name = the_unruly_arabs_4_button_1_modifier years = 5 }
+				every_scope_state = {
+					limit = {
+						region = sr:region_arabia
+					}
+					add_modifier = { name = the_unruly_arabs_4_button_modifier years = 5 }
+				}
+			}
+		}
+	}
+}
+
+joi_flavor_tur.88 = {#奥斯曼统治的崩溃
+	type = country_event
+	placement = root
+	title = joi_flavor_tur.88.t
+	desc = joi_flavor_tur.88.d
+	flavor = joi_flavor_tur.88.f
+
+	duration = 1
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "africa_soldiers_breaking_protest"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_protest.dds"
+
+	trigger = {
+	}
+
+	immediate = {
+		cu:turkish = {
+			save_scope_as = turkish_scope
+		}
+		cu:bedouin = {
+			save_scope_as = bedouin_scope
+		}
+		c:TUR ?= {
+			save_scope_as = TUR_scope
+			ruler = {
+				save_scope_as = tur_ruler
+			}
+		}
+		c:ARA ?= {
+			save_scope_as = ARA_scope
+			ruler = {
+				save_scope_as = ara_ruler
+			}
+		}
+	}
+
+	option = {
+
+		trigger = {
+			c:TUR ?= THIS
+		}
+
+		name = joi_flavor_tur.88.a
+		default_option = yes
+
+		add_modifier = { name = tur_lose_arab_modifier years = 20 is_decaying = yes }
+		add_radicals = { value = 0.25 }
+	}
+
+	option = {
+
+		trigger = {
+			OR = {
+				c:ARA ?= THIS
+				c:SYR ?= THIS
+				c:IRQ ?= THIS
+			}
+		}
+
+		name = joi_flavor_tur.88.b
+
+		add_modifier = { name = ara_win_arab_modifier years = 20 is_decaying = yes }
+		add_loyalists = { value = 0.25 }
+	}
+
+	option = {
+
+		trigger = {
+			NOT = {
+				OR = {
+					c:ARA ?= THIS
+					c:SYR ?= THIS
+					c:IRQ ?= THIS
+					c:TUR ?= THIS
+					country_has_primary_culture = cu:bedouin
+					country_has_primary_culture = cu:mashriqi
+					country_has_primary_culture = cu:misri
+				}
+			}
+		}
+
+		name = joi_flavor_tur.88.c
+
+		show_as_tooltip = {
+			c:TUR ?= {
+				add_modifier = { name = tur_lose_arab_modifier years = 20 is_decaying = yes }
+				add_radicals = { value = 0.25 }
+			}
+			c:ARA ?= {
+				add_modifier = { name = ara_win_arab_modifier years = 20 is_decaying = yes }
+			}
+			c:SYR ?= {
+				add_modifier = { name = ara_win_arab_modifier years = 20 is_decaying = yes }
+			}
+			c:IRQ ?= {
+				add_modifier = { name = ara_win_arab_modifier years = 20 is_decaying = yes }
+			}
+		}
+	}
+
+	option = {
+
+		trigger = {
+			NOT = {
+				OR = {
+					c:ARA ?= THIS
+					c:SYR ?= THIS
+					c:IRQ ?= THIS
+					c:TUR ?= THIS
+				}
+			}
+			OR = {
+				country_has_primary_culture = cu:bedouin
+				country_has_primary_culture = cu:mashriqi
+				country_has_primary_culture = cu:misri
+			}
+		}
+
+		name = joi_flavor_tur.88.i
+
+		add_modifier = { name = ara_win_arab_2_modifier years = 20 is_decaying = yes }
+		show_as_tooltip = {
+			c:TUR ?= {
+				add_modifier = { name = tur_lose_arab_modifier years = 20 is_decaying = yes }
+				add_radicals = { value = 0.25 }
+			}
+			c:ARA ?= {
+				add_modifier = { name = ara_win_arab_modifier years = 20 is_decaying = yes }
+			}
+			c:SYR ?= {
+				add_modifier = { name = ara_win_arab_modifier years = 20 is_decaying = yes }
+			}
+			c:IRQ ?= {
+				add_modifier = { name = ara_win_arab_modifier years = 20 is_decaying = yes }
+			}
+		}
+	}
+}
+
+joi_flavor_tur.89 = {#宣称叙利亚
+	type = country_event
+	placement = root
+	title = joi_flavor_tur.89.t
+	desc = joi_flavor_tur.89.d
+	flavor = joi_flavor_tur.89.f
+
+	duration = 1
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "ep1_ca_mountain_pass_military"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_protest.dds"
+
+	trigger = {
+	}
+
+	immediate = {
+		c:SYR ?= {
+			save_scope_as = SYR_scope
+		}
+		c:TUR ?= {
+			save_scope_as = TUR_scope
+		}
+		random_country = {
+			limit = {
+				has_variable = great_arab_revolt_1_button_timer
+			}
+			save_scope_as = great_power_scope
+		}
+	}
+
+	option = {
+
+		trigger = {
+			c:SYR ?= THIS
+		}
+
+		name = joi_flavor_tur.89.a
+		default_option = yes
+
+		scope:great_power_scope ?= {
+			create_diplomatic_pact = {
+				country = c:SYR
+				type = protectorate
+			}
+			trigger_event = { id = joi_flavor_tur.89 }
+		}
+		change_relations = {
+			country = scope:great_power_scope
+			value = -25
+		}
+		add_modifier = { name = seeking_arab_indepedence_modifier years = 20 }
+	}
+
+	option = {
+
+		trigger = {
+			c:SYR ?= THIS
+		}
+
+		name = joi_flavor_tur.89.b
+
+		scope:great_power_scope ?= {
+			trigger_event = { id = joi_flavor_tur.89 }
+		}
+		show_as_tooltip = {
+			change_relations = {
+				country = scope:great_power_scope
+				value = -50
+			}
+			scope:great_power_scope ?= {
+				add_modifier = { name = prepare_for_arab_war_modifier years = 1 }
+				s:STATE_SYRIA = {
+					add_claim = scope:great_power_scope
+				}
+				s:STATE_DEIR_EZ_ZOR = {
+					add_claim = scope:great_power_scope
+				}
+				s:STATE_ALEPPO = {
+					add_claim = scope:great_power_scope
+				}
+				s:STATE_LEBANON = {
+					add_claim = scope:great_power_scope
+				}
+			}
+		}
+	}
+
+	option = {
+
+		trigger = {
+			NOT = { c:SYR ?= THIS }
+			c:SYR ?= {
+				is_subject_of = root
+			}
+		}
+
+		name = joi_flavor_tur.89.c
+
+		show_as_tooltip = {
+			c:SYR ?= {
+				scope:great_power_scope ?= {
+					create_diplomatic_pact = {
+						country = c:SYR
+						type = protectorate
+					}
+				}
+				change_relations = {
+					country = scope:great_power_scope
+					value = -25
+				}
+				add_modifier = { name = seeking_arab_indepedence_modifier years = 20 }
+			}
+		}
+		add_modifier = { name = arab_diplomatic_triumph years = 5 }
+	}
+
+	option = {
+
+		trigger = {
+			NOT = { c:SYR ?= THIS }
+			NOT = {
+				c:SYR ?= {
+					is_subject_of = root
+				}
+			}
+		}
+
+		name = joi_flavor_tur.89.e
+
+		add_modifier = { name = prepare_for_arab_war_modifier years = 1 }
+		change_relations = {
+			country = c:SYR
+			value = -50
+		}
+		s:STATE_SYRIA = {
+			add_claim = root
+		}
+		s:STATE_DEIR_EZ_ZOR = {
+			add_claim = root
+		}
+		s:STATE_ALEPPO = {
+			add_claim = root
+		}
+		s:STATE_LEBANON = {
+			add_claim = root
+		}
+	}
+}
+
+joi_flavor_tur.90 = {#宣称伊拉克
+	type = country_event
+	placement = root
+	title = joi_flavor_tur.90.t
+	desc = joi_flavor_tur.90.d
+	flavor = joi_flavor_tur.90.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "middleeast_courtroom_upheaval"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_protest.dds"
+
+	trigger = {
+	}
+
+	immediate = {
+		c:IRQ ?= {
+			save_scope_as = IRQ_scope
+		}
+		c:TUR ?= {
+			save_scope_as = TUR_scope
+		}
+		random_country = {
+			limit = {
+				has_variable = great_arab_revolt_2_button_timer
+			}
+			save_scope_as = great_power_scope
+		}
+	}
+
+	option = {
+
+		trigger = {
+			c:IRQ ?= THIS
+		}
+
+		name = joi_flavor_tur.90.a
+		default_option = yes
+
+		scope:great_power_scope ?= {
+			create_diplomatic_pact = {
+				country = c:IRQ
+				type = protectorate
+			}
+			trigger_event = { id = joi_flavor_tur.89 }
+		}
+		change_relations = {
+			country = scope:great_power_scope
+			value = -25
+		}
+		add_modifier = { name = seeking_arab_indepedence_modifier years = 20 }
+	}
+
+	option = {
+
+		trigger = {
+			c:IRQ ?= THIS
+		}
+
+		name = joi_flavor_tur.90.b
+
+		scope:great_power_scope ?= {
+			trigger_event = { id = joi_flavor_tur.90 }
+		}
+		show_as_tooltip = {
+			change_relations = {
+				country = scope:great_power_scope
+				value = -50
+			}
+			scope:great_power_scope ?= {
+				add_modifier = { name = prepare_for_arab_war_modifier years = 1 }
+				s:STATE_BASRA = {
+					add_claim = root
+				}
+				s:STATE_BAGHDAD = {
+					add_claim = root
+				}
+				s:STATE_MOSUL = {
+					add_claim = root
+				}
+			}
+		}
+	}
+
+	option = {
+
+		trigger = {
+			NOT = { c:IRQ ?= THIS }
+			c:IRQ ?= {
+				is_subject_of = root
+			}
+		}
+
+		name = joi_flavor_tur.90.c
+
+		show_as_tooltip = {
+			c:IRQ ?= {
+				scope:great_power_scope ?= {
+					create_diplomatic_pact = {
+						country = c:IRQ
+						type = protectorate
+					}
+				}
+				change_relations = {
+					country = scope:great_power_scope
+					value = -25
+				}
+				add_modifier = { name = seeking_arab_indepedence_modifier years = 20 }
+			}
+		}
+		add_modifier = { name = arab_diplomatic_triumph years = 5 }
+	}
+
+	option = {
+
+		trigger = {
+			NOT = { c:IRQ ?= THIS }
+			NOT = {
+				c:IRQ ?= {
+					is_subject_of = root
+				}
+			}
+		}
+
+		name = joi_flavor_tur.90.e
+
+		add_modifier = { name = prepare_for_arab_war_modifier years = 1 }
+		change_relations = {
+			country = c:IRQ
+			value = -50
+		}
+		s:STATE_BASRA = {
+			add_claim = root
+		}
+		s:STATE_BAGHDAD = {
+			add_claim = root
+		}
+		s:STATE_MOSUL = {
+			add_claim = root
+		}
+	}
+}
+
+joi_flavor_tur.91 = {#宣称巴勒斯坦
+	type = country_event
+	placement = root
+	title = joi_flavor_tur.91.t
+	desc = joi_flavor_tur.91.d
+	flavor = joi_flavor_tur.91.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "ep1_redcoats"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_protest.dds"
+
+	trigger = {
+	}
+
+	immediate = {
+		c:ARA ?= {
+			save_scope_as = ARA_scope
+			ruler = {
+				save_scope_as = ara_ruler
+			}
+		}
+		c:TUR ?= {
+			save_scope_as = TUR_scope
+		}
+		random_country = {
+			limit = {
+				has_variable = great_arab_revolt_3_button_timer
+			}
+			save_scope_as = great_power_scope
+		}
+	}
+
+	option = {
+
+		trigger = {
+			c:ARA ?= THIS
+		}
+
+		name = joi_flavor_tur.91.a
+		default_option = yes
+
+		set_global_variable = { name = ara_agree_give_pal_var months = 3 }
+		every_scope_state = {
+			limit = {
+				OR = {
+					state_region = s:STATE_TRANSJORDAN
+					state_region = s:STATE_PALESTINE
+				}
+			}
+			set_state_owner = scope:great_power_scope
+		}
+		change_relations = {
+			country = scope:great_power_scope
+			value = -25
+		}
+		scope:great_power_scope ?= {
+			trigger_event = { id = joi_flavor_tur.91 }
+		}
+	}
+
+	option = {
+
+		trigger = {
+			c:ARA ?= THIS
+		}
+
+		name = joi_flavor_tur.91.b
+
+		scope:great_power_scope ?= {
+			trigger_event = { id = joi_flavor_tur.91 }
+		}
+		show_as_tooltip = {
+			change_relations = {
+				country = scope:great_power_scope
+				value = -50
+			}
+			scope:great_power_scope ?= {
+				add_modifier = { name = prepare_for_arab_war_modifier years = 1 }
+				s:STATE_TRANSJORDAN = {
+					add_claim = root
+				}
+				s:STATE_PALESTINE = {
+					add_claim = root
+				}
+			}
+		}
+	}
+
+	option = {
+
+		trigger = {
+			NOT = { c:ARA ?= THIS }
+			has_global_variable = ara_agree_give_pal_var
+		}
+
+		name = joi_flavor_tur.91.c
+
+		show_as_tooltip = {
+			c:ARA ?= {
+				every_scope_state = {
+					limit = {
+						OR = {
+							state_region = s:STATE_TRANSJORDAN
+							state_region = s:STATE_PALESTINE
+						}
+					}
+					set_state_owner = scope:great_power_scope
+				}
+				change_relations = {
+					country = scope:great_power_scope
+					value = -25
+				}
+			}
+		}
+	}
+
+	option = {
+
+		trigger = {
+			NOT = { c:ARA ?= THIS }
+			NOT = { has_global_variable = ara_agree_give_pal_var }
+		}
+
+		name = joi_flavor_tur.91.e
+
+		add_modifier = { name = prepare_for_arab_war_modifier years = 1 }
+		change_relations = {
+			country = c:IRQ
+			value = -50
+		}
+		s:STATE_TRANSJORDAN = {
+			add_claim = root
+		}
+		s:STATE_PALESTINE = {
+			add_claim = root
+		}
+	}
+}
+
+joi_flavor_tur.92 = {#久违了，我的祖国
+	type = country_event
+	placement = root
+	title = joi_flavor_tur.92.t
+	desc = joi_flavor_tur.92.d
+	flavor = joi_flavor_tur.92.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "ep1_transfer_of_authority"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/invention_icons/nationalism.dds"
+
+	trigger = {
+	}
+
+	immediate = {
+		cu:turkish = {
+			save_scope_as = turkish_scope
+		}
+		cu:bedouin = {
+			save_scope_as = bedouin_scope
+		}
+		c:TUR ?= {
+			save_scope_as = TUR_scope
+			ruler = {
+				save_scope_as = tur_ruler
+			}
+		}
+		c:ARA ?= {
+			save_scope_as = ARA_scope
+			ruler = {
+				save_scope_as = ara_ruler
+			}
+		}
+	}
+
+	option = {
+
+		trigger = {
+			OR = {
+				c:ARA ?= THIS
+				c:SYR ?= THIS
+				c:IRQ ?= THIS
+			}
+		}
+
+		name = joi_flavor_tur.92.a
+		default_option = yes
+
+		c:ARA ?= {
+			add_modifier = arab_empire_claim_modifier
+			annex = c:SYR
+			annex = c:IRQ
+			every_scope_state = {
+				limit = {
+					OR = {
+						state_region = s:STATE_BASRA
+						state_region = s:STATE_BAGHDAD
+						state_region = s:STATE_MOSUL
+						state_region = s:STATE_DEIR_EZ_ZOR
+						state_region = s:STATE_SYRIA
+						state_region = s:STATE_ALEPPO
+						state_region = s:STATE_LEBANON
+					}
+				}
+				set_state_type = incorporated
+			}
+			change_infamy = 20
+			s:STATE_LOWER_EGYPT = {
+				add_claim = root
+			}
+			s:STATE_MATRUH = {
+				add_claim = root
+			}
+			s:STATE_MIDDLE_EGYPT = {
+				add_claim = root
+			}
+			s:STATE_UPPER_EGYPT = {
+				add_claim = root
+			}
+			s:STATE_EGYPTIAN_DESERT = {
+				add_claim = root
+			}
+			s:STATE_SINAI = {
+				add_claim = root
+			}
+			s:STATE_OMAN = {
+				add_claim = root
+			}
+			s:STATE_ABU_DHABI = {
+				add_claim = root
+			}
+			s:STATE_NEJD = {
+				add_claim = root
+			}
+			s:STATE_HAIL = {
+				add_claim = root
+			}
+			s:STATE_YEMEN = {
+				add_claim = root
+			}
+		}
+	}
+
+	option = {
+
+		trigger = {
+			OR = {
+				c:ARA ?= THIS
+				c:SYR ?= THIS
+				c:IRQ ?= THIS
+			}
+		}
+
+		name = joi_flavor_tur.92.b
+
+		c:ARA ?= {
+			add_modifier = arab_empire_stab_modifier
+			annex = c:SYR
+			annex = c:IRQ
+			every_scope_state = {
+				limit = {
+					OR = {
+						state_region = s:STATE_BASRA
+						state_region = s:STATE_BAGHDAD
+						state_region = s:STATE_MOSUL
+						state_region = s:STATE_DEIR_EZ_ZOR
+						state_region = s:STATE_SYRIA
+						state_region = s:STATE_ALEPPO
+						state_region = s:STATE_LEBANON
+					}
+				}
+				set_state_type = incorporated
+			}
+			change_infamy = -20
+		}
+	}
+
+	option = {
+
+		trigger = {
+			NOT = {
+				OR = {
+					c:ARA ?= THIS
+					c:SYR ?= THIS
+					c:IRQ ?= THIS
+					c:TUR ?= THIS
+					country_has_primary_culture = cu:bedouin
+					country_has_primary_culture = cu:mashriqi
+					country_has_primary_culture = cu:misri
+				}
+			}
+		}
+
+		name = joi_flavor_tur.92.c
+
+		show_as_tooltip = {
+			c:ARA ?= {
+				add_modifier = arab_empire_stab_modifier
+				annex = c:SYR
+				annex = c:IRQ
+			}
+		}
+	}
+
+	option = {
+
+		trigger = {
+			c:TUR ?= THIS
+		}
+
+		name = joi_flavor_tur.92.e
+
+		show_as_tooltip = {
+			c:ARA ?= {
+				annex = c:SYR
+				annex = c:IRQ
+			}
+		}
+		change_relations = {
+			country = c:ARA
+			value = -50
+		}
+	}
+
+	option = {
+
+		trigger = {
+			NOT = {
+				OR = {
+					c:ARA ?= THIS
+					c:SYR ?= THIS
+					c:IRQ ?= THIS
+					c:TUR ?= THIS
+				}
+			}
+			OR = {
+				country_has_primary_culture = cu:bedouin
+				country_has_primary_culture = cu:mashriqi
+				country_has_primary_culture = cu:misri
+			}
+		}
+
+		name = joi_flavor_tur.92.i
+
+		show_as_tooltip = {
+			c:ARA ?= {
+				annex = c:SYR
+				annex = c:IRQ
+			}
+		}
+		change_relations = {
+			country = c:ARA
+			value = 10
+		}
+	}
+}

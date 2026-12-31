@@ -1,0 +1,133 @@
+﻿types joi_assembly_types
+{
+	type joi_seats = widget {
+		size = { 444 26 }
+		textbox = {
+			size = { 200 26 }
+			align = left|vcenter|nobaseline
+			fontsize_min = 13
+			elide = right
+			block "faction" {}
+		}
+		textbox = {
+			visible = "[Not(Scope.IsSet)]"
+			parentanchor = right|vcenter
+			size = { 48 26 }
+			align = right|vcenter|nobaseline
+			raw_text = "—"
+		}
+		widget = {
+			visible = "[Scope.IsSet]"
+			size = { 100% 100% }
+			gold_progressbar_horizontal = {
+				parentanchor = left|vcenter
+				position = { 210 0 }
+				size = { 184 12 }
+				blockoverride "values" {
+					min = 0
+					max = "[FixedPointToFloat(JournalEntry.GetTotalGoalValue)]"
+					value = "[FixedPointToFloat(Scope.GetValue)]"
+				}
+			}
+			textbox = {
+				parentanchor = right|vcenter
+				size = { 48 26 }
+				align = right|vcenter|nobaseline
+				raw_text = "#v [Scope.GetValue|0]#!"
+			}
+		}
+	}
+
+	type joi_assembly = flowcontainer {
+		direction = vertical
+		parentanchor = hcenter
+		margin = { 14 8 }
+		margin_left = 64
+		background = {
+			visible = "[JournalEntry.GetType.GetGroup.HasIllustration]"
+			using = top_illu_properties
+			texture = "[JournalEntry.GetType.GetGroup.GetIllustration]"
+			alpha = 0.55
+		}
+		background = {
+			using = dark_area
+			alpha = 0.72
+		}
+	}
+}
+
+joi_assembly = {
+	name = "widget_joi_united_states_congress"
+	joi_seats = {
+		datacontext = "[JournalEntry.GetCountry.MakeScope.Var('democratic_party')]"
+		blockoverride "faction" { text = "party_us_democrats" }
+	}
+	joi_seats = {
+		datacontext = "[JournalEntry.GetCountry.MakeScope.Var('republican_party')]"
+		blockoverride "faction" { text = "party_republicans" }
+	}
+}
+
+joi_assembly = {
+	name = "widget_joi_franch_national_assembly"
+	joi_seats = {
+		datacontext = "[JournalEntry.GetCountry.MakeScope.Var('radicals_seat')]"
+		blockoverride "faction" { text = "joi_radical_alliance" }
+	}
+	joi_seats = {
+		datacontext = "[JournalEntry.GetCountry.MakeScope.Var('conservative_seat')]"
+		blockoverride "faction" { text = "joi_order_front" }
+	}
+	joi_seats = {
+		datacontext = "[JournalEntry.GetCountry.MakeScope.Var('socialist_seat')]"
+		blockoverride "faction" { text = "joi_peoples_alliance" }
+	}
+	joi_seats = {
+		datacontext = "[JournalEntry.GetCountry.MakeScope.Var('communist_seat')]"
+		blockoverride "faction" { text = "joi_communist_bloc" }
+	}
+}
+
+joi_assembly = {
+	name = "widget_joi_der_reichstag"
+	joi_seats = {
+		datacontext = "[JournalEntry.GetCountry.MakeScope.Var('liberalism_progress')]"
+		blockoverride "faction" { text = "party_liberal" }
+	}
+	joi_seats = {
+		datacontext = "[JournalEntry.GetCountry.MakeScope.Var('conservatism_progress')]"
+		blockoverride "faction" { text = "party_conservative" }
+	}
+	joi_seats = {
+		datacontext = "[JournalEntry.GetCountry.MakeScope.Var('socialism_progress')]"
+		blockoverride "faction" { text = "party_social_democrats" }
+	}
+}
+
+joi_assembly = {
+	name = "widget_joi_imperial_diet"
+	joi_seats = {
+		datacontext = "[JournalEntry.GetCountry.MakeScope.Var('aus_imperial_diet')]"
+		blockoverride "faction" { text = "AUS" }
+	}
+	joi_seats = {
+		datacontext = "[JournalEntry.GetCountry.MakeScope.Var('hun_imperial_diet')]"
+		blockoverride "faction" { text = "HUN" }
+	}
+	joi_seats = {
+		datacontext = "[JournalEntry.GetCountry.MakeScope.Var('boh_imperial_diet')]"
+		blockoverride "faction" { text = "BOH" }
+	}
+	joi_seats = {
+		datacontext = "[JournalEntry.GetCountry.MakeScope.Var('pol_imperial_diet')]"
+		blockoverride "faction" { text = "STATE_GALICIA" }
+	}
+	joi_seats = {
+		datacontext = "[JournalEntry.GetCountry.MakeScope.Var('ita_imperial_diet')]"
+		blockoverride "faction" { text = "ITA" }
+	}
+	joi_seats = {
+		datacontext = "[JournalEntry.GetCountry.MakeScope.Var('yug_imperial_diet')]"
+		blockoverride "faction" { text = "dyn_c_illyria" }
+	}
+}

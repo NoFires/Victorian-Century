@@ -1,0 +1,731 @@
+﻿#俄罗斯#####################################################################################
+joi_modifier_great_reformer = {#大改革家
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_positive.dds
+	character_popularity_add = 50
+}
+
+influence_of_decembrists = {#被流放的十二月党
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	interest_group_ig_armed_forces_pol_str_mult = -0.5
+	interest_group_ig_landowners_pol_str_mult = 1
+	interest_group_ig_landowners_approval_add = 3
+	interest_group_ig_armed_forces_approval_add = -3
+}
+
+illegal_occupation_of_poland = {#波兰起义被镇压
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_positive.dds
+	political_movement_radicalism_add = 0.1
+	country_secession_progress_mult = -0.5
+}
+
+dream_of_rus_conqueror = {#一切属于俄罗斯母亲
+	icon = gfx/interface/icons/joi_icons/russia_mother.png
+	battle_defense_owned_province_mult = 0.1
+	country_infamy_generation_mult = -0.1
+	country_authority_mult = 0.15
+	country_liberty_desire_of_subjects_add = -0.25
+	country_diplomatic_reputation_add = -10
+}
+
+the_third_rome = {#彼得成功：第三罗马
+	icon = gfx/interface/icons/law_icons/autocracy.dds
+	country_authority_mult = 0.5
+	country_legitimacy_headofstate_add = 10
+	country_acceptance_shared_religious_trait_group_add = 10
+	country_loyalism_increases_full_acceptance_mult = 0.1
+	country_influence_mult = 0.5
+	country_liberty_desire_of_subjects_add = -0.25
+}
+
+russian_central_asia = {#中亚行省
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	state_turmoil_effects_mult = -0.5
+	state_infrastructure_mult = 0.1
+	state_birth_rate_mult = 0.1
+}
+
+russian_central_asia_officer = {#中亚总督
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_authority_mult = 0.33
+	country_legitimacy_headofstate_add = 20
+	country_bureaucrats_pol_str_mult = 1
+}
+
+loss_central_asia = {#中亚惨败
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
+	country_prestige_mult = -0.1
+	country_influence_mult = -0.1
+}
+
+abolition_of_kazakh_khanate_modifier = {#哈萨克补偿
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_expenses_add = 5000
+	interest_group_ig_armed_forces_approval_add = 1
+}
+
+march_into_turkestan_modifier = {#突厥斯坦后勤
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	country_expenses_add = 10000
+	country_military_tech_spread_mult = 0.15
+	unit_provinces_captured_mult = 0.25
+	interest_group_ig_armed_forces_approval_add = 3
+}
+
+russian_anatolia = {#安托行省
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	state_turmoil_effects_mult = -0.25
+	state_infrastructure_mult = 0.05
+	building_group_bg_plantations_throughput_add = 0.1
+}
+
+russian_persia = {#波斯行省
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	state_turmoil_effects_mult = -0.25
+	state_infrastructure_mult = 0.05
+	state_pop_qualifications_mult = 0.5
+}
+
+russian_loss_persia = {#波斯惨败
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
+	building_training_rate_mult = -0.1
+	country_influence_mult = -0.33
+}
+
+russian_loss_fareast = {#外贝加尔斯克条约
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	country_diplomatic_play_maneuvers_add = -50
+	country_authority_mult = -0.5
+}
+
+pax_russian = {#俄国治下的和平
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	building_training_rate_mult = 0.25
+	state_migration_pull_mult = 0.5
+	state_birth_rate_mult = 0.1
+}
+
+european_gendarmerie = {#东欧宪兵
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	country_prestige_mult = 0.1
+	unit_morale_damage_mult = 0.15
+}
+
+loss_eastern_eu = {#基辅之耻
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	country_prestige_mult = -0.1
+	state_working_adult_ratio_add = -0.05
+	country_loan_interest_rate_mult = 0.25
+}
+
+russian_northeu = {#北欧行省
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	state_turmoil_effects_mult = -0.25
+	state_infrastructure_mult = 0.05
+	building_group_bg_mining_throughput_add = 0.2
+}
+
+loss_finland = {#芬兰惨败
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
+	state_trade_advantage_mult = -0.25
+	state_trade_capacity_mult = -0.25
+}
+
+russian_balkan = {#巴尔干行省
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	state_turmoil_effects_mult = -0.25
+	state_infrastructure_mult = 0.05
+	building_group_bg_agriculture_throughput_add = 0.2
+}
+
+russian_tzargrad = {#沙皇格勒之城
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	state_migration_pull_mult = 0.25
+	state_pop_pol_str_add = 1
+	building_economy_of_scale_level_cap_add = 10
+	state_construction_mult = 0.05
+}
+
+russian_arabic = {#巴比伦行省
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	state_turmoil_effects_mult = -0.25
+	state_infrastructure_mult = 0.05
+	state_conscription_rate_mult = 0.2
+}
+
+russian_indian_port = {#印度洋军港
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	building_port_throughput_add = 0.33
+	state_fortification_bombardment_resistance_add = 100
+	state_blockade_resistance_add = 250
+}
+
+omg_is_turk = {#突厥人回来了！
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fire_negative.dds
+	country_liberty_desire_of_subjects_add = 0.1
+	country_legitimacy_base_add = -10
+}
+
+peter_instruction_threatindia_modifier = {#对印度的雄心
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	unit_morale_loss_mult = -0.1
+	country_diplomatic_play_maneuvers_add = 25
+	interest_group_ig_armed_forces_pol_str_mult = 0.5
+}
+
+peter_instruction_china_modifier = {#对中国的雄心
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	building_training_rate_mult = 0.15
+	country_infamy_generation_mult = -0.1
+	interest_group_ig_armed_forces_pol_str_mult = 0.5
+}
+
+near_india = {#夺取印度帝国
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	unit_morale_damage_mult = 0.1
+	unit_morale_loss_mult = -0.1
+	building_training_rate_mult = 0.25
+	country_diplomatic_play_maneuvers_add = 50
+}
+
+russian_china = {#中国总督辖区
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	state_turmoil_effects_mult = -0.25
+	state_infrastructure_mult = 0.05
+	building_group_bg_agriculture_throughput_add = 0.1
+	building_group_bg_plantations_throughput_add = 0.1
+	state_mortality_turmoil_mult = 0.1
+}
+
+russian_china_wealth = {#中国的财富
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_capitalists_investment_pool_efficiency_mult = 0.1
+	state_bureaucrats_investment_pool_efficiency_mult = 0.1
+	country_free_charters_add = 3
+	state_working_adult_ratio_add = 0.025
+}
+
+russian_china_officer = {#中华总督
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_authority_mult = 0.5
+	state_tax_capacity_mult = 0.25
+	interest_group_ig_landowners_pol_str_mult = 5
+	interest_group_ig_armed_forces_pol_str_mult = 3
+	interest_group_ig_devout_pol_str_mult = 5
+	interest_group_ig_industrialists_pol_str_mult = -5
+	country_bureaucrats_pol_str_mult = 1
+	country_officers_pol_str_mult = 0.5
+	country_capitalists_pol_str_mult = -0.95
+	country_legitimacy_base_add = -35
+	country_legitimacy_headofstate_add = 50
+	country_liberty_desire_add = -3
+	country_peasants_pol_str_mult = -0.5
+	country_academics_pol_str_mult = -0.95
+}
+
+russian_china_port = {#符拉迪沃斯托克
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	state_blockade_resistance_add = 250
+	building_shipyard_throughput_add = 0.2
+	building_naval_administration_hiring_rate_mult = 0.5
+}
+
+rus_in_alexander_reform = {#改革运动
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_law_enactment_speed_mult = 0.25
+	country_tech_spread_mult = 0.15
+}
+
+alexander_reform_army_succ = {#军队改革
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	country_military_tech_research_speed_mult = 0.2
+	building_mobilization_cost_mult = -0.15
+	unit_army_offense_mult = 0.1
+	country_officers_pol_str_mult = 0.33
+}
+
+alexander_reform_army_fail = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
+	unit_kill_rate_add = -0.25
+	building_mobilization_cost_mult = 0.1
+	interest_group_ig_landowners_pop_attraction_mult = 0.5
+}
+
+alexander_reform_slave_succ = {#农奴改革
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	state_birth_rate_mult = 0.05
+	country_weekly_innovation_max_add = 15
+	interest_group_ig_industrialists_pol_str_mult = 0.33
+	interest_group_ig_landowners_approval_add = -3
+}
+
+alexander_reform_slave_fail = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	state_radicals_from_political_movements_mult = 0.25
+	country_production_tech_research_speed_mult = -0.1
+	interest_group_ig_landowners_pop_attraction_mult = 0.5
+}
+
+alexander_reform_bera_succ = {#官僚改革
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_society_tech_research_speed_mult = 0.1
+	country_bureaucracy_mult = 0.1
+	country_tech_spread_mult = 0.25
+	country_bureaucrats_pol_str_mult = 0.33
+}
+
+alexander_reform_bera_fail = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_law_enactment_speed_mult = -0.25
+	country_law_enactment_success_add = -0.1
+	interest_group_ig_landowners_pop_attraction_mult = 0.5
+}
+
+alexander_reform_noble_fail = {#贵族改革失败
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_weekly_innovation_max_add = -50
+	country_legitimacy_base_add = -20
+	state_decree_cost_mult = 0.5
+}
+
+russia_great_reformer = {#祖国之父
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	character_popularity_add = 100
+}
+
+great_reform_success = {#全面现代化
+	icon = gfx/interface/icons/invention_icons/central_archives.dds
+	country_legitimacy_headofstate_add = 10
+	country_tech_spread_mult = 0.15
+	building_group_bg_heavy_industry_construction_efficiency_add = 0.1
+	building_group_bg_light_industry_construction_efficiency_add = 0.1
+	country_war_support_casualties_mult = -0.25
+	country_max_companies_add = 1
+}
+
+leader_of_great_reform_modifier = {#受尊崇的成就
+	icon = gfx/interface/icons/invention_icons/central_archives.dds
+	interest_group_pol_str_mult = 1
+	interest_group_pop_attraction_mult = 0.15
+}
+
+fair_russia = {#俄国威胁
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
+	state_conscription_rate_add = -25
+	state_turmoil_effects_mult = 0.25
+	state_radicals_from_political_movements_mult = 0.1
+}
+
+russia_loss_reformer = {#失败的君主
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	country_legitimacy_headofstate_add = -20
+	character_popularity_add = -100
+	country_law_enactment_speed_mult = -0.5
+}
+
+russia_one_party = {#杜马国会的党派政治
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	interest_group_ig_industrialists_approval_add = -5
+	interest_group_ig_petty_bourgeoisie_approval_add = -5
+	interest_group_ig_intelligentsia_approval_add = -5
+	interest_group_ig_trade_unions_approval_add = -5
+}
+
+kick_russia_ass = {#消退的俄国威胁
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	state_turmoil_effects_mult = -0.25
+	state_radicals_from_political_movements_mult = -0.1
+}
+
+siberian_mining = {#西伯利亚矿工
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	building_group_bg_mining_throughput_add = 0.15
+	building_group_bg_extraction_construction_efficiency_add = 0.1
+}
+
+siberian_agro = {#西伯利亚农民
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	building_group_bg_agriculture_throughput_add = 0.15
+	state_birth_rate_mult = 0.1
+}
+
+siberian_indu= {#西伯利亚工业
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	building_group_bg_manufacturing_throughput_add = 0.15
+	building_group_bg_infrastructure_construction_efficiency_add = 0.1
+}
+
+siberian_logging = {#西伯利亚伐木
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	building_group_bg_logging_throughput_add = 0.15
+	state_migration_pull_add = 10
+}
+
+siberian_draconian_law = {#新流放法
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	state_radicals_from_political_movements_mult = 0.1
+	state_loyalists_from_political_movements_mult = -0.1
+	political_movement_radicalism_add = -0.05
+}
+
+sell_tsarist_pardon = {#沙皇特赦
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	country_tax_income_add = 30000
+	tax_income_add = 0.05
+	tax_dividends_add = 0.025
+}
+
+give_fra_dip_support = {#给予法国外交支持
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	country_influence_mult = -0.1
+	state_trade_advantage_mult = -0.1
+}
+
+dip_support_from_rus = {#俄国的外交支持
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_diplomatic_play_maneuvers_add = 25
+	country_infamy_generation_mult = -0.1
+}
+
+give_fra_mil_support = {#给予法国军事支持
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
+	building_mobilization_cost_mult = 0.1
+	unit_supply_consumption_mult = 0.1
+}
+
+mil_support_from_rus = {#俄国军事支持
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	building_mobilization_cost_mult = -0.15
+	battle_offense_owned_province_mult = 0.1
+}
+
+loan_from_fra = {#法兰西银行贷款
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	country_loan_interest_rate_mult = -0.25
+	country_minting_mult = 0.1
+}
+
+tech_from_fra = {#法兰西技术专家
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	country_tech_spread_mult = 0.1
+	building_university_throughput_add = 0.25
+}
+
+russian_german = {#德意志王冠
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	state_infrastructure_mult = 0.1
+	unit_army_offense_mult = 0.1
+	country_officers_pol_str_mult = 0.5
+}
+
+russian_german_friends = {#东欧经济合作
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_trade_advantage_mult = 0.5
+	building_construction_sector_throughput_add = 0.15
+	interest_group_ig_industrialists_approval_add = 3
+}
+
+most_holy_synod = {#至圣治理会议
+	icon = gfx/interface/icons/joi_icons/most_holy_synod.png
+	country_legitimacy_govt_total_clout_add = 5
+	country_authority_mult = 0.25
+	country_acceptance_state_religion_add = 10
+	state_clergymen_investment_pool_efficiency_mult = 0.10
+	state_bureaucrats_investment_pool_efficiency_mult = 0.10
+}
+
+victory_of_current_gov = {#秩序的胜利
+	icon = gfx/interface/icons/joi_icons/victory_of_current_gov.png
+	country_legitimacy_base_add = 5
+	country_legitimacy_ideological_incoherence_mult = -0.1
+	interest_group_ig_petty_bourgeoisie_pol_str_mult = 0.5
+}
+
+rus_civil_war_red_army = {#红军
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	state_conscription_rate_add = 0.1
+	unit_morale_damage_mult = 0.25
+	unit_army_offense_mult = 0.1
+	unit_army_defense_mult = 0.1
+	battle_defense_owned_province_mult = 0.2
+	building_training_rate_mult = 1
+	country_war_support_casualties_mult = -0.5
+	building_mobilization_cost_mult = -0.75
+	country_law_enactment_speed_mult = 0.75
+}
+
+rus_civil_war_white_army = {#白军
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	state_conscription_rate_add = 0.1
+	unit_morale_damage_mult = 0.15
+	building_training_rate_mult = 1
+	unit_army_offense_mult = 0.1
+	unit_army_defense_mult = 0.1
+	battle_defense_owned_province_mult = 0.1
+	country_war_support_casualties_mult = -0.33
+	building_mobilization_cost_mult = -0.5
+	country_tax_income_add = 100000
+}
+
+rus_civil_war_polish_army = {#波兰独立军
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	state_conscription_rate_add = 0.3
+	building_training_rate_mult = 3
+	unit_army_defense_mult = 0.25
+	unit_army_offense_mult = 0.25
+	country_war_support_casualties_mult = -1
+	building_mobilization_cost_mult = -0.9
+	country_tax_income_add = 50000
+}
+
+rus_civil_war_ukriane_army = {#玛赫诺
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	state_conscription_rate_add = 0.3
+	building_training_rate_mult = 2
+	battle_defense_owned_province_mult = 0.25
+	battle_offense_owned_province_mult = 0.25
+	country_war_support_casualties_mult = -0.75
+	building_mobilization_cost_mult = -0.9
+	country_tax_income_add = 100000
+}
+
+rus_civil_war_caucasus_army = {#高加索独立军
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	state_conscription_rate_add = 0.1
+	building_training_rate_mult = 1
+	battle_defense_owned_province_mult = 0.1
+	battle_offense_owned_province_mult = 0.1
+	country_war_support_casualties_mult = -0.5
+	building_mobilization_cost_mult = -0.75
+	country_tax_income_add = 50000
+}
+
+great_first_five_yaers_plan = {#第一个五年计划
+	icon = gfx/interface/icons/ideology_icons/ideology_leader/ideology_leader_vanguardist.dds
+	state_construction_mult = 0.15
+	building_construction_sector_throughput_add = 0.2
+	building_mobilization_cost_mult = 0.1
+}
+
+great_second_five_yaers_plan = {#第二个五年计划
+	icon = gfx/interface/icons/ideology_icons/ideology_leader/ideology_leader_vanguardist.dds
+	state_construction_mult = 0.25
+	building_construction_sector_throughput_add = 0.25
+	building_mobilization_cost_mult = 0.2
+}
+
+great_third_five_yaers_plan = {#第三个五年计划
+	icon = gfx/interface/icons/ideology_icons/ideology_leader/ideology_leader_vanguardist.dds
+	state_construction_mult = 0.3
+	building_construction_sector_throughput_add = 0.35
+	building_mobilization_cost_mult = 0.3
+}
+
+successful_five_yuars_plan = {#苏维埃工业
+	icon = gfx/interface/icons/joi_icons/successful_five_years_plan.png
+	building_mobilization_cost_mult = -0.15
+	building_group_bg_manufacturing_throughput_add = 0.1
+	country_government_dividends_efficiency_add = 0.1
+	country_max_companies_add = 1
+	state_birth_rate_mult = 0.1
+}
+
+sov_red_army = {#苏维埃红军
+	icon = gfx/interface/icons/joi_icons/sov_red_army.png
+	state_conscription_rate_add = 0.03
+	battle_defense_owned_province_mult = 0.1
+	country_war_support_casualties_mult = -0.5
+	unit_morale_loss_mult = -0.25
+	unit_experience_gain_mult = -0.5
+}
+
+help_for_ukriane_famine = {#乌克兰饥荒救助
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	state_construction_mult = 0.1
+	state_welfare_payments_add = 0.25
+	state_food_security_add = 0.15
+}
+
+ukriane_great_famine = {#乌克兰大饥荒
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fire_negative.dds
+	state_food_security_add = -0.35
+	state_food_security_add = -0.25
+}
+
+angry_ukriane = {#乌克兰民族主义
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	state_radicals_from_political_movements_mult = -0.5
+	state_construction_mult = -0.1
+	state_turmoil_effects_mult = 0.33
+}
+
+forgive_old_white_army = {#赦免白军战犯
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	interest_group_ig_landowners_pol_str_mult = 0.25
+	interest_group_ig_industrialists_pol_str_mult = 0.25
+	interest_group_ig_landowners_approval_add = 1
+	interest_group_ig_industrialists_approval_add = 1
+}
+
+kill_old_white_army = {#处决白军战犯
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	interest_group_ig_landowners_pol_str_mult = -0.75
+	interest_group_ig_industrialists_pol_str_mult = -0.75
+	interest_group_ig_landowners_approval_add = -10
+	interest_group_ig_industrialists_approval_add = -10
+	political_movement_radicalism_add = -0.5
+}
+
+rus_civil_war_enemy_of_sov = {#苏维埃之敌
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	interest_group_pol_str_mult = -3
+}
+
+rus_civil_war_petty_enemy_of_sov = {#社会主义分歧
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	interest_group_pol_str_mult = -1
+}
+
+rus_civil_war_ruler_of_sov = {#苏维埃专政
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	interest_group_pol_str_mult = 5
+}
+
+rus_civil_war_ruler_of_sov_army = {#苏维埃专政2
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	interest_group_pol_str_mult = 2.5
+}
+
+execution_of_white_army = {#工会和军队的处决白军
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	interest_group_pol_str_mult = 1
+	interest_group_approval_add = 3
+}
+
+home_of_the_revolution = {#革命始源地
+	icon = gfx/interface/icons/joi_icons/home_of_the_revolution.png
+	country_legitimacy_headofstate_add = 5
+	country_legitimacy_govt_total_clout_add = 10
+	country_legitimacy_ideological_incoherence_mult = 0.1
+	country_influence_mult = 0.25
+}
+
+sov_new_economy_policy = {#新经济政策
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	interest_group_ig_rural_folk_pol_str_mult = 0.5
+	state_shopkeepers_investment_pool_efficiency_mult = 0.25
+	state_capitalists_investment_pool_efficiency_mult = 0.25
+	country_max_companies_add = 1
+	country_legitimacy_ideological_incoherence_mult = 0.1
+}
+
+disable_new_economy_policy = {#中央计划式经济
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	country_government_dividends_efficiency_add = 0.25
+	interest_group_ig_trade_unions_pol_str_mult = 1
+	interest_group_ig_armed_forces_pol_str_mult = 1
+	country_legitimacy_headofstate_add = 10
+	country_max_companies_add = 1
+}
+
+russian_obshchina = {#村社制度
+	icon = gfx/interface/icons/law_icons/tenant_farmers.dds
+	interest_group_ig_rural_folk_pol_str_mult = 1
+	interest_group_ig_rural_folk_pop_attraction_mult = 0.5
+	state_farmers_investment_pool_contribution_add = 0.1
+}
+
+is_reforming_obshchina = {#当地村社
+	icon = gfx/interface/icons/law_icons/tenant_farmers.dds
+	building_subsistence_output_add = 0.3
+	state_birth_rate_mult = 0.1
+	building_group_bg_subsistence_agriculture_allowed_collectivization_add = 0.25
+	building_group_bg_subsistence_ranching_allowed_collectivization_add = 0.25
+}
+
+reformed_obshchina = {#新农庄
+	icon = gfx/interface/icons/law_icons/commercial_agriculture.dds
+	state_working_adult_ratio_add = 0.05
+	goods_output_grain_mult = 0.15
+	state_infrastructure_mult = 0.1
+	state_building_construction_sector_max_level_add = 5
+}
+
+reformed_russian_obshchina = {#村社制改革
+	icon = gfx/interface/icons/law_icons/commercial_agriculture.dds
+	interest_group_ig_rural_folk_approval_add = 3
+	state_birth_rate_mult = 0.05
+	country_max_companies_add = 1
+}
+
+russia_company_vodka_monopoly_character_modifier = {#官方伏特加垄断
+	icon = gfx/interface/icons/goods_icons/prestige_goods/smirnoff_vodka_prestige.dds
+	country_max_companies_add = 1
+	state_trade_capacity_mult = -0.05
+	interest_group_ig_industrialists_approval_add = -2
+	country_government_dividends_efficiency_add = 0.1
+}
+
+industrialized_moscow = {#莫斯科都市圈
+	icon = gfx/interface/icons/joi_icons/great_city_icon.png
+	state_migration_pull_mult = 0.33
+	state_pop_pol_str_mult = 1
+	building_throughput_add = 0.15
+	building_group_bg_manufacturing_employee_mult = -0.05
+	building_group_bg_infrastructure_employee_mult = -0.1
+	state_market_access_price_impact = 0.025
+}
+
+build_moscow = {#莫斯科大建设
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	state_construction_mult = 0.1
+	state_migration_pull_mult = 0.25
+	state_market_access_price_impact = 0.025
+}
+
+industrialized_petersburg = {#彼得堡都市圈
+	icon = gfx/interface/icons/joi_icons/great_city_icon.png
+	building_throughput_add = 0.1
+	state_pop_pol_str_mult = 0.5
+	building_group_bg_infrastructure_employee_mult = -0.1
+	state_migration_pull_mult = 0.25
+	building_group_bg_manufacturing_employee_mult = -0.05
+	state_market_access_price_impact = 0.025
+}
+
+build_petersburg = {#扩张彼得堡
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	state_construction_mult = 0.1
+	building_group_bg_service_employee_mult = -0.05
+	state_migration_pull_mult = 0.25
+	state_market_access_price_impact = 0.025
+}
+
+industrialized_ukraine = {#乌克兰工业区
+	icon = gfx/interface/icons/invention_icons/open_hearth_process.dds
+	building_throughput_add = 0.1
+	state_migration_pull_mult = 0.25
+	building_group_bg_manufacturing_employee_mult = -0.05
+	state_market_access_price_impact = 0.025
+}
+
+build_ukraine = {#新兴的乌克兰
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	state_construction_mult = 0.1
+	state_migration_pull_mult = 0.15
+	state_market_access_price_impact = 0.025
+}
+
+cossacks_host_modifier = {#哥萨克军团
+	icon = gfx/interface/icons/joi_icons/cossacks_host.png
+	unit_army_offense_mult = 0.05
+	unit_morale_damage_mult = 0.1
+	unit_combat_unit_type_lancers_offense_mult = 0.15
+	unit_combat_unit_type_lancers_defense_mult = 0.1
+}
+
+stanitsa_state_modifier = {#斯坦尼察
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	building_training_rate_mult = 0.15
+	state_working_adult_ratio_add = 0.025
+	state_conscription_rate_add = 0.03
+}

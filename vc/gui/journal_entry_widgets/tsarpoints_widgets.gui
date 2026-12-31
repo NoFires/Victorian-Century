@@ -1,0 +1,1315 @@
+﻿types tsarpoints_widget_types
+{
+	type tsarpoints_decree_button = widget {
+		size = { 256 124 }
+		alpha = "[TransparentIfFalse(IsValid( ScriptedButton.ExecuteEffect ))]"
+		tooltip = "je_tp_ukaz_item_tt"
+
+		background = {
+			using = entry_bg_fancy_dark
+
+			modify_texture = {
+				spriteType = Corneredstretched
+				spriteborder = { 0 0 }
+				blend_mode = add
+				alpha = 0.3
+				texture = "gfx/interface/backgrounds/paper_texture.dds"
+			}
+		}
+
+		background = {
+			visible = "[ScriptedButton.HasIcon]"
+			alpha = 0.2
+			using = top_illu_properties
+			texture = "[ScriptedButton.GetIcon]"
+		}
+
+		background = {
+			visible = "[Not(ScriptedButton.HasIcon)]"
+			alpha = 0.2
+			using = top_illu_properties
+			texture = "gfx/interface/illustrations/journal/je_group_illu_tsarpoints.dds"
+		}
+
+		vbox = {
+			size = { 100% 100% }
+			margin = { 6 6 }
+
+			default_header_clean = {
+				blockoverride "size" {
+					layoutpolicy_horizontal = expanding
+					size = { 0 34 }
+				}
+
+				blockoverride "text_mod" {
+					max_width = 244
+				}
+
+				blockoverride "margin" {
+					margin = { 6 0 }
+				}
+
+				blockoverride "header_background" {
+					background = {
+						color = { 0.0 0.0 0.0 1.0 }
+						alpha = 0.3
+						using = entry_bg_mask_top
+						texture = "gfx/interface/backgrounds/white.dds"
+
+						modify_texture = {
+							spriteType = Corneredstretched
+							spriteborder = { 0 0 }
+							blend_mode = alphamultiply
+							texture = "gfx/interface/masks/fade_vertical_top.dds"
+						}
+					}
+				}
+
+				blockoverride "text_size" {
+					fontsize = 18
+				}
+
+				blockoverride "text" {
+					raw_text = "#b [ScriptedButton.GetName]#!"
+				}
+			}
+
+			hbox = {
+				name = "decree_icon_row"
+				layoutpolicy_horizontal = expanding
+				spacing = 6
+				margin = { 5 2 }
+				margin_top = 6
+
+				widget = {
+					layoutpolicy_horizontal = expanding
+				}
+
+				flowcontainer = {
+					name = "decree_cost_cell"
+					spacing = 2
+					margin = { 5 0 }
+
+					background = {
+						margin = { 1 2 }
+						using = entry_bg_simple_solid
+
+						modify_texture = {
+							spriteType = Corneredstretched
+							spriteborder = { 0 0 }
+							color = { 0.45 0.45 0.45 1.0 }
+							blend_mode = multiply
+							texture = "gfx/interface/backgrounds/white.dds"
+						}
+					}
+
+					icon = {
+						size = { 24 24 }
+						parentanchor = vcenter
+						texture = "gfx/interface/icons/tsarpoint_icons/tsarpoints.dds"
+					}
+
+					textbox = {
+						parentanchor = vcenter
+						autoresize = yes
+						align = nobaseline
+						raw_text = "#r [ScriptedButton.GetCost|0]#!"
+					}
+				}
+
+				widget = {
+					name = "decree_action_cell"
+					size = { 32 32 }
+
+					icon = {
+						visible = "[ScriptedButton.HasCooldown]"
+						size = { 26 26 }
+						parentanchor = center
+						texture = "gfx/interface/icons/tsarpoint_icons/repeatable_action.dds"
+					}
+
+					icon = {
+						visible = "[Not(ScriptedButton.HasCooldown)]"
+						size = { 26 26 }
+						parentanchor = center
+						texture = "gfx/interface/icons/tsarpoint_icons/single_use_action.dds"
+					}
+				}
+
+				widget = {
+					visible = "[And( ScriptedButton.HasTag('unlocked_by_ruler'), GetScriptedGui('je_tsarpoints_has_tsar_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"
+					size = { 30 30 }
+
+					character_portrait_mini = {
+						visible = "[Character.IsValid]"
+						parentanchor = center
+						datacontext = "[GetPlayer.MakeScope.Var('tsarpoints_tsar_var').GetCharacter]"
+						blockoverride "portrait_button" {}
+						blockoverride "tooltip" {}
+					}
+				}
+
+				widget = {
+					visible = "[And( ScriptedButton.HasTag('unlocked_by_favorite'), GetScriptedGui('je_tsarpoints_has_favourite_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"
+					size = { 30 30 }
+
+					character_portrait_mini = {
+						visible = "[Character.IsValid]"
+						parentanchor = center
+						datacontext = "[GetPlayer.MakeScope.Var('tsarpoints_special_var').GetCharacter]"
+						blockoverride "portrait_button" {}
+						blockoverride "tooltip" {}
+					}
+				}
+
+				widget = {
+					visible = "[And( ScriptedButton.HasTag('unlocked_by_heir'), GetScriptedGui('je_tsarpoints_has_heir_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"
+					size = { 30 30 }
+
+					character_portrait_mini = {
+						visible = "[Character.IsValid]"
+						parentanchor = center
+						datacontext = "[GetPlayer.MakeScope.Var('tsarpoints_heir_var').GetCharacter]"
+						blockoverride "portrait_button" {}
+						blockoverride "tooltip" {}
+					}
+				}
+
+				widget = {
+					layoutpolicy_horizontal = expanding
+				}
+			}
+
+			widget = {
+				layoutpolicy_vertical = expanding
+			}
+
+			button = {
+				size = { 218 31 }
+				enabled = "[IsValid( ScriptedButton.ExecuteEffect )]"
+				onclick = "[Execute( ScriptedButton.ExecuteEffect )]"
+				using = default_button_action
+
+				widget = {
+					visible = "[ScriptedButton.IsSelected]"
+					size = { 218 31 }
+
+					background = {
+						using = paper_bg
+					}
+				}
+
+				textbox = {
+					parentanchor = center
+					autoresize = yes
+					align = center|nobaseline
+					text = "je_tp_ukaz_publish_button"
+				}
+
+				icon = {
+					visible = "[ScriptedButton.IsSelected]"
+					using = highlighted_square_selection
+				}
+			}
+
+			widget = {
+				size = { 0 4 }
+			}
+		}
+	}
+}
+
+### Character Panel
+flowcontainer = {
+	name = "widget_je_tsarpoints_characters"
+	ignoreinvisible = yes
+	margin_bottom = 1
+
+	widget = {
+		size = { 510 280 }
+
+		background = {
+			margin = { 25 0 }
+			alpha = 0.3
+			using = top_illu_properties
+			texture = "gfx/interface/illustrations/journal/game_obj_illu_economic_dominance.dds"
+		}
+
+		# Favourite
+		widget = {
+			visible = "[GetScriptedGui('je_tsarpoints_has_favourite_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).End )]"
+			size = { 145 174 }
+			position = { 30 80 }
+
+			character_portrait_medium_torso_tsarpoint = {
+				visible = "[And( Character.IsValid, Not(Character.IsHistorical) )]"
+				parentanchor = center
+				datacontext = "[AccessPlayer.GetHighestProminenceCharacterOfRole('character_role_favorite')]"
+				scale = 0.9
+			}
+
+			character_portrait_medium_torso_tsarpoint_historical_info_link = {
+				visible = "[And3( Character.IsValid, Character.IsHistorical, Not(StringIsEmpty(Character.GetHistoricalUrl)) )]"
+				parentanchor = center
+				datacontext = "[AccessPlayer.GetHighestProminenceCharacterOfRole('character_role_favorite')]"
+				scale = 0.9
+			}
+
+			character_portrait_medium_torso_tsarpoint_historical_no_info_link = {
+				visible = "[And3( Character.IsValid, Character.IsHistorical, StringIsEmpty(Character.GetHistoricalUrl) )]"
+				parentanchor = center
+				datacontext = "[AccessPlayer.GetHighestProminenceCharacterOfRole('character_role_favorite')]"
+				scale = 0.9
+			}
+		}
+
+		# Heir
+		widget = {
+			visible = "[GetScriptedGui('je_tsarpoints_has_heir_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).End )]"
+			size = { 145 174 }
+			position = { 340 80 }
+
+			character_portrait_medium_torso_tsarpoint = {
+				visible = "[And( Character.IsValid, Not(Character.IsHistorical) )]"
+				parentanchor = center
+				datacontext = "[AccessPlayer.AccessHeir]"
+				scale = 0.9
+			}
+
+			character_portrait_medium_torso_tsarpoint_historical_info_link = {
+				visible = "[And3( Character.IsValid, Character.IsHistorical, Not(StringIsEmpty(Character.GetHistoricalUrl)) )]"
+				parentanchor = center
+				datacontext = "[AccessPlayer.AccessHeir]"
+				scale = 0.9
+			}
+
+			character_portrait_medium_torso_tsarpoint_historical_no_info_link = {
+				visible = "[And3( Character.IsValid, Character.IsHistorical, StringIsEmpty(Character.GetHistoricalUrl) )]"
+				parentanchor = center
+				datacontext = "[AccessPlayer.AccessHeir]"
+				scale = 0.9
+			}
+		}
+
+		# Tsar
+		widget = {
+			visible = "[GetScriptedGui('je_tsarpoints_has_tsar_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).End )]"
+			size = { 320 300 }
+			position = { 95 0 }
+
+			character_portrait_xl_torso_tsarpoint = {
+				visible = "[And( Character.IsValid, Not(Character.IsHistorical) )]"
+				parentanchor = center
+				datacontext = "[AccessPlayer.AccessRuler]"
+				scale = 0.756
+
+				state = {
+					name = update
+					trigger_on_create = yes
+					on_finish = "[GetScriptedGui('je_tsarpoints_update_characters_sgui').Execute(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+				}
+			}
+
+			character_portrait_xl_torso_tsarpoint_historical_info_link = {
+				visible = "[And3( Character.IsValid, Character.IsHistorical, Not(StringIsEmpty(Character.GetHistoricalUrl)) )]"
+				parentanchor = center
+				datacontext = "[AccessPlayer.AccessRuler]"
+				scale = 0.756
+
+				state = {
+					name = update
+					trigger_on_create = yes
+					on_finish = "[GetScriptedGui('je_tsarpoints_update_characters_sgui').Execute(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+				}
+			}
+
+			character_portrait_xl_torso_tsarpoint_historical_no_info_link = {
+				visible = "[And3( Character.IsValid, Character.IsHistorical, StringIsEmpty(Character.GetHistoricalUrl) )]"
+				parentanchor = center
+				datacontext = "[AccessPlayer.AccessRuler]"
+				scale = 0.756
+
+				state = {
+					name = update
+					trigger_on_create = yes
+					on_finish = "[GetScriptedGui('je_tsarpoints_update_characters_sgui').Execute(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+				}
+			}
+		}
+	}
+}
+
+### Status & Modifier Effects
+flowcontainer = {
+	name = "widget_je_tsarpoints_modifiers"
+	ignoreinvisible = yes
+
+	flowcontainer = {
+		name = "tsarpoints_fiat_panel"
+		direction = vertical
+		minimumsize = { 560 -1 }
+		maximumsize = { 560 -1 }
+		parentanchor = hcenter
+		spacing = 5
+		margin = { 0 12 }
+		margin_top = 10
+		ignoreinvisible = yes
+
+		textbox = {
+			visible = "[GetScriptedGui('je_tsarpoints_has_points_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).End )]"
+			minimumsize = { 560 -1 }
+			maximumsize = { 560 -1 }
+			autoresize = yes
+			align = hcenter|nobaseline
+			using = fontsize_large
+			text = "je_tsarpoints_status_loc"
+		}
+
+		flowcontainer = {
+			visible = "[GetScriptedGui('je_tsarpoints_has_points_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).End )]"
+			name = "tsarpoints_effect_row"
+			parentanchor = hcenter
+
+			flowcontainer = {
+				parentanchor = vcenter
+				spacing = 6
+				datacontext = "[JournalEntry.GetModifier]"
+				tooltip = "je_tp_imperial_favor_tt"
+
+				flowcontainer = {
+					margin = { 5 5 }
+
+					background = {
+						using = entry_bg_simple
+					}
+
+					icon = {
+						size = { 18 18 }
+						parentanchor = vcenter
+						texture = "gfx/interface/icons/topbar/authority_icon.dds"
+					}
+
+					textbox = {
+						parentanchor = vcenter
+						autoresize = yes
+						align = nobaseline
+						text = "[Modifier.GetFormattedValueFor('country_authority_add')]"
+					}
+				}
+
+				flowcontainer = {
+					margin = { 5 5 }
+
+					background = {
+						using = entry_bg_simple
+					}
+
+					icon = {
+						size = { 18 18 }
+						parentanchor = vcenter
+						texture = "gfx/interface/icons/generic_icons/prestige.dds"
+					}
+
+					textbox = {
+						parentanchor = vcenter
+						autoresize = yes
+						align = nobaseline
+						text = "[Modifier.GetFormattedValueFor('country_prestige_add')]"
+					}
+				}
+			}
+		}
+
+		flowcontainer = {
+			direction = vertical
+			parentanchor = hcenter
+			spacing = 6
+			ignoreinvisible = yes
+
+			background = {
+				alpha = 0.2
+				margin = { 10 0 }
+				using = entry_bg_fancy_dark
+			}
+
+			panel_dropdown = {
+				blockoverride "section_header_left_text" {
+					text = "je_tp_imperial_ukase_header"
+				}
+
+				blockoverride "section_header_right_text" {
+					raw_text = "#v [GetDataModelSize(JournalEntry.GetScriptedButtons)]#!"
+				}
+
+				blockoverride "onclick" {
+					onclick = "[GetVariableSystem.Toggle('tsarpoints_ukase_collapsed')]"
+				}
+
+				blockoverride "onclick_showmore" {
+					visible = "[GetVariableSystem.Exists('tsarpoints_ukase_collapsed')]"
+				}
+
+				blockoverride "onclick_showless" {
+					visible = "[Not(GetVariableSystem.Exists('tsarpoints_ukase_collapsed'))]"
+				}
+
+				blockoverride "items_visibility" {
+					visible = "[Not(GetVariableSystem.Exists('tsarpoints_ukase_collapsed'))]"
+				}
+
+				blockoverride "items_parentanchor" {
+					parentanchor = hcenter
+				}
+
+				blockoverride "dropdown_datamodel" {
+					minimumsize = { 528 -1 }
+					maximumsize = { 528 -1 }
+					flipdirection = yes
+					datamodel_wrap = 2
+					datamodel = "[JournalEntry.GetScriptedButtons]"
+				}
+
+				blockoverride "item" {
+					widget = {
+						size = { 264 128 }
+
+						tsarpoints_decree_button = {
+							parentanchor = center
+						}
+					}
+				}
+
+				blockoverride "second_list" {}
+
+				blockoverride "empty_state_visibility" {
+					visible = no
+				}
+			}
+		}
+	}
+}
+
+### Favourite JE List
+flowcontainer = {
+	name = "widget_je_tsarpoints_featured_je"
+	ignoreinvisible = yes
+
+	flowcontainer = {
+		direction = vertical
+		spacing = 4
+		margin_top = 6
+		ignoreinvisible = yes
+		datamodel = "[AccessPlayer.GetGroupsForActiveJournalEntries]"
+
+		textbox = {
+			visible = "[GetScriptedGui('je_tp_any_favourite_active_sgui').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+			autoresize = yes
+			align = nobaseline
+			default_format = "#title"
+			margin_bottom = 2
+			text = "je_tp_favourite_je_list_header"
+		}
+
+		item = {
+			flowcontainer = {
+				visible = "[ObjectsEqual(JournalEntryGroup.Self, GetJournalEntryGroup('je_group_tsarpoints').Self)]"
+				direction = vertical
+				ignoreinvisible = yes
+				datamodel = "[JournalEntryGroup.GetActiveJournalEntryTypes(GetPlayer.Self)]"
+
+				item = {
+					journal_entry = {
+						visible = "[JournalEntry.HasVariable('tp_favourite_je_var')]"
+						datacontext = "[AccessPlayer.GetJournalEntry(JournalEntryType.Self)]"
+					}
+				}
+			}
+		}
+	}
+}
+
+### Scripted Buttons (registered empty so journal_entry.gui still suppresses its default button grid)
+flowcontainer = {
+	name = "widget_je_tsarpoints_buttons"
+	ignoreinvisible = yes
+
+	widget = {
+		size = { 0 0 }
+	}
+}
+
+### Tsargenda JE List
+flowcontainer = {
+	name = "widget_je_tsarpoints_active_je_list"
+	ignoreinvisible = yes
+
+	flowcontainer = {
+		direction = vertical
+		parentanchor = hcenter
+		spacing = 4
+		ignoreinvisible = yes
+
+		textbox = {
+			visible = "[GetScriptedGui('je_tp_any_tsar_agenda_active_sgui').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+			autoresize = yes
+			align = nobaseline
+			default_format = "#title"
+			margin_bottom = 2
+			text = "je_tp_active_je_list_header"
+		}
+
+		flowcontainer = {
+			direction = vertical
+			spacing = 4
+			ignoreinvisible = yes
+			datamodel = "[AccessPlayer.GetGroupsForActiveJournalEntries]"
+			item = {
+				flowcontainer = {
+					visible = "[ObjectsEqual(JournalEntryGroup.Self, GetJournalEntryGroup('je_group_russia_great_reformer').Self)]"
+					direction = vertical
+					spacing = 4
+					ignoreinvisible = yes
+					datamodel = "[JournalEntryGroup.GetActiveJournalEntryTypes(GetPlayer.Self)]"
+					item = {
+						journal_entry = {
+							datacontext = "[AccessPlayer.GetJournalEntry(JournalEntryType.Self)]"
+							visible = "[EqualTo_string(JournalEntry.GetType.GetKey, 'alexander_reform')]"
+						}
+					}
+				}
+			}
+		}
+
+		flowcontainer = {
+			direction = vertical
+			spacing = 4
+			ignoreinvisible = yes
+			datamodel = "[AccessPlayer.GetGroupsForActiveJournalEntries]"
+
+			item = {
+				flowcontainer = {
+					visible = "[ObjectsEqual(JournalEntryGroup.Self, GetJournalEntryGroup('je_group_tsarpoints').Self)]"
+					direction = vertical
+					spacing = 4
+					ignoreinvisible = yes
+					datamodel = "[JournalEntryGroup.GetActiveJournalEntryTypes(GetPlayer.Self)]"
+
+					item = {
+						journal_entry = {
+							visible = "[JournalEntry.HasVariable('tp_tsar_je_var')]"
+							datacontext = "[AccessPlayer.GetJournalEntry(JournalEntryType.Self)]"
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+types joi_journal_widgets
+{
+	type joi_agenda_entry = journal_entry {
+		blockoverride "textsize" {
+			minimumsize = { 410 -1 }
+			maximumsize = { 410 -1 }
+		}
+
+		blockoverride "status_desc_visibility" {
+			visible = "[And(JournalEntry.IsActive, Not(StringIsEmpty(JournalEntry.GetStatusDesc)))]"
+		}
+		blockoverride "status_desc_textsize" {
+			minimumsize = { 460 -1 }
+			maximumsize = { 460 50 }
+		}
+		blockoverride "possible_actions_visibility" {
+			visible = "[And(JournalEntry.IsActive, GreaterThan_int32(JournalEntry.GetNumPossibleScriptedButtons, '(int32)0'))]"
+		}
+
+		blockoverride "goal_progress_bar_visibility_to_the_right" {
+			visible = no
+		}
+		blockoverride "goal_progress_bar_visibility_below_title" {
+			visible = "[And(JournalEntry.HasProgressBar, JournalEntry.IsActive)]"
+		}
+		blockoverride "goal_progressbar_size" {
+			size = { 460 9 }
+		}
+		blockoverride "scripted_progress_bars_visibility_to_the_right" {
+			visible = no
+		}
+		blockoverride "scripted_progress_bars_visibility_below_title" {
+			visible = "[Not(IsDataModelEmpty(JournalEntry.GetScriptedProgressBars))]"
+		}
+		blockoverride "progressbar_size" {
+			size = { 460 9 }
+		}
+	}
+
+	type joi_agenda_list = flowcontainer {
+		visible = "[GetScriptedGui(Concatenate('joi_has_agendas_', JournalEntry.GetType.GetKey)).IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		direction = vertical
+		parentanchor = hcenter
+		spacing = 4
+		ignoreinvisible = yes
+
+		section_header_button = {
+			blockoverride "layout" {
+				size = { 540 40 }
+				parentanchor = hcenter
+			}
+			blockoverride "left_text" {
+				block "agenda_title" {}
+			}
+			blockoverride "onclick" {
+				onclick = "[GetVariableSystem.Toggle(Concatenate('joi_agenda_collapsed_', JournalEntry.GetType.GetKey))]"
+			}
+			blockoverride "onclick_showmore" {
+				visible = "[GetVariableSystem.Exists(Concatenate('joi_agenda_collapsed_', JournalEntry.GetType.GetKey))]"
+			}
+			blockoverride "onclick_showless" {
+				visible = "[Not(GetVariableSystem.Exists(Concatenate('joi_agenda_collapsed_', JournalEntry.GetType.GetKey)))]"
+			}
+		}
+
+		flowcontainer = {
+			visible = "[Not(GetVariableSystem.Exists(Concatenate('joi_agenda_collapsed_', JournalEntry.GetType.GetKey)))]"
+			direction = vertical
+			spacing = 4
+			ignoreinvisible = yes
+			datamodel = "[AccessPlayer.GetGroupsForActiveJournalEntries]"
+			item = {
+				flowcontainer = {
+					block "agenda_group" {}
+					direction = vertical
+					spacing = 4
+					ignoreinvisible = yes
+					datamodel = "[JournalEntryGroup.GetActiveJournalEntryTypes(GetPlayer.Self)]"
+					item = {
+						joi_agenda_entry = {
+							datacontext = "[AccessPlayer.GetJournalEntry(JournalEntryType.Self)]"
+							block "agenda_filter" {}
+						}
+					}
+				}
+			}
+		}
+	}
+
+	type joi_officeholder = flowcontainer {
+		ignoreinvisible = yes
+		block "office_character" {}
+
+		flowcontainer = {
+			block "office_filled" {}
+			margin = { 8 5 }
+			spacing = 12
+
+			background = {
+				visible = "[JournalEntry.GetType.GetGroup.HasIllustration]"
+				using = top_illu_properties
+				texture = "[JournalEntry.GetType.GetGroup.GetIllustration]"
+				alpha = 0.45
+			}
+
+			widget = {
+				size = { 240 264 }
+				parentanchor = vcenter
+				character_portrait_xl_torso_tsarpoint = {
+					visible = "[Not(Character.IsHistorical)]"
+					parentanchor = center
+					scale = 0.65
+				}
+				character_portrait_xl_torso_tsarpoint_historical_info_link = {
+					visible = "[And(Character.IsHistorical, Not(StringIsEmpty(Character.GetHistoricalUrl)))]"
+					parentanchor = center
+					scale = 0.65
+				}
+				character_portrait_xl_torso_tsarpoint_historical_no_info_link = {
+					visible = "[And(Character.IsHistorical, StringIsEmpty(Character.GetHistoricalUrl))]"
+					parentanchor = center
+					scale = 0.65
+				}
+				character_interactions_button = {
+					blockoverride "position" {
+						position = { 8 76 }
+					}
+					name = "tutorial_highlight_character_panel_interactions_button_1"
+				}
+			}
+
+			flowcontainer = {
+				parentanchor = vcenter
+				direction = vertical
+				spacing = 4
+
+				background = {
+					using = dark_area
+					alpha = 0.75
+					modify_texture = {
+						texture = "gfx/interface/masks/fade_horizontal_left_full.dds"
+						blend_mode = alphamultiply
+					}
+				}
+
+				ruler_stats_entry = {
+					size = { 252 50 }
+					block "office_tooltip" {}
+					blockoverride "icon_texture" {
+						texture = "[JournalEntry.GetIcon]"
+					}
+					blockoverride "label" {
+						block "office_label" {}
+					}
+					blockoverride "text" {
+						raw_text = "#v [Character.GetFullNameNoFormatting]#!"
+					}
+				}
+
+				ruler_stats_entry = {
+					size = { 252 50 }
+					datacontext = "[Character.AccessInterestGroup]"
+					blockoverride "ruler_icon" {
+						character_ig_button = {
+							size = { 35 35 }
+							blockoverride "in_government_icon" {}
+						}
+					}
+					tooltipwidget = {
+						FancyTooltip_IG = {}
+					}
+					blockoverride "label" {
+						text = "INTEREST_GROUP"
+					}
+					blockoverride "text" {
+						raw_text = "#v [Character.GetInterestGroup.GetNameNoFormatting]#!"
+					}
+				}
+
+				ruler_stats_entry = {
+					size = { 252 50 }
+					datacontext = "[Character.GetIdeology]"
+					tooltipwidget = {
+						FancyTooltip_Ideology = {}
+					}
+					blockoverride "icon_texture" {
+						texture = "[Ideology.GetTexture]"
+					}
+					blockoverride "label" {
+						text = "IDEOLOGY_CONCEPT"
+					}
+					blockoverride "text" {
+						text = "CHARACTER_IDEOLOGY"
+					}
+				}
+
+				ruler_stats_entry = {
+					size = { 252 50 }
+					tooltip = "PROMINENCE_BREAKDOWN"
+					blockoverride "icon_texture" {
+						texture = "gfx/interface/icons/generic_icons/prominence.dds"
+					}
+					blockoverride "label" {
+						text = "PROMINENCE"
+					}
+					blockoverride "text" {
+						text = "CHARACTER_PROMINENCE"
+					}
+				}
+
+				character_traits_no_label = {
+					parentanchor = right
+					datamodel_wrap = 6
+				}
+			}
+		}
+
+		# The journal hides its standard illustration when a custom portrait is mounted.
+		widget = {
+			block "office_vacant" {}
+			size = { 520 120 }
+			background = {
+				visible = "[JournalEntry.GetType.GetGroup.HasIllustration]"
+				using = top_illu_properties
+				texture = "[JournalEntry.GetType.GetGroup.GetIllustration]"
+				alpha = 0.45
+			}
+			icon = {
+				parentanchor = center
+				size = { 120 120 }
+				texture = "gfx/interface/backgrounds/round_frame_dec.dds"
+				icon = {
+					parentanchor = center
+					size = { 100 100 }
+					texture = "[JournalEntry.GetIcon]"
+				}
+			}
+		}
+	}
+}
+
+flowcontainer = {
+	name = "widget_joi_alexander_reform_agendas"
+	joi_agenda_list = {
+		blockoverride "agenda_title" {
+			text = "alexander_reform_agendas_header"
+		}
+		blockoverride "agenda_group" {
+			visible = "[ObjectsEqual(JournalEntryGroup.Self, GetJournalEntryGroup('je_group_russia_great_reformer').Self)]"
+		}
+		blockoverride "agenda_filter" {
+			visible = "[Or(Or(EqualTo_string(JournalEntry.GetType.GetKey, 'alexander_reform_army'), EqualTo_string(JournalEntry.GetType.GetKey, 'alexander_reform_slave')), Or(EqualTo_string(JournalEntry.GetType.GetKey, 'alexander_reform_bera'), EqualTo_string(JournalEntry.GetType.GetKey, 'alexander_reform_noble')))]"
+		}
+	}
+}
+
+flowcontainer = {
+	name = "widget_joi_peter_instruction_agendas"
+	joi_agenda_list = {
+		blockoverride "agenda_title" {
+			text = "peter_instruction_agendas_header"
+		}
+		blockoverride "agenda_group" {
+			visible = "[Or(ObjectsEqual(JournalEntryGroup.Self, GetJournalEntryGroup('je_group_historical_content').Self), Or(ObjectsEqual(JournalEntryGroup.Self, GetJournalEntryGroup('je_group_industrialization').Self), ObjectsEqual(JournalEntryGroup.Self, GetJournalEntryGroup('je_group_the_will_of_peter').Self)))]"
+		}
+		blockoverride "agenda_filter" {
+			visible = "[Or(Or(Or(EqualTo_string(JournalEntry.GetType.GetKey, 'peter_instruction_cenasia'), Or(EqualTo_string(JournalEntry.GetType.GetKey, 'peter_instruction_neareast'), EqualTo_string(JournalEntry.GetType.GetKey, 'peter_instruction_persia'))), Or(EqualTo_string(JournalEntry.GetType.GetKey, 'peter_instruction_fareast'), Or(EqualTo_string(JournalEntry.GetType.GetKey, 'peter_instruction_easteurope'), EqualTo_string(JournalEntry.GetType.GetKey, 'peter_instruction_northeurope')))), Or(Or(EqualTo_string(JournalEntry.GetType.GetKey, 'peter_instruction_constantinople'), Or(EqualTo_string(JournalEntry.GetType.GetKey, 'peter_instruction_euphrates'), EqualTo_string(JournalEntry.GetType.GetKey, 'peter_instruction_threatindia'))), Or(Or(Or(EqualTo_string(JournalEntry.GetType.GetKey, 'peter_instruction_conqueror_mongolia'), EqualTo_string(JournalEntry.GetType.GetKey, 'peter_instruction_vladivostok')), EqualTo_string(JournalEntry.GetType.GetKey, 'peter_instruction_yellowrussia')), EqualTo_string(JournalEntry.GetType.GetKey, 'peter_instruction_germanproblem'))))]"
+		}
+	}
+}
+
+flowcontainer = {
+	name = "widget_joi_rule_britannia_agendas"
+	joi_agenda_list = {
+		blockoverride "agenda_title" {
+			text = "stabilize_british_empire_agendas_header"
+		}
+		blockoverride "agenda_group" {
+			visible = "[ObjectsEqual(JournalEntryGroup.Self, GetJournalEntryGroup('je_group_british_imperial_affairs').Self)]"
+		}
+		blockoverride "agenda_filter" {
+			visible = "[Or(EqualTo_string(JournalEntry.GetType.GetKey, 'conqueror_burma'), Or(EqualTo_string(JournalEntry.GetType.GetKey, 'conqueror_punjab'), EqualTo_string(JournalEntry.GetType.GetKey, 'conqueror_baluchistan')))]"
+		}
+	}
+}
+
+flowcontainer = {
+	name = "widget_joi_manifest_destiny_agendas"
+	joi_agenda_list = {
+		blockoverride "agenda_title" {
+			text = "manifest_destiny_agendas_header"
+		}
+		blockoverride "agenda_group" {
+			visible = "[ObjectsEqual(JournalEntryGroup.Self, GetJournalEntryGroup('je_group_usa_manifest_destiny').Self)]"
+		}
+		blockoverride "agenda_filter" {
+			visible = "[Or(Or(EqualTo_string(JournalEntry.GetType.GetKey, 'manifest_destiny_mex'), EqualTo_string(JournalEntry.GetType.GetKey, 'manifest_destiny_frontier_wars')), Or(EqualTo_string(JournalEntry.GetType.GetKey, 'manifest_destiny_cuba'), Or(EqualTo_string(JournalEntry.GetType.GetKey, 'manifest_destiny_philippines'), EqualTo_string(JournalEntry.GetType.GetKey, 'manifest_destiny_hawai'))))]"
+		}
+	}
+}
+
+flowcontainer = {
+	name = "widget_joi_british_dominion_act_agendas"
+	joi_agenda_list = {
+		blockoverride "agenda_title" {
+			text = "british_dominion_act_agendas_header"
+		}
+		blockoverride "agenda_group" {
+			visible = "[ObjectsEqual(JournalEntryGroup.Self, GetJournalEntryGroup('je_group_british_imperial_affairs').Self)]"
+		}
+		blockoverride "agenda_filter" {
+			visible = "[Or(Or(EqualTo_string(JournalEntry.GetType.GetKey, 'british_dominion_canada'), EqualTo_string(JournalEntry.GetType.GetKey, 'british_dominion_australia')), Or(EqualTo_string(JournalEntry.GetType.GetKey, 'british_dominion_aferica'), Or(EqualTo_string(JournalEntry.GetType.GetKey, 'british_dominion_india'), EqualTo_string(JournalEntry.GetType.GetKey, 'british_empire_ireland'))))]"
+		}
+	}
+}
+
+flowcontainer = {
+	name = "widget_joi_british_empire_agendas"
+	joi_agenda_list = {
+		blockoverride "agenda_title" {
+			text = "british_empire_agendas_header"
+		}
+		blockoverride "agenda_group" {
+			visible = "[ObjectsEqual(JournalEntryGroup.Self, GetJournalEntryGroup('je_group_british_imperial_affairs').Self)]"
+		}
+		blockoverride "agenda_filter" {
+			visible = "[Or(Or(Or(EqualTo_string(JournalEntry.GetType.GetKey, 'british_empire_canada'), Or(EqualTo_string(JournalEntry.GetType.GetKey, 'british_empire_australia'), EqualTo_string(JournalEntry.GetType.GetKey, 'british_empire_aferica'))), Or(EqualTo_string(JournalEntry.GetType.GetKey, 'british_empire_india'), Or(EqualTo_string(JournalEntry.GetType.GetKey, 'british_empire_ireland'), EqualTo_string(JournalEntry.GetType.GetKey, 'pacification_of_canada')))), Or(Or(EqualTo_string(JournalEntry.GetType.GetKey, 'solving_quebec'), Or(EqualTo_string(JournalEntry.GetType.GetKey, 'developing_upper_canada'), EqualTo_string(JournalEntry.GetType.GetKey, 'pacification_of_australia'))), Or(EqualTo_string(JournalEntry.GetType.GetKey, 'appeasing_the_aborigine'), Or(EqualTo_string(JournalEntry.GetType.GetKey, 'develop_the_east_nsw'), EqualTo_string(JournalEntry.GetType.GetKey, 'pacification_of_south_africa')))))]"
+		}
+	}
+}
+
+flowcontainer = {
+	name = "widget_joi_conservative_order_prussia_agendas"
+	joi_agenda_list = {
+		blockoverride "agenda_title" {
+			text = "conservative_order_prussia_agendas_header"
+		}
+		blockoverride "agenda_group" {
+			visible = "[ObjectsEqual(JournalEntryGroup.Self, GetJournalEntryGroup('je_group_historical_content').Self)]"
+		}
+		blockoverride "agenda_filter" {
+			visible = "[Or(EqualTo_string(JournalEntry.GetType.GetKey, 'conservative_order_prussia_religious'), Or(EqualTo_string(JournalEntry.GetType.GetKey, 'conservative_order_prussia_constitution'), EqualTo_string(JournalEntry.GetType.GetKey, 'conservative_order_prussia_industy')))]"
+		}
+	}
+}
+
+flowcontainer = {
+	name = "widget_joi_memories_of_the_old_agendas"
+	joi_agenda_list = {
+		blockoverride "agenda_title" {
+			text = "memories_of_the_old_agendas_header"
+		}
+		blockoverride "agenda_group" {
+			visible = "[ObjectsEqual(JournalEntryGroup.Self, GetJournalEntryGroup('je_group_aus_empire').Self)]"
+		}
+		blockoverride "agenda_filter" {
+			visible = "[Or(Or(EqualTo_string(JournalEntry.GetType.GetKey, 'memories_of_the_old_silesia'), EqualTo_string(JournalEntry.GetType.GetKey, 'memories_of_the_old_lowland')), Or(EqualTo_string(JournalEntry.GetType.GetKey, 'memories_of_the_old_italy'), EqualTo_string(JournalEntry.GetType.GetKey, 'memories_of_the_old_spain')))]"
+		}
+	}
+}
+
+flowcontainer = {
+	name = "widget_joi_napoleonic_wars_agendas"
+	joi_agenda_list = {
+		blockoverride "agenda_title" {
+			text = "napoleonic_wars_agendas_header"
+		}
+		blockoverride "agenda_group" {
+			visible = "[ObjectsEqual(JournalEntryGroup.Self, GetJournalEntryGroup('je_group_napoleonic_wars').Self)]"
+		}
+		blockoverride "agenda_filter" {
+			visible = "[Or(Or(EqualTo_string(JournalEntry.GetType.GetKey, 'napoleonic_wars_germany'), Or(EqualTo_string(JournalEntry.GetType.GetKey, 'napoleonic_wars_spain'), EqualTo_string(JournalEntry.GetType.GetKey, 'napoleonic_wars_italy'))), Or(Or(EqualTo_string(JournalEntry.GetType.GetKey, 'napoleonic_wars_poland'), EqualTo_string(JournalEntry.GetType.GetKey, 'napoleonic_wars_russia')), Or(EqualTo_string(JournalEntry.GetType.GetKey, 'napoleonic_wars_austria'), EqualTo_string(JournalEntry.GetType.GetKey, 'napoleonic_wars_egypt'))))]"
+		}
+	}
+}
+
+flowcontainer = {
+	name = "widget_joi_tanzimat_main_agendas"
+	joi_agenda_list = {
+		blockoverride "agenda_title" {
+			text = "tanzimat_main_agendas_header"
+		}
+		blockoverride "agenda_group" {
+			visible = "[ObjectsEqual(JournalEntryGroup.Self, GetJournalEntryGroup('je_group_tanzimat').Self)]"
+		}
+		blockoverride "agenda_filter" {
+			visible = "[Or(Or(EqualTo_string(JournalEntry.GetType.GetKey, 'tanzimat_religious_modernization'), Or(EqualTo_string(JournalEntry.GetType.GetKey, 'tanzimat_fiscal_modernization'), EqualTo_string(JournalEntry.GetType.GetKey, 'tanzimat_centralisation'))), Or(Or(EqualTo_string(JournalEntry.GetType.GetKey, 'tanzimat_military_modernization'), EqualTo_string(JournalEntry.GetType.GetKey, 'tanzimat_reform_education')), Or(EqualTo_string(JournalEntry.GetType.GetKey, 'tanzimat_economic_modernization'), EqualTo_string(JournalEntry.GetType.GetKey, 'tanzimat_build_railways'))))]"
+		}
+	}
+}
+
+flowcontainer = {
+	name = "widget_joi_ottoman_conquest_agendas"
+	joi_agenda_list = {
+		blockoverride "agenda_title" {
+			text = "ottoman_conquest_agendas_header"
+		}
+		blockoverride "agenda_group" {
+			visible = "[ObjectsEqual(JournalEntryGroup.Self, GetJournalEntryGroup('je_group_ottoman_empire').Self)]"
+		}
+		blockoverride "agenda_filter" {
+			visible = "[Or(Or(EqualTo_string(JournalEntry.GetType.GetKey, 'ottoman_conquest_north_africa'), Or(EqualTo_string(JournalEntry.GetType.GetKey, 'ottoman_conquest_morocco'), EqualTo_string(JournalEntry.GetType.GetKey, 'ottoman_conquest_transylvania'))), Or(Or(EqualTo_string(JournalEntry.GetType.GetKey, 'ottoman_conquest_hungary'), EqualTo_string(JournalEntry.GetType.GetKey, 'ottoman_conquest_persia')), Or(EqualTo_string(JournalEntry.GetType.GetKey, 'ottoman_conquest_caucasus'), EqualTo_string(JournalEntry.GetType.GetKey, 'ottoman_conquest_southern_italy'))))]"
+		}
+	}
+}
+
+flowcontainer = {
+	name = "widget_joi_reform_east_india_agendas"
+	joi_agenda_list = {
+		blockoverride "agenda_title" {
+			text = "reform_east_india_agendas_header"
+		}
+		blockoverride "agenda_group" {
+			visible = "[ObjectsEqual(JournalEntryGroup.Self, GetJournalEntryGroup('je_group_british_india').Self)]"
+		}
+		blockoverride "agenda_filter" {
+			visible = "[Or(EqualTo_string(JournalEntry.GetType.GetKey, 'bic_reform_government'), Or(EqualTo_string(JournalEntry.GetType.GetKey, 'bic_reform_economic'), EqualTo_string(JournalEntry.GetType.GetKey, 'bic_reform_mailitary')))]"
+		}
+	}
+}
+
+flowcontainer = {
+	name = "widget_joi_unified_subcontinent_agendas"
+	joi_agenda_list = {
+		blockoverride "agenda_title" {
+			text = "unified_subcontinent_agendas_header"
+		}
+		blockoverride "agenda_group" {
+			visible = "[ObjectsEqual(JournalEntryGroup.Self, GetJournalEntryGroup('je_group_british_imperial_affairs').Self)]"
+		}
+		blockoverride "agenda_filter" {
+			visible = "[Or(Or(EqualTo_string(JournalEntry.GetType.GetKey, 'bic_conqueror_burma'), EqualTo_string(JournalEntry.GetType.GetKey, 'bic_conqueror_hinde')), Or(EqualTo_string(JournalEntry.GetType.GetKey, 'bic_conqueror_panjap'), Or(EqualTo_string(JournalEntry.GetType.GetKey, 'bic_conqueror_afk'), EqualTo_string(JournalEntry.GetType.GetKey, 'bic_conqueror_all_afk'))))]"
+		}
+	}
+}
+
+flowcontainer = {
+	name = "widget_joi_western_affairs_movement_agendas"
+	joi_agenda_list = {
+		blockoverride "agenda_title" {
+			text = "western_affairs_movement_agendas_header"
+		}
+		blockoverride "agenda_group" {
+			visible = "[ObjectsEqual(JournalEntryGroup.Self, GetJournalEntryGroup('je_group_china_national_salvation').Self)]"
+		}
+		blockoverride "agenda_filter" {
+			visible = "[Or(Or(EqualTo_string(JournalEntry.GetType.GetKey, 'western_diplomatic_affairs_movement'), Or(EqualTo_string(JournalEntry.GetType.GetKey, 'western_industry_affairs_movement'), EqualTo_string(JournalEntry.GetType.GetKey, 'western_railway_affairs_movement'))), Or(EqualTo_string(JournalEntry.GetType.GetKey, 'western_army_affairs_movement'), Or(EqualTo_string(JournalEntry.GetType.GetKey, 'western_navy_affairs_movement'), EqualTo_string(JournalEntry.GetType.GetKey, 'western_education_affairs_movement'))))]"
+		}
+	}
+}
+
+flowcontainer = {
+	name = "widget_joi_hundred_days_reform_agendas"
+	joi_agenda_list = {
+		blockoverride "agenda_title" {
+			text = "hundred_days_reform_agendas_header"
+		}
+		blockoverride "agenda_group" {
+			visible = "[ObjectsEqual(JournalEntryGroup.Self, GetJournalEntryGroup('je_group_china_national_salvation').Self)]"
+		}
+		blockoverride "agenda_filter" {
+			visible = "[Or(EqualTo_string(JournalEntry.GetType.GetKey, 'hundred_days_reform_examination'), Or(EqualTo_string(JournalEntry.GetType.GetKey, 'hundred_days_reform_council'), EqualTo_string(JournalEntry.GetType.GetKey, 'hundred_days_advisory_council')))]"
+		}
+	}
+}
+
+flowcontainer = {
+	name = "widget_joi_meiji_restoration_agendas"
+	joi_agenda_list = {
+		blockoverride "agenda_title" {
+			text = "meiji_restoration_agendas_header"
+		}
+		blockoverride "agenda_group" {
+			visible = "[ObjectsEqual(JournalEntryGroup.Self, GetJournalEntryGroup('je_group_meiji_restoration').Self)]"
+		}
+		blockoverride "agenda_filter" {
+			visible = "[Or(Or(EqualTo_string(JournalEntry.GetType.GetKey, 'meiji_restoration_mil'), Or(EqualTo_string(JournalEntry.GetType.GetKey, 'meiji_restoration_dip'), EqualTo_string(JournalEntry.GetType.GetKey, 'meiji_restoration_eco'))), Or(EqualTo_string(JournalEntry.GetType.GetKey, 'meiji_restoration_law'), Or(EqualTo_string(JournalEntry.GetType.GetKey, 'meiji_restoration_lad'), EqualTo_string(JournalEntry.GetType.GetKey, 'meiji_restoration_ray'))))]"
+		}
+	}
+}
+
+flowcontainer = {
+	name = "widget_joi_american_reconstraction_agendas"
+	joi_agenda_list = {
+		blockoverride "agenda_title" {
+			text = "american_reconstraction_agendas_header"
+		}
+		blockoverride "agenda_group" {
+			visible = "[ObjectsEqual(JournalEntryGroup.Self, GetJournalEntryGroup('je_group_usa_american_civil_war').Self)]"
+		}
+		blockoverride "agenda_filter" {
+			visible = "[Or(EqualTo_string(JournalEntry.GetType.GetKey, 'je_acw_reincorporate'), Or(EqualTo_string(JournalEntry.GetType.GetKey, 'je_acw_equality'), EqualTo_string(JournalEntry.GetType.GetKey, 'je_acw_wild_wild_west')))]"
+		}
+	}
+}
+
+flowcontainer = {
+	name = "widget_joi_westminster_agendas"
+	joi_agenda_list = {
+		blockoverride "agenda_title" {
+			text = "uk_parliament_westminster_agendas_header"
+		}
+		blockoverride "agenda_group" {
+			visible = "[Or(ObjectsEqual(JournalEntryGroup.Self, GetJournalEntryGroup('je_group_parliamentary_act').Self), ObjectsEqual(JournalEntryGroup.Self, GetJournalEntryGroup('je_group_political_institutions').Self))]"
+		}
+		blockoverride "agenda_filter" {
+			visible = "[Or(EqualTo_string(JournalEntry.GetType.GetKey, 'poor_law_act'), Or(EqualTo_string(JournalEntry.GetType.GetKey, 'elementary_education_1870_act'), Or(EqualTo_string(JournalEntry.GetType.GetKey, 'great_1867_parliament_reform'), Or(EqualTo_string(JournalEntry.GetType.GetKey, 'great_1918_parliament_reform'), Or(EqualTo_string(JournalEntry.GetType.GetKey, 'great_1922_parliament_reform'), Or(EqualTo_string(JournalEntry.GetType.GetKey, 'gbr_corn_law'), EqualTo_string(JournalEntry.GetType.GetKey, 'rebuild_westminster')))))))]"
+		}
+	}
+}
+
+flowcontainer = {
+	name = "widget_joi_fra_aferican_empire_agendas"
+	joi_agenda_list = {
+		blockoverride "agenda_title" {
+			text = "fra_aferican_empire_agendas_header"
+		}
+		blockoverride "agenda_group" {
+			visible = "[Or(ObjectsEqual(JournalEntryGroup.Self, GetJournalEntryGroup('je_group_conquest_of_the_dark_continent').Self), ObjectsEqual(JournalEntryGroup.Self, GetJournalEntryGroup('je_group_political_institutions').Self))]"
+		}
+		blockoverride "agenda_filter" {
+			visible = "[Or(EqualTo_string(JournalEntry.GetType.GetKey, 'fra_conqueror_tun'), Or(EqualTo_string(JournalEntry.GetType.GetKey, 'fra_conqueror_westaferica'), Or(EqualTo_string(JournalEntry.GetType.GetKey, 'fra_conqueror_mor'), Or(EqualTo_string(JournalEntry.GetType.GetKey, 'fra_conqueror_mauritania'), Or(EqualTo_string(JournalEntry.GetType.GetKey, 'fra_conqueror_madagascar'), Or(EqualTo_string(JournalEntry.GetType.GetKey, 'fra_conqueror_sahara'), Or(EqualTo_string(JournalEntry.GetType.GetKey, 'fra_conqueror_cameroon'), Or(EqualTo_string(JournalEntry.GetType.GetKey, 'fra_conqueror_niger'), Or(EqualTo_string(JournalEntry.GetType.GetKey, 'fra_north_aferica_province'), Or(EqualTo_string(JournalEntry.GetType.GetKey, 'fra_conqueror_chad'), Or(EqualTo_string(JournalEntry.GetType.GetKey, 'fra_west_aferica_province'), EqualTo_string(JournalEntry.GetType.GetKey, 'fra_mid_aferica_province'))))))))))))]"
+		}
+	}
+}
+
+flowcontainer = {
+	name = "widget_joi_westminster_prime_minister"
+	joi_officeholder = {
+		blockoverride "office_character" {
+			datacontext = "[AccessPlayer.GetHighestProminenceCharacterOfRole('character_role_joi_prime_minister')]"
+		}
+		blockoverride "office_filled" {
+			visible = "[And(AccessPlayer.MakeScope.Var('joi_prime_minister').IsSet, Character.IsValid)]"
+		}
+		blockoverride "office_vacant" {
+			visible = "[Not(And(AccessPlayer.MakeScope.Var('joi_prime_minister').IsSet, Character.IsValid))]"
+		}
+		blockoverride "office_tooltip" {
+			tooltip = "[SelectLocalization(GetScriptedGui('joi_westminster_is_caretaker').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End), 'joi_westminster_caretaker_pm_tt', 'joi_westminster_current_pm_tt')]"
+		}
+		blockoverride "office_label" {
+			text = "[SelectLocalization(GetScriptedGui('joi_westminster_is_caretaker').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End), 'joi_westminster_caretaker_pm', 'joi_westminster_current_pm')]"
+		}
+	}
+}
+
+flowcontainer = {
+	name = "widget_joi_supreme_court_chief_justice"
+	joi_officeholder = {
+		blockoverride "office_character" {
+			datacontext = "[AccessPlayer.GetHighestProminenceCharacterOfRole('character_role_joi_chief_justice')]"
+		}
+		blockoverride "office_filled" {
+			visible = "[Character.IsValid]"
+		}
+		blockoverride "office_vacant" {
+			visible = "[Not(Character.IsValid)]"
+		}
+		blockoverride "office_tooltip" {
+			tooltip = "joi_supreme_court_chief_justice_tt"
+		}
+		blockoverride "office_label" {
+			text = "joi_supreme_court_current_chief_justice"
+		}
+	}
+}
+
+flowcontainer = {
+	name = "widget_joi_amendments"
+	visible = "[Not(IsDataModelEmpty(JournalEntry.GetScriptedButtons))]"
+	direction = vertical
+	parentanchor = hcenter
+
+	background = {
+		alpha = 0.2
+		using = entry_bg_fancy_dark
+	}
+
+	panel_dropdown = {
+		blockoverride "section_header_left_text" {
+			text = "AMENDMENTS"
+		}
+		blockoverride "section_header_right_text" {
+			text = "JOURNAL_ENTRY_POSSIBLE_ACTIONS"
+		}
+		blockoverride "onclick" {
+			onclick = "[GetVariableSystem.Toggle('joi_amendments_collapsed')]"
+		}
+		blockoverride "onclick_showmore" {
+			visible = "[GetVariableSystem.Exists('joi_amendments_collapsed')]"
+		}
+		blockoverride "onclick_showless" {
+			visible = "[Not(GetVariableSystem.Exists('joi_amendments_collapsed'))]"
+		}
+		blockoverride "items_visibility" {
+			visible = "[Not(GetVariableSystem.Exists('joi_amendments_collapsed'))]"
+		}
+		blockoverride "items_parentanchor" {
+			parentanchor = hcenter
+		}
+		blockoverride "dropdown_datamodel" {
+			flipdirection = yes
+			datamodel_wrap = 2
+			datamodel = "[JournalEntry.GetScriptedButtons]"
+		}
+		blockoverride "item" {
+			widget = {
+				size = { 260 60 }
+
+				scripted_journal_entry_button = {
+					visible = "[Not(ScriptedButton.IsAutocomplete)]"
+					parentanchor = center
+				}
+				scripted_journal_entry_goal = {
+					visible = "[ScriptedButton.IsAutocomplete]"
+					parentanchor = center
+				}
+			}
+		}
+		blockoverride "second_list" {}
+		blockoverride "empty_state_visibility" {
+			visible = no
+		}
+	}
+}
+
+flowcontainer = {
+	name = "widget_joi_sublime_porte_grand_vizier"
+	joi_officeholder = {
+		blockoverride "office_character" {
+			datacontext = "[AccessPlayer.GetHighestProminenceCharacterOfRole('character_role_joi_grand_vizier')]"
+		}
+		blockoverride "office_filled" {
+			visible = "[Character.IsValid]"
+		}
+		blockoverride "office_vacant" {
+			visible = "[Not(Character.IsValid)]"
+		}
+		blockoverride "office_tooltip" {
+			tooltip = "joi_sublime_porte_grand_vizier_tt"
+		}
+		blockoverride "office_label" {
+			text = "joi_sublime_porte_current_grand_vizier"
+		}
+	}
+}
+
+flowcontainer = {
+	name = "widget_joi_erbfeind_agendas"
+	joi_agenda_list = {
+		blockoverride "agenda_title" {
+			text = "the_erbfeind_agendas_header"
+		}
+		blockoverride "agenda_group" {
+			visible = "[ObjectsEqual(JournalEntryGroup.Self, GetJournalEntryGroup('je_group_erbfeind').Self)]"
+		}
+		blockoverride "agenda_filter" {
+			visible = "[Or(EqualTo_string(JournalEntry.GetType.GetKey, 'the_erbfeind_control_alsace_lorraine'), Or(EqualTo_string(JournalEntry.GetType.GetKey, 'incorporated_alsace_lorraine'), Or(EqualTo_string(JournalEntry.GetType.GetKey, 'the_erbfeind_industrial_competition'), Or(EqualTo_string(JournalEntry.GetType.GetKey, 'the_erbfeind_deep_into_heartland'), Or(EqualTo_string(JournalEntry.GetType.GetKey, 'the_erbfeind_contest_lowlands'), Or(EqualTo_string(JournalEntry.GetType.GetKey, 'the_erbfeind_army_competition'), EqualTo_string(JournalEntry.GetType.GetKey, 'the_erbfeind_capital_competition')))))))]"
+		}
+	}
+}
+
+flowcontainer = {
+	name = "widget_joi_bundestag_agendas"
+	joi_agenda_list = {
+		blockoverride "agenda_title" {
+			text = "deutsch_bundestag_agendas_header"
+		}
+		blockoverride "agenda_group" {
+			visible = "[ObjectsEqual(JournalEntryGroup.Self, GetJournalEntryGroup('je_group_german_unification').Self)]"
+		}
+		blockoverride "agenda_filter" {
+			visible = "[EqualTo_string(JournalEntry.GetType.GetKey, 'carlsbad_decrees_journal')]"
+		}
+	}
+}
+
+flowcontainer = {
+	name = "widget_joi_deutsch_reich_agendas"
+	joi_agenda_list = {
+		blockoverride "agenda_title" {
+			text = "deutsch_reich_agendas_header"
+		}
+		blockoverride "agenda_group" {
+			visible = "[ObjectsEqual(JournalEntryGroup.Self, GetJournalEntryGroup('je_group_platz_an_der_sonne').Self)]"
+		}
+		blockoverride "agenda_filter" {
+			visible = "[Or(EqualTo_string(JournalEntry.GetType.GetKey, 'claim_cameroon'), Or(EqualTo_string(JournalEntry.GetType.GetKey, 'claim_namibia'), Or(EqualTo_string(JournalEntry.GetType.GetKey, 'claim_tanzania'), Or(EqualTo_string(JournalEntry.GetType.GetKey, 'claim_new_guinea'), EqualTo_string(JournalEntry.GetType.GetKey, 'claim_malaya')))))]"
+		}
+	}
+}
+
+flowcontainer = {
+	name = "widget_joi_wind_of_liberalism_agendas"
+	joi_agenda_list = {
+		blockoverride "agenda_title" {
+			text = "wind_of_liberalism_agendas_header"
+		}
+		blockoverride "agenda_group" {
+			visible = "[ObjectsEqual(JournalEntryGroup.Self, GetJournalEntryGroup('je_group_movement_for_democracy').Self)]"
+		}
+		blockoverride "agenda_filter" {
+			visible = "[Or(Or(EqualTo_string(JournalEntry.GetType.GetKey, 'aus_political_liberalism'), Or(EqualTo_string(JournalEntry.GetType.GetKey, 'aus_economic_liberalism'), EqualTo_string(JournalEntry.GetType.GetKey, 'aus_social_liberalism'))), Or(EqualTo_string(JournalEntry.GetType.GetKey, 'aus_political_conservatism'), Or(EqualTo_string(JournalEntry.GetType.GetKey, 'aus_economic_conservatism'), EqualTo_string(JournalEntry.GetType.GetKey, 'aus_social_conservatism'))))]"
+		}
+	}
+}

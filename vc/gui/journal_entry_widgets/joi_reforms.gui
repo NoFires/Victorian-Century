@@ -1,0 +1,158 @@
+﻿types joi_reform_types
+{
+	type joi_reform_progress = widget {
+		size = { 540 180 }
+		background = {
+			using = top_illu_properties
+			block "illustration" {}
+			alpha = 0.7
+		}
+
+		widget = {
+			size = { 160 180 }
+			parentanchor = left|vcenter
+			datacontext = "[AccessPlayer.AccessRuler]"
+
+			character_portrait_medium_torso_tsarpoint = {
+				parentanchor = center
+				visible = "[And(Character.IsValid, Not(Character.IsHistorical))]"
+			}
+			character_portrait_medium_torso_tsarpoint_historical_info_link = {
+				parentanchor = center
+				visible = "[And3(Character.IsValid, Character.IsHistorical, Not(StringIsEmpty(Character.GetHistoricalUrl)))]"
+			}
+			character_portrait_medium_torso_tsarpoint_historical_no_info_link = {
+				parentanchor = center
+				visible = "[And3(Character.IsValid, Character.IsHistorical, StringIsEmpty(Character.GetHistoricalUrl))]"
+			}
+			icon = {
+				visible = "[Not(Character.IsValid)]"
+				parentanchor = center
+				size = { 96 96 }
+				texture = "[JournalEntry.GetIcon]"
+			}
+		}
+
+		flowcontainer = {
+			direction = vertical
+			parentanchor = right|vcenter
+			position = { -12 0 }
+			margin = { 10 8 }
+			minimumsize = { 350 -1 }
+			spacing = 6
+			ignoreinvisible = yes
+			background = {
+				using = entry_bg_fancy_dark
+				alpha = 0.85
+			}
+
+			textbox = {
+				datacontext = "[AccessPlayer.AccessRuler]"
+				visible = "[Character.IsValid]"
+				parentanchor = hcenter
+				autoresize = yes
+				align = nobaseline
+				max_width = 318
+				elide = right
+				fontsize_min = 14
+				using = fontsize_large
+				default_format = "#v"
+				text = "[Character.GetFullNameNoFormatting]"
+			}
+
+			flowcontainer = {
+				parentanchor = hcenter
+				spacing = 8
+				tooltip = "[JournalEntry.GetGoalDesc]"
+				icon = {
+					size = { 36 36 }
+					texture = "[JournalEntry.GetIcon]"
+					parentanchor = vcenter
+				}
+				textbox = {
+					parentanchor = vcenter
+					autoresize = yes
+					align = nobaseline
+					fontsize = 24
+					block "tally" {}
+				}
+			}
+
+			# One seal per point. Individual reforms can finish in any order.
+			flowcontainer = {
+				parentanchor = hcenter
+				spacing = 6
+				tooltip = "[JournalEntry.GetGoalDesc]"
+				block "steps" {}
+				item = {
+					widget = {
+						size = { 42 42 }
+						background = {
+							texture = "gfx/interface/backgrounds/round_frame_dec.dds"
+						}
+						icon = {
+							block "completed" {}
+							parentanchor = center
+							size = { 29 29 }
+							texture = "gfx/interface/icons/generic_icons/green_checkmark.dds"
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+flowcontainer = {
+	name = "widget_joi_alexander_reform_progress"
+	joi_reform_progress = {
+		blockoverride "illustration" {
+			texture = "gfx/interface/illustrations/journal/je_group_illu_russia_great_reformer.dds"
+		}
+		blockoverride "tally" {
+			raw_text = "#v [JournalEntry.GetCountry.MakeScope.Var('alexander_reform_var').GetValue|0]#! / 4"
+		}
+		blockoverride "steps" {
+			datamodel = "[DataModelRepeatedItem('(int32)4')]"
+		}
+		blockoverride "completed" {
+			visible = "[GreaterThan_int32(FixedPointToInt(JournalEntry.GetCountry.MakeScope.Var('alexander_reform_var').GetValue), PdxGuiWidget.AccessParent.GetIndexInDataModel)]"
+		}
+	}
+}
+
+flowcontainer = {
+	name = "widget_joi_western_affairs_movement_progress"
+	joi_reform_progress = {
+		blockoverride "illustration" {
+			texture = "gfx/interface/illustrations/journal/je_group_illu_qing.dds"
+		}
+		blockoverride "tally" {
+			raw_text = "#v [JournalEntry.GetCountry.MakeScope.Var('western_affairs_movement_var').GetValue|0]#! / 6"
+		}
+		blockoverride "steps" {
+			datamodel = "[DataModelRepeatedItem('(int32)6')]"
+		}
+		blockoverride "completed" {
+			visible = "[GreaterThan_int32(FixedPointToInt(JournalEntry.GetCountry.MakeScope.Var('western_affairs_movement_var').GetValue), PdxGuiWidget.AccessParent.GetIndexInDataModel)]"
+		}
+	}
+}
+
+flowcontainer = {
+	name = "widget_joi_hundred_days_reform_progress"
+	joi_reform_progress = {
+		blockoverride "illustration" {
+			texture = "gfx/interface/illustrations/journal/je_group_illu_qing.dds"
+		}
+		blockoverride "tally" {
+			raw_text = "#v [JournalEntry.GetCountry.MakeScope.Var('hundred_days_reform_var').GetValue|0]#! / 3"
+		}
+		blockoverride "steps" {
+			datamodel = "[DataModelRepeatedItem('(int32)3')]"
+		}
+		blockoverride "completed" {
+			visible = "[GreaterThan_int32(FixedPointToInt(JournalEntry.GetCountry.MakeScope.Var('hundred_days_reform_var').GetValue), PdxGuiWidget.AccessParent.GetIndexInDataModel)]"
+		}
+	}
+}

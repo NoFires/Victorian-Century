@@ -1,0 +1,315 @@
+﻿l_english:
+    # German Empire Constitution  
+    verfassung_des_deutschen:0 "Imperial Constitution"  
+    verfassung_des_deutschen_reason:0 "With [ROOT.GetCountry.GetName] having achieved the unification of the German territories, the nascent Empire has brought the southern states under the rule of the #variable [SCOPE.GetRootScope.GetCountry.GetCapital.GetCityHubName] government#!. However, these states are far from obedient vassals—in fact, their former monarchs and administrations #bold continue to operate#!, particularly in the south, where they have merely adopted new titles while paying nominal allegiance to the #bold 'German Emperor'#!: [ROOT.GetCountry.GetRuler.GetPrimaryRoleTitle] [ROOT.GetCountry.GetRuler.GetFirstName].\n\nThis trend cannot be tolerated. To ensure our great [ROOT.GetCountry.GetName] does not repeat the mistakes of the #bold Holy Roman Empire#! and fracture once more, the central government and Reichstag must enforce a definitive #bold Constitution#! across the realm, legally binding these states to the imperial authority. Simultaneously, this constitution will shape the Empire's #bold future political system#!.\n\nThe new imperial government must first #bold solidify#! its control over the realm before pursuing further reforms."  
+    verfassung_des_deutschen_1_tt:0 "We must ensure no significant [concept_revolution] threatens the constitution within 1 year."  
+    verfassung_des_deutschen_2_tt:0 "If we adopt the #bold Bismarck Constitution#! or a #bold Liberal Constitution#!, the #bold Reichstag#! will become a permanent institution."  
+    verfassung_event_1_tt:0 "This will #bold prohibit#! the future establishment of a permanent Reichstag."  
+    verfassung_event_2_tt:0 "This will #bold allow#! the future establishment of a permanent Reichstag."  
+
+    # German Foreign Policy: Continental Policy  
+    kontinentalpolitik_des_deutschen:0 "Kontinentalpolitik"  
+    kontinentalpolitik_des_deutschen_reason:0 "“The study of the forces that shape, sustain, and alter states is the foundation of all political insight, revealing that the laws of power govern the world of nations just as gravity governs the material world. Ancient statecraft recognized this truth but drew a false and dangerous conclusion—the right of the strong. Modern thought has corrected this immoral fallacy, yet in rejecting the so-called 'right' of the strong, it often neglects the reality of their power and its political inevitability.”\n\nSince unification, [ROOT.GetCountry.GetName]'s influence has been anchored in Europe. Positioned at the continent’s crossroads and commanding the fertile German heartland, even the naval hegemon [SCOPE.sCountry('GBR_scope').GetName] or the once-dominant [SCOPE.sCountry('FRA_scope').GetName] must now defer to our authority in European affairs.\n\nWith our paramount interests lying in Europe rather than overseas, [ROOT.GetCountry.GetName] must diplomatically isolate potential continental rivals, preventing their alignment against us, while avoiding antagonizing the United Kingdom at the cost of colonial ambitions. Thus, we secure the most favorable diplomatic landscape for our European interests.\n\nFor now, Germany is content with power on the continent."  
+    change_ger_dip_1_tt:0 "If we hold more than 17 territories outside Europe, the Continental Policy will end.\nWe will shift to Weltpolitik!"  
+    kontinentalpolitik_des_deutschen_status:0 "#V #O Germany's power status, focused on European interests.#!#!"  
+    ger_event_1_1_tt:0 "If conditions are unmet, we will be forced to adopt Weltpolitik."  
+
+    # German Foreign Policy: Weltpolitik  
+    weltpolitik_des_deutschen:0 "Weltpolitik"  
+    weltpolitik_des_deutschen_reason:0 "“Germany faces the specter of a #bold two-front war#!: The Balkan conflicts have exposed the futility of mere peacekeeping. ‘Bulgaria—that small state between the Danube and the Balkans—was scarcely a significant enough prize… yet it dragged Europe from Moscow to the Pyrenees, from the North Sea to Palermo, into a war whose consequences none could foresee. By its end, few remembered why they had fought.’\n\nThe world's [concept_great_power] scramble for #bold overseas colonies#! cannot exclude [ROOT.GetCountry.GetName]. Bismarck’s old #bold Continental Policy#! is obsolete; our booming industry demands foreign markets for its goods, while industrial magnates clamor for raw materials. \n\nGermany’s march of conquest will not halt. Even if our enemies unite, we must wield the German sword to win #bold our place in the sun#!—land for the German plough!"  
+    change_ger_dip_2_tt:0 "If we hold fewer than 17 overseas territories, Weltpolitik will end.\nWe will revert to Continental Policy!"  
+    weltpolitik_des_deutschen_status:0 "#V #U Germany's colonial expansion, prioritizing overseas interests.#!#!"  
+    ger_event_1_2_tt:0 "If conditions are unmet, we will revert to Continental Policy."  
+    region_west_africa_state_tt:0 "The [concept_strategic_region] is [SCOPE.sStrategicRegion('platz_an_der_sonne_scope').GetName]"
+    indonesia_or_indochina_state_tt:0 "The [concept_strategic_region] is either [SCOPE.sStrategicRegion('region_indochina_scope').GetName] or [SCOPE.sStrategicRegion('region_indonesia_scope').GetName]"
+
+    # Austro-German Alliance (Zweibund)  
+    dip_zweibund:0 "The Zweibund"  
+    dip_zweibund_reason:0 "The Empire was forged in the iron and blood of [concept_war]. Though [ROOT.GetCountry.GetName] and [SCOPE.sCountry('AUS_scope').GetName] briefly clashed for dominance over the German world, Chancellor Bismarck overrode objections to #bold abandon#! the #bold Greater Germany#! vision, offering Austria a lenient peace and treating it as a #bold potential ally#!.\n\nAs Europe’s [concept_great_power] seek alliances to reshape the world—from Russia in the east to France in the west—our homeland risks encirclement. To break this isolation, we turn to our southern neighbor: [SCOPE.sCountry('AUS_scope').GetName], though weakened, boasts vast lands, manpower, and resources. With our guidance, it may yet become a steadfast partner.\n\n#bold Shared blood and the cultural bonds of Germanness#! unite us. Though separate states, the #bold Rhine#! and #bold Danube#! shall stand together, as they did against Napoleon!"  
+    dip_zweibund_possible_tt:0 "Chose the #bold Lesser Germany Solution#! during #bold German Unification#!."  
+    refuse_zweibund_tt:0 "This will revoke the Dual Alliance [concept_journal_entry] for both nations."  
+    dip_zweibund_status:0 "#bold #P Shared heritage may forge an [concept_alliance] between our nation and Austria.#!#!"  
+
+    # Alliance Actions  
+    dip_zweibund_1_button:0 "Dispatch Military Advisors"  
+    dip_zweibund_1_button_desc:0 "The War Ministry reports Austria’s forces suffer from incoordination and outdated command structures. Their officers lack strategic vision, their troops are poorly trained, and language barriers compound these flaws. Yet our seasoned officers can remedy this—by deploying elite personnel to train and lead Austrian units, we can mold their army into a capable ally."  
+    dip_zweibund_1_button_tt:0 "Grants 25 #bold trust#!.\nLimit: 1 advisory mission per 5 years!"  
+
+    dip_zweibund_2_button:0 "Sell Industrial Machinery"  
+    dip_zweibund_2_button_desc:0 "Austria’s industrial base lags behind ours, but our magnates are eager to sell them modern machinery—for a profit, of course."  
+    dip_zweibund_2_button_tt:0 "Grants 25 #bold trust#!.\nLimit: 1 sale per 5 years!"  
+
+    dip_zweibund_3_button:0 "Propose State Visit"  
+    dip_zweibund_3_button_desc:0 "Though German-Austrian friendship is sturdy, personal diplomacy strengthens ties. A royal visit to Vienna would resonate deeply."  
+    dip_zweibund_3_button_tt:0 "Grants 25 #bold trust#!.\nLimit: 1 visit per 5 years!"  
+
+    dip_zweibund_4_button:0 "Negotiate Trade Pact"  
+    dip_zweibund_4_button_desc:0 "Since the days of the German Confederation, Austria has been a vital trade partner. A mutually beneficial tariff agreement would further bind our economies."  
+    dip_zweibund_4_button_tt:0 "Costs 50 #bold trust#!.\nLimit: 1 pact per 5 years!"  
+
+    dip_zweibund_5_button:0 "Request Financial Aid"  
+    dip_zweibund_5_button_desc:0 "Our treasury’s emptiness is no secret, but Austria—among Europe’s wealthiest after Britain and France—may extend credit to an ally."  
+    dip_zweibund_5_button_tt:0 "Costs 50 #bold trust#!.\nLimit: 1 request per 5 years!"  
+
+    dip_zweibund_6_button:0 "Renew Alliance Treaty"  
+    dip_zweibund_6_button_desc:0 "With tensions rising, the Dual Alliance must be reaffirmed. Let us remind Vienna of its military obligations!"  
+    dip_zweibund_6_button_tt:0 "Limit: 1 renewal per 5 years."  
+    dip_zweibund_need_50_tt:0 "Minimum 50 trust required."  
+
+    # Imperial Reichstag
+    der_reichstag:0 "Imperial Reichstag"
+    der_reichstag_reason:0 "The progress bar displays the number of seats held by the current #bold majority party#!.\n#bold Liberal Party seats#! are influenced by multiple #tooltippable;tooltip:[Country.GetTooltipTag],reichstag_liberalism_tooltip_advance positive#! or #tooltippable;tooltip:[Country.GetTooltipTag],reichstag_liberalism_tooltip_delete negative#! conditions.\n#bold Conservative Party seats#! are influenced by multiple #tooltippable;tooltip:[Country.GetTooltipTag],reichstag_conservatism_tooltip_advance positive#! or #tooltippable;tooltip:[Country.GetTooltipTag],reichstag_conservatism_tooltip_delete negative#! conditions.\n#bold Social Democratic Party seats#! are influenced by multiple #tooltippable;tooltip:[Country.GetTooltipTag],reichstag_socialism_tooltip_advance positive#! or #tooltippable;tooltip:[Country.GetTooltipTag],reichstag_socialism_tooltip_delete negative#! conditions.\n\nThe #variable Imperial Reichstag#! and the [ROOT.GetCountry.GetRuler.GetPrimaryRoleTitle] of [ROOT.GetCountry.GetName] symbolize imperial unity. Administratively, the Reichstag shares legislative power with the Bundesrat, proposing and drafting bills while serving as the de facto supreme authority of [ROOT.GetCountry.GetName], with joint budgetary authority.\n\nThe Reichstag comprises #variable 382 members#!, dominated by three parties: the liberal #bold Free Conservative Party#!, the traditionalist #bold German Conservative Party#!, and the socialist #bold Social Democratic Party (SPD)#!. Members are elected through #bold direct [concept_election]#!, serving as representatives of the entire empire with parliamentary immunity, free from constituent mandates.\n\nAs the heart of [ROOT.GetCountry.GetName], all domestic legislation originates and is debated within these halls."
+
+    # Party Seat Mechanics
+    reichstag_liberalism_tooltip_advance:0 "These conditions #bold increase seats by 1 monthly#!:\n•Promoting the #bold Liberal Party#!\n•Having [GetLawType('law_right_of_assembly').GetName] or [GetLawType('law_protected_speech').GetName]\n•Having [GetLawType('law_elected_bureaucrats').GetName]\n•Having [GetLawType('law_laissez_faire').GetName]"
+    reichstag_liberalism_tooltip_delete:0 "These conditions #bold decrease seats by 1 monthly#!:\n•Promoting the #bold SPD#!\n•Having [GetLawType('law_censorship').GetName] or [GetLawType('law_outlawed_dissent').GetName]\n•Having [GetLawType('law_regulatory_bodies').GetName] or [GetLawType('law_worker_protections').GetName]\n•Having [GetLawType('law_wage_subsidies').GetName] or [GetLawType('law_old_age_pension').GetName]"
+
+    reichstag_conservatism_tooltip_advance:0 "These conditions #bold increase seats by 1 monthly#!:\n•Promoting the #bold Conservative Party#!\n•Having [GetLawType('law_appointed_bureaucrats').GetName]\n•Having [GetLawType('law_censorship').GetName] or [GetLawType('law_outlawed_dissent').GetName]\n•Having [GetLawType('law_dedicated_police').GetName] or [GetLawType('law_militarized_police').GetName]"
+    reichstag_conservatism_tooltip_delete:0 "These conditions #bold decrease seats by 1 monthly#!:\n•Promoting the #bold Liberal Party#!\n•Having [GetLawType('law_interventionism').GetName] or [GetLawType('law_cooperative_ownership').GetName]\n•Having [GetLawType('law_elected_bureaucrats').GetName]\n•Having [GetLawType('law_right_of_assembly').GetName] or [GetLawType('law_protected_speech').GetName]"
+
+    reichstag_socialism_tooltip_advance:0 "These conditions #bold increase seats by 1 monthly#!:\n•Promoting the #bold SPD#!\n•Having [GetLawType('law_interventionism').GetName] or [GetLawType('law_cooperative_ownership').GetName]\n•Having [GetLawType('law_regulatory_bodies').GetName] or [GetLawType('law_worker_protections').GetName]\n•Having [GetLawType('law_wage_subsidies').GetName] or [GetLawType('law_old_age_pension').GetName]"
+    reichstag_socialism_tooltip_delete:0 "These conditions #bold decrease seats by 1 monthly#!:\n•Promoting the #bold Conservative Party#!\n•Having [GetLawType('law_appointed_bureaucrats').GetName]\n•Having [GetLawType('law_dedicated_police').GetName] or [GetLawType('law_militarized_police').GetName]\n•Having [GetLawType('law_laissez_faire').GetName]"
+
+    # Party Statuses
+    der_reichstag_complete_tt:0 "The majority party will exert unique influence across national constituencies."
+    status_der_reichstag_liberalism:0 "#U #B Liberals currently hold a majority.#!#!"
+    status_der_reichstag_conservatism:0 "#O #B Conservatives currently hold a majority.#!#!"
+    status_der_reichstag_socialism:0 "#N #B Social Democrats currently hold a majority.#!#!"
+    status_der_reichstag_nobody:0 "#I #B No party currently holds a majority.#!#!"
+
+    # Party Promotion Actions
+    der_reichstag_encourage_liberalism_button:0 "Promote Liberals: #variable [ROOT.GetCountry.MakeScope.Var('liberalism_progress').GetValue|0]#! seats"
+    der_reichstag_encourage_liberalism_button_desc:0 "Liberal ideals are worthy of pursuit for democracy's sake - only a free Germany can shine brightest!"
+    not_already_encourage_liberalism:0 "Not currently promoting Liberals"
+    liberalism_progress_increase_5_tt:0 "Liberal seats will gain +1 monthly\nConservative seats will lose -1 monthly"
+
+    der_reichstag_encourage_conservatism_button:0 "Promote Conservatives: #variable [ROOT.GetCountry.MakeScope.Var('conservatism_progress').GetValue|0]#! seats"
+    der_reichstag_encourage_conservatism_button_desc:0 "The German spirit is profound, steadfast, and conservative - a bulwark against radicalism's dangers."
+    not_already_encourage_conservatism:0 "Not currently promoting Conservatives"
+    conservatism_progress_increase_5_tt:0 "Conservative seats will gain +1 monthly\nSPD seats will lose -1 monthly"
+
+    der_reichstag_encourage_socialism_button:0 "Promote SPD: #variable [ROOT.GetCountry.MakeScope.Var('socialism_progress').GetValue|0]#! seats"
+    der_reichstag_encourage_socialism_button_desc:0 "A government should serve the people's needs - democratic socialism's egalitarian vision deserves encouragement."
+    not_already_encourage_socialism:0 "Not currently promoting SPD"
+    socialism_progress_increase_5_tt:0 "SPD seats will gain +1 monthly\nLiberal seats will lose -1 monthly"
+
+    # Legislative Actions
+    der_reichstag_1_button:0 "Advance Liberal Reforms"
+    der_reichstag_1_button_desc:0 "The Liberals' dissatisfaction with our economic policies is well-known. Their proposals for tax reform and trade liberalization await parliamentary review."
+    der_reichstag_1_1_button_tt:0 "Liberals must hold majority"
+    der_reichstag_1_2_button_tt:0 "No new bills reviewed in 10 years"
+
+    der_reichstag_2_button:0 "Strengthen State Controls"
+    der_reichstag_2_button_desc:0 "Conservatives demand traditional governance. Their nationalist and protectionist trade policies stand ready for deliberation."
+    der_reichstag_2_1_button_tt:0 "Conservatives must hold majority"
+    der_reichstag_2_2_button_tt:0 "No new bills reviewed in 10 years"
+
+    der_reichstag_3_button:0 "Expand Welfare Budget"
+    der_reichstag_3_button_desc:0 "The SPD's campaign for social justice has gained momentum. Their welfare equalization proposals now require parliamentary attention."
+    der_reichstag_3_1_button_tt:0 "SPD must hold majority"
+    der_reichstag_3_2_button_tt:0 "No new bills reviewed in 10 years"
+
+    # German World Empire
+    deutsch_reich:0 "A Global Empire"
+    deutsch_reich_agendas_header:0 "The Path to a Global Empire"
+    deutsch_reich_reason:0 "#variable Count Bismarck#! once feared global entanglements, but his caution is now obsolete. As the world changes, [ROOT.GetCountry.GetName] must claim its share - or be left behind in this grand competition.\n\nWe should #bold never have excluded Germany from competing for fertile lands abroad#!: The era when others divided earth and sea while we ruled only the skies is over! Protecting our shipping, trade, and industrial interests - especially in the East and Africa - is paramount. We cannot tolerate the notion that freedom applies selectively among [concept_great_power]:\n\nWe demand that German #bold merchants, goods, flags and vessels#! receive equal respect worldwide!\n\nWe seek our #bold place in the sun#!, upholding diplomatic tradition while expanding [ROOT.GetCountry.GetName]'s global interests through all means necessary."
+    deutsch_reich_1_tt:0 "Currently or previously adopted $weltpolitik_des_deutschen$ [concept_journal_entry]"
+    deutsch_reich_2_tt:0 "Secured #bold all#! German Empire #bold claims#!"
+    deutsch_reich_3_tt:0 "Overseas expansion creates new opportunities."
+
+    # Claim Cameroon
+    claim_cameroon:0 "Claim West Africa"
+    claim_cameroon_reason:0 "As our nation progresses, Germany's strategy has entered a new phase - acquiring colonies to sustain our industrial growth. In this era when all great powers rush to the 'Dark Continent', our German fatherland must not fall behind. Among West African territories, Togo and Kamerun present ideal starting points for our expansion. [SCOPE.sCountry('FRA_scope').GetName] and [SCOPE.sCountry('GBR_scope').GetName], preoccupied with the fiercely contested Niger Delta, consider these regions strategically insignificant.\n\nThough mineral resources here are limited, the land is perfect for rubber plantations and timber production to fuel our heavy industry. Securing these territories would be effortless for [ROOT.GetCountry.GetName]. The time has come to advance and secure new Lebensraum!"
+    claim_cameroon_tt:0 "West African expansion may offend French interests...but who cares about France?"
+
+    # Claim Namibia
+    claim_namibia:0 "Claim Namibia"
+    claim_namibia_reason:0 "Namibia may appear as mere mountains and desert, but our expeditions reveal rich mineral deposits beneath its surface. Located in southwest Africa with Atlantic coastline, bordering Angola to the north and [SCOPE.sCountry('GBR_scope').GetName]'s South Africa to the south, this region offers strategic value with minimal political risks.\n\nWhile harsh climate and malaria threaten our colonists, controlling this territory could let us profit from the lucrative Cape Route. The diamond fields discovered in 1908 prove this wasteland's hidden worth."
+    claim_namibia_tt:0 "Southwest African expansion may displease Britain...but what can they do?"
+
+    # Claim Tanzania
+    claim_tanzania:0 "Claim Tanzania"
+    claim_tanzania_reason:0 "#bold Tanzania#!, accessible through Zanzibar's coastline, boasts fertile East African farmlands surrounded by mineral-rich regions, with #bold Lake Victoria#! to its north. The territory's agricultural potential is legendary, and [ROOT.GetCountry.GetName]'s industrialists crave its lands to #bold supply dyes and cotton#! for our textile mills.\n\nZanzibar, formerly Omani territory, #bold commands vital Indian Ocean trade routes#!. Our early trading posts here have established infrastructure and networks. While competitors remain distracted, we must seize this opportunity to claim what will become the #bold crown jewel#! of our African possessions!"
+    claim_tanzania_tt:0 "Conquering Tanzania will provide significant economic benefits to the Empire."
+
+    # Claim New Guinea
+    claim_new_guinea:0 "Claim New Guinea"
+    claim_new_guinea_reason:0 "New Guinea's vast landmass stands inversely proportional to its sparse population. This island offers valuable minerals, timber, and fisheries. Though remote, it could serve as an excellent plantation zone and naval base, becoming [ROOT.GetCountry.GetName]'s #bold forward operating base#! in Indochina and Indonesia.\n\nProximity to [SCOPE.sCountry('NET_scope').GetName] and [SCOPE.sCountry('GBR_scope').GetName]'s colonies means we must #bold act swiftly#! to claim our share before they dominate the region!"
+    claim_new_guinea_tt:0 "Though sparsely populated, New Guinea can support our East Asian expansion."
+
+    # Claim Southeast Asia
+    claim_malaya:0 "Claim Southeast Asia"
+    claim_malaya_reason:0 "The resource-rich Southeast Asian region encompassing Indochina and Indonesia offers immense value despite its tropical climate: dense jungles yielding premium teak, vast arable lands suitable for any cash crop.\n\nControl here would enable large-scale opium and silk cultivation, greatly benefiting our manufacturing sector. The Red River Delta could become breadbasket for [ROOT.GetCountry.GetName], supplying cheap grain. Meanwhile, Malaya's strategic position along the Straits commands history's wealthiest shipping lane.\n\nHowever, claiming this prize won't be easy. [SCOPE.sCountry('FRA_scope').GetName] guards its Indochinese interests jealously, while [SCOPE.sCountry('GBR_scope').GetName] dominates Malaya from Singapore. They may unite against our intervention. Yet realizing this vision of #bold 'German East Asia'#! would create the brightest jewel in the imperial crown..."
+    claim_malaya_tt:0 "Britain and France highly value their East Asian interests - our involvement may provoke them."
+
+    # Silesian Industrialization
+    schlesien_industrialize:0 "Industrialize Silesia"
+    schlesien_industrialize_reason:0 "#variable Silesia#! has been German since the #bold Holy Roman Empire#! era under the #bold Elector of Bohemia#!. After #bold Frederick the Great#!'s conquest in the Seven Years' War, cities like #bold Breslau#! flourished into Eastern Europe's premier textile and commercial centers.\n\nNow, the #bold Industrial Revolution#! makes economic development vital for [ROOT.GetCountry.GetName]. Silesia's rich mineral deposits attract imperial attention, while the Oder River's waterways sustain thriving industries and urban growth. Textile manufacturing expands steadily as resource extraction advances.\n\n#bold Yet this progress remains insufficient!# The government must intervene, channeling resources to accelerate Silesia's industrialization, transforming it into the mighty #bold industrial heart#! of [ROOT.GetCountry.GetName]'s economic body."
+    schlesien_industrialize_status:0 "Transform prosperous Silesia into a curcible of german industrial might!"
+
+    # Berlin Construction
+    berlin_industrialize: "Hobrecht Plan"
+    berlin_industrialize_reason: "Since the unification of Germany, Berlin has become the capital and cultural symbol of [ROOT.GetCountry.GetName]. Despite the renovations and reconstructions during the era of Frederick the Great, the rapid development of the industrial age and the surge in population have once again made the city increasingly crowded, with outdated infrastructure and low administrative efficiency, failing to reflect the grandeur and glory of the nation.\n\nThe [ROOT.GetCountry.GetRuler.GetPrimaryRoleTitle] has approved the large-scale expansion of Berlin under the 'Hobrecht Plan': we will expand the urban area, construct several ring roads completely encircling Berlin and Charlottenburg, and introduce new urban drainage systems and electrical facilities. Ultimately, we will create a well-structured, orderly, and brightly lit metropolis of [ROOT.GetCountry.GetName], allowing Berlin to truly stand among the greatest cities in the world."
+    berlin_industrialize_status: "Expand Berlin into the most prestigious city in Germany"
+
+    # Bavarian Industrialization
+    bavaria_industrialize:0 "Industrialize Bavaria"
+    bavaria_industrialize_reason:0 "Famed for its #bold beer#! [concept_good_production], #bold Bavaria#! since unification has been a patchwork of scattered towns and #bold semi-autonomous nobility#!. Though cities like Munich, Nuremberg and Augsburg grew rapidly during industrialization, they lack cohesive industrial capacity to support imperial ambitions.\n\nAs [ROOT.GetCountry.GetName]'s primary southern territory, Bavaria suffers from resource scarcity and poor infrastructure. The former #bold King of Bavaria#! retains considerable influence here, while #bold [concept_pop] growth#! and #bold agricultural reforms#! lag behind established industrial regions like Prussia.\n\nFacing these challenges, the cabinet has presented [ROOT.GetCountry.GetRuler.GetPrimaryRoleTitle] [ROOT.GetCountry.GetRuler.GetFirstName] with an ambitious plan to rapidly develop #bold Franconia#! and #bold Palatinate#! into a #bold new industrial core#! for southern Germany."
+    bavaria_industrialize_status:0 "Transform the Freistaat into an industrial powerhouse!"
+
+    # High Seas Fleet Construction Program
+    deutsch_hochseeflotte:0 "The Hochseeflotten-Programm"
+    deutsch_hochseeflotte_reason:0 "\"The trident of Neptune symbolizes our new mission...Wherever in the world a German citizen requires protection, wherever German honor must be upheld!\"\n\nAs [ROOT.GetCountry.GetName]'s maritime trade and overseas interests expand, we increasingly require a powerful fleet to safeguard our national interests. Furthermore, the [ROOT.GetCountry.GetRuler.GetPrimaryRoleTitle]'s pursuit of #bold Weltpolitik#! demands a formidable navy - for all know that [concept_fleet] remains the ultimate guarantor of overseas dominion.\n\nThough [SCOPE.sCountry('GBR_scope').GetName]'s #bold Royal Navy#! maintains overwhelming superiority, the advent of #bold dreadnoughts#! and other technological advances allow us to leverage our #bold industrial might#! to potentially surpass British naval power.\n\nThis will undoubtedly irritate Britain's #bold sensitive nerves#!, but for Germany's glory, we must advance this program!"
+    deutsch_hochseeflotte_tt:0 "A mighty fleet shall become the iron guarantor of our overseas interests!"
+    deutsch_hochseeflotte_complete_tt:0 "Our fleet must at least match the Royal Navy in strength."
+
+    # German-Italian Alliance (Steel Pact)
+    dip_stahlpakt:0 "Pact of Steel"
+    joi_alliance_map_stahlpakt_principal_tt:0 "This country is a #V leading country#! of the #yellow German-Italian Alliance#!."
+    joi_alliance_map_stahlpakt_subject_tt:0 "This country is a #V participant#! in the #yellow German-Italian Alliance#!."
+    dip_stahlpakt_reason:0 "#bold Greatness often begins humbly#!. Though our allies show unlimited potential, they currently pale before our enemies. As a European power, securing #bold favorable conditions#! for our allies could catalyze their domestic reforms.\n\n[SCOPE.sCountry('AUS_scope').GetName] now clashes with [SCOPE.sCountry('RUS_scope').GetName] over Balkan influence - Russia's Pan-Slavic pretensions encroach on Austria's backyard. By contrast, our mutual interests face fewer obstacles. A #bold defensive pact#! redirecting both nations' focus #bold overseas#! would multiply our strength. Long-term cooperation promises significant benefits."
+    dip_stahlpakt_possible_tt:0 "Germany has adopted $kontinentalpolitik_des_deutschen$ [concept_journal_entry]"
+    dip_stahlpakt_fail_tt:0 "Either signatory has abandoned the #bold Pact of Steel#!"
+    dip_stahlpakt_fail_2_tt:0 "Our nation is at war with Italy"
+    dip_stahlpakt_fail_3_tt:0 "Our nation is at war with Germany"
+    refuse_stahlpakt_tt:0 "This will revoke the Pact of Steel [concept_journal_entry] for both nations."
+
+    # Alliance Actions
+    dip_stahlpakt_1_button:0 "Renew Defensive Pact"
+    dip_stahlpakt_1_button_desc:0 "Our alliance nears expiration - perhaps renewal would be prudent."
+    stahlpakt_1_possibel_tt:0 "Limit: 1 renewal per 10 years"
+
+    dip_stahlpakt_2_button:0 "Conduct Joint Military Exercises"
+    dip_stahlpakt_2_button_desc:0 "Our proximity enables combined operations. Joint exercises would improve future coordination."
+    stahlpakt_2_possibel_tt:0 "Limit: 1 exercise per 5 years"
+
+    dip_stahlpakt_3_button:0 "Withdraw from the Aliiance"
+    dip_stahlpakt_3_button_desc:0 "This alliance serves no practical purpose. Per the original treaty's clauses, we shall terminate our participation."
+    stahlpakt_3_possibel_tt:0 "Requires current membership\nThis action will remove the Pact of Steel [concept_journal_entry] from both signatories"
+
+    # German Crown Lands Governance
+    lander_der_krone_government:0 "Imperial Crown Governance"
+    lander_der_krone_government_reason:0 "#B #P By the Grace of God, [ROOT.GetCountry.GetRuler.GetFirstName] [ROOT.GetCountry.GetRuler.GetPrimaryRoleTitle], Emperor of all Germans and Apostolic King of [ROOT.GetCountry.GetNameNoFlag], reigns as sovereign.#!#!\n\nSince the #V Paulskirche Constitution#!, #B the Frankfurt Parliament's resolutions made us subjects under His Imperial Majesty of [SCOPE.sCountry('GER_scope').GetName]#!, ending direct rule while #V granting autonomy#!. Residing permanently in Frankfurt, the [ROOT.GetCountry.GetRuler.GetPrimaryRoleTitle] is represented ceremonially in [ROOT.GetCountry.GetNameNoFlag] by an Imperial Governor, with provincial governors acting regionally.\n\nThough the Emperor has decentralized power under Frankfurt's constitutional #B [GetLawType('law_monarchy').GetName]#!, in our lands #B His Majesty's authority remains theoretically absolute#!. While defying imperial governance proves nearly impossible, pursuing greater autonomy may yet serve our #B great nation's independence and shared liberal ideals#!."
+    ####################################################
+    the_erbfeind_main:0 "The Erbfeind"
+    the_erbfeind_agendas_header:0 "Continental Rivalry"
+    erbfeind_map_fra_owner_tt:0 "This [concept_state] is sovereign #V French#! territory.\n@information! As #v $FRA$#!, defending the sovereignty of this [concept_state] is a priority."
+    erbfeind_map_ger_owner_tt:0 "This [concept_state] is sovereign #V German#! territory.\n@information! As #v $GER$#!, defending the sovereignty of this [concept_state] is a priority."
+    erbfeind_map_fra_subject_tt:0 "This [concept_state] is under the authority of #V $FRA$#!.\n@information! As #v $FRA$#!, controlling this [concept_state] will expand its power."
+    erbfeind_map_ger_subject_tt:0 "This [concept_state] is under the authority of #V $GER$#!.\n@information! As #v $GER$#!, controlling this [concept_state] will expand its power."
+    erbfeind_map_fra_ally_tt:0 "This country is a friend of #v $FRA$#! and may assist France in the rivalry.\n@information! Swaying this country during a war will give #v $FRA$#! a significant advantage."
+    erbfeind_map_ger_ally_tt:0 "This country is a friend of #v $GER$#! and may assist Germany in the rivalry.\n@information! Swaying this country during a war will give #v $GER$#! a significant advantage."
+    the_erbfeind_main_reason:0 "This [concept_journal_entry] will automatically end if we form #B Central Europe#!.\n\nEvery war seems destined to leave behind #B hatred between nations#!. Disputes of pure politics move only a few; the people may not understand why a war began, yet they willingly bear every sacrifice it demands to right an injustice or avenge a humiliation. Once a rift opens between two nations, anything that feeds their mutual hatred quickly finds support on both sides. Every grievance, old and new, coalesces into a single fury, soon intensified by the #V brutal violence inevitable in war#!.\n\nThe struggle between [SCOPE.sCountry('GER_scope').GetName] and [SCOPE.sCountry('FRA_scope').GetName] has endured so long that its origins have almost faded from memory. From the old wars of #B empires, dynasties, and the Rhine#! to the age of #B revolution and nation-states#!, the two countries have met time and again on the same battlefields of #yellow Europe#!. In opposing them, we discovered our own strength; through victory and defeat, we learned to regard them as our most dangerous adversary. It was through fighting them that we became a nation, and hatred of them seems to have become part of our #O patriotism#!.\n\nThere can be no doubt that #yellow Europe#! will witness a brutal war between [SCOPE.sCountry('GER_scope').GetName] and [SCOPE.sCountry('FRA_scope').GetName]. Only victory over them can bring #b all the glory#! to which our nation aspires. No other country inspires greater fear, and no other victory could confer equal prestige. #B On the #yellow European continent#!, we have only ever had one true rival.#!"
+    the_erbfeind_possible_tt:0 "#B Germany#! has been unified"
+    the_erbfeind_main_german_win_tt:0 "#B German#! progress has reached 500"
+    the_erbfeind_main_france_win_tt:0 "#B French#! progress has reached 500"
+    the_erbfeind_main_peace_tt:0 "Has completed the #V European Reconciliation#! [concept_journal_entry]"
+    the_erbfeind_0_status:0 "#B #G The continental balance of power is in equilibrium#!#!"
+    the_erbfeind_1_status:0 "#B #O The balance is shifting toward Germany#!#!"
+    the_erbfeind_2_status:0 "#B #O Germany holds the strategic advantage#!#!"
+    the_erbfeind_3_status:0 "#B #U The balance is shifting toward France#!#!"
+    the_erbfeind_4_status:0 "#B #U France holds the strategic advantage#!#!"
+    the_erbfeind_main_progress_bar_name:0 "Strategic Advantage"
+    the_erbfeind_main_progress_bar_ger_desc:0 "#b #V German Progress#!#!: [GetGlobalVariable('ger_erbfeind_score').GetValue|v0]"
+    the_erbfeind_main_progress_bar_fra_desc:0 "#b #V French Progress#!#!: [GetGlobalVariable('fra_erbfeind_score').GetValue|v0]"
+    the_the_erbfeind_main_progress_fra_pulse:0 "#B France#! has completed a rivalry objective"
+    the_the_erbfeind_main_progress_ger_pulse:0 "#B Germany#! has completed a rivalry objective"
+    the_erbfeind_pulse_complete_main_tt:0 "#G Our progress#! will increase by 50"
+    the_erbfeind_pulse_fail_main_tt:0 "#R Our rival's progress#! will increase by 50"
+    the_erbfeind_pulse_100_complete_main_tt:0 "#G Our progress#! will increase by 100"
+    the_erbfeind_pulse_100_fail_main_tt:0 "#R Our rival's progress#! will increase by 100"
+    the_erbfeind_pulse_500_complete_main_tt:0 "#G Our progress#! will increase by 500"
+    the_erbfeind_pulse_fail_500_main_tt:0 "#R Our rival's progress#! will increase by 500"
+    the_erbfeind_pulse_complete_25_main_tt:0 "#G Our progress#! will increase by 25"
+    the_erbfeind_pulse_fail_25_main_tt:0 "#R Our rival's progress#! will increase by 25"
+    the_erbfeind_pulse_timer_tt:0 "Has not completed another #V Rivalry#! [concept_journal_entry] within the past month"
+    the_erbfeind_main_peace_button:0 "Seek Reconciliation"
+    the_erbfeind_main_peace_button_desc:0 "In this age of transition, a new political order is taking shape. A united Europe should, and always will, retain its true diversity, provided it understands and cherishes its cultural heritage. France and Germany must come to see one another as especially close neighbors, and only reconciliation in friendship can make this possible. We must recognize the importance of cooperation. This will be reconciliation for the sake of Europe—a lasting peace!"
+    the_erbfeind_decisive_advantage_tt:0 "We must have gained at least #G 250 points#! of Strategic Advantage"
+    the_erbfeind_main_peace_button_tt:0 "Neither side has made this proposal within the past 5 years"
+    the_erbfeind_decisive_balance_tt:0 "The #V Continental Feud#! [concept_journal_entry] has been active for at least 50 years"
+    proposer_scope_reason_tt:0 "If they accept this proposal, the #V Continental Feud#! Journal Entry will immediately be suspended, hostilities between our countries will be put on hold, and both sides will receive the #V European Reconciliation#! Journal Entry.\nSuccessfully completing that Journal Entry will end the #V Continental Feud#! Journal Entry and establish the #B European Community#! #O Power Bloc#!. Both sides will join the same #O Trade League#!, and other countries in continental Europe will be invited to participate."
+    the_erbfeind_peace_event_b_tt:0 "We will accept their invitation to reconcile.\nThis will immediately suspend the #V Continental Feud#! Journal Entry and activate the #V European Reconciliation#! [concept_journal_entry] for both sides.\nSuccessfully completing that Journal Entry will end the #V Continental Feud#! Journal Entry and establish the #B European Community#! #O Power Bloc#!. Both sides will join the same #O Trade League#!, and other countries in continental Europe will be invited to participate."
+    the_erbfeind_peace_event_c_tt:0 "We will reject their invitation, preventing either side from proposing reconciliation again for 5 years."
+    the_erbfeind_main_war_button:0 "Promote Revanchism"
+    the_erbfeind_main_war_button_desc:0 "When the nation cries out in a struggle for survival, selfish interests must yield and partisan hatred must fall silent. Each individual must cast aside self-interest and recognize themselves as part of a greater whole. Our people must understand that an individual life is of little consequence beside the common good. The nation demands their sacrifice!"
+    the_erbfeind_capital_competition_liberte_button:0 "Issue a Proclamation of Liberation"
+    the_erbfeind_capital_competition_liberte_button_desc:0 "Our former capital is once again under the control of our army. To demonstrate confidence in victory and our determination to drive the enemy from our soil, the [ROOT.GetCountry.GetRuler.GetPrimaryRoleTitle] should return to the capital at once and address the nation to rally its spirits."
+    event_ger_16_tt:0 "Complete [concept_journal_entry] objectives related to the #V Franco-German Rivalry#! to advance the #V Continental Feud#! progress bar and determine the rivalry's #G ultimate victor#!.\nAlternatively, once one side has gained a #V Decisive Advantage#!, it may extend an olive branch to the other, achieve #B reconciliation between the two nations#!, and pursue #G lasting peace#!."
+    the_erbfeind_main_win_tooltip:0 "The outcome of this [concept_journal_entry] will vary depending on the #G victor#!, as shown below:"
+    the_erbfeind_main_german_paris_tt:0 "A #Y German#! #O Front#! has reached [GetStateRegion('STATE_ILE_DE_FRANCE').GetName], or the entire state of [GetStateRegion('STATE_ILE_DE_FRANCE').GetName] is owned"
+    the_erbfeind_main_german_berlin_tt:0 "A #Y French#! #O Front#! has reached [GetStateRegion('STATE_BRANDENBURG').GetName], or the entire state of [GetStateRegion('STATE_BRANDENBURG').GetName] is owned"
+    trigger_ger27_event_tt:0 "Triggers the #V [GetInterestGroupVariant('ig_intelligentsia',GetPlayer).GetLeader.GetLastName] Declaration#! event"
+    joi_flavor_ger_16c_tt:0 "#B Germany#! and #B France#! will be able to complete [concept_journal_entry] objectives related to the #V Franco-German Rivalry#! to advance the #V Continental Feud#! progress bar and determine the rivalry's #G ultimate victor#!.\nAlternatively, once one side has gained a #V Decisive Advantage#!, it may extend an olive branch to the other, achieve #B reconciliation between the two nations#!, and pursue #G lasting peace#!.\nThe extent of foreign intervention in continental affairs may also determine the outcome..."
+    # Continental Feud Objectives
+    the_erbfeind_control_alsace_lorraine:0 "The Erbfeind: Secure the Frontier"
+    the_erbfeind_control_alsace_lorraine_reason:0 "Since the French Revolution, increasing numbers of people in [GetStateRegion('STATE_ALSACE_LORRAINE').GetName] have turned culturally toward the [GetCulture('french').GetName] people and Paris. Yet without compulsory French-language education in France, #yellow German#! remains the everyday language of Alsace and the German-speaking parts of Lorraine.\n\nAs loyal brethren of the [ROOT.GetCountry.GetAdjectiveNoFlag] nation, the people of [GetStateRegion('STATE_ALSACE_LORRAINE').GetName] rightfully belong within [ROOT.GetCountry.GetName] as a sacred and inseparable part of our country. Moreover, the region occupies an exceptional strategic position, from which pressure can be brought to bear on the heartlands of both France and Germany. Whatever the cost, we must secure control of [GetStateRegion('STATE_ALSACE_LORRAINE').GetName]."
+    the_erbfeind_control_alsace_lorraine_tt:0 "Own [GetStateRegion('STATE_ALSACE_LORRAINE').GetName] for 10 years (currently [ROOT.GetCountry.MakeScope.Var('control_alsace_lorraine_var').GetValue|v0] months)"
+    the_erbfeind_pulse_fail_1_main_tt:0 "The other side has successfully completed this objective"
+    incorporated_alsace_lorraine:0 "Integrate Alsace-Lorraine"
+    incorporated_alsace_lorraine_possible_tt:0 "Either of the following:\n• Has successfully completed the #V Continental Feud: Secure the Frontier#! [concept_journal_entry]\n• Has retaken [GetStateRegion('STATE_ALSACE_LORRAINE').GetName] after failing the #V Continental Feud: Secure the Frontier#! [concept_journal_entry]"
+    incorporated_alsace_lorraine_reason:0 "Use the #L #V Promote National Values#!#! [concept_decree] in [GetStateRegion('STATE_ALSACE_LORRAINE').GetName] to assimilate the local [GetCulture('alemannic').GetName] population, or the #L #V Greener Grass Campaign#!#! [concept_decree] to encourage migration to the region.\n\nThe task of reintegrating the inhabitants of [GetStateRegion('STATE_ALSACE_LORRAINE').GetName], long estranged from the [ROOT.GetCountry.GetAdjectiveNoFlag] nation, is so formidable that it can only be entrusted to those of proven ability. What political force in [ROOT.GetCountry.GetName] has demonstrated a greater capacity to restore their [ROOT.GetCountry.GetAdjectiveNoFlag] character than the once-glorious people of us?\n\nWe should encourage young #b Alsatian artists#! to study at [ROOT.GetCountry.GetAdjective] universities and academies, vigorously develop local #O Universities#! rooted in [ROOT.GetCountry.GetAdjectiveNoFlag] culture, promote #O Migration#! to the region, and erase the lingering shadow of enemy rule. In doing so, we will secure the people of [GetStateRegion('STATE_ALSACE_LORRAINE').GetName] an #B inseparable place#! within the [ROOT.GetCountry.GetAdjectiveNoFlag] cultural family."
+    the_erbfeind_industrial_competition:0 "The Erbfeind: Economic Competition"
+    the_erbfeind_industrial_competition_reason:0 "Industry is flourishing across Europe. Growing demand for @coal!#V Coal#! and @steel!#V Steel#! has brought forth industrial empires such as those of #yellow Friedrich Krupp#! and #yellow Schneider#!. The advent of railways has made transport and the movement of people easier, while enabling the mass production of non-industrial goods.\n\nAn industrial triumph is an economic triumph, and an economic triumph is a #B victory for the [ROOT.GetCountry.GetAdjective] nation#!. If the #B government in [SCOPE.GetRootScope.GetCountry.GetCapital.GetCityHubName]#! wishes to gain the upper hand, then #B economic success#! will lay the foundations of our future glory."
+    the_erbfeind_industrial_competition_tt:0 "Maintain a higher #O GDP#! than your rival for #V 20#! years (currently #V [ROOT.GetCountry.MakeScope.Var('industrial_competition_var').GetValue|0]#! months)"
+    the_erbfeind_industrial_competition_fra_goal_tt:0 "Maintain a higher #O GDP#! than [SCOPE.sCountry('FRA_scope').GetName] for #V 20#! years (currently #V [ROOT.GetCountry.MakeScope.Var('industrial_competition_var').GetValue|0]#! months)"
+    the_erbfeind_industrial_competition_ger_goal_tt:0 "Maintain a higher #O GDP#! than [SCOPE.sCountry('GER_scope').GetName] for #V 20#! years (currently #V [ROOT.GetCountry.MakeScope.Var('industrial_competition_var').GetValue|0]#! months)"
+    the_erbfeind_deep_into_heartland:0 "The Erbfeind: Into the Heartland"
+    the_erbfeind_deep_into_heartland_reason:0 "We have secured control of [GetStateRegion('STATE_ALSACE_LORRAINE').GetName]. Our sights must now be set on #B the complete defeat of [SCOPE.sCountry('enemy_scope').GetName]#!. Their position in Europe still gives them enough power to threaten [ROOT.GetCountry.GetAdjective] interests. This cannot be allowed to continue.\n\nTo prove our superiority over our [SCOPE.sCountry('enemy_scope').GetAdjectiveNoFlag] enemy, we must seize their #V true heartlands#! and #B bring them under our own administration#!."
+    the_erbfeind_deep_into_heartland_tt:0 "Control the #yellow territories listed above#! for #V 5 years#! (currently #V [ROOT.GetCountry.MakeScope.Var('deep_into_heartland_var').GetValue|0]#! months)"
+    the_erbfeind_contest_lowlands:0 "The Erbfeind: Contest the Low Countries"
+    the_erbfeind_contest_lowlands_reason:0 "Since the dawn of the modern age, the mouth of the Rhine and the Low Countries have stood at the center of Europe's great-power struggles. From the cities and ports of Flanders to the trade networks linking the Rhine with the North Sea, this land has fostered one of Europe's wealthiest commercial regions while commanding the most important corridor between the plains of northern France and western Germany.\n\nFor [ROOT.GetCountry.GetName], the Low Countries must never become a springboard for an enemy invasion of our heartland. Only by securing the region under #B [ROOT.GetCountry.GetAdjectiveNoFlag] influence#! can we truly command the gateway from the North Sea to the Rhine and project our power across our rival's borders."
+    the_erbfeind_contest_lowlands_tt:0 "Maintain the #yellow conditions listed above#! for #V 5#! years (currently #V [ROOT.GetCountry.MakeScope.Var('contest_lowlands_var').GetValue|0]#! months)"
+    the_erbfeind_army_competition:0 "The Erbfeind: Army Competition"
+    the_erbfeind_army_competition_reason:0 "From the French standing army of Louis XIV to the militarized state built by Frederick the Great, competition between [SCOPE.sCountry('GER_scope').GetName] and [SCOPE.sCountry('FRA_scope').GetName] has always revolved around #yellow military power on land#!. Railways, breech-loading rifles, and modern systems of mobilization now allow the nations of #yellow Europe#! to assemble vast armies at unprecedented speed. A few weeks of fighting along the frontier may decide a nation's fate for decades to come.\n\nAn army merely capable of defending our borders cannot sustain the ambitions of [ROOT.GetCountry.GetName]. Our forces must consistently surpass our hereditary enemy in numbers, organization, and mobilization, compelling every statesman from Paris to Berlin to acknowledge that, when the next European war breaks out, the #B [ROOT.GetCountry.GetAdjectiveNoFlag] army#! will have the power to decide the continent's fate."
+    the_erbfeind_army_competition_tt:0 "Maintain a larger #yellow Army#! than your rival for #V 20#! years (currently #V [ROOT.GetCountry.MakeScope.Var('army_competition_var').GetValue|0]#! months)"
+    the_erbfeind_capital_competition:0 "The Erbfeind: Military Occupation"
+    the_erbfeind_capital_competition_reason:0 "From the Battle of Jena to the coalitions against France, the wars between [SCOPE.sCountry('GER_scope').GetName] and [SCOPE.sCountry('FRA_scope').GetName] have shown that occupying enemy territory carries a significance far beyond any peace treaty. Only when we hold their principal cities as victors can victory become a visible demonstration of #yellow power and standing#! before all Europe.\n\nOur hereditary enemy has now yielded to the might of [ROOT.GetCountry.GetName]. Yet a handful of victories cannot settle a rivalry that has endured for generations. We must turn our advantage into a lasting political reality, establish a #B [ROOT.GetCountry.GetAdjectiveNoFlag] military occupation#! of their territory, and make all of #yellow Europe#! understand who truly commands the continent."
+    the_erbfeind_capital_competition_tt:0 "The other country has remained our direct subject for #V 5#! consecutive years (currently #V [ROOT.GetCountry.MakeScope.Var('the_erbfeind_subject_months').GetValue|0]#! months)"
+    the_erbfeind_capital_competition_fra_button:0 "Declare an Occupation"
+    the_erbfeind_capital_competition_fra_button_desc:0 "The war has established a new balance of power between our countries. We will demand the military occupation of part of France and the transfer of its northern territories to our direct control until the new European order is secure. Of course, a more lenient approach may also be possible."
+    the_erbfeind_capital_competition_ger_button:0 "Declare an Occupation"
+    the_erbfeind_capital_competition_ger_button_desc:0 "The war has established a new balance of power between our countries. We will demand the military occupation of part of Germany and the transfer of its western territories to our direct control until the new European order is secure. Of course, a more lenient approach may also be possible."
+    hand_over_occupied_ger_tt:0 "The other country will transfer territories in northern France to us as an occupation zone."
+    hand_over_occupied_fra_tt:0 "The other country will transfer territories in western Germany to us as an occupation zone."
+    # European Reconciliation
+    european_reconciliation_main:0 "European Reconciliation"
+    joi_eu_map_proposer_tt:0 "This country leads European integration."
+    joi_eu_map_participant_tt:0 "This country participates in European integration."
+    european_reconciliation_main_reason:0 "For generations, the rivalry between [SCOPE.sCountry('GER_scope').GetName] and [SCOPE.sCountry('FRA_scope').GetName] has governed the fate of #O continental Europe#!. Every advance along their shared frontier has been celebrated by one side as a national triumph and remembered by the other as a humiliation to be avenged. #B War, alliances, and bitter hatred#! have dominated #yellow European#! politics, tearing this birthplace of modern civilization into ruins and killing fields.\n\nA #B #yellow reborn Europe#!#! must unite in peace. The divisions of this ancient, war-torn continent must be consigned to history. We now live in an age of #B vast economies and powerful political unions#!, and #yellow Europe#! can survive only by standing together. [SCOPE.sCountry('proposer_scope').GetName] is determined to devote itself wholeheartedly to this cause. Public opinion and practical initiatives are taking shape, leading #yellow Europe#! toward a new path.\n\nWe stand, of course, only at the #V beginning of this great undertaking#!. God willing, those who still hesitate will soon be persuaded. The #v idea of a confederation#! is about to be debated, and is already being embraced and examined at numerous international conferences. Now is the time to win the support of #yellow Europe's#! governments. #B If we remain united and advance with courage#!, a #V glorious future awaits, in which supranational law, fairness, justice, and the rule of law take the place of war!#!\n\n#tooltippable;tooltip:end_eu_rival_tt #b Political Reconciliation#!#!:\n•[JournalEntry.GetCustom('reconciliation_1_checkbox')]No [GetCulture('french').GetName] homelands are under [SCOPE.sCountry('GER_scope').GetAdjective] ownership\n•[JournalEntry.GetCustom('reconciliation_2_checkbox')]No [GetCulture('north_german').GetName] or [GetCulture('south_german').GetName] homelands are under [SCOPE.sCountry('FRA_scope').GetAdjective] ownership\n•[JournalEntry.GetCustom('reconciliation_3_checkbox')]The whole of [GetStateRegion('STATE_ALSACE_LORRAINE').GetName] is under either [SCOPE.sCountry('GER_scope').GetAdjective] or [SCOPE.sCountry('FRA_scope').GetAdjective] ownership, and the other side has renounced its #O Claim#!\n•[JournalEntry.GetCustom('reconciliation_4_checkbox')]The [SCOPE.sCountry('GER_scope').GetAdjective] and [SCOPE.sCountry('FRA_scope').GetAdjective] governments have a #V Defensive Pact#! or an #V Alliance#!\n#tooltippable;tooltip:eu_trade_tt #b Economic Union#!#!:\n•[JournalEntry.GetCustom('reconciliation_5_checkbox')]The [SCOPE.sCountry('GER_scope').GetAdjective] and [SCOPE.sCountry('FRA_scope').GetAdjective] governments have granted each other [concept_trade_privilege]\n•[JournalEntry.GetCustom('reconciliation_6_checkbox')]The [SCOPE.sCountry('GER_scope').GetAdjective] and [SCOPE.sCountry('FRA_scope').GetAdjective] governments have granted each other [concept_foreign_investment] rights\n•[JournalEntry.GetCustom('reconciliation_7_checkbox')]Both the [SCOPE.sCountry('GER_scope').GetAdjective] and [SCOPE.sCountry('FRA_scope').GetAdjective] economies hold at least 2.5% [concept_gdp_ownership] in the other\n•[JournalEntry.GetCustom('reconciliation_8_checkbox')]For each of [SCOPE.sGoods('coal_scope').GetName], [SCOPE.sGoods('iron_scope').GetName], and [SCOPE.sGoods('steel_scope').GetName], either the [SCOPE.sCountry('GER_scope').GetAdjective] or [SCOPE.sCountry('FRA_scope').GetAdjective] economy ranks among the #O top 3 producers#!\n#tooltippable;tooltip:eu_union_tt #b European Integration#!#!:\n•[JournalEntry.GetCustom('reconciliation_9_checkbox')]At least 5 countries are participating in the #V European Reconciliation#! [concept_journal_entry]\n•[JournalEntry.GetCustom('reconciliation_10_checkbox')]All countries participating in the #V European Reconciliation#! [concept_journal_entry] have enacted the same [concept_law] in both [GetLawGroup('lawgroup_citizenship').GetName] and [GetLawGroup('lawgroup_distribution_of_power').GetName]\n•[JournalEntry.GetCustom('reconciliation_11_checkbox')]All countries participating in the #V European Reconciliation#! [concept_journal_entry] have accepted the #V European Declaration#! (this treaty must be put forward by [SCOPE.sCountry('proposer_scope').GetName], the initiator of reconciliation, through #B Propose the Treaty of Paris#!)\n•[JournalEntry.GetCustom('reconciliation_12_checkbox')]All countries participating in the #V European Reconciliation#! [concept_journal_entry] have accepted the #V Treaty of Rome#! (this treaty must be put forward by [SCOPE.sCountry('proposer_scope').GetName], the initiator of reconciliation, through #B Propose the Treaty of Rome#!)"
+    european_reconciliation_treaty_of_paris_button_3_possible_tt:0 "Has fulfilled all requirements for #b Political Reconciliation#!"
+    european_reconciliation_treaty_of_rome_button_possible_tt:0 "Has fulfilled all requirements for #b Economic Union#!"
+    european_reconciliation_defense_integration_button_possible_tt:0 "Has fulfilled all requirements for #b European Integration#!"
+    european_reconciliation_2_status:0 "#yellow The idea of a supranational union spanning Europe is gaining support#!"
+    european_reconciliation_1_status:0 "#yellow Preliminary talks between Europe's nations have greatly improved the prospects of union#!"
+    european_reconciliation_0_status:0 "#yellow Europe's nations have concluded several multilateral agreements, bringing the European Community within reach#!"
+    end_eu_rival_tt:0 "#b Political Reconciliation#! means ending the longstanding political hostility between France and Germany, renouncing claims to each other's rightful territory, and taking the first steps toward cooperation."
+    eu_trade_tt:0 "#b Economic Union#! means binding the French and German economies together, reducing tariffs, allowing the free movement of capital and commercial cooperation between them, and achieving economic prosperity."
+    eu_union_tt:0 "#b European Integration#! means gaining the support of other European nations, extending the influence of the European Community initiative, harmonizing laws among its members, and persuading other countries to join the union."
+    european_reconciliation_main_progress_bar:0 "Duration of Peace"
+    european_reconciliation_main_progress_bar_desc:0 "Duration of Peace: #v [JournalEntry.GetCurrentBarProgress(ScriptedProgressBar.Self)|%]#! ([JournalEntry.GetCurrentBarValue(ScriptedProgressBar.Self)|1]/60)"
+    reconciliation_progress_tt:0 "#B France#! and #B Germany#! are at peace"
+    reconciliation_progress_2_tt:0 "#B France#! and #B Germany#! are at war"
+    agree_to_join_eu_tt:0 "We will resolve to #G join#! the initiative to establish a supranational European union, activating the #V European Reconciliation#! [concept_journal_entry]"
+    refuse_to_join_eu_tt:0 "We will resolve to #R withdraw#! from the initiative to establish a supranational European union, disabling the #V European Reconciliation#! [concept_journal_entry]"
+    european_reconciliation_main_fail_tt:0 "We have decided to #R withdraw#! from the initiative to establish a supranational European union"
+    european_reconciliation_complete_1_tt:0 "Peace between #yellow France#! and #yellow Germany#! has lasted for #B at least 5 uninterrupted years#!"
+    european_reconciliation_complete_2_tt:0 "The #V Propose the Treaty of Paris#! action has been completed, and our country has accepted the agreement"
+    european_reconciliation_complete_3_tt:0 "The #V Propose the Treaty of Rome#! action has been completed, and our country has accepted the agreement"
+    european_reconciliation_complete_4_tt:0 "Has fulfilled #V all requirements#! for #b Political Reconciliation#!, #b Economic Union#!, and #b European Integration#!"
+    european_reconciliation_treaty_of_paris_button:0 "Propose the Treaty of Paris"
+    european_reconciliation_treaty_of_paris_button_desc:0 "The foundations of reconciliation have been laid, and governments suited to the task have taken office. Europe's destiny will rest in the hands of its peoples. Time will tell whether they can shoulder this renewed responsibility and shape their future in freedom and order. The pace of further progress will depend on the outcome of this endeavor. We hope to set Europe on a path toward a community of free nations, beginning with a joint declaration establishing each country's position."
+    european_reconciliation_treaty_of_paris_button_possible_tt:0 "Is the initiator of #V European Reconciliation#! (current initiator: [SCOPE.sCountry('proposer_scope').GetName])"
+    european_reconciliation_treaty_of_paris_button_2_possible_tt:0 "This action has not yet been taken"
+    european_reconciliation_treaty_of_rome_button:0 "Propose the Treaty of Rome"
+    european_reconciliation_treaty_of_rome_button_desc:0 "The success of the #B Treaty of Paris#! offers an exceptional opportunity to give our union institutions worthy of its founding principles. These are the very principles that have brought Europe's quarrelling nations their first true peace in more than two thousand years. A golden age of global trade, democracy, and public happiness is possible—but will it come to pass? Everything depends on whether we can reach agreement on sound and ethical foundations."
+    european_reconciliation_defense_integration_button:0 "Propose European Military Integration"
+    european_reconciliation_defense_integration_button_desc:0 "Europe's destiny lies in peace. Its peoples need a true sense of collective security. For our common defense, we should demonstrate our commitment through practical and constructive action: supporting the immediate formation of a European army under a unified command, and calling on every member of the union to make an honorable contribution."
+    european_reconciliation_law_integration_button:0 "Propose Legal Harmonization"
+    european_reconciliation_law_integration_button_desc:0 "Once peace has come, we must work with our allies to investigate the roots of war and establish institutions to prevent such catastrophes from recurring. The answer can only lie in a united Europe. Others have attempted this before through force; only a democratic effort can secure the consent of nations. This time, we must seek unity through cooperation."
+    european_reconciliation_defense_integration_participant_possible_tt:0 "Is a participating country that has not yet accepted the military integration treaty"
+    leave_eu_event_tt:0 "We will reject this treaty. Our country will therefore #R withdraw#! from the initiative to establish a supranational European union, disabling the #V European Reconciliation#! [concept_journal_entry]."
+    is_processing_erbfeind_peace_tt:0 "Is neither attempting #V Reconciliation#! nor pursuing the #V European Reconciliation#! [concept_journal_entry]"
+    leavepowerbloc_please_tt:0 "@information!#B #V #R If you lead or belong to a Power Bloc, leave or dissolve it before selecting this option!#!#!#!"
+    sentenced_to_life_imprisonment_tt:0 "The #yellow Romanov#! Tsar and his family will be #o sentenced to life imprisonment#! after their trial."
+    has_treaty_of_paris_tt:0 "The #B Treaty of Paris#! has already been proposed."

@@ -1,0 +1,456 @@
+﻿#荷兰
+REPLACE_OR_CREATE:net_general_de_kock = {
+	first_name = Hendrik_Merkus
+	last_name = de_Kock
+	historical = yes
+	culture = cu:dutch
+	female = no
+	ideology = ideology_royalist
+	interest_group = ig_armed_forces
+	birth_date = 1779.5.25
+	home_region = STATE_HOLLAND
+	traits = {
+		forest_commander
+		expert_defensive_strategist
+		tactful
+		expert_colonial_administrator
+		ambitious
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:NET
+			c:NET ?= THIS
+		}
+		role = general
+		earliest_usage_date = 1836.1.1
+		latest_usage_date = 1865.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:net_general_michiels = {
+	first_name = Andreas_Victor
+	last_name = Michiels
+	historical = yes
+	culture = cu:dutch
+	female = no
+	ideology = ideology_moderate
+	interest_group = ig_armed_forces
+	birth_date = 1797.5.30
+	home_region = STATE_FLANDERS
+	traits = {
+		direct
+		reckless
+		basic_offensive_planner
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:NET
+			c:NET ?= THIS
+		}
+		role = general
+		earliest_usage_date = 1836.1.1
+		latest_usage_date = 1865.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:net_general_list = {
+	first_name = Frederik_Carel
+	last_name = List
+	historical = yes
+	culture = cu:dutch
+	female = no
+	ideology = ideology_moderate
+	interest_group = ig_armed_forces
+	birth_date = 1784.2.5
+	home_region = STATE_HOLLAND
+	traits = {
+		expert_artillery_commander
+		experienced_offensive_planner
+		meticulous
+		honorable
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:NET
+			c:NET ?= THIS
+		}
+		role = general
+		earliest_usage_date = 1836.1.1
+		latest_usage_date = 1850.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:net_general_knoop = {
+	first_name = Alexander
+	last_name = Knoop
+	historical = yes
+	culture = cu:dutch
+	religion = rel:protestant
+	female = no
+	birth_date = 1831.3.17
+	traits = {
+		expert_defensive_strategist
+		stalwart_defender
+		meticulous
+		brave
+	}
+	commander_usage = {
+		country_trigger = { exists = c:NET this = c:NET }
+		role = general
+		earliest_usage_date = 1852.3.17
+		latest_usage_date = 1888.1.1
+        #guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:net_general_waldeck = {
+	first_name = Carel
+	last_name = Waldeck
+	historical = yes
+	culture = cu:dutch
+	religion = rel:protestant
+	female = no
+	birth_date = 1827.6.9
+	traits = {
+		expert_offensive_planner
+		plains_commander
+		alcoholic
+		charismatic
+	}
+	commander_usage = {
+		country_trigger = { exists = c:NET this = c:NET }
+		role = general
+		earliest_usage_date = 1845.6.9
+		latest_usage_date = 1872.1.1
+        #guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:net_Frans_David_Cochius = {
+	first_name = Frans_David
+	last_name = Cochius
+	historical = yes
+	culture = cu:dutch
+	female = no
+	ideology = ideology_moderate
+	ig_leader = yes
+	is_general = yes
+	interest_group = ig_armed_forces
+	birth_date = 1787.12.3
+	home_region = STATE_HOLLAND
+	traits = {
+		forest_commander
+		meticulous
+		direct
+		experienced_offensive_planner
+	}
+	commander_usage = {
+		country_trigger = { exists = c:NET this = c:NET }
+		role = general
+		earliest_usage_date = 1836.1.1
+		latest_usage_date = 1848.1.1
+        #guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:NET_david_hendrik_chasse = { # General
+	is_general = yes
+	first_name = David_Hendrik
+	last_name = Chasse
+	historical = yes
+	culture = primary_culture
+	age = 71
+	home_region = STATE_HOLLAND
+	traits = {
+		wrathful
+		wounded # Right upper arm
+		expert_offensive_planner
+		basic_artillery_commander
+		brave
+	}
+}
+REPLACE_OR_CREATE:net_general_jonkheer = {
+	first_name = Willem
+	last_name = Jonkheer
+	historical = yes
+	culture = cu:dutch
+	religion = rel:protestant
+	female = no
+	birth_date = 1833.11.24
+	traits = {
+		experienced_offensive_planner
+		direct
+		imposing
+		basic_colonial_administrator
+	}
+	commander_usage = {
+		country_trigger = { exists = c:NET this = c:NET }
+		role = general
+		earliest_usage_date = 1858.1.1
+		latest_usage_date = 1888.1.1
+        #guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:net_general_faverey = {
+	first_name = Hendrik
+	last_name = Faverey
+	historical = yes
+	culture = cu:dutch
+	religion = rel:protestant
+	female = no
+	birth_date = 1834.1.30
+	traits = {
+		experienced_defensive_strategist
+		trench_rat
+		cocaine_addiction
+	}
+	commander_usage = {
+		country_trigger = { exists = c:NET this = c:NET }
+		role = general
+		earliest_usage_date = 1854.2.1
+		latest_usage_date = 1900.1.1
+        #guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:net_general_verhoeven = {
+	first_name = Pieter
+	last_name = Verhoeven
+	historical = yes
+	culture = cu:dutch
+	religion = rel:protestant
+	female = no
+	birth_date = 1836.8.3
+	traits = {
+		expert_offensive_planner
+		basic_artillery_commander
+		imposing
+	}
+	commander_usage = {
+		country_trigger = { exists = c:NET this = c:NET }
+		role = general
+		earliest_usage_date = 1858.8.3
+		latest_usage_date = 1900.1.1
+        #guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:net_general_koopman = {
+	first_name = Jacob
+	last_name = Koopman
+	historical = yes
+	culture = cu:dutch
+	female = no
+	religion = rel:protestant
+	birth_date = 1832.5.14
+	traits = {
+		experienced_defensive_strategist
+		stalwart_defender
+		cautious
+	}
+	commander_usage = {
+		country_trigger = { exists = c:NET this = c:NET }
+		role = general
+		earliest_usage_date = 1856.1.1
+		latest_usage_date = 1870.1.1
+        #guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:net_general_de_wit = {
+	first_name = Nicolaas
+	last_name = De_Wit
+	historical = yes
+	culture = cu:dutch
+	female = no
+	religion = rel:protestant
+	birth_date = 1830.10.8
+	traits = {
+		experienced_offensive_planner
+		resupply_commander
+		brave
+		direct
+	}
+	commander_usage = {
+		country_trigger = { exists = c:NET this = c:NET }
+		role = general
+		earliest_usage_date = 1856.10.8
+		latest_usage_date = 1880.1.1
+        #guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:net_general_van_helden = {
+	first_name = Frederik
+	last_name = Van_Helden
+	historical = yes
+	culture = cu:dutch
+	female = no
+	religion = rel:protestant
+	birth_date = 1835.2.26
+	traits = {
+		experienced_defensive_strategist
+		resupply_commander
+		surveyor
+		engineer
+		pious
+	}
+	commander_usage = {
+		country_trigger = { exists = c:NET this = c:NET }
+		role = general
+		earliest_usage_date = 1856.1.1
+		latest_usage_date = 1900.1.1
+        #guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:net_general_bastiaans = {
+	first_name = Adriaan
+	last_name = Bastiaans
+	historical = yes
+	culture = cu:dutch
+	female = no
+	religion = rel:protestant
+	birth_date = 1829.7.11
+	traits = {
+		experienced_defensive_strategist
+		honorable
+		innovative
+	}
+	commander_usage = {
+		country_trigger = { exists = c:NET this = c:NET }
+		role = general
+		earliest_usage_date = 1855.7.11
+		latest_usage_date = 1880.1.1
+        #guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:net_general_van_laarhoven = {
+	first_name = Theodoor
+	last_name = Van_Laarhoven
+	historical = yes
+	culture = cu:dutch
+	female = no
+	religion = rel:protestant
+	birth_date = 1831.12.4
+	traits = {
+		experienced_defensive_strategist
+		surveyor
+		charismatic
+		tactful
+	}
+	commander_usage = {
+		country_trigger = { exists = c:NET this = c:NET }
+		role = general
+		earliest_usage_date = 1857.12.4
+		latest_usage_date = 1876.1.1
+        #guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:net_admiral_de_boer = {
+	first_name = Jan
+	last_name = de_Boer
+	historical = yes
+	culture = cu:dutch
+	female = no
+	religion = rel:protestant
+	birth_date = 1835.2.17
+	traits = {
+		expert_naval_commander
+		persistent
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:NET
+			this = c:NET
+		}
+		role = admiral
+		earliest_usage_date = 1856.1.1
+		latest_usage_date = 1890.1.1
+        #guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:net_admiral_bronkhorst = {
+	first_name = Willem
+	last_name = Bronkhorst
+	historical = yes
+	culture = cu:dutch
+	female = no
+	religion = rel:protestant
+	birth_date = 1840.8.12
+	traits = {
+		experienced_naval_commander
+		basic_colonial_administrator
+		ambitious
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:NET
+			this = c:NET
+		}
+		role = admiral
+		earliest_usage_date = 1870.1.1
+		latest_usage_date = 1900.1.1
+        #guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:net_admiral_vermeulen = {
+	first_name = Pieter
+	last_name = Vermeulen
+	historical = yes
+	culture = cu:dutch
+	female = no
+	religion = rel:catholic
+	birth_date = 1845.5.20
+	traits = {
+		expert_naval_commander
+		brave
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:NET
+			this = c:NET
+		}
+		role = admiral
+		earliest_usage_date = 1864.1.1
+		latest_usage_date = 1910.1.1
+        #guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:net_admiral_koning = {
+	first_name = Hendrik
+	last_name = Koning
+	historical = yes
+	culture = cu:dutch
+	female = no
+	religion = rel:protestant
+	birth_date = 1837.10.3
+	traits = {
+		experienced_naval_commander
+		engineer
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:NET
+			this = c:NET
+		}
+		role = admiral
+		earliest_usage_date = 1867.1.1
+		latest_usage_date = 1887.1.1
+        #guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:net_admiral_van_der_veen = {
+	first_name = Cornelis
+	last_name = van_der_Veen
+	historical = yes
+	culture = cu:dutch
+	female = no
+	religion = rel:protestant
+	birth_date = 1839.3.9
+	traits = {
+		experienced_naval_commander
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:NET
+			this = c:NET
+		}
+		role = admiral
+		earliest_usage_date = 1869.1.1
+		latest_usage_date = 1880.1.1
+        #guaranteed to spawn if possible
+	}
+}

@@ -1,0 +1,45 @@
+﻿###荷兰/比利时########################################################################
+batavia_provisional_government = {#巴达维亚政府
+	icon = gfx/interface/icons/generic_icons/in_government_icon.dds
+	country_acceptance_no_shared_language_trait_add = 20
+	country_war_support_battles_decrease_mult = -0.15
+	country_military_goods_cost_mult = -0.25
+}
+
+batavia_colonial_army = {#东印度征兵
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	state_conscription_rate_add = 0.03
+	building_training_rate_mult = 0.5
+	state_building_barrack_max_level_add = 10
+	state_building_conscription_center_max_level_add = 25
+}
+
+cultivation_system_state_modifier = {#栽培制度
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	building_group_bg_plantations_throughput_add = 0.15
+	state_working_adult_ratio_add = 0.025
+	state_food_security_add = -0.1
+}
+
+capital_city_batavia_modifier = {#东印度之星
+	icon = gfx/interface/icons/joi_icons/great_city_icon.png
+	state_migration_pull_mult = 0.33
+	building_throughput_add = 0.1
+	building_group_bg_manufacturing_employee_mult = -0.05
+	building_group_bg_infrastructure_employee_mult = -0.1
+	state_market_access_price_impact = 0.025
+}
+
+industrialized_batavia = {#爪哇工业区
+	icon = gfx/interface/icons/invention_icons/open_hearth_process.dds
+	building_throughput_add = 0.1
+	state_migration_pull_mult = 0.25
+	building_group_bg_manufacturing_employee_mult = -0.05
+	state_market_access_price_impact = 0.025
+}
+
+company_admiralty_rijkswerf_character_modifier = {#海军部造船厂
+	icon = gfx/interface/icons/joi_icons/admiralty_rijkswerf.png
+	country_max_companies_add = 1
+	country_officers_pol_str_mult = 0.25
+}

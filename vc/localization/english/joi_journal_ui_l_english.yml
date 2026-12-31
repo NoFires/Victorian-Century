@@ -1,0 +1,5 @@
+﻿l_english:
+ je_group_aus_empire: "$house_of_habsburg$"
+ je_group_erbfeind: "The Situation in Europe"
+ je_group_global_erbfeind: "$je_group_erbfeind$"
+ chinsese_royal_court_collapes: "$chinese_royal_court_collapse$"

@@ -1,0 +1,1896 @@
+﻿namespace = joi_flavor_tur
+
+joi_flavor_tur.38 = {#外放委任
+	type = country_event
+	placement = root
+	title = joi_flavor_tur.38.t
+	desc = joi_flavor_tur.38.d
+	flavor = joi_flavor_tur.38.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	gui_window = event_window_1char_tabloid
+
+	left_icon = scope:osman_heir_scope
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/joi_icons/tur_sublime_porte.png"
+
+	trigger = {
+		exists = heir
+		heir ?= {
+			has_variable = abult_osman_heir
+			NOT = {
+				has_modifier = no_prince_governor_character_modifier
+				has_modifier = prince_governor_character_modifier
+				has_trait = special_prince_governor
+			}
+		}
+		NOT = { has_variable = tur_harem_events_start_var }
+		NOT = { has_variable = disable_heir_governor_var }
+	}
+
+	immediate = {
+		set_variable = { name = tur_harem_events_timer years = 2 }
+		random_scope_state = {
+			limit = {
+				is_incorporated = yes
+				state_region = {
+					is_homeland = cu:turkish
+				}
+			}
+			save_scope_as = prince_governor_state
+		}
+		heir ?= {
+			save_scope_as = osman_heir_scope
+		}
+		set_variable = { name = tur_harem_events_start_var years = 10 }
+	}
+
+	option = {
+
+		name = joi_flavor_tur.38.a
+
+		heir = {
+			add_modifier = { name = no_prince_governor_character_modifier years = 10 }
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_tur.38.b
+		default_option = yes
+
+		set_variable = agree_heir_governor
+		scope:prince_governor_state = {
+			add_modifier = prince_governor_state_modifier
+		}
+		heir = {
+			add_modifier = prince_governor_character_modifier
+		}
+	}
+}
+
+joi_flavor_tur.39 = {#委任归来
+	type = country_event
+	placement = root
+	title = joi_flavor_tur.39.t
+	desc = joi_flavor_tur.39.d
+	flavor = joi_flavor_tur.39.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	gui_window = event_window_1char_tabloid
+
+	left_icon = scope:osman_heir_scope
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/joi_icons/tur_sublime_porte.png"
+
+	trigger = {
+		has_variable = agree_heir_governor
+		heir ?= {
+			has_variable = heir_governor_event_1_var
+			has_variable = heir_governor_event_2_var
+		}
+		NOT = { has_variable = tur_harem_events_start_var }
+		exists = heir
+		heir ?= {
+			has_modifier = prince_governor_character_modifier
+			OR = {
+				has_trait = sickly
+				has_trait = cruel
+				has_trait = alcoholic
+			}
+		}
+		NOT = { has_variable = tur_harem_events_timer }
+		any_scope_state = {
+			has_modifier = prince_governor_state_modifier
+		}
+		exists = heir
+	}
+
+	immediate = {
+		remove_variable = agree_heir_governor
+		if = {
+			limit = {
+				heir ?= { has_variable = heir_governor_event_1_var }
+			}
+			heir ?= { remove_variable = heir_governor_event_1_var }
+		}
+		if = {
+			limit = {
+				heir ?= { has_variable = heir_governor_event_2_var }
+			}
+			heir ?= { remove_variable = heir_governor_event_2_var }
+		}
+		heir ?= {
+			save_scope_as = osman_heir_scope
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_tur.39.a
+
+		custom_tooltip = {
+		text = prince_governor_event_1_tt
+		set_variable = { name = disable_heir_governor_var years = 4 }
+		}
+		random_scope_state = {
+			limit = {
+				has_modifier = prince_governor_state_modifier
+			}
+			remove_modifier = prince_governor_state_modifier
+		}
+		heir = {
+			remove_modifier = prince_governor_character_modifier
+		}
+		add_treasury = -5000000
+	}
+
+	option = {
+
+		name = joi_flavor_tur.39.b
+		default_option = yes
+
+		custom_tooltip = {
+		text = prince_governor_event_2_tt
+		set_variable = { name = disable_heir_governor_var years = 10 }
+		}
+		random_scope_state = {
+			limit = {
+				has_modifier = prince_governor_state_modifier
+			}
+			remove_modifier = prince_governor_state_modifier
+		}
+		heir = {
+			remove_modifier = prince_governor_character_modifier
+			add_trait = expensive_tastes
+		}
+	}
+}
+
+joi_flavor_tur.40 = {#总督的岁月
+	type = country_event
+	placement = root
+	title = joi_flavor_tur.40.t
+	desc = joi_flavor_tur.40.d
+	flavor = joi_flavor_tur.40.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	gui_window = event_window_1char_tabloid
+
+	left_icon = scope:osman_heir_scope
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/joi_icons/tur_sublime_porte.png"
+
+	trigger = {
+		has_variable = agree_heir_governor
+		heir ?= {
+			has_variable = heir_governor_event_1_var
+			has_variable = heir_governor_event_2_var
+		}
+		NOT = { has_variable = tur_harem_events_timer }
+		NOT = { has_variable = tur_harem_events_start_var }
+		any_scope_state = {
+			has_modifier = prince_governor_state_modifier
+		}
+		exists = heir
+	}
+
+	immediate = {
+		if = {
+			limit = { has_variable = agree_heir_governor }
+			remove_variable = agree_heir_governor
+		}
+		random_scope_state = {
+			limit = {
+				has_modifier = prince_governor_state_modifier
+			}
+			save_scope_as = prince_governor_state
+		}
+		heir ?= {
+			save_scope_as = osman_heir_scope
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_tur.40.a
+		default_option = yes
+
+		heir ?= {
+			remove_modifier = prince_governor_character_modifier
+			add_trait = special_prince_governor
+		}
+		random_scope_state = {
+			limit = {
+				has_modifier = prince_governor_state_modifier
+			}
+			remove_modifier = prince_governor_state_modifier
+		}
+	}
+}
+
+joi_flavor_tur.41 = {#成人仪式
+	type = country_event
+	placement = root
+	title = joi_flavor_tur.41.t
+	desc = joi_flavor_tur.41.d
+	flavor = joi_flavor_tur.41.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	gui_window = event_window_1char_tabloid
+
+	left_icon = scope:osman_heir_scope
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/joi_icons/tur_sublime_porte.png"
+
+	trigger = {
+		exists = heir
+		heir ?= {
+			age >= 16
+			NOT = { has_variable = abult_osman_heir }
+		}
+	}
+
+	immediate = {
+		heir ?= {
+			set_variable = abult_osman_heir
+			save_scope_as = osman_heir_scope
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_tur.41.a
+
+		show_as_tooltip = {
+			heir ?= {
+				add_character_role = general
+			}
+		}
+		heir ?= {
+			set_variable = general_osman_heir
+		}
+		custom_tooltip = {
+		text = prince_governor_event_3_tt
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_tur.41.b
+		default_option = yes
+
+		custom_tooltip = {
+		text = prince_governor_event_4_tt
+		}
+	}
+}
+
+joi_flavor_tur.42 = {#苏丹皇太后的支持
+	type = country_event
+	placement = root
+	title = joi_flavor_tur.42.t
+	desc = joi_flavor_tur.42.d
+	flavor = joi_flavor_tur.42.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "ep1_persian_court"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/joi_icons/tur_sublime_porte.png"
+
+	trigger = {
+		exists = heir
+		heir ?= {
+			age >= 16
+			has_variable = abult_osman_heir
+		}
+		NOT = { has_variable = event_tur_42_var }
+	}
+
+	immediate = {
+		set_variable = { name = event_tur_42_var years = 10 }
+		if = {
+			limit = {
+				any_scope_state = {
+					has_modifier = prince_governor_state_modifier
+				}
+			}
+			random_scope_state = {
+				limit = {
+					has_modifier = prince_governor_state_modifier
+				}
+				save_scope_as = prince_governor_state
+			}
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_tur.42.a
+
+		heir ?= {
+			add_modifier = { name = no_support_from_valide_modifier years = 10 }
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_tur.42.b
+		default_option = yes
+
+		heir ?= {
+			add_modifier = { name = support_from_valide_modifier years = 10 }
+		}
+	}
+
+	option = {
+
+		trigger = {
+			any_scope_state = {
+				has_modifier = prince_governor_state_modifier
+			}
+		}
+
+		name = joi_flavor_tur.42.c
+
+		scope:prince_governor_state = {
+			add_modifier = { name = prince_governer_full_trust years = 10 }
+		}
+		heir ?= {
+			add_modifier = { name = support_from_valide_modifier years = 10 }
+		}
+	}
+}
+
+joi_flavor_tur.43 = {#总督的繁荣
+	type = country_event
+	placement = scope:prince_governor_state
+	title = joi_flavor_tur.43.t
+	desc = joi_flavor_tur.43.d
+	flavor = joi_flavor_tur.43.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "middleeast_upperclass_party"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/joi_icons/tur_sublime_porte.png"
+
+	trigger = {
+		has_variable = agree_heir_governor
+		exists = heir
+		heir ?= {
+			has_modifier = prince_governor_character_modifier
+			NOT = { has_variable = heir_governor_event_1_var }
+		}
+		NOT = { has_variable = tur_harem_events_timer }
+		any_scope_state = {
+			has_modifier = prince_governor_state_modifier
+		}
+	}
+
+	immediate = {
+		heir ?= {
+			set_variable = heir_governor_event_1_var
+		}
+		set_variable = { name = tur_harem_events_timer years = 4 }
+		random_scope_state = {
+			limit = {
+				has_modifier = prince_governor_state_modifier
+			}
+			save_scope_as = prince_governor_state
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_tur.43.a
+
+		scope:prince_governor_state = {
+			add_modifier = { name = good_osman_prince_1_rule years = 10 }
+			add_loyalists_in_state = {
+				value = 0.1
+			}
+		}
+		random_list = {
+			20 = {
+				if = {
+					limit = {
+						heir ?= {
+							NOT = {
+								has_trait = master_bureaucrat
+							}
+						}
+					}
+					heir ?= {
+						add_trait = master_bureaucrat
+					}
+				}
+			}
+			20 = {
+				if = {
+					limit = {
+						heir ?= {
+							NOT = {
+								has_trait = innovative
+							}
+						}
+					}
+					heir ?= {
+						add_trait = innovative
+					}
+				}
+			}
+			20 = {
+				if = {
+					limit = {
+						heir ?= {
+							NOT = {
+								has_trait = ambitious
+							}
+						}
+					}
+					heir ?= {
+						add_trait = ambitious
+					}
+				}
+			}
+			40 = {
+				if = {
+					limit = {
+						heir ?= {
+							NOT = {
+								has_trait = meticulous
+							}
+						}
+					}
+					heir ?= {
+						add_trait = meticulous
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_tur.43.b
+		default_option = yes
+
+		scope:prince_governor_state = {
+			add_modifier = { name = good_osman_prince_2_rule years = 10 }
+			add_loyalists_in_state = {
+				value = 0.1
+			}
+		}
+		random_list = {
+			65 = {
+				if = {
+					limit = {
+						heir ?= {
+							NOT = {
+								has_trait = basic_political_operator
+								has_trait = experienced_political_operator
+								has_trait = expert_political_operator
+							}
+						}
+					}
+					heir ?= {
+						add_trait = basic_political_operator
+					}
+				}
+			}
+			25 = {
+				if = {
+					limit = {
+						heir ?= {
+							NOT = {
+								has_trait = basic_political_operator
+								has_trait = experienced_political_operator
+								has_trait = expert_political_operator
+							}
+						}
+					}
+					heir ?= {
+						add_trait = experienced_political_operator
+					}
+				}
+			}
+			5 = {
+				if = {
+					limit = {
+						heir ?= {
+							NOT = {
+								has_trait = basic_political_operator
+								has_trait = experienced_political_operator
+								has_trait = expert_political_operator
+							}
+						}
+					}
+					heir ?= {
+						add_trait = expert_political_operator
+					}
+				}
+			}
+			5 = {
+				if = {
+					limit = {
+						heir ?= {
+							OR = {
+								has_trait = basic_political_operator
+								has_trait = experienced_political_operator
+								has_trait = expert_political_operator
+							}
+						}
+					}
+					heir ?= {
+						add_trait = inspirational_orator
+					}
+				}
+			}
+		}
+	}
+}
+
+joi_flavor_tur.44 = {#在前线的王子总督
+	type = country_event
+	placement = root
+	title = joi_flavor_tur.44.t
+	desc = joi_flavor_tur.44.d
+	flavor = joi_flavor_tur.44.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "ip3_officer_inspecting_peasant_conscripts"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/joi_icons/tur_sublime_porte.png"
+
+	trigger = {
+		has_variable = agree_heir_governor
+		exists = heir
+		heir ?= {
+			has_modifier = prince_governor_character_modifier
+			has_variable = general_osman_heir
+			NOT = { has_variable = heir_governor_event_2_var }
+		}
+		is_at_war = yes
+	}
+
+	immediate = {
+		heir ?= {
+			set_variable = heir_governor_event_2_var
+		}
+		random_country = {
+			limit = {
+				has_war_with = ROOT
+				NOT = { THIS = ROOT }
+			}
+			save_scope_as = enemy_country_scope
+		}
+		ig:ig_armed_forces = {
+			leader = {
+				save_scope_as = progress_pasha_scope
+			}
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_tur.44.a
+
+		heir ?= { add_modifier = great_osman_prince_commander_modifier }
+		random_list = {
+			50 = {
+				if = {
+					limit = {
+						heir ?= {
+							NOT = {
+								has_trait = plains_commander
+							}
+						}
+					}
+					heir ?= {
+						add_trait = plains_commander
+					}
+				}
+			}
+			25 = {
+				if = {
+					limit = {
+						heir ?= {
+							NOT = {
+								has_trait = surveyor
+							}
+						}
+					}
+					heir ?= {
+						add_trait = surveyor
+					}
+				}
+			}
+			25 = {
+				if = {
+					limit = {
+						heir ?= {
+							NOT = {
+								has_trait = celebrity_commander
+							}
+						}
+					}
+					heir ?= {
+						add_trait = celebrity_commander
+					}
+				}
+			}
+		}
+		random_list = {
+			75 = {
+				if = {
+					limit = {
+						heir ?= {
+							NOT = {
+								has_trait = basic_offensive_planner
+								has_trait = experienced_offensive_planner
+								has_trait = expert_offensive_planner
+							}
+						}
+					}
+					heir ?= {
+						add_trait = basic_offensive_planner
+					}
+				}
+			}
+			20 = {
+				if = {
+					limit = {
+						heir ?= {
+							NOT = {
+								has_trait = basic_offensive_planner
+								has_trait = experienced_offensive_planner
+								has_trait = expert_offensive_planner
+							}
+						}
+					}
+					heir ?= {
+						add_trait = experienced_offensive_planner
+					}
+				}
+			}
+			5 = {
+				if = {
+					limit = {
+						heir ?= {
+							NOT = {
+								has_trait = basic_offensive_planner
+								has_trait = experienced_offensive_planner
+								has_trait = expert_offensive_planner
+							}
+						}
+					}
+					heir ?= {
+						add_trait = expert_offensive_planner
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_tur.44.b
+		default_option = yes
+
+		heir ?= { add_modifier = great_osman_prince_commander_modifier }
+		random_list = {
+			75 = {
+				if = {
+					limit = {
+						heir ?= {
+							NOT = {
+								has_trait = basic_offensive_planner
+								has_trait = experienced_offensive_planner
+								has_trait = expert_offensive_planner
+							}
+						}
+					}
+					heir ?= {
+						add_trait = basic_offensive_planner
+					}
+				}
+			}
+			20 = {
+				if = {
+					limit = {
+						heir ?= {
+							NOT = {
+								has_trait = basic_offensive_planner
+								has_trait = experienced_offensive_planner
+								has_trait = expert_offensive_planner
+							}
+						}
+					}
+					heir ?= {
+						add_trait = experienced_offensive_planner
+					}
+				}
+			}
+			5 = {
+				if = {
+					limit = {
+						heir ?= {
+							NOT = {
+								has_trait = basic_offensive_planner
+								has_trait = experienced_offensive_planner
+								has_trait = expert_offensive_planner
+							}
+						}
+					}
+					heir ?= {
+						add_trait = expert_offensive_planner
+					}
+				}
+			}
+		}
+		random_list = {
+			75 = {
+				if = {
+					limit = {
+						heir ?= {
+							NOT = {
+								has_trait = basic_artillery_commander
+								has_trait = experienced_artillery_commander
+								has_trait = expert_artillery_commander
+							}
+						}
+					}
+					heir ?= {
+						add_trait = basic_artillery_commander
+					}
+				}
+			}
+			20 = {
+				if = {
+					limit = {
+						heir ?= {
+							NOT = {
+								has_trait = basic_artillery_commander
+								has_trait = experienced_artillery_commander
+								has_trait = expert_artillery_commander
+							}
+						}
+					}
+					heir ?= {
+						add_trait = experienced_artillery_commander
+					}
+				}
+			}
+			5 = {
+				if = {
+					limit = {
+						heir ?= {
+							NOT = {
+								has_trait = basic_artillery_commander
+								has_trait = experienced_artillery_commander
+								has_trait = expert_artillery_commander
+							}
+						}
+					}
+					heir ?= {
+						add_trait = expert_artillery_commander
+					}
+				}
+			}
+		}
+	}
+}
+
+joi_flavor_tur.45 = {#奥斯曼的儿子
+	type = country_event
+	placement = root
+	title = joi_flavor_tur.45.t
+	desc = joi_flavor_tur.45.d
+	flavor = joi_flavor_tur.45.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	gui_window = event_window_1char_lord_kitchener
+
+	left_icon = scope:progress_ruler_scope
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/joi_icons/tur_sublime_porte.png"
+
+	trigger = {
+	}
+
+	immediate = {
+		ig:ig_intelligentsia = {
+			leader = {
+				save_scope_as = progress_pasha_scope
+			}
+		}
+		ruler = {
+			save_scope_as = progress_ruler_scope
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_tur.45.a
+
+		create_character = {
+			last_name = Osmanoglu
+			culture = primary_culture
+			heir = yes
+			age = 14
+			dna = dna_mahmud_02
+			interest_group = ig_devout
+			ideology = ideology_theocrat
+			traits = {
+				pious
+				cautious
+			}
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_tur.45.b
+
+		create_character = {
+			last_name = Osmanoglu
+			culture = primary_culture
+			heir = yes
+			age = 14
+			dna = dna_mahmud_02
+			interest_group = ig_armed_forces
+			ideology = ideology_jingoist_leader
+			traits = {
+				direct
+				ambitious
+			}
+		}
+	}
+
+	option = {
+
+		trigger = {
+			year <= 1936
+		}
+
+		ai_chance = {
+			base = 100
+		}
+
+		name = joi_flavor_tur.45.c
+		default_option = yes
+
+		custom_tooltip = {
+		text = event_tur_history_heir_effect_tt
+		}
+		ottoman_event_heir_effect = yes
+	}
+
+	option = {
+
+		name = joi_flavor_tur.45.e
+
+		create_character = {
+			last_name = Osmanoglu
+			culture = primary_culture
+			heir = yes
+			age = 14
+			dna = dna_mahmud_02
+			interest_group = ig_petty_bourgeoisie
+			ideology = ideology_reformer
+			traits = {
+				persistent
+				charismatic
+			}
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_tur.45.g
+
+		create_character = {
+			last_name = Osmanoglu
+			culture = primary_culture
+			heir = yes
+			age = 14
+			dna = dna_mahmud_02
+			interest_group = ig_intelligentsia
+			ideology = ideology_modernizer_leader
+			traits = {
+				erudite
+				innovative
+			}
+		}
+	}
+}
+
+joi_flavor_tur.46 = {#持剑者帕夏？
+	type = country_event
+	placement = root
+	title = joi_flavor_tur.46.t
+	desc = joi_flavor_tur.46.d
+	flavor = joi_flavor_tur.46.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "middleeast_battlefield_trenches"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/joi_icons/tur_sublime_porte.png"
+
+	trigger = {
+	}
+
+	immediate = {
+		ig:ig_armed_forces = {
+			leader = {
+				save_scope_as = progress_pasha_scope
+			}
+		}
+		ruler = {
+			save_scope_as = progress_ruler_scope
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_tur.46.a
+
+		custom_tooltip = {
+		text = event_tur_46_a_tt
+		}
+		random_list = {
+			55 = {
+				create_character = {
+					culture = primary_culture
+					age = 38
+					interest_group = ig_armed_forces
+					ig_leader = yes
+					is_general = yes
+					commander_rank = commander_rank_5
+					ideology = ideology_jingoist_leader
+					traits = {
+						ambitious
+						basic_offensive_planner
+					}
+				}
+			}
+			25 = {
+				create_character = {
+					culture = primary_culture
+					age = 38
+					interest_group = ig_armed_forces
+					ig_leader = yes
+					is_general = yes
+					commander_rank = commander_rank_5
+					ideology = ideology_jingoist_leader
+					traits = {
+						brave
+						experienced_offensive_planner
+					}
+				}
+			}
+			15 = {
+				create_character = {
+					culture = primary_culture
+					age = 38
+					interest_group = ig_armed_forces
+					ig_leader = yes
+					is_general = yes
+					commander_rank = commander_rank_5
+					ideology = ideology_jingoist_leader
+					traits = {
+						honorable
+						experienced_offensive_planner
+						basic_artillery_commander
+					}
+				}
+			}
+			5 = {
+				create_character = {
+					culture = primary_culture
+					age = 38
+					interest_group = ig_armed_forces
+					ig_leader = yes
+					is_general = yes
+					commander_rank = commander_rank_5
+					ideology = ideology_jingoist_leader
+					traits = {
+						imposing
+						expert_offensive_planner
+						experienced_artillery_commander
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_tur.46.b
+		default_option = yes
+
+		custom_tooltip = {
+		text = event_tur_46_b_tt
+		}
+		random_list = {
+			50 = {
+				create_character = {
+					culture = primary_culture
+					age = 38
+					interest_group = ig_armed_forces
+					ig_leader = yes
+					is_general = yes
+					commander_rank = commander_rank_5
+					ideology = ideology_modernizer_leader
+					traits = {
+						persistent
+						pillager
+					}
+				}
+			}
+			30 = {
+				create_character = {
+					culture = primary_culture
+					age = 38
+					interest_group = ig_armed_forces
+					ig_leader = yes
+					is_general = yes
+					commander_rank = commander_rank_5
+					ideology = ideology_reformer
+					traits = {
+						erudite
+						innovative
+					}
+				}
+			}
+			19 = {
+				create_character = {
+					culture = primary_culture
+					age = 38
+					interest_group = ig_armed_forces
+					ig_leader = yes
+					is_general = yes
+					commander_rank = commander_rank_5
+					ideology = ideology_liberal_leader
+					traits = {
+						ambitious
+						basic_defensive_strategist
+					}
+				}
+			}
+			1 = {
+				create_character = {
+					first_name = al-Mustafa
+					last_name = Kemal
+					culture = primary_culture
+					age = 32
+					historical = yes
+					interest_group = ig_armed_forces
+					ig_leader = yes
+					is_general = yes
+					commander_rank = commander_rank_5
+					ideology = ideology_radical
+					traits = {
+						experienced_artillery_commander
+						charismatic
+						brave
+						expert_offensive_planner
+						celebrity_commander
+						expert_defensive_strategist
+						trench_rat
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_tur.46.c
+
+		custom_tooltip = {
+		text = event_tur_46_c_sublime_tt
+		set_variable = { name = event_tur_46_c_var years = 1 }
+		}
+		custom_tooltip = {
+		text = event_tur_46_c_tt
+		}
+		random_list = {
+			25 = {
+				create_character = {
+					culture = primary_culture
+					age = 38
+					interest_group = ig_armed_forces
+					ig_leader = yes
+					is_general = yes
+					commander_rank = commander_rank_5
+					ideology = ideology_authoritarian
+					traits = {
+						direct
+						basic_political_operator
+					}
+				}
+			}
+			25 = {
+				create_character = {
+					culture = primary_culture
+					age = 38
+					interest_group = ig_armed_forces
+					ig_leader = yes
+					is_general = yes
+					commander_rank = commander_rank_5
+					ideology = ideology_traditionalist
+					traits = {
+						charismatic
+						basic_diplomat
+					}
+				}
+			}
+			25 = {
+				create_character = {
+					culture = primary_culture
+					age = 38
+					interest_group = ig_armed_forces
+					ig_leader = yes
+					is_general = yes
+					commander_rank = commander_rank_5
+					ideology = ideology_royalist
+					traits = {
+						charismatic
+						basic_diplomat
+					}
+				}
+			}
+			15 = {
+				create_character = {
+					culture = primary_culture
+					age = 38
+					interest_group = ig_armed_forces
+					ig_leader = yes
+					is_general = yes
+					commander_rank = commander_rank_5
+					ideology = ideology_slaver
+					traits = {
+						charismatic
+						basic_diplomat
+					}
+				}
+			}
+			10 = {
+				create_character = {
+					culture = primary_culture
+					age = 38
+					interest_group = ig_armed_forces
+					ig_leader = yes
+					is_general = yes
+					commander_rank = commander_rank_5
+					ideology = ideology_theocrat
+					traits = {
+						ambitious
+						basic_defensive_strategist
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_tur.46.e
+
+		custom_tooltip = {
+		text = event_tur_46_e_tt
+		scope:progress_pasha_scope = { kill_character = yes }
+		}
+	}
+}
+
+joi_flavor_tur.47 = {#圣战诏书
+	type = country_event
+	placement = root
+	title = joi_flavor_tur.47.t
+	desc = joi_flavor_tur.47.d
+	flavor = joi_flavor_tur.47.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	gui_window = event_window_1char_lord_kitchener
+
+	left_icon = scope:progress_ruler_scope
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/joi_icons/tur_sublime_porte.png"
+
+	trigger = {
+	}
+
+	immediate = {
+		ruler = {
+			save_scope_as = progress_ruler_scope
+		}
+		ig:ig_devout = {
+			leader = {
+				save_scope_as = progress_pasha_scope
+			}
+		}
+		random_country = {
+			limit = {
+				has_war_with = ROOT
+				NOT = { THIS = ROOT }
+				country_rank >= rank_value:major_power
+				NOT = {
+					country_has_state_religion = rel:sunni
+					country_has_state_religion = rel:shiite
+					country_has_state_religion = rel:ibadi
+				}
+			}
+			save_scope_as = enemy_country_scope
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_tur.47.a
+
+		every_country = {
+			limit = {
+				OR = {
+					country_has_state_religion = rel:sunni
+					country_has_state_religion = rel:shiite
+					country_has_state_religion = rel:ibadi
+				}
+				NOT = { ROOT = THIS }
+				country_rank >= rank_value:unrecognized_regional_power
+			}
+			change_relations = {
+				country = root
+				value = 25
+			}
+			set_owes_obligation_to = {
+				country = root
+				setting = yes
+			}
+		}
+		add_modifier = { name = call_for_jihad_1_modifier years = 5 }
+	}
+
+	option = {
+
+		name = joi_flavor_tur.47.b
+		default_option = yes
+
+		add_loyalists = { value = 0.1 religion = rel:sunni }
+		add_loyalists = { value = 0.1 religion = rel:shiite }
+		add_modifier = { name = call_for_jihad_2_modifier years = 5 }
+	}
+}
+
+joi_flavor_tur.48 = {#宫廷赏赐
+	type = country_event
+	placement = root
+	title = joi_flavor_tur.48.t
+	desc = joi_flavor_tur.48.d
+	flavor = joi_flavor_tur.48.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "middleeast_islam"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/joi_icons/tur_sublime_porte.png"
+
+	trigger = {
+	}
+
+	immediate = {
+		ig:ig_intelligentsia = {
+			leader = {
+				save_scope_as = progress_pasha_scope
+			}
+		}
+		ruler = {
+			save_scope_as = progress_ruler_scope
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_tur.48.a
+
+		custom_tooltip = {
+		text = event_tur_48_a_sublime_tt
+		set_variable = { name = event_tur_48_a_var years = 1 }
+		}
+		add_modifier = { name = sublime_count_cash_rewards years = 1 multiplier = money_amount_multiplier_medium }
+		add_modifier = { name = sublime_count_prestige_rewards years = 1 }
+		add_modifier = { name = loyalists_sublime_1_count years = 5 }
+	}
+
+	option = {
+
+		name = joi_flavor_tur.48.b
+		default_option = yes
+
+		custom_tooltip = {
+		text = event_tur_46_b_sublime_tt
+		set_variable = { name = event_tur_48_b_var years = 1 }
+		}
+		add_modifier = { name = sublime_count_cash_rewards years = 1 multiplier = money_amount_multiplier_medium }
+		add_modifier = { name = loyalists_sublime_2_count years = 5 }
+	}
+
+	option = {
+
+		name = joi_flavor_tur.48.c
+
+		custom_tooltip = {
+		text = event_tur_46_c_sublime_tt
+		set_variable = { name = event_tur_48_b_var months = 6 }
+		}
+		add_modifier = { name = sublime_count_prestige_rewards years = 1 }
+		add_modifier = { name = loyalists_sublime_3_count years = 5 }
+	}
+}
+
+joi_flavor_tur.49 = {#新任大维齐尔？
+	type = country_event
+	placement = root
+	title = joi_flavor_tur.49.t
+	desc = joi_flavor_tur.49.d
+	flavor = joi_flavor_tur.49.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	gui_window = event_window_1char_tabloid
+
+	left_icon = scope:progress_pasha_scope
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/joi_icons/tur_sublime_porte.png"
+
+	trigger = {
+		joi_can_have_grand_vizier = yes
+		any_scope_character = {
+			has_role = character_role_joi_grand_vizier
+		}
+	}
+
+	immediate = {
+		random_scope_character = {
+			limit = {
+				has_role = character_role_joi_grand_vizier
+			}
+			save_scope_as = progress_pasha_scope
+			interest_group = {
+				save_scope_as = progress_ig_scope
+			}
+		}
+		scope:progress_pasha_scope = {
+			save_scope_as = army_pasha_scope
+		}
+		ig:ig_armed_forces = {
+			leader ?= {
+				save_scope_as = army_pasha_scope
+			}
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_tur.49.a
+
+		custom_tooltip = {
+		text = event_tur_49_a_sublime_tt
+		set_variable = { name = event_tur_49_a_var years = 1 }
+		}
+		custom_tooltip = {
+		text = event_tur_49_a_tt
+		scope:progress_pasha_scope = { joi_revoke_grand_vizier_effect = yes }
+		}
+		add_radicals = { value = 0.05 interest_group = scope:progress_ig_scope }
+		random_list = {
+			25 = {
+				create_character = {
+					culture = primary_culture
+					age = 48
+					interest_group = scope:progress_ig_scope
+					ig_leader = yes
+					ideology = ideology_modernizer_leader
+					traits = {
+						experienced_political_operator
+						hedonist
+						honorable
+					}
+
+					role = character_role_joi_grand_vizier
+				}
+			}
+			25 = {
+				create_character = {
+					culture = primary_culture
+					age = 48
+					interest_group = scope:progress_ig_scope
+					ig_leader = yes
+					ideology = ideology_reformer
+					traits = {
+						experienced_political_operator
+						master_bureaucrat
+						meticulous
+					}
+
+					role = character_role_joi_grand_vizier
+				}
+			}
+			20 = {
+				create_character = {
+					culture = primary_culture
+					age = 48
+					interest_group = scope:progress_ig_scope
+					ig_leader = yes
+					ideology = ideology_authoritarian
+					traits = {
+						experienced_political_operator
+						tactful
+						reserved
+					}
+
+					role = character_role_joi_grand_vizier
+				}
+			}
+			10 = {
+				create_character = {
+					culture = primary_culture
+					age = 48
+					historical = yes
+					interest_group = scope:progress_ig_scope
+					ig_leader = yes
+					ideology = ideology_humanitarian_royalist
+					traits = {
+						experienced_political_operator
+						basic_diplomat
+						direct
+					}
+
+					role = character_role_joi_grand_vizier
+				}
+			}
+			10 = {
+				create_character = {
+					culture = primary_culture
+					age = 48
+					historical = yes
+					interest_group = scope:progress_ig_scope
+					ig_leader = yes
+					ideology = ideology_positivist
+					traits = {
+						experienced_political_operator
+						basic_diplomat
+						direct
+					}
+
+					role = character_role_joi_grand_vizier
+				}
+			}
+			10 = {
+				create_character = {
+					culture = primary_culture
+					age = 48
+					historical = yes
+					interest_group = scope:progress_ig_scope
+					ig_leader = yes
+					ideology = ideology_corporatist_leader
+					traits = {
+						experienced_political_operator
+						basic_diplomat
+						direct
+					}
+
+					role = character_role_joi_grand_vizier
+				}
+			}
+		}
+
+
+	}
+
+	option = {
+
+		name = joi_flavor_tur.49.b
+		default_option = yes
+
+		custom_tooltip = {
+		text = event_tur_49_b_tt
+		scope:progress_pasha_scope = { joi_revoke_grand_vizier_effect = yes }
+		}
+
+		create_character = {
+			culture = primary_culture
+			interest_group = scope:progress_ig_scope
+			ig_leader = yes
+			role = character_role_joi_grand_vizier
+		}
+
+
+	}
+}
+
+joi_flavor_tur.50 = {#高门会议
+	type = country_event
+	placement = root
+	title = joi_flavor_tur.50.t
+	desc = joi_flavor_tur.50.d
+	flavor = joi_flavor_tur.50.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "ep1_central_asian_city"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/joi_icons/tur_sublime_porte.png"
+
+	trigger = {
+	}
+
+	immediate = {
+		random_interest_group = {
+			limit = {
+				is_in_government = yes
+				is_strongest_ig_in_government = yes
+			}
+			save_scope_as = progress_ig_scope
+			leader = {
+				save_scope_as = progress_pasha_scope
+			}
+		}
+	}
+
+	option = {
+
+		trigger = {
+			ig:ig_intelligentsia = {
+				is_in_government = yes
+			}
+		}
+
+		name = joi_flavor_tur.50.a
+
+		add_modifier = { name = sublime_porte_economy_focus years = 4 }
+		add_modifier = { name = sublime_porte_focus_cost years = 4 }
+	}
+
+	option = {
+
+		trigger = {
+			ig:ig_industrialists = {
+				is_in_government = yes
+			}
+		}
+
+		name = joi_flavor_tur.50.b
+		default_option = yes
+
+		add_modifier = { name = sublime_porte_navy_focus years = 4 }
+		add_modifier = { name = sublime_porte_focus_cost years = 4 }
+	}
+
+	option = {
+
+		trigger = {
+			ig:ig_armed_forces = {
+				is_in_government = yes
+			}
+		}
+
+		name = joi_flavor_tur.50.c
+
+		add_modifier = { name = sublime_porte_army_focus years = 4 }
+		add_modifier = { name = sublime_porte_focus_cost years = 4 }
+	}
+
+	option = {
+
+		name = joi_flavor_tur.50.e
+
+		custom_tooltip = {
+		text = event_tur_50_e_sublime_tt
+		set_variable = { name = event_tur_50_e_var years = 2 }
+		}
+		add_modifier = { name = sublime_porte_civil_focus years = 4 }
+		add_modifier = { name = sublime_porte_focus_cost years = 4 }
+	}
+
+	option = {
+
+		trigger = {
+			OR = {
+				ig:ig_devout = {
+					is_in_government = yes
+				}
+				ig:ig_trade_unions = {
+					is_in_government = yes
+				}
+			}
+		}
+
+		name = joi_flavor_tur.50.g
+
+		add_modifier = { name = sublime_porte_pop_focus years = 4 }
+		add_modifier = { name = sublime_porte_focus_cost years = 4 }
+	}
+}
+
+joi_flavor_tur.51 = {#心碎
+	type = country_event
+	placement = root
+	title = joi_flavor_tur.51.t
+	desc = joi_flavor_tur.51.d
+	flavor = joi_flavor_tur.51.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	gui_window = event_window_1char_tabloid
+
+	left_icon = scope:osman_heir_scope
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/joi_icons/tur_sublime_porte.png"
+
+	trigger = {
+		exists = heir
+		heir ?= {
+			has_variable = general_osman_heir
+		}
+		NOT = { has_variable = heart_broken_var }
+	}
+
+	immediate = {
+		heir ?= {
+			save_scope_as = osman_heir_scope
+		}
+		set_variable = { name = heart_broken_var years = 20 }
+		if = {
+			limit = {
+				has_variable = tur_harem_events_start_var
+			}
+			remove_variable = tur_harem_events_start_var
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_tur.51.a
+
+		random_list = {
+			60 = {
+				heir ?= {
+					add_modifier = { name = recovery_from_osman_disease months = 3 }
+				}
+			}
+			40 = {
+				heir ?= {
+					kill_character = yes
+				}
+				if = {
+					limit = {
+						has_variable = tur_harem_events_start_var
+					}
+					remove_variable = tur_harem_events_start_var
+				}
+				if = {
+					limit = {
+						has_variable = agree_heir_governor
+					}
+					remove_variable = agree_heir_governor
+				}
+			}
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_tur.51.b
+		default_option = yes
+
+		add_treasury = -10000
+		random_list = {
+			75 = {
+				heir ?= {
+					add_modifier = { name = recovery_from_osman_disease months = 3 }
+				}
+			}
+			25 = {
+				heir ?= {
+					kill_character = yes
+				}
+				if = {
+					limit = {
+						has_variable = tur_harem_events_start_var
+					}
+					remove_variable = tur_harem_events_start_var
+				}
+				if = {
+					limit = {
+						has_variable = agree_heir_governor
+					}
+					remove_variable = agree_heir_governor
+				}
+			}
+		}
+	}
+
+	option = {
+
+		trigger = {
+			has_technology_researched = pharmaceuticals
+		}
+
+		name = joi_flavor_tur.51.c
+
+		add_treasury = -50000
+		random_list = {
+			95 = {
+				heir ?= {
+					add_modifier = { name = recovery_from_osman_disease months = 3 }
+				}
+			}
+			5 = {
+				heir ?= {
+					kill_character = yes
+				}
+				if = {
+					limit = {
+						has_variable = tur_harem_events_start_var
+					}
+					remove_variable = tur_harem_events_start_var
+				}
+				if = {
+					limit = {
+						has_variable = agree_heir_governor
+					}
+					remove_variable = agree_heir_governor
+				}
+			}
+		}
+	}
+
+	option = {
+
+		trigger = {
+			has_technology_researched = quinine
+		}
+
+		name = joi_flavor_tur.51.e
+
+		add_treasury = -200000
+		random_list = {
+			99 = {
+				heir ?= {
+					add_modifier = { name = recovery_from_osman_disease months = 3 }
+				}
+			}
+			1 = {
+				heir ?= {
+					kill_character = yes
+				}
+				if = {
+					limit = {
+						has_variable = tur_harem_events_start_var
+					}
+					remove_variable = tur_harem_events_start_var
+				}
+				if = {
+					limit = {
+						has_variable = agree_heir_governor
+					}
+					remove_variable = agree_heir_governor
+				}
+			}
+		}
+	}
+
+	option = {
+
+		trigger = {
+			has_technology_researched = antibiotics
+		}
+
+		name = joi_flavor_tur.51.h
+
+		add_treasury = -100000
+		heir ?= {
+			add_modifier = { name = recovery_from_osman_disease months = 3 }
+		}
+	}
+}

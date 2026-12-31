@@ -1,0 +1,205 @@
+﻿types joi_crown_types
+{
+	# The same country journal group also contains unrelated imperial affairs.
+	type joi_crown_links = flowcontainer {
+		direction = vertical
+		ignoreinvisible = yes
+		datamodel = "[AccessPlayer.GetGroupsForActiveJournalEntries]"
+		item = {
+			flowcontainer = {
+				visible = "[ObjectsEqual(JournalEntryGroup.Self, GetJournalEntryGroup('je_group_aus_empire').Self)]"
+				direction = vertical
+				spacing = 3
+				ignoreinvisible = yes
+				datamodel = "[JournalEntryGroup.GetActiveJournalEntryTypes(GetPlayer.Self)]"
+				item = {
+					button = {
+						datacontext = "[AccessPlayer.GetJournalEntry(JournalEntryType.Self)]"
+						block "crown_filter" {}
+						enabled = "[JournalEntry.IsActive]"
+						onclick = "[InformationPanelBar.OpenJournalEntryPanel(JournalEntry.AccessSelf)]"
+						using = default_button
+						tooltipwidget = {
+							FancyTooltip_JournalEntry = {}
+						}
+
+						block "crown_content" {
+							size = { 512 38 }
+							icon = {
+								parentanchor = left|vcenter
+								position = { 10 0 }
+								size = { 32 32 }
+								texture = "[JournalEntry.GetIcon]"
+								alwaystransparent = yes
+							}
+							textbox = {
+								parentanchor = center
+								size = { 420 38 }
+								align = center|nobaseline
+								elide = right
+								fontsize_min = 13
+								text = "[JournalEntry.GetName]"
+								alwaystransparent = yes
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+
+	type joi_crown_target = widget {
+		size = { 364 36 }
+		tooltip = "crown_status"
+		textbox = {
+			size = { 224 36 }
+			align = left|vcenter|nobaseline
+			text = "habsburg_territory_autonomy"
+			default_format = "#title"
+			elide = right
+			fontsize_min = 13
+		}
+		textbox = {
+			position = { 224 0 }
+			size = { 82 36 }
+			align = right|vcenter|nobaseline
+			text = "concept_target"
+		}
+		textbox = {
+			parentanchor = right|vcenter
+			size = { 56 36 }
+			align = center|nobaseline
+			raw_text = "#v ≤ 0#!"
+		}
+	}
+
+	# Autonomy falls toward zero. A low reading alone never confirms completion.
+	type joi_crown_autonomy = widget {
+		size = { 364 36 }
+		alwaystransparent = yes
+		textbox = {
+			position = { 8 0 }
+			size = { 211 36 }
+			align = left|vcenter|nobaseline
+			elide = right
+			fontsize_min = 12
+			text = "[JournalEntry.GetName]"
+			alwaystransparent = yes
+		}
+		bad_progressbar_horizontal = {
+			position = { 224 0 }
+			parentanchor = left|vcenter
+			size = { 82 9 }
+			alwaystransparent = yes
+			blockoverride "values" {
+				value = "[FixedPointToFloat(JournalEntry.GetGoalProgressPercent)]"
+				min = 0
+				max = 1
+			}
+		}
+		textbox = {
+			parentanchor = right|vcenter
+			size = { 56 36 }
+			align = center|nobaseline
+			raw_text = "#v [JournalEntry.GetGoalProgressValue|1]#!"
+			alwaystransparent = yes
+		}
+	}
+}
+
+flowcontainer = {
+	name = "widget_joi_crowns"
+	parentanchor = hcenter
+	margin = { 8 6 }
+	margin_left = 62
+	spacing = 12
+	ignoreinvisible = yes
+	background = {
+		using = top_illu_properties
+		texture = "[JournalEntry.GetType.GetGroup.GetIllustration]"
+		alpha = 0.4
+	}
+
+	widget = {
+		size = { 94 132 }
+		parentanchor = vcenter
+		tooltip = "[JournalEntry.GetGoalDesc]"
+		icon = {
+			size = { 94 94 }
+			texture = "gfx/interface/icons/joi_icons/house_of_habsburg.png"
+		}
+		textbox = {
+			parentanchor = bottom|hcenter
+			size = { 94 36 }
+			align = center|nobaseline
+			fontsize = 24
+			raw_text = "#v [JournalEntry.GetCountry.MakeScope.Var('austrian_crown_var').GetValue|0]#! / 6"
+		}
+	}
+
+	flowcontainer = {
+		visible = "[JournalEntry.GetCountry.MakeScope.Var('start_aus_peoples_mission').IsSet]"
+		direction = vertical
+		parentanchor = vcenter
+		background = {
+			using = entry_bg_fancy_dark
+			alpha = 0.8
+		}
+		joi_crown_target = {}
+		joi_crown_links = {
+			blockoverride "crown_filter" {
+				visible = "[Or(Or(EqualTo_string(JournalEntry.GetType.GetKey, 'hungarian_crown'), EqualTo_string(JournalEntry.GetType.GetKey, 'bohemian_crown')), Or(Or(EqualTo_string(JournalEntry.GetType.GetKey, 'galician_crown'), EqualTo_string(JournalEntry.GetType.GetKey, 'illyrian_crown')), Or(EqualTo_string(JournalEntry.GetType.GetKey, 'lombardy_crown'), EqualTo_string(JournalEntry.GetType.GetKey, 'veneto_crown'))))]"
+			}
+			blockoverride "crown_content" {
+				size = { 364 36 }
+				joi_crown_autonomy = {}
+			}
+		}
+	}
+}
+
+flowcontainer = {
+	name = "widget_joi_crown_detail"
+	direction = vertical
+	parentanchor = hcenter
+	ignoreinvisible = yes
+	spacing = 4
+
+	widget = {
+		size = { 512 96 }
+		background = {
+			using = entry_bg_fancy_dark
+			alpha = 0.8
+		}
+		icon = {
+			parentanchor = left|vcenter
+			position = { 68 0 }
+			size = { 56 56 }
+			texture = "gfx/interface/icons/joi_icons/haus_habsburg.png"
+		}
+		flowcontainer = {
+			direction = vertical
+			parentanchor = right|vcenter
+			position = { -14 0 }
+			joi_crown_target = {}
+			divider_clean = { size = { 364 2 } }
+			joi_crown_autonomy = {}
+		}
+	}
+	joi_crown_links = {
+		blockoverride "crown_filter" {
+			visible = "[EqualTo_string(JournalEntry.GetType.GetKey, 'austrian_crown')]"
+		}
+	}
+}
+
+flowcontainer = {
+	name = "widget_joi_hungarian_prerequisites"
+	parentanchor = hcenter
+	ignoreinvisible = yes
+	joi_crown_links = {
+		blockoverride "crown_filter" {
+			visible = "[Or(EqualTo_string(JournalEntry.GetType.GetKey, 'hungarian_nobles_problem'), EqualTo_string(JournalEntry.GetType.GetKey, 'marching_through_budapest'))]"
+		}
+	}
+}

@@ -1,0 +1,4590 @@
+﻿namespace = joi_flavor_gbr
+
+joi_flavor_gbr.1 = {#不列颠治世
+	type = country_event
+	placement = root
+	title = joi_flavor_gbr.1.t
+	desc = joi_flavor_gbr.1.d
+	flavor = joi_flavor_gbr.1.f
+
+	duration = 1
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "unspecific_world_fair"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+
+	trigger = {
+	}
+
+	immediate = {
+
+	}
+
+	option = {
+
+		name = joi_flavor_gbr.1.a
+		default_option = yes
+
+		show_as_tooltip = {
+			add_modifier = rule_britannia
+		}
+		hidden_effect = {
+			set_new_literacy_rate_ire = yes
+			c:CHI ?= {
+				trigger_event = { id = opium_wars.1 }
+			}
+			every_country = {
+				limit = {
+					is_subject_of = ROOT
+					OR = {
+						has_law_or_variant = law_type:law_monarchy
+						has_law_or_variant = law_type:law_social_monarchy
+					}
+					NOT = { c:BIC ?= THIS }
+				}
+				active_law:lawgroup_governance_principles ?= { # 威斯敏斯特体系
+					add_amendment = {
+						type = amendment_westminster_system_amendment
+						sponsor = PREV.ig:ig_intelligentsia
+					}
+				}
+				active_law:lawgroup_economic_system ?= { # 普通法
+					add_amendment = {
+						type = amendment_common_law
+						sponsor = PREV.ig:ig_rural_folk
+					}
+				}
+			}
+		}
+	}
+}
+
+joi_flavor_gbr.2 = {#联合法案
+	type = country_event
+	placement = root
+	title = joi_flavor_gbr.2.t
+	desc = joi_flavor_gbr.2.d
+	flavor = joi_flavor_gbr.2.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "votp_monarch_holding_court"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	trigger = {
+	}
+
+	immediate = {
+		gbr_set_commonwealth_council_variables = yes
+		if = {
+			limit = { exists = c:BIC }
+			every_scope_state = {
+				limit = {
+					OR = {
+						state_region = s:STATE_HOME_COUNTIES
+						state_region = s:STATE_EAST_ANGLIA
+						state_region = s:STATE_WEST_COUNTRY
+						state_region = s:STATE_MIDLANDS
+						state_region = s:STATE_WALES
+						state_region = s:STATE_YORKSHIRE
+						state_region = s:STATE_LANCASHIRE
+						state_region = s:STATE_LOWLANDS
+						state_region = s:STATE_HIGHLANDS
+						state_region = s:STATE_ULSTER
+						state_region = s:STATE_LEINSTER
+						state_region = s:STATE_MUNSTER
+						state_region = s:STATE_CONNAUGHT
+					}
+				}
+				add_modifier = {
+					name = pacification_of_empire_modifier
+					months = -1
+				}
+			}
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_gbr.2.a
+		default_option = yes
+
+		add_loyalists = {
+			value = 0.1
+		}
+		add_journal_entry = {
+			type = commonwealth_council
+		}
+		remove_modifier = rule_britannia
+		add_modifier = {
+			name = rise_of_british_empire
+			months = -1
+		}
+		custom_tooltip = {
+		text = allow_to_form_imp_tt
+		set_variable = allow_to_form_imp
+		}
+	}
+}
+
+joi_flavor_gbr.3 = {#1887殖民地会议
+	type = country_event
+	placement = root
+	title = joi_flavor_gbr.3.t
+	desc = joi_flavor_gbr.3.d
+	flavor = joi_flavor_gbr.3.f
+
+	duration = 1
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "ip2_india_protest"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+
+	trigger = {
+	}
+
+	immediate = {
+				every_country = {
+			limit = {
+				country_rank < rank_value:great_power
+				OR = {
+						country_has_primary_culture = cu:british
+						country_has_primary_culture = cu:anglo_canadian
+						country_has_primary_culture = cu:franco_canadian
+						country_has_primary_culture = cu:australian
+						country_has_primary_culture = cu:aborigine
+						country_has_primary_culture = cu:maori
+						country_has_primary_culture = cu:boer
+					}
+					is_subject = yes
+				NOT = {
+					THIS = ROOT
+				}
+		}
+		root = { annex_with_incorporation = prev }
+	}
+}
+
+	option = {
+		name = joi_flavor_gbr.3.a
+		default_option = yes
+
+		add_modifier = {
+				name = empire_dominion
+				months = -1
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					owns_entire_state_region = STATE_CAPE_COLONY
+					NOT = { exists = c:SAF }
+					}
+				create_country = {
+					tag = SAF
+					origin = this
+					state = s:STATE_CAPE_COLONY.region_state:GBR
+					on_created = {
+					activate_law = law_type:law_presidential_republic
+					activate_law = law_type:law_racial_segregation
+					activate_law = law_type:law_frontier_colonization
+					activate_law = law_type:law_interventionism
+					activate_law = law_type:law_landed_voting
+					activate_law = law_type:law_local_police
+					activate_law = law_type:law_no_social_security
+					activate_law = law_type:law_no_home_affairs
+					}
+				}
+			}
+			if = {
+				limit = {
+					owns_entire_state_region = STATE_ONTARIO
+					NOT = { exists = c:CAN }
+					}
+					create_country = {
+					tag = CAN
+					origin = this
+					state = s:STATE_ONTARIO.region_state:GBR
+					on_created = {
+					activate_law = law_type:law_presidential_republic
+					activate_law = law_type:law_cultural_exclusion
+					activate_law = law_type:law_frontier_colonization
+					activate_law = law_type:law_interventionism
+					activate_law = law_type:law_census_voting
+					activate_law = law_type:law_local_police
+					activate_law = law_type:law_free_trade
+					activate_law = law_type:law_no_social_security
+					activate_law = law_type:law_no_home_affairs
+					}
+				}
+			}
+			if = {
+				limit = {
+					owns_entire_state_region = STATE_DELHI
+					NOT = { exists = c:BIC }
+					}
+					create_country = {
+						tag = BIC
+						origin = this
+						state = s:STATE_DELHI.region_state:GBR
+						on_created = {
+						activate_law = law_type:law_presidential_republic
+						activate_law = law_type:law_racial_segregation
+						activate_law = law_type:law_no_colonial_affairs
+						activate_law = law_type:law_interventionism
+						activate_law = law_type:law_oligarchy
+						activate_law = law_type:law_local_police
+						activate_law = law_type:law_free_trade
+						activate_law = law_type:law_no_social_security
+						activate_law = law_type:law_no_home_affairs
+						activate_law = law_type:law_no_workers_rights
+						activate_law = law_type:law_no_womens_rights
+						activate_law = law_type:law_appointed_bureaucrats
+						activate_law = law_type:law_tenant_farmers
+						activate_law = law_type:law_no_health_system
+						activate_law = law_type:law_no_schools
+						add_modifier = {
+						name = india_adm
+						months = -1
+						}
+						add_modifier = {
+						name = master_of_india
+						months = -1
+						}
+					}
+				}
+			}
+			if = {
+				limit = {
+					owns_entire_state_region = STATE_NEW_SOUTH_WALES
+					NOT = { exists = c:AST }
+					}
+					create_country = {
+						tag = AST
+						origin = this
+						state = s:STATE_NEW_SOUTH_WALES.region_state:GBR
+						on_created = {
+						activate_law = law_type:law_presidential_republic
+						activate_law = law_type:law_cultural_exclusion
+						activate_law = law_type:law_frontier_colonization
+						activate_law = law_type:law_interventionism
+						activate_law = law_type:law_census_voting
+						activate_law = law_type:law_local_police
+						activate_law = law_type:law_free_trade
+						activate_law = law_type:law_no_social_security
+						activate_law = law_type:law_no_home_affairs
+					}
+				}
+			}
+			if = {
+				limit = { country_or_subject_owns_entire_state_region = STATE_DELHI }
+				create_diplomatic_pact = {
+					country = c:BIC
+					type = puppet
+				}
+			}
+			if = {
+				limit = { country_or_subject_owns_entire_state_region = STATE_CAPE_COLONY }
+				create_diplomatic_pact = {
+					country = c:SAF
+					type = dominion
+				}
+			}
+			if = {
+				limit = { country_or_subject_owns_entire_state_region = STATE_ONTARIO }
+				create_diplomatic_pact = {
+					country = c:CAN
+					type = dominion
+				}
+			}
+			if = {
+				limit = { country_or_subject_owns_entire_state_region = STATE_NEW_SOUTH_WALES }
+				create_diplomatic_pact = {
+					country = c:AST
+					type = dominion
+				}
+			}
+		}
+	s:STATE_EASTERN_CAPE = {#南非
+			random_scope_state = {
+				limit = {
+					owner = {
+						OR = {
+						c:GBR ?= THIS
+						c:IMP ?= THIS
+						}
+					}
+				}
+				set_state_owner = c:SAF
+			}
+	}
+	s:STATE_CAPE_COLONY = {
+			random_scope_state = {
+				limit = {
+					owner = {
+						OR = {
+						c:GBR ?= THIS
+						c:IMP ?= THIS
+						}
+					}
+				}
+				set_state_owner = c:SAF
+			}
+	}
+	s:STATE_NORTHERN_CAPE = {
+			random_scope_state = {
+				limit = {
+					owner = {
+						OR = {
+						c:GBR ?= THIS
+						c:IMP ?= THIS
+						}
+					}
+				}
+				set_state_owner = c:SAF
+			}
+	}
+	s:STATE_ZULULAND = {
+			random_scope_state = {
+				limit = {
+					owner = {
+						OR = {
+						c:GBR ?= THIS
+						c:IMP ?= THIS
+						}
+					}
+				}
+				set_state_owner = c:SAF
+			}
+	}
+	s:STATE_VRYSTAAT = {
+			random_scope_state = {
+				limit = {
+					owner = {
+						OR = {
+						c:GBR ?= THIS
+						c:IMP ?= THIS
+						}
+					}
+				}
+				set_state_owner = c:SAF
+			}
+	}
+	s:STATE_TRANSVAAL = {
+			random_scope_state = {
+				limit = {
+					owner = {
+						OR = {
+						c:GBR ?= THIS
+						c:IMP ?= THIS
+						}
+					}
+				}
+				set_state_owner = c:SAF
+			}
+	}
+	s:STATE_ONTARIO = {#加拿大
+			random_scope_state = {
+				limit = {
+					owner = {
+						OR = {
+						c:GBR ?= THIS
+						c:IMP ?= THIS
+						}
+					}
+				}
+				set_state_owner = c:CAN
+			}
+	}
+	s:STATE_NEW_BRUNSWICK = {
+			random_scope_state = {
+				limit = {
+					owner = {
+						OR = {
+						c:GBR ?= THIS
+						c:IMP ?= THIS
+						}
+					}
+				}
+				set_state_owner = c:CAN
+			}
+	}
+	s:STATE_QUEBEC = {
+			random_scope_state = {
+				limit = {
+					owner = {
+						OR = {
+						c:GBR ?= THIS
+						c:IMP ?= THIS
+						}
+					}
+				}
+				set_state_owner = c:CAN
+			}
+	}
+	s:STATE_BRITISH_COLUMBIA = {
+			random_scope_state = {
+				limit = {
+					owner = {
+						OR = {
+						c:GBR ?= THIS
+						c:IMP ?= THIS
+						}
+					}
+				}
+				set_state_owner = c:CAN
+			}
+	}
+	s:STATE_SASKATCHEWAN = {
+			random_scope_state = {
+				limit = {
+					owner = {
+						OR = {
+						c:GBR ?= THIS
+						c:IMP ?= THIS
+						}
+					}
+				}
+				set_state_owner = c:CAN
+			}
+	}
+	s:STATE_MANITOBA = {
+			random_scope_state = {
+				limit = {
+					owner = {
+						OR = {
+						c:GBR ?= THIS
+						c:IMP ?= THIS
+						}
+					}
+				}
+				set_state_owner = c:CAN
+			}
+	}
+	s:STATE_ALBERTA = {
+			random_scope_state = {
+				limit = {
+					owner = {
+						OR = {
+						c:GBR ?= THIS
+						c:IMP ?= THIS
+						}
+					}
+				}
+				set_state_owner = c:CAN
+			}
+	}
+	s:STATE_YUKON_TERRITORY = {
+			random_scope_state = {
+				limit = {
+					owner = {
+						OR = {
+						c:GBR ?= THIS
+						c:IMP ?= THIS
+						}
+					}
+				}
+				set_state_owner = c:CAN
+			}
+	}
+	s:STATE_NORTHWEST_TERRITORIES = {
+			random_scope_state = {
+				limit = {
+					owner = {
+						OR = {
+						c:GBR ?= THIS
+						c:IMP ?= THIS
+						}
+					}
+				}
+				set_state_owner = c:CAN
+			}
+	}
+	s:STATE_NUNAVUT = {
+			random_scope_state = {
+				limit = {
+					owner = {
+						OR = {
+						c:GBR ?= THIS
+						c:IMP ?= THIS
+						}
+					}
+				}
+				set_state_owner = c:CAN
+			}
+	}
+	s:STATE_NEW_SOUTH_WALES = {#澳大利亚
+			random_scope_state = {
+				limit = {
+					owner = {
+						OR = {
+						c:GBR ?= THIS
+						c:IMP ?= THIS
+						}
+					}
+				}
+				set_state_owner = c:AST
+			}
+	}
+	s:STATE_VICTORIA = {
+			random_scope_state = {
+				limit = {
+					owner = {
+						OR = {
+						c:GBR ?= THIS
+						c:IMP ?= THIS
+						}
+					}
+				}
+				set_state_owner = c:AST
+			}
+	}
+	s:STATE_TASMANIA = {
+			random_scope_state = {
+				limit = {
+					owner = {
+						OR = {
+						c:GBR ?= THIS
+						c:IMP ?= THIS
+						}
+					}
+				}
+				set_state_owner = c:AST
+			}
+	}
+	s:STATE_QUEENSLAND = {
+			random_scope_state = {
+				limit = {
+					owner = {
+						OR = {
+						c:GBR ?= THIS
+						c:IMP ?= THIS
+						}
+					}
+				}
+				set_state_owner = c:AST
+			}
+	}
+	s:STATE_SOUTH_AUSTRALIA = {
+			random_scope_state = {
+				limit = {
+					owner = {
+						OR = {
+						c:GBR ?= THIS
+						c:IMP ?= THIS
+						}
+					}
+				}
+				set_state_owner = c:AST
+			}
+	}
+	s:STATE_WESTERN_AUSTRALIA = {
+			random_scope_state = {
+				limit = {
+					owner = {
+						OR = {
+						c:GBR ?= THIS
+						c:IMP ?= THIS
+						}
+					}
+				}
+				set_state_owner = c:AST
+			}
+	}
+	s:STATE_NORTHERN_TERRITORY = {
+			random_scope_state = {
+				limit = {
+					owner = {
+						OR = {
+						c:GBR ?= THIS
+						c:IMP ?= THIS
+						}
+					}
+				}
+				set_state_owner = c:AST
+			}
+	}
+	s:STATE_NORTH_ISLAND = {
+			random_scope_state = {
+				limit = {
+					owner = {
+						OR = {
+						c:GBR ?= THIS
+						c:IMP ?= THIS
+						}
+					}
+				}
+				set_state_owner = c:AST
+			}
+	}
+	s:STATE_SOUTH_ISLAND = {
+			random_scope_state = {
+				limit = {
+					owner = {
+						OR = {
+						c:GBR ?= THIS
+						c:IMP ?= THIS
+						}
+					}
+				}
+				set_state_owner = c:AST
+			}
+	}
+	s:STATE_KASHMIR = {#印度
+			random_scope_state = {
+				limit = {
+					owner = {
+						OR = {
+						c:GBR ?= THIS
+						c:IMP ?= THIS
+						}
+					}
+				}
+				set_state_owner = c:BIC
+			}
+	}
+	s:STATE_PASHTUNISTAN = {
+			random_scope_state = {
+				limit = {
+					owner = {
+						OR = {
+						c:GBR ?= THIS
+						c:IMP ?= THIS
+						}
+					}
+				}
+				set_state_owner = c:BIC
+			}
+	}
+	s:STATE_KURNOOL = {
+			random_scope_state = {
+				limit = {
+					owner = {
+						OR = {
+						c:GBR ?= THIS
+						c:IMP ?= THIS
+						}
+					}
+				}
+				set_state_owner = c:BIC
+			}
+	}
+	s:STATE_QUETTA = {
+			random_scope_state = {
+				limit = {
+					owner = {
+						OR = {
+						c:GBR ?= THIS
+						c:IMP ?= THIS
+						}
+					}
+				}
+				set_state_owner = c:BIC
+			}
+	}
+	s:STATE_PUNJAB = {
+			random_scope_state = {
+				limit = {
+					owner = {
+						OR = {
+						c:GBR ?= THIS
+						c:IMP ?= THIS
+						}
+					}
+				}
+				set_state_owner = c:BIC
+			}
+	}
+	s:STATE_DELHI = {
+			random_scope_state = {
+				limit = {
+					owner = {
+						OR = {
+						c:GBR ?= THIS
+						c:IMP ?= THIS
+						}
+					}
+				}
+				set_state_owner = c:BIC
+			}
+	}
+	s:STATE_AWADH = {
+			random_scope_state = {
+				limit = {
+					owner = {
+						OR = {
+						c:GBR ?= THIS
+						c:IMP ?= THIS
+						}
+					}
+				}
+				set_state_owner = c:BIC
+			}
+	}
+	s:STATE_BIHAR = {
+			random_scope_state = {
+				limit = {
+					owner = {
+						OR = {
+						c:GBR ?= THIS
+						c:IMP ?= THIS
+						}
+					}
+				}
+				set_state_owner = c:BIC
+			}
+	}
+	s:STATE_WEST_BENGAL = {
+			random_scope_state = {
+				limit = {
+					owner = {
+						OR = {
+						c:GBR ?= THIS
+						c:IMP ?= THIS
+						}
+					}
+				}
+				set_state_owner = c:BIC
+			}
+	}
+	s:STATE_EAST_BENGAL = {
+			random_scope_state = {
+				limit = {
+					owner = {
+						OR = {
+						c:GBR ?= THIS
+						c:IMP ?= THIS
+						}
+					}
+				}
+				set_state_owner = c:BIC
+			}
+	}
+	s:STATE_ASSAM = {
+			random_scope_state = {
+				limit = {
+					owner = {
+						OR = {
+						c:GBR ?= THIS
+						c:IMP ?= THIS
+						}
+					}
+				}
+				set_state_owner = c:BIC
+			}
+	}
+	s:STATE_SINDH = {
+			random_scope_state = {
+				limit = {
+					owner = {
+						OR = {
+						c:GBR ?= THIS
+						c:IMP ?= THIS
+						}
+					}
+				}
+				set_state_owner = c:BIC
+			}
+	}
+	s:STATE_RAJPUTANA = {
+			random_scope_state = {
+				limit = {
+					owner = {
+						OR = {
+						c:GBR ?= THIS
+						c:IMP ?= THIS
+						}
+					}
+				}
+				set_state_owner = c:BIC
+			}
+	}
+	s:STATE_HILL_PUNJAB = {
+			random_scope_state = {
+				limit = {
+					owner = {
+						OR = {
+						c:GBR ?= THIS
+						c:IMP ?= THIS
+						}
+					}
+				}
+				set_state_owner = c:BIC
+			}
+	}
+	s:STATE_BUNDELKHAND = {
+			random_scope_state = {
+				limit = {
+					owner = {
+						OR = {
+						c:GBR ?= THIS
+						c:IMP ?= THIS
+						}
+					}
+				}
+				set_state_owner = c:BIC
+			}
+	}
+	s:STATE_MALWA = {
+			random_scope_state = {
+				limit = {
+					owner = {
+						OR = {
+						c:GBR ?= THIS
+						c:IMP ?= THIS
+						}
+					}
+				}
+				set_state_owner = c:BIC
+			}
+	}
+	s:STATE_CENTRAL_PROVINCES = {
+			random_scope_state = {
+				limit = {
+					owner = {
+						OR = {
+						c:GBR ?= THIS
+						c:IMP ?= THIS
+						}
+					}
+				}
+				set_state_owner = c:BIC
+			}
+	}
+	s:STATE_AGRA = {
+			random_scope_state = {
+				limit = {
+					owner = {
+						OR = {
+						c:GBR ?= THIS
+						c:IMP ?= THIS
+						}
+					}
+				}
+				set_state_owner = c:BIC
+			}
+	}
+	s:STATE_ORISSA = {
+			random_scope_state = {
+				limit = {
+					owner = {
+						OR = {
+						c:GBR ?= THIS
+						c:IMP ?= THIS
+						}
+					}
+				}
+				set_state_owner = c:BIC
+			}
+	}
+	s:STATE_BOMBAY = {
+			random_scope_state = {
+				limit = {
+					owner = {
+						OR = {
+						c:GBR ?= THIS
+						c:IMP ?= THIS
+						}
+					}
+				}
+				set_state_owner = c:BIC
+			}
+	}
+	s:STATE_GUJARAT = {
+			random_scope_state = {
+				limit = {
+					owner = {
+						OR = {
+						c:GBR ?= THIS
+						c:IMP ?= THIS
+						}
+					}
+				}
+				set_state_owner = c:BIC
+			}
+	}
+	s:STATE_HYDERABAD = {
+			random_scope_state = {
+				limit = {
+					owner = {
+						OR = {
+						c:GBR ?= THIS
+						c:IMP ?= THIS
+						}
+					}
+				}
+				set_state_owner = c:BIC
+			}
+	}
+	s:STATE_CIRCARS = {
+			random_scope_state = {
+				limit = {
+					owner = {
+						OR = {
+						c:GBR ?= THIS
+						c:IMP ?= THIS
+						}
+					}
+				}
+				set_state_owner = c:BIC
+			}
+	}
+	s:STATE_MYSORE = {
+			random_scope_state = {
+				limit = {
+					owner = {
+						OR = {
+						c:GBR ?= THIS
+						c:IMP ?= THIS
+						}
+					}
+				}
+				set_state_owner = c:BIC
+			}
+	}
+	s:STATE_MADRAS = {
+			random_scope_state = {
+				limit = {
+					owner = {
+						OR = {
+						c:GBR ?= THIS
+						c:IMP ?= THIS
+						}
+					}
+				}
+				set_state_owner = c:BIC
+			}
+	}
+	s:STATE_HIMALAYAS = {
+			random_scope_state = {
+				limit = {
+					owner = {
+						OR = {
+						c:GBR ?= THIS
+						c:IMP ?= THIS
+						}
+					}
+				}
+				set_state_owner = c:BIC
+			}
+	}
+	s:STATE_BALUCHISTAN = {
+			random_scope_state = {
+				limit = {
+					owner = {
+						OR = {
+						c:GBR ?= THIS
+						c:IMP ?= THIS
+						}
+					}
+				}
+				set_state_owner = c:BIC
+			}
+	}
+	s:STATE_KACHIN = {
+			random_scope_state = {
+				limit = {
+					owner = {
+						OR = {
+						c:GBR ?= THIS
+						c:IMP ?= THIS
+						}
+					}
+				}
+				set_state_owner = c:BIC
+			}
+	}
+	s:STATE_MANDALAY = {
+			random_scope_state = {
+				limit = {
+					owner = {
+						OR = {
+						c:GBR ?= THIS
+						c:IMP ?= THIS
+						}
+					}
+				}
+				set_state_owner = c:BIC
+			}
+	}
+	s:STATE_SHAN_STATES = {
+			random_scope_state = {
+				limit = {
+					owner = {
+						OR = {
+						c:GBR ?= THIS
+						c:IMP ?= THIS
+						}
+					}
+				}
+				set_state_owner = c:BIC
+			}
+	}
+	s:STATE_PEGU = {
+			random_scope_state = {
+				limit = {
+					owner = {
+						OR = {
+						c:GBR ?= THIS
+						c:IMP ?= THIS
+						}
+					}
+				}
+				set_state_owner = c:BIC
+			}
+	}
+	s:STATE_ARAKAN = {
+			random_scope_state = {
+				limit = {
+					owner = {
+						OR = {
+						c:GBR ?= THIS
+						c:IMP ?= THIS
+						}
+					}
+				}
+				set_state_owner = c:BIC
+			}
+		}
+	s:STATE_TENASSERIM = {
+			random_scope_state = {
+				limit = {
+					owner = {
+						OR = {
+						c:GBR ?= THIS
+						c:IMP ?= THIS
+						}
+					}
+				}
+				set_state_owner = c:BIC
+			}
+	}
+	s:STATE_TRAVANCORE = {
+			random_scope_state = {
+				limit = {
+					owner = {
+						OR = {
+						c:GBR ?= THIS
+						c:IMP ?= THIS
+						}
+					}
+				}
+				set_state_owner = c:BIC
+			}
+		}
+	}
+}
+
+joi_flavor_gbr.4 = {#加拿大成功
+	type = country_event
+	placement = root
+	title = joi_flavor_gbr.4.t
+	desc = joi_flavor_gbr.4.d
+	flavor = joi_flavor_gbr.4.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "unspecific_world_fair"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+
+	trigger = {
+	}
+
+	immediate = {
+	}
+
+	option = {
+
+		name = joi_flavor_gbr.4.a
+		default_option = yes
+
+		add_loyalists = {
+			value = 0.1
+		}
+		add_modifier = {
+				name = can_explore
+				years = 20
+			}
+		every_scope_state = {
+			limit = {
+				OR = {
+					state_region = s:STATE_ALBERTA
+					state_region = s:STATE_SASKATCHEWAN
+					state_region = s:STATE_MANITOBA
+					state_region = s:STATE_NUNAVUT
+					state_region = s:STATE_NORTHWEST_TERRITORIES
+					state_region = s:STATE_YUKON_TERRITORY
+					state_region = s:STATE_BRITISH_COLUMBIA
+					state_region = s:STATE_QUEBEC
+					state_region = s:STATE_NEW_BRUNSWICK
+					state_region = s:STATE_ONTARIO
+					state_region = s:STATE_NEWFOUNDLAND
+				}
+			}
+			add_modifier = {
+				name = can_explore_1
+				months = -1
+			}
+		}
+	}
+}
+
+joi_flavor_gbr.5 = {#加拿大失败
+	type = country_event
+	placement = root
+	title = joi_flavor_gbr.5.t
+	desc = joi_flavor_gbr.5.d
+	flavor = joi_flavor_gbr.5.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "europenorthamerica_london_center"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+
+	trigger = {
+	}
+
+	immediate = {
+}
+
+	option = {
+
+		name = joi_flavor_gbr.5.a
+		default_option = yes
+
+		every_scope_state = {
+			limit = {
+				OR = {
+					state_region = s:STATE_ALBERTA
+					state_region = s:STATE_SASKATCHEWAN
+					state_region = s:STATE_MANITOBA
+					state_region = s:STATE_NUNAVUT
+					state_region = s:STATE_NORTHWEST_TERRITORIES
+					state_region = s:STATE_YUKON_TERRITORY
+					state_region = s:STATE_BRITISH_COLUMBIA
+					state_region = s:STATE_QUEBEC
+					state_region = s:STATE_NEW_BRUNSWICK
+					state_region = s:STATE_ONTARIO
+					state_region = s:STATE_NEWFOUNDLAND
+				}
+			}
+			add_modifier = {
+				name = autonomous_region
+				months = 120
+			}
+		}
+	}
+}
+
+joi_flavor_gbr.6 = {#澳大利亚成功
+	type = country_event
+	placement = root
+	title = joi_flavor_gbr.6.t
+	desc = joi_flavor_gbr.6.d
+	flavor = joi_flavor_gbr.6.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "europenorthamerica_gold_prospectors"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+
+	trigger = {
+	}
+
+	immediate = {
+}
+
+	option = {
+
+		name = joi_flavor_gbr.6.a
+		default_option = yes
+
+		add_loyalists = {
+			value = 0.1
+		}
+		add_modifier = {
+				name = ast_explore
+				years = 20
+			}
+		every_scope_state = {
+			limit = {
+				OR = {
+					state_region = s:STATE_NEW_SOUTH_WALES
+					state_region = s:STATE_VICTORIA
+					state_region = s:STATE_TASMANIA
+					state_region = s:STATE_QUEENSLAND
+					state_region = s:STATE_SOUTH_AUSTRALIA
+					state_region = s:STATE_WESTERN_AUSTRALIA
+					state_region = s:STATE_NORTHERN_TERRITORY
+					state_region = s:STATE_NORTH_ISLAND
+					state_region = s:STATE_SOUTH_ISLAND
+				}
+			}
+			add_modifier = {
+				name = ast_explore_1
+				months = -1
+			}
+		}
+	}
+}
+
+joi_flavor_gbr.7 = {#澳大利亚失败
+	type = country_event
+	placement = root
+	title = joi_flavor_gbr.7.t
+	desc = joi_flavor_gbr.7.d
+	flavor = joi_flavor_gbr.7.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "europenorthamerica_london_center"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+
+	trigger = {
+	}
+
+	immediate = {
+}
+
+	option = {
+
+		name = joi_flavor_gbr.7.a
+		default_option = yes
+
+		every_scope_state = {
+			limit = {
+				OR = {
+					state_region = s:STATE_NEW_SOUTH_WALES
+					state_region = s:STATE_VICTORIA
+					state_region = s:STATE_TASMANIA
+					state_region = s:STATE_QUEENSLAND
+					state_region = s:STATE_SOUTH_AUSTRALIA
+					state_region = s:STATE_WESTERN_AUSTRALIA
+					state_region = s:STATE_NORTHERN_TERRITORY
+					state_region = s:STATE_NORTH_ISLAND
+					state_region = s:STATE_SOUTH_ISLAND
+				}
+			}
+			add_modifier = {
+				name = autonomous_region
+				months = 120
+			}
+		}
+	}
+}
+
+joi_flavor_gbr.8 = {#南非成功
+	type = country_event
+	placement = root
+	title = joi_flavor_gbr.8.t
+	desc = joi_flavor_gbr.8.d
+	flavor = joi_flavor_gbr.8.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "unspecific_signed_contract"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	trigger = {
+	}
+
+	immediate = {
+}
+
+	option = {
+
+		name = joi_flavor_gbr.8.a
+		default_option = yes
+
+		add_journal_entry = {
+			type = conqueror_aferica
+		}
+		add_modifier = {
+			name = westminster_system
+			months = -1
+		}
+	}
+}
+
+joi_flavor_gbr.9 = {#南非失败
+	type = country_event
+	placement = root
+	title = joi_flavor_gbr.9.t
+	desc = joi_flavor_gbr.9.d
+	flavor = joi_flavor_gbr.9.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "middleeast_battlefield_trenches"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	trigger = {
+	}
+
+	immediate = {
+}
+
+	option = {
+
+		name = joi_flavor_gbr.9.a
+		default_option = yes
+
+		add_modifier = {
+				name = war_of_buer
+				months = 120
+			}
+		add_modifier = {
+				name = criticize_imperialism
+				months = 240
+			}
+
+	}
+}
+
+joi_flavor_gbr.10 = {#爱尔兰成功
+	type = country_event
+	placement = root
+	title = joi_flavor_gbr.10.t
+	desc = joi_flavor_gbr.10.d
+	flavor = joi_flavor_gbr.10.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "rp1_social_banditry"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	trigger = {
+	}
+
+	immediate = {
+}
+
+	option = {
+
+		name = joi_flavor_gbr.10.a
+		default_option = yes
+
+		every_scope_state = {
+			limit = {
+				OR = {
+					state_region = s:STATE_ULSTER
+					state_region = s:STATE_CONNAUGHT
+					state_region = s:STATE_LEINSTER
+					state_region = s:STATE_MUNSTER
+				}
+			}
+			add_modifier = { name = ire_uk years = 20 }
+		}
+		add_journal_entry = {
+			type = british_empire_ireland
+		}
+	}
+}
+
+joi_flavor_gbr.11 = {#爱尔兰大饥荒
+	type = country_event
+	placement = root
+	title = joi_flavor_gbr.11.t
+	desc = joi_flavor_gbr.11.d
+	flavor = joi_flavor_gbr.11.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "votp_realist_household"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_skull.dds"
+
+	trigger = {
+	}
+
+	immediate = {
+		set_variable = ire_major_famine
+}
+
+	option = {
+
+		name = joi_flavor_gbr.11.a
+		default_option = yes
+
+		add_journal_entry = {
+			type = ireland_major_famine
+		}
+		s:STATE_ULSTER = {
+			start_harvest_condition = disease_outbreak
+		}
+		s:STATE_CONNAUGHT = {
+			start_harvest_condition = disease_outbreak
+		}
+		s:STATE_LEINSTER = {
+			start_harvest_condition = disease_outbreak
+		}
+		s:STATE_MUNSTER = {
+			start_harvest_condition = disease_outbreak
+		}
+		every_scope_state = {
+			limit = {
+				OR = {
+					state_region = s:STATE_ULSTER
+					state_region = s:STATE_CONNAUGHT
+					state_region = s:STATE_LEINSTER
+					state_region = s:STATE_MUNSTER
+				}
+			}
+			add_modifier = {
+				name = ire_famine
+				years = 5
+			}
+		}
+	}
+}
+
+joi_flavor_gbr.12 = {#印度事务法
+	type = country_event
+	placement = root
+	title = joi_flavor_gbr.12.t
+	desc = joi_flavor_gbr.12.d
+	flavor = joi_flavor_gbr.12.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "ip2_india_urban_scene"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	trigger = {
+	}
+
+	immediate = {
+		c:BIC = {
+            save_scope_as = BIC_scope
+        }
+}
+
+	option = {
+
+		trigger = {
+			OR = {
+				NOT = { exists = c:BIC }
+				has_variable = seccess_in_company_equity
+			}
+			NOT = { exists = c:BIC }
+		}
+
+		name = joi_flavor_gbr.12.a
+		default_option = yes
+
+		add_journal_entry = {
+			type = indian_major_railway
+		}
+		add_journal_entry = {
+			type = indian_office
+		}
+		if = {
+            limit = { exists = c:BIC }
+            annex = c:BIC
+            change_infamy = 50
+        }
+	}
+
+	option = {
+
+		trigger = {
+			NOT = { exists = c:BIC }
+		}
+
+		name = joi_flavor_gbr.12.b
+
+		add_modifier = {
+			name = wealth_of_india
+			months = -1
+		}
+		create_country = {
+				tag = BIC
+				origin = this
+				state = s:STATE_DELHI.region_state:GBR
+				on_created = {
+				activate_law = law_type:law_colonial_administration
+				activate_law = law_type:law_racial_segregation
+				activate_law = law_type:law_interventionism
+				activate_law = law_type:law_oligarchy
+				activate_law = law_type:law_no_colonial_affairs
+				activate_law = law_type:law_free_trade
+				activate_law = law_type:law_no_social_security
+				activate_law = law_type:law_no_home_affairs
+				activate_law = law_type:law_no_workers_rights
+				activate_law = law_type:law_no_womens_rights
+				activate_law = law_type:law_appointed_bureaucrats
+				activate_law = law_type:law_tenant_farmers
+				activate_law = law_type:law_no_health_system
+				activate_law = law_type:law_total_separation
+				activate_law = law_type:law_no_schools
+				add_primary_culture = cu:bengali
+				add_modifier = {
+				name = india_adm
+				months = -1
+				}
+				add_modifier = {
+				name = master_of_india
+				months = -1
+				}
+				add_modifier = {
+				name = act_of_indian
+				months = -1
+				}
+                add_journal_entry = {
+					type = indian_major_railway
+				}
+				active_law:lawgroup_governance_principles ?= { # 威斯敏斯特体系
+					add_amendment = {
+						type = amendment_westminster_system_amendment
+						sponsor = PREV.ig:ig_intelligentsia
+					}
+				}
+			}
+		}
+		create_diplomatic_pact = {
+				country = c:BIC
+				type = colony
+			}
+		every_scope_state = {
+			limit = {
+				OR = {
+					region = sr:region_north_india
+                    region = sr:region_south_india
+                    state_region = s:STATE_KACHIN
+                    state_region = s:STATE_SHAN_STATES
+                    state_region = s:STATE_MANDALAY
+                    state_region = s:STATE_PEGU
+                    state_region = s:STATE_ARAKAN
+                    state_region = s:STATE_KACHIN
+                    state_region = s:STATE_PASHTUNISTAN
+                    state_region = s:STATE_QUETTA
+				}
+			}
+			hidden_effect = {
+				if = {
+					limit = {
+						NOT = { has_modifier = british_raj_populaion_growth_modifier }
+					}
+					add_modifier = british_raj_populaion_growth_modifier
+				}
+			}
+			set_state_owner = c:BIC
+		}
+	}
+
+	option = {
+
+		trigger = {
+			exists = c:BIC
+		}
+
+		name = joi_flavor_gbr.12.c
+
+		add_modifier = {
+				name = wealth_of_india
+				months = -1
+			}
+			if = {
+				limit = {
+					has_diplomatic_pact = {
+					who = c:BIC
+					type = chartered_company
+				}
+			}
+			create_diplomatic_pact = {
+				country = c:BIC
+				type = dominion
+				}
+			}
+			every_scope_state = {
+			limit = {
+				OR = {
+					state_region = s:STATE_HOME_COUNTIES
+					state_region = s:STATE_EAST_ANGLIA
+					state_region = s:STATE_WEST_COUNTRY
+					state_region = s:STATE_MIDLANDS
+					state_region = s:STATE_WALES
+					state_region = s:STATE_YORKSHIRE
+					state_region = s:STATE_LANCASHIRE
+					state_region = s:STATE_LOWLANDS
+					state_region = s:STATE_HIGHLANDS
+					state_region = s:STATE_ULSTER
+					state_region = s:STATE_LEINSTER
+					state_region = s:STATE_MUNSTER
+					state_region = s:STATE_CONNAUGHT
+				}
+			}
+			add_modifier = {
+				name = focus_on_main_land_gbr
+				months = -1
+			}
+		}
+		hidden_effect = {
+			every_scope_state = {
+				limit = {
+					OR = {
+						state_region = s:STATE_UPPER_ANDALUSIA
+						state_region = s:STATE_MALTA
+						state_region = s:STATE_CEYLON
+						state_region = s:STATE_JAMAICA
+						state_region = s:STATE_BAHAMAS
+						state_region = s:STATE_WEST_INDIES
+						state_region = s:STATE_BERMUDA
+					}
+				}
+				add_modifier = {
+					name = focus_on_main_land_gbr
+					months = -1
+				}
+			}
+		}
+		c:BIC ?= {
+			add_modifier = {
+				name = act_of_indian
+				months = -1
+			}
+		}
+	}
+}
+
+joi_flavor_gbr.13 = {#印度失败
+	type = country_event
+	placement = root
+	title = joi_flavor_gbr.13.t
+	desc = joi_flavor_gbr.13.d
+	flavor = joi_flavor_gbr.13.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "asia_sepoy_mutiny"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_protest.dds"
+
+	trigger = {
+	}
+
+	immediate = {
+}
+
+	option = {
+
+		name = joi_flavor_gbr.13.a
+		default_option = yes
+
+		add_modifier = {
+				name = indian_loss
+				months = 120
+			}
+			every_scope_state = {
+			limit = {
+				OR = {
+					state_region = s:STATE_KASHMIR
+					state_region = s:STATE_QUETTA
+					state_region = s:STATE_KURNOOL
+					state_region = s:STATE_PASHTUNISTAN
+					state_region = s:STATE_PUNJAB
+					state_region = s:STATE_DELHI
+					state_region = s:STATE_AWADH
+					state_region = s:STATE_BIHAR
+					state_region = s:STATE_WEST_BENGAL
+					state_region = s:STATE_EAST_BENGAL
+					state_region = s:STATE_ASSAM
+					state_region = s:STATE_SINDH
+					state_region = s:STATE_RAJPUTANA
+					state_region = s:STATE_HILL_PUNJAB
+					state_region = s:STATE_AGRA
+					state_region = s:STATE_BUNDELKHAND
+					state_region = s:STATE_MALWA
+					state_region = s:STATE_CENTRAL_PROVINCES
+					state_region = s:STATE_ORISSA
+					state_region = s:STATE_BOMBAY
+					state_region = s:STATE_GUJARAT
+					state_region = s:STATE_HYDERABAD
+					state_region = s:STATE_CIRCARS
+					state_region = s:STATE_MYSORE
+					state_region = s:STATE_MADRAS
+					state_region = s:STATE_CEYLON
+					state_region = s:STATE_TENASSERIM
+					state_region = s:STATE_HIMALAYAS
+					state_region = s:STATE_BALUCHISTAN
+					state_region = s:STATE_TRAVANCORE
+					state_region = s:STATE_KACHIN
+					state_region = s:STATE_MANDALAY
+					state_region = s:STATE_SHAN_STATES
+					state_region = s:STATE_ARAKAN
+					state_region = s:STATE_PEGU
+				}
+			}
+			add_modifier = {
+				name = autonomous_region_1
+				months = 240
+			}
+		}
+	}
+}
+
+joi_flavor_gbr.14 = {#爱尔兰饥荒：治理完成
+	type = country_event
+	placement = root
+	title = joi_flavor_gbr.14.t
+	desc = joi_flavor_gbr.14.d
+	flavor = joi_flavor_gbr.14.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "rp1_social_banditry"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_skull.dds"
+
+	trigger = {
+	}
+
+	immediate = {
+}
+
+	option = {
+
+		name = joi_flavor_gbr.14.a
+		default_option = yes
+
+		every_scope_state = {
+			limit = {
+				OR = {
+					state_region = s:STATE_ULSTER
+					state_region = s:STATE_CONNAUGHT
+					state_region = s:STATE_LEINSTER
+					state_region = s:STATE_MUNSTER
+				}
+			}
+			add_modifier = {
+				name = ire_famine_left
+				years = 5
+			}
+		}
+		every_scope_state = {
+			limit = {
+				OR = {
+					state_region = s:STATE_ULSTER
+					state_region = s:STATE_CONNAUGHT
+					state_region = s:STATE_LEINSTER
+					state_region = s:STATE_MUNSTER
+				}
+			}
+			add_modifier = {
+				name = ire_famine_relief
+				years = 5
+			}
+		}
+		add_journal_entry = {
+			type = british_empire_ireland
+		}
+	}
+}
+
+joi_flavor_gbr.15 = {#爱尔兰饥荒：不治理
+	type = country_event
+	placement = root
+	title = joi_flavor_gbr.15.t
+	desc = joi_flavor_gbr.15.d
+	flavor = joi_flavor_gbr.15.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "europenorthamerica_russian_serfs"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_skull.dds"
+
+	trigger = {
+	}
+
+	immediate = {
+}
+
+	option = {
+
+		name = joi_flavor_gbr.15.a
+		default_option = yes
+
+			every_scope_state = {
+			limit = {
+				OR = {
+					state_region = s:STATE_ULSTER
+					state_region = s:STATE_CONNAUGHT
+					state_region = s:STATE_LEINSTER
+					state_region = s:STATE_MUNSTER
+				}
+			}
+			add_modifier = {
+				name = ire_famine_left
+				years = 5
+			}
+		}
+		every_scope_state = {
+			limit = {
+				OR = {
+					state_region = s:STATE_ULSTER
+					state_region = s:STATE_CONNAUGHT
+					state_region = s:STATE_LEINSTER
+					state_region = s:STATE_MUNSTER
+				}
+			}
+			add_modifier = {
+				name = angry_irish
+				months = -1
+			}
+		}
+	}
+}
+
+joi_flavor_gbr.16 = {#征服缅甸
+	type = country_event
+	placement = root
+	title = joi_flavor_gbr.16.t
+	desc = joi_flavor_gbr.16.d
+	flavor = joi_flavor_gbr.16.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "southamerica_aristocrats"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	trigger = {
+	}
+
+	immediate = {
+	}
+
+	option = {
+
+		name = joi_flavor_gbr.16.a
+		default_option = yes
+
+		change_relations = {
+			country = c:CHI
+			value = -20
+		}
+		every_state = {
+			limit = {
+				OR = {
+					state_region = s:STATE_KACHIN
+					state_region = s:STATE_SHAN_STATES
+					state_region = s:STATE_MANDALAY
+					state_region = s:STATE_PEGU
+					state_region = s:STATE_ARAKAN
+				}
+				OR = {
+					c:GBR ?= owner
+					c:BUR ?= owner
+					c:BIC ?= owner
+					c:SHS ?= owner
+				}
+			}
+			set_state_owner = ROOT
+			if = {
+				limit = {
+					NOT = { has_modifier = bic_civil_service }
+				}
+				add_modifier = bic_civil_service
+			}
+			add_modifier = {
+				name = burma_adm
+				months = -1
+			}
+			hidden_effect = {
+				if = {
+					limit = {
+						NOT = { has_modifier = british_raj_populaion_growth_modifier }
+					}
+					add_modifier = british_raj_populaion_growth_modifier
+				}
+			}
+		}
+		s:STATE_TENASSERIM = {
+			every_scope_state = {
+				limit = {
+					OR = {
+						c:GBR ?= owner
+						c:BUR ?= owner
+						c:BIC ?= owner
+						c:SHS ?= owner
+						owner = root
+					}
+				}
+				set_state_owner = root
+				if = {
+					limit = {
+						NOT = { has_modifier = bic_civil_service }
+					}
+					add_modifier = bic_civil_service
+				}
+				add_modifier = {
+				name = burma_adm
+				months = -1
+				}
+				hidden_effect = {
+					if = {
+						limit = {
+							NOT = { has_modifier = british_raj_populaion_growth_modifier }
+						}
+						add_modifier = british_raj_populaion_growth_modifier
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+
+		trigger = {
+			exists = c:BIC
+			c:GBR ?= THIS
+		}
+
+		name = joi_flavor_gbr.16.b
+
+		change_relations = {
+			country = c:CHI
+			value = -10
+		}
+	s:STATE_KACHIN = {
+			every_scope_state = {
+				set_state_owner = c:BIC
+				set_state_type = incorporated
+				add_modifier = burma_adm
+			}
+	}
+	s:STATE_SHAN_STATES = {
+			every_scope_state = {
+				set_state_owner = c:BIC
+				set_state_type = incorporated
+				add_modifier = burma_adm
+			}
+	}
+	s:STATE_MANDALAY = {
+			every_scope_state = {
+				set_state_owner = c:BIC
+				set_state_type = incorporated
+				add_modifier = burma_adm
+				hidden_effect = {
+					if = {
+						limit = {
+							NOT = { has_modifier = british_raj_populaion_growth_modifier }
+						}
+						add_modifier = british_raj_populaion_growth_modifier
+					}
+				}
+			}
+	}
+	s:STATE_PEGU = {
+			every_scope_state = {
+				set_state_owner = c:BIC
+				set_state_type = incorporated
+				add_modifier = burma_adm
+			}
+	}
+	s:STATE_ARAKAN = {
+			every_scope_state = {
+				set_state_owner = c:BIC
+				set_state_type = incorporated
+				add_modifier = burma_adm
+			}
+		}
+	s:STATE_TENASSERIM = {
+			every_scope_state = {
+				limit = {
+					OR = {
+						owner = root
+						owner = c:BIC
+					}
+				}
+				set_state_owner = c:BIC
+				set_state_type = incorporated
+				add_modifier = burma_adm
+				hidden_effect = {
+					if = {
+						limit = {
+							NOT = { has_modifier = british_raj_populaion_growth_modifier }
+						}
+						add_modifier = british_raj_populaion_growth_modifier
+					}
+				}
+			}
+		}
+	}
+}
+
+joi_flavor_gbr.17 = {#征服埃及
+	type = country_event
+	placement = root
+	title = joi_flavor_gbr.17.t
+	desc = joi_flavor_gbr.17.d
+	flavor = joi_flavor_gbr.17.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "middleeast_courtroom_upheaval"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+
+	trigger = {
+	}
+
+	immediate = {
+}
+
+	option = {
+
+		name = joi_flavor_gbr.17.a
+
+			add_modifier = {
+				name = egy_adm
+				months = -1
+			}
+			every_scope_state = {
+			limit = {
+				OR = {
+					state_region = s:STATE_LOWER_EGYPT
+					state_region = s:STATE_MIDDLE_EGYPT
+					state_region = s:STATE_MATRUH
+					state_region = s:STATE_EGYPTIAN_DESERT
+					state_region = s:STATE_UPPER_EGYPT
+					state_region = s:STATE_SINAI
+				}
+				NOT = { has_modifier = egy_adm_1 }
+			}
+			add_modifier = {
+				name = egy_adm_1
+				months = -1
+			}
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_gbr.17.b
+		default_option = yes
+
+		add_modifier = {
+				name = egy_mil
+				months = -1
+			}
+			every_scope_state = {
+			limit = {
+				OR = {
+					state_region = s:STATE_LOWER_EGYPT
+					state_region = s:STATE_MIDDLE_EGYPT
+					state_region = s:STATE_MATRUH
+					state_region = s:STATE_EGYPTIAN_DESERT
+					state_region = s:STATE_UPPER_EGYPT
+					state_region = s:STATE_SINAI
+				}
+				NOT = { has_modifier = egy_mil_1 }
+			}
+			add_modifier = {
+				name = egy_mil_1
+				months = -1
+			}
+		}
+	}
+}
+
+joi_flavor_gbr.18 = {#从开罗到开普敦
+	type = country_event
+	placement = root
+	title = joi_flavor_gbr.18.t
+	desc = joi_flavor_gbr.18.d
+	flavor = joi_flavor_gbr.18.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "africa_desert_expedition"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	trigger = {
+	}
+
+	immediate = {
+}
+
+	option = {
+
+		name = joi_flavor_gbr.18.a
+		default_option = yes
+
+			add_modifier = {
+				name = emp_gbr_aferica
+				months = -1
+			}
+		}
+	}
+
+joi_flavor_gbr.19 = {#大印度半岛铁路
+	type = country_event·
+	placement = root
+	title = joi_flavor_gbr.19.t
+	desc = joi_flavor_gbr.19.d
+	flavor = joi_flavor_gbr.19.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "unspecific_trains"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_industry.dds"
+
+	trigger = {
+	}
+
+	immediate = {
+}
+
+	option = {
+
+		name = joi_flavor_gbr.19.a
+		default_option = yes
+
+		every_scope_state = {
+			limit = {
+				OR = {
+					region = sr:region_north_india
+                    region = sr:region_south_india
+                    state_region = s:STATE_KACHIN
+                    state_region = s:STATE_SHAN_STATES
+                    state_region = s:STATE_MANDALAY
+                    state_region = s:STATE_PEGU
+                    state_region = s:STATE_ARAKAN
+                    state_region = s:STATE_KACHIN
+                    state_region = s:STATE_PASHTUNISTAN
+                    state_region = s:STATE_QUETTA
+				}
+			}
+			add_modifier = {
+				name = indian_railway
+				months = -1
+			}
+		}
+	}
+}
+
+joi_flavor_gbr.20 = {#英美同盟
+	type = country_event
+	placement = root
+	title = joi_flavor_gbr.20.t
+	desc = joi_flavor_gbr.20.d
+	flavor = joi_flavor_gbr.20.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "ep1_power_blocs"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/tutorial_icon.dds"
+
+	trigger = {
+	}
+
+	immediate = {
+		c:USA = {
+            save_scope_as = USA_scope
+        }
+        ig:ig_industrialists = {
+            save_scope_as = allies_number_1
+        }
+        ig:ig_intelligentsia = {
+            save_scope_as = allies_number_2
+        }
+        ig:ig_armed_forces = {
+            save_scope_as = allies_number_3
+        }
+	}
+
+	option = {
+
+		name = joi_flavor_gbr.20.a
+		default_option = yes
+
+		custom_tooltip = {
+			text = invest_in_us_1_tt
+			change_variable = {
+			name = investment_amount_var
+			add = 25
+			}
+		}
+		change_relations = {
+			country = c:USA
+			value = 50
+		}
+		custom_tooltip = {
+		text = sign_alliance_treaty_tt
+		}
+		if = {
+            limit = {
+                exists = c:GBR
+            }
+            create_treaty = {
+            name = treaty_name_angro_us_special_relationship
+            first_country = c:GBR
+            second_country = c:USA
+
+            is_draft = no
+            binding_period = { years = 99 }
+
+            articles_to_create = {
+                { # 英美同盟
+                    article = alliance
+                }
+                {
+                    article = trade_privilege
+                    source_country = c:GBR
+                    target_country = c:USA
+                }
+                {
+                    article = trade_privilege
+                    source_country = c:USA
+                    target_country = c:GBR
+                }
+                }
+            }
+        }
+        if = {
+            limit = {
+                exists = c:IMP
+            }
+            create_treaty = {
+            name = treaty_name_angro_us_special_relationship
+            first_country = c:IMP
+            second_country = c:USA
+
+            is_draft = no
+            binding_period = { years = 99 }
+
+            articles_to_create = {
+                { # 英美同盟
+                    article = alliance
+                }
+                {
+                    article = trade_privilege
+                    source_country = c:IMP
+                    target_country = c:USA
+                }
+                {
+                    article = trade_privilege
+                    source_country = c:USA
+                    target_country = c:IMP
+                }
+                    }
+                }
+            }
+			create_political_lobby = {
+			type = lobby_pro_country
+			target = c:USA
+			add_interest_group = ig:ig_industrialists
+			add_interest_group = ig:ig_intelligentsia
+			add_interest_group = ig:ig_rural_folk
+			}
+			random_political_lobby = {
+			limit = {
+				is_political_lobby_type = lobby_pro_country
+				target = c:USA
+			}
+			add_lobby_member = scope:allies_number_1
+			add_lobby_member = scope:allies_number_2
+			add_lobby_member = scope:allies_number_3
+			}
+		}
+
+	option = {
+
+		trigger = {
+			is_ai = no
+		}
+
+		name = joi_flavor_gbr.20.b
+
+		custom_tooltip = {
+			text = invest_in_us_1_tt
+			change_variable = {
+			name = investment_amount_var
+			add = 25
+			}
+		}
+		if = {
+			limit = {
+				exists = c:GBR
+			}
+			create_treaty = {
+			name = treaty_name_angro_us_special_relationship
+			first_country = c:GBR
+			second_country = c:USA
+
+			is_draft = no
+			binding_period = { years = 99 }
+
+			articles_to_create = {
+				{ #
+					article = military_assistance
+					source_country = c:GBR
+					target_country = c:USA
+				}
+				{ #
+					article = military_assistance
+					source_country = c:USA
+					target_country = c:GBR
+				}
+				{
+					article = trade_privilege
+					source_country = c:GBR
+					target_country = c:USA
+				}
+				{
+					article = trade_privilege
+					source_country = c:USA
+					target_country = c:GBR
+				}
+				}
+			}
+		}
+		if = {
+			limit = {
+				exists = c:IMP
+			}
+			create_treaty = {
+			name = treaty_name_angro_us_special_relationship
+			first_country = c:IMP
+			second_country = c:USA
+
+			is_draft = no
+			binding_period = { years = 99 }
+
+			articles_to_create = {
+				{
+					article = military_assistance
+					source_country = c:IMP
+					target_country = c:USA
+				}
+				{
+					article = military_assistance
+					source_country = c:USA
+					target_country = c:IMP
+				}
+				{
+					article = trade_privilege
+					source_country = c:IMP
+					target_country = c:USA
+				}
+				{
+					article = trade_privilege
+					source_country = c:USA
+					target_country = c:IMP
+				}
+					}
+				}
+			}
+			create_political_lobby = {
+			type = lobby_pro_country
+			target = c:USA
+			add_interest_group = ig:ig_industrialists
+			add_interest_group = ig:ig_intelligentsia
+			add_interest_group = ig:ig_armed_forces
+			}
+			random_political_lobby = {
+			limit = {
+				is_political_lobby_type = lobby_pro_country
+				target = c:USA
+			}
+			add_lobby_member = scope:allies_number_1
+			add_lobby_member = scope:allies_number_2
+			add_lobby_member = scope:allies_number_3
+			}
+		}
+	}
+
+joi_flavor_gbr.21 = {#在美投资大获成功
+	type = country_event
+	placement = root
+	title = joi_flavor_gbr.21.t
+	desc = joi_flavor_gbr.21.d
+	flavor = joi_flavor_gbr.21.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "southamerica_factory_opening"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_trade.dds"
+
+	trigger = {
+		NOT = { has_variable = success_investment_in_usa_var }
+		NOT = { has_variable = investment_point_in_usa_var }
+	}
+
+	immediate = {
+		set_variable = { name = success_investment_in_usa_var years = 5 }
+		set_variable = { name = investment_point_in_usa_var years = 5 }
+	}
+
+	option = {
+
+		name = joi_flavor_gbr.21.a
+		default_option = yes
+
+		custom_tooltip = {
+		text = invest_in_us_1_tt
+		change_variable = {
+		name = investment_amount_var
+		add = 25
+			}
+		}
+		change_relations = {
+			country = c:USA
+			value = 10
+		}
+	}
+}
+
+joi_flavor_gbr.22 = {#在美投资遭受失败
+	type = country_event
+	placement = root
+	title = joi_flavor_gbr.22.t
+	desc = joi_flavor_gbr.22.d
+	flavor = joi_flavor_gbr.22.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "unspecific_factory_closed"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_trade.dds"
+
+	trigger = {
+		NOT = { has_variable = fail_investment_in_usa_var }
+		NOT = { has_variable = investment_point_in_usa_var }
+	}
+
+	immediate = {
+		set_variable = { name = fail_investment_in_usa_var years = 5 }
+		set_variable = { name = investment_point_in_usa_var years = 5 }
+	}
+
+	option = {
+
+		name = joi_flavor_gbr.22.a
+		default_option = yes
+
+		custom_tooltip = {
+		text = invest_in_us_2_tt
+		change_variable = {
+		name = investment_amount_var
+		add = -25
+			}
+		}
+		change_relations = {
+			country = c:USA
+			value = -5
+			}
+		}
+	}
+
+joi_flavor_gbr.23 = {#英国请求贷款
+	type = country_event
+	placement = root
+	title = joi_flavor_gbr.23.t
+	desc = joi_flavor_gbr.23.d
+	flavor = joi_flavor_gbr.23.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "unspecific_politicians_arguing"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_trade.dds"
+
+	trigger = {
+	}
+
+	immediate = {
+		c:GBR ?= {
+            save_scope_as = GBR_scope
+        }
+	}
+
+	option = {
+
+		name = joi_flavor_gbr.23.a
+
+		add_modifier = {
+				name = gbr_cash
+				months = 6
+		}
+		if = {
+			limit = {
+				exists = c:IMP
+			}
+			c:IMP = {
+				add_modifier = {
+					name = usa_cash
+					months = 6
+				}
+			}
+			change_relations = {
+			country = c:IMP
+			value = 25
+			}
+		}
+		else_if = {
+			limit = {
+				exists = c:GBR
+			}
+			c:GBR ?= {
+				add_modifier = {
+					name = usa_cash
+					months = 6
+				}
+			}
+			change_relations = {
+			country = c:GBR
+			value = 25
+			}
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_gbr.23.b
+		default_option = yes
+
+		if = {
+			limit = {
+				exists = c:IMP
+			}
+			change_relations = {
+			country = c:IMP
+			value = -5
+			}
+		}
+		else_if = {
+			limit = {
+				exists = c:GBR
+			}
+			change_relations = {
+			country = c:GBR
+			value = -5
+			}
+		}
+	}
+}
+
+joi_flavor_gbr.24 = {#印度教士兵暴动
+	type = country_event
+	placement = root
+	title = joi_flavor_gbr.24.t
+	desc = joi_flavor_gbr.24.d
+	flavor = joi_flavor_gbr.24.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "ip2_unruly_soldiers"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_protest.dds"
+
+	trigger = {
+		NOT = { has_variable = has_india_event_1_var }
+		NOT = { has_variable = indian_office_event_var }
+	}
+
+	immediate = {
+		set_variable = { name = has_india_event_1_var years = 8 }
+		set_variable = { name = indian_office_event_var years = 5 }
+	}
+
+	option = {
+
+		name = joi_flavor_gbr.24.a
+
+		custom_tooltip = {
+		text = indian_rule_1_tt
+		change_variable = {
+            name = indian_adm_var
+            add = 10
+        }
+    }
+		add_radicals = {
+			religion = rel:hindu
+			pop_type = soldiers
+			value = 0.05
+			}
+	}
+
+	option = {
+
+		name = joi_flavor_gbr.24.b
+		default_option = yes
+
+		custom_tooltip = {
+		text = indian_rule_2_tt
+		change_variable = {
+            name = indian_adm_var
+            add = -10
+        }
+    }
+		add_loyalists = {
+			religion = rel:hindu
+			pop_type = soldiers
+			value = 0.05
+		}
+	}
+}
+
+joi_flavor_gbr.25 = {#土邦议会请愿
+	type = country_event
+	placement = root
+	title = joi_flavor_gbr.25.t
+	desc = joi_flavor_gbr.25.d
+	flavor = joi_flavor_gbr.25.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "asia_politician_parliament_motion"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_protest.dds"
+
+	trigger = {
+		NOT = { has_variable = has_india_event_2_var }
+		NOT = { has_variable = indian_office_event_var }
+	}
+
+	immediate = {
+		set_variable = { name = has_india_event_2_var years = 8 }
+		set_variable = { name = indian_office_event_var years = 5 }
+	}
+
+	option = {
+
+		name = joi_flavor_gbr.25.a
+
+		custom_tooltip = {
+		text = indian_rule_2_tt
+		change_variable = {
+            name = indian_adm_var
+            add = -10
+        }
+    }
+		add_loyalists = {
+			religion = rel:hindu
+			pop_type = aristocrats
+			value = 0.05
+			}
+		add_loyalists = {
+			religion = rel:hindu
+			pop_type = academics
+			value = 0.05
+			}
+		}
+
+	option = {
+
+		name = joi_flavor_gbr.25.b
+		default_option = yes
+
+		custom_tooltip = {
+		text = indian_rule_1_tt
+		change_variable = {
+            name = indian_adm_var
+            add = 10
+        }
+    }
+		add_radicals = {
+			religion = rel:hindu
+			pop_type = aristocrats
+			value = 0.05
+			}
+		add_radicals = {
+			religion = rel:hindu
+			pop_type = academics
+			value = 0.05
+			}
+		}
+	}
+
+joi_flavor_gbr.26 = {#杰出官员
+	type = country_event
+	placement = root
+	title = joi_flavor_gbr.26.t
+	desc = joi_flavor_gbr.26.d
+	flavor = joi_flavor_gbr.26.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "ip3_police_raid"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+
+	trigger = {
+		var:indian_adm_var >= 20
+		NOT = { has_variable = has_india_event_3_var }
+		NOT = { has_variable = indian_office_event_var }
+	}
+
+	immediate = {
+		set_variable = { name = indian_office_event_var years = 8 }
+		set_variable = { name = has_india_event_3_var years = 5 }
+	}
+
+	option = {
+
+		name = joi_flavor_gbr.26.a
+		default_option = yes
+
+		custom_tooltip = {
+		text = indian_rule_1_tt
+		change_variable = {
+            name = indian_adm_var
+            add = 10
+            }
+        }
+        random_scope_state = {
+			limit = {
+				OR = {
+					region = sr:region_north_india
+                    region = sr:region_south_india
+                    state_region = s:STATE_KACHIN
+                    state_region = s:STATE_SHAN_STATES
+                    state_region = s:STATE_MANDALAY
+                    state_region = s:STATE_PEGU
+                    state_region = s:STATE_ARAKAN
+                    state_region = s:STATE_KACHIN
+                    state_region = s:STATE_PASHTUNISTAN
+                    state_region = s:STATE_QUETTA
+				}
+			}
+			add_modifier = {
+				name = great_indian_adm
+				years = 5
+			}
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_gbr.26.b
+
+		random_scope_state = {
+		    limit = {
+				OR = {
+					state_region = s:STATE_HOME_COUNTIES
+					state_region = s:STATE_WEST_COUNTRY
+					state_region = s:STATE_MIDLANDS
+					state_region = s:STATE_YORKSHIRE
+					state_region = s:STATE_LANCASHIRE
+					state_region = s:STATE_WALES
+					state_region = s:STATE_LOWLANDS
+					state_region = s:STATE_HIGHLANDS
+					state_region = s:STATE_LEINSTER
+					state_region = s:STATE_ULSTER
+					state_region = s:STATE_CONNAUGHT
+					state_region = s:STATE_MUNSTER
+				}
+			}
+			add_modifier = {
+				name = get_better_adm
+				years = 5
+			}
+		}
+	}
+}
+
+joi_flavor_gbr.27 = {#粮食短缺
+	type = country_event
+	placement = root
+	title = joi_flavor_gbr.27.t
+	desc = joi_flavor_gbr.27.d
+	flavor = joi_flavor_gbr.27.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "asia_poor_people_moving"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_skull.dds"
+
+	trigger = {
+		var:indian_adm_var <= 60
+		NOT = { has_variable = has_india_event_4_var }
+		NOT = { has_variable = indian_office_event_var }
+	}
+
+	immediate = {
+		set_variable = { name = has_india_event_4_var months = 5 }
+		set_variable = { name = indian_office_event_var years = 8 }
+		random_scope_state = {
+			limit = {
+				OR = {
+					state_region = s:STATE_KASHMIR
+					state_region = s:STATE_QUETTA
+					state_region = s:STATE_KURNOOL
+					state_region = s:STATE_PASHTUNISTAN
+					state_region = s:STATE_PUNJAB
+					state_region = s:STATE_DELHI
+					state_region = s:STATE_AWADH
+					state_region = s:STATE_BIHAR
+					state_region = s:STATE_WEST_BENGAL
+					state_region = s:STATE_EAST_BENGAL
+					state_region = s:STATE_ASSAM
+					state_region = s:STATE_SINDH
+					state_region = s:STATE_RAJPUTANA
+					state_region = s:STATE_HILL_PUNJAB
+					state_region = s:STATE_AGRA
+					state_region = s:STATE_BUNDELKHAND
+					state_region = s:STATE_MALWA
+					state_region = s:STATE_CENTRAL_PROVINCES
+					state_region = s:STATE_ORISSA
+					state_region = s:STATE_BOMBAY
+					state_region = s:STATE_GUJARAT
+					state_region = s:STATE_HYDERABAD
+					state_region = s:STATE_CIRCARS
+					state_region = s:STATE_MYSORE
+					state_region = s:STATE_MADRAS
+					state_region = s:STATE_CEYLON
+					state_region = s:STATE_TENASSERIM
+					state_region = s:STATE_HIMALAYAS
+					state_region = s:STATE_BALUCHISTAN
+					state_region = s:STATE_TRAVANCORE
+					state_region = s:STATE_KACHIN
+					state_region = s:STATE_MANDALAY
+					state_region = s:STATE_SHAN_STATES
+					state_region = s:STATE_ARAKAN
+					state_region = s:STATE_PEGU
+				}
+			}
+			set_variable = need_corn
+			add_modifier = {
+				name = need_corn_help
+				months = 12
+			}
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_gbr.27.a
+
+		custom_tooltip = {
+		text = indian_rule_2_tt
+		change_variable = {
+            name = indian_adm_var
+            add = -10
+        }
+    }
+        add_loyalists = {
+			culture = cu:british
+			pop_type = capitalists
+			value = 0.1
+			}
+		add_loyalists = {
+			culture = cu:british
+			pop_type = bureaucrats
+			value = 0.1
+			}
+	}
+
+	option = {
+
+		name = joi_flavor_gbr.27.b
+		default_option = yes
+
+		custom_tooltip = {
+		text = indian_rule_1_tt
+		change_variable = {
+            name = indian_adm_var
+            add = 10
+        }
+    }
+		add_modifier = {
+				name = help_for_corn
+				months = 12
+			}
+		random_scope_state = {
+			limit = {
+			has_variable = need_corn
+		}
+		add_modifier = {
+				name = corn_help
+				months = 12
+			}
+		}
+	}
+}
+
+joi_flavor_gbr.28 = {#英属印度政府
+	type = country_event
+	placement = root
+	title = joi_flavor_gbr.28.t
+	desc = joi_flavor_gbr.28.d
+	flavor = joi_flavor_gbr.28.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "ip2_india_protest"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	trigger = {
+	}
+
+	immediate = {
+		c:BIC = {
+            save_scope_as = BIC_scope
+        }
+}
+
+		option = {
+
+		name = joi_flavor_gbr.28.a
+		default_option = yes
+
+		add_modifier = {
+				name = wealth_of_india
+				months = -1
+			}
+		create_country = {
+				tag = BIC
+				origin = this
+				state = s:STATE_DELHI.region_state:GBR
+				on_created = {
+				activate_law = law_type:law_colonial_administration
+				activate_law = law_type:law_racial_segregation
+				activate_law = law_type:law_interventionism
+				activate_law = law_type:law_oligarchy
+				activate_law = law_type:law_no_colonial_affairs
+				activate_law = law_type:law_free_trade
+				activate_law = law_type:law_no_social_security
+				activate_law = law_type:law_no_home_affairs
+				activate_law = law_type:law_no_workers_rights
+				activate_law = law_type:law_no_womens_rights
+				activate_law = law_type:law_appointed_bureaucrats
+				activate_law = law_type:law_tenant_farmers
+				activate_law = law_type:law_no_health_system
+				activate_law = law_type:law_total_separation
+				activate_law = law_type:law_no_schools
+				add_primary_culture = cu:bengali
+				add_modifier = {
+				name = india_adm
+				months = -1
+				}
+				add_modifier = {
+				name = master_of_india
+				months = -1
+				}
+				add_journal_entry = {
+					type = conqueror_burma
+				}
+                add_journal_entry = {
+					type = indian_major_railway
+				}
+				active_law:lawgroup_governance_principles ?= { # 威斯敏斯特体系
+					add_amendment = {
+						type = amendment_westminster_system_amendment
+						sponsor = PREV.ig:ig_intelligentsia
+					}
+				}
+			}
+		}
+		create_diplomatic_pact = {
+				country = c:BIC
+				type = dominion
+			}
+	s:STATE_KASHMIR = {#印度
+			random_scope_state = {
+				limit = {
+					owner = {
+						OR = {
+						c:GBR ?= THIS
+						c:IMP ?= THIS
+						}
+					}
+				}
+				set_state_owner = c:BIC
+			}
+	}
+	s:STATE_PASHTUNISTAN = {
+			random_scope_state = {
+				limit = {
+					owner = {
+						OR = {
+						c:GBR ?= THIS
+						c:IMP ?= THIS
+						}
+					}
+				}
+				set_state_owner = c:BIC
+			}
+	}
+	s:STATE_QUETTA = {
+			random_scope_state = {
+				limit = {
+					owner = {
+						OR = {
+						c:GBR ?= THIS
+						c:IMP ?= THIS
+						}
+					}
+				}
+				set_state_owner = c:BIC
+			}
+	}
+	s:STATE_KURNOOL = {
+			random_scope_state = {
+				limit = {
+					owner = {
+						OR = {
+						c:GBR ?= THIS
+						c:IMP ?= THIS
+						}
+					}
+				}
+				set_state_owner = c:BIC
+			}
+	}
+	s:STATE_PUNJAB = {
+			random_scope_state = {
+				limit = {
+					owner = {
+						OR = {
+						c:GBR ?= THIS
+						c:IMP ?= THIS
+						}
+					}
+				}
+				set_state_owner = c:BIC
+			}
+	}
+	s:STATE_DELHI = {
+			random_scope_state = {
+				limit = {
+					owner = {
+						OR = {
+						c:GBR ?= THIS
+						c:IMP ?= THIS
+						}
+					}
+				}
+				set_state_owner = c:BIC
+			}
+	}
+	s:STATE_AWADH = {
+			random_scope_state = {
+				limit = {
+					owner = {
+						OR = {
+						c:GBR ?= THIS
+						c:IMP ?= THIS
+						}
+					}
+				}
+				set_state_owner = c:BIC
+			}
+	}
+	s:STATE_BIHAR = {
+			random_scope_state = {
+				limit = {
+					owner = {
+						OR = {
+						c:GBR ?= THIS
+						c:IMP ?= THIS
+						}
+					}
+				}
+				set_state_owner = c:BIC
+			}
+	}
+	s:STATE_WEST_BENGAL = {
+			random_scope_state = {
+				limit = {
+					owner = {
+						OR = {
+						c:GBR ?= THIS
+						c:IMP ?= THIS
+						}
+					}
+				}
+				set_state_owner = c:BIC
+			}
+	}
+	s:STATE_EAST_BENGAL = {
+			random_scope_state = {
+				limit = {
+					owner = {
+						OR = {
+						c:GBR ?= THIS
+						c:IMP ?= THIS
+						}
+					}
+				}
+				set_state_owner = c:BIC
+			}
+	}
+	s:STATE_ASSAM = {
+			random_scope_state = {
+				limit = {
+					owner = {
+						OR = {
+						c:GBR ?= THIS
+						c:IMP ?= THIS
+						}
+					}
+				}
+				set_state_owner = c:BIC
+			}
+	}
+	s:STATE_SINDH = {
+			random_scope_state = {
+				limit = {
+					owner = {
+						OR = {
+						c:GBR ?= THIS
+						c:IMP ?= THIS
+						}
+					}
+				}
+				set_state_owner = c:BIC
+			}
+	}
+	s:STATE_RAJPUTANA = {
+			random_scope_state = {
+				limit = {
+					owner = {
+						OR = {
+						c:GBR ?= THIS
+						c:IMP ?= THIS
+						}
+					}
+				}
+				set_state_owner = c:BIC
+			}
+	}
+	s:STATE_HILL_PUNJAB = {
+			random_scope_state = {
+				limit = {
+					owner = {
+						OR = {
+						c:GBR ?= THIS
+						c:IMP ?= THIS
+						}
+					}
+				}
+				set_state_owner = c:BIC
+			}
+	}
+	s:STATE_BUNDELKHAND = {
+			random_scope_state = {
+				limit = {
+					owner = {
+						OR = {
+						c:GBR ?= THIS
+						c:IMP ?= THIS
+						}
+					}
+				}
+				set_state_owner = c:BIC
+			}
+	}
+	s:STATE_MALWA = {
+			random_scope_state = {
+				limit = {
+					owner = {
+						OR = {
+						c:GBR ?= THIS
+						c:IMP ?= THIS
+						}
+					}
+				}
+				set_state_owner = c:BIC
+			}
+	}
+	s:STATE_CENTRAL_PROVINCES = {
+			random_scope_state = {
+				limit = {
+					owner = {
+						OR = {
+						c:GBR ?= THIS
+						c:IMP ?= THIS
+						}
+					}
+				}
+				set_state_owner = c:BIC
+			}
+	}
+	s:STATE_AGRA = {
+			random_scope_state = {
+				limit = {
+					owner = {
+						OR = {
+						c:GBR ?= THIS
+						c:IMP ?= THIS
+						}
+					}
+				}
+				set_state_owner = c:BIC
+			}
+	}
+	s:STATE_ORISSA = {
+			random_scope_state = {
+				limit = {
+					owner = {
+						OR = {
+						c:GBR ?= THIS
+						c:IMP ?= THIS
+						}
+					}
+				}
+				set_state_owner = c:BIC
+			}
+	}
+	s:STATE_BOMBAY = {
+			random_scope_state = {
+				limit = {
+					owner = {
+						OR = {
+						c:GBR ?= THIS
+						c:IMP ?= THIS
+						}
+					}
+				}
+				set_state_owner = c:BIC
+			}
+	}
+	s:STATE_GUJARAT = {
+			random_scope_state = {
+				limit = {
+					owner = {
+						OR = {
+						c:GBR ?= THIS
+						c:IMP ?= THIS
+						}
+					}
+				}
+				set_state_owner = c:BIC
+			}
+	}
+	s:STATE_HYDERABAD = {
+			random_scope_state = {
+				limit = {
+					owner = {
+						OR = {
+						c:GBR ?= THIS
+						c:IMP ?= THIS
+						}
+					}
+				}
+				set_state_owner = c:BIC
+			}
+	}
+	s:STATE_CIRCARS = {
+			random_scope_state = {
+				limit = {
+					owner = {
+						OR = {
+						c:GBR ?= THIS
+						c:IMP ?= THIS
+						}
+					}
+				}
+				set_state_owner = c:BIC
+			}
+	}
+	s:STATE_MYSORE = {
+			random_scope_state = {
+				limit = {
+					owner = {
+						OR = {
+						c:GBR ?= THIS
+						c:IMP ?= THIS
+						}
+					}
+				}
+				set_state_owner = c:BIC
+			}
+	}
+	s:STATE_MADRAS = {
+			random_scope_state = {
+				limit = {
+					owner = {
+						OR = {
+						c:GBR ?= THIS
+						c:IMP ?= THIS
+						}
+					}
+				}
+				set_state_owner = c:BIC
+			}
+	}
+	s:STATE_HIMALAYAS = {
+			random_scope_state = {
+				limit = {
+					owner = {
+						OR = {
+						c:GBR ?= THIS
+						c:IMP ?= THIS
+						}
+					}
+				}
+				set_state_owner = c:BIC
+			}
+	}
+	s:STATE_BALUCHISTAN = {
+			random_scope_state = {
+				limit = {
+					owner = {
+						OR = {
+						c:GBR ?= THIS
+						c:IMP ?= THIS
+						}
+					}
+				}
+				set_state_owner = c:BIC
+			}
+	}
+	s:STATE_KACHIN = {
+			random_scope_state = {
+				limit = {
+					owner = {
+						OR = {
+						c:GBR ?= THIS
+						c:IMP ?= THIS
+						}
+					}
+				}
+				set_state_owner = c:BIC
+			}
+	}
+	s:STATE_MANDALAY = {
+			random_scope_state = {
+				limit = {
+					owner = {
+						OR = {
+						c:GBR ?= THIS
+						c:IMP ?= THIS
+						}
+					}
+				}
+				set_state_owner = c:BIC
+			}
+	}
+	s:STATE_SHAN_STATES = {
+			random_scope_state = {
+				limit = {
+					owner = {
+						OR = {
+						c:GBR ?= THIS
+						c:IMP ?= THIS
+						}
+					}
+				}
+				set_state_owner = c:BIC
+			}
+	}
+	s:STATE_PEGU = {
+			random_scope_state = {
+				limit = {
+					owner = {
+						OR = {
+						c:GBR ?= THIS
+						c:IMP ?= THIS
+						}
+					}
+				}
+				set_state_owner = c:BIC
+			}
+	}
+	s:STATE_ARAKAN = {
+			random_scope_state = {
+				limit = {
+					owner = {
+						OR = {
+						c:GBR ?= THIS
+						c:IMP ?= THIS
+						}
+					}
+				}
+				set_state_owner = c:BIC
+			}
+		}
+	s:STATE_TENASSERIM = {
+			random_scope_state = {
+				limit = {
+					owner = {
+						OR = {
+						c:GBR ?= THIS
+						c:IMP ?= THIS
+						}
+					}
+				}
+				set_state_owner = c:BIC
+			}
+	}
+	s:STATE_TRAVANCORE = {
+			random_scope_state = {
+				limit = {
+					owner = {
+						OR = {
+						c:GBR ?= THIS
+						c:IMP ?= THIS
+						}
+					}
+				}
+				set_state_owner = c:BIC
+			}
+		}
+	}
+}
+
+joi_flavor_gbr.29 = {#印度事务大臣的任命
+	type = country_event
+	placement = root
+	title = joi_flavor_gbr.29.t
+	desc = joi_flavor_gbr.29.d
+	flavor = joi_flavor_gbr.29.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "ip3_police_raid"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	trigger = {
+	}
+
+	immediate = {
+}
+
+	option = {
+
+		name = joi_flavor_gbr.29.a
+		default_option = yes
+
+		custom_tooltip = {
+			text = indian_minister_tt
+		change_variable = {
+			name = indian_adm_var
+			add = 50
+		}
+		set_variable = indian_start
+		}
+	}
+}
+
+joi_flavor_gbr.30 = {#英美同盟(美国方)
+	type = country_event
+	placement = root
+	title = joi_flavor_gbr.30.t
+	desc = joi_flavor_gbr.30.d
+	flavor = joi_flavor_gbr.30.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "ep1_power_blocs"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/tutorial_icon.dds"
+
+	trigger = {
+	}
+
+	immediate = {
+		c:GBR ?= {
+            save_scope_as = GBR_scope
+        }
+        ig:ig_industrialists = {
+            save_scope_as = allies_number_1
+        }
+        ig:ig_petty_bourgeoisie = {
+            save_scope_as = allies_number_2
+        }
+        ig:ig_armed_forces = {
+            save_scope_as = allies_number_3
+        }
+	}
+
+	option = {
+
+		trigger = {
+			is_ai = no
+		}
+
+		name = joi_flavor_gbr.30.a
+
+		custom_tooltip = {
+			text = usa_refuse_relation
+			set_global_variable = usa_refuse_special_relationship
+		}
+		change_relations = {
+			country = c:GBR
+			value = -30
+		}
+	}
+
+
+	option = {
+
+		name = joi_flavor_gbr.30.b
+		default_option = yes
+
+		set_variable = usa_accept_relationship
+		custom_tooltip = {
+		text = usa_accpet_relation
+			if = {
+				limit = {
+					NOT = { has_variable = usa_infulence_var }
+				}
+				set_variable = {
+				name = usa_infulence_var
+				value = 0
+				}
+			}
+			if = {
+				limit = {
+					has_variable = usa_infulence_var
+				}
+				change_variable = {
+				name = usa_infulence_var
+				add = 25
+				}
+			}
+		}
+		if = {
+			limit = { exists = c:GBR }
+			c:GBR = {
+			trigger_event = {
+			id = joi_flavor_gbr.20
+				}
+			}
+			create_political_lobby = {
+			type = lobby_pro_country
+			target = c:GBR
+			add_interest_group = ig:ig_industrialists
+			add_interest_group = ig:ig_petty_bourgeoisie
+			add_interest_group = ig:ig_armed_forces
+			}
+			random_political_lobby = {
+			limit = {
+				is_political_lobby_type = lobby_pro_country
+				target = c:GBR
+			}
+			add_lobby_member = scope:allies_number_1
+			add_lobby_member = scope:allies_number_2
+			add_lobby_member = scope:allies_number_3
+			}
+		}
+		if = {
+			limit = { exists = c:IMP }
+			c:IMP = {
+			trigger_event = {
+			id = joi_flavor_gbr.20
+				}
+			}
+			create_political_lobby = {
+			type = lobby_pro_country
+			target = c:IMP
+			add_interest_group = ig:ig_industrialists
+			add_interest_group = ig:ig_petty_bourgeoisie
+			add_interest_group = ig:ig_armed_forces
+			}
+			random_political_lobby = {
+			limit = {
+				is_political_lobby_type = lobby_pro_country
+				target = c:IMP
+			}
+			add_lobby_member = scope:allies_number_1
+			add_lobby_member = scope:allies_number_2
+			add_lobby_member = scope:allies_number_3
+			}
+		}
+	}
+}
+
+joi_flavor_gbr.31 = {#帝国会议
+	type = country_event
+	placement = root
+	title = joi_flavor_gbr.31.t
+	desc = joi_flavor_gbr.31.d
+	flavor = joi_flavor_gbr.31.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "europenorthamerica_capitalists_meeting"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+
+	trigger = {
+	}
+
+	immediate = {
+		c:GBR ?= {
+            save_scope_as = GBR_scope
+        }
+	}
+
+	option = {
+
+		ai_chance = {
+			base = 0
+		}
+
+		name = joi_flavor_gbr.31.a
+
+		custom_tooltip = {
+			text = choose_british_empire_act_event_1_tt
+			set_variable = choose_british_empire_act
+		}
+		hidden_effect = {
+			imp_add_claim_effect = yes
+		}
+		add_loyalists = { value = 0.1 interest_group = ig:ig_industrialists }
+		add_loyalists = { value = 0.1 interest_group = ig:ig_petty_bourgeoisie }
+	}
+
+
+	option = {
+
+		ai_chance = {
+			base = 100
+		}
+
+		name = joi_flavor_gbr.31.b
+		default_option = yes
+
+		custom_tooltip = {
+			text = choose_british_empire_act_event_2_tt
+			set_variable = choose_british_dominion_act
+		}
+		add_loyalists = { value = 0.1 interest_group = ig:ig_intelligentsia }
+		add_loyalists = { value = 0.1 interest_group = ig:ig_trade_unions }
+	}
+}
+
+joi_flavor_gbr.32 = {#Royal Regatta 英格兰皇家赛艇大赛
+	type = country_event
+	placement = root
+	title = joi_flavor_gbr.32.t
+	desc = joi_flavor_gbr.32.d
+	flavor = joi_flavor_gbr.32.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "unspecific_whaling"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	trigger = {
+	}
+
+	immediate = {
+	}
+
+	option = {
+
+		name = joi_flavor_gbr.32.a
+		default_option = yes
+
+		every_primary_culture = {
+			limit = {
+				NOT = { has_cultural_obsession = steamers }
+			}
+			add_cultural_obsession = steamers
+		}
+		hidden_effect = {
+			set_british_empire_cultural_obsession_effect = yes
+		}
+	}
+}
+
+joi_flavor_gbr.33 = {#英属北美法令
+	type = country_event
+	placement = root
+	title = joi_flavor_gbr.33.t
+	desc = joi_flavor_gbr.33.d
+	flavor = joi_flavor_gbr.33.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "unspecific_signed_contract"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/tutorial_icon.dds"
+
+	trigger = {
+	}
+
+	immediate = {
+	}
+
+	option = {
+
+		name = joi_flavor_gbr.33.a
+		default_option = yes
+
+		every_subject_or_below = {
+			limit = {
+			        OR = {
+					country_has_primary_culture = cu:anglo_canadian
+					country_has_primary_culture = cu:franco_canadian
+					}
+				}
+			add_modifier = { name = unify_of_canada_1 months = -1 }
+		}
+		create_diplomatic_pact = {
+			country = c:CAN
+			type = dominion
+		}
+	}
+}
+
+joi_flavor_gbr.34 = {#澳大利亚政府法令
+	type = country_event
+	placement = root
+	title = joi_flavor_gbr.34.t
+	desc = joi_flavor_gbr.34.d
+	flavor = joi_flavor_gbr.34.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "unspecific_signed_contract"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/tutorial_icon.dds"
+
+	trigger = {
+	}
+
+	immediate = {
+	}
+
+	option = {
+
+		name = joi_flavor_gbr.34.a
+		default_option = yes
+
+		every_subject_or_below = {
+			limit = {
+			        OR = {
+					country_has_primary_culture = cu:australian
+					country_has_primary_culture = cu:maori
+					country_has_primary_culture = cu:aborigine
+					}
+				}
+			add_modifier = { name = unify_of_australia_1 months = -1 }
+		}
+		create_diplomatic_pact = {
+			country = c:AST
+			type = dominion
+		}
+	}
+}
+
+joi_flavor_gbr.35 = {#南非联邦法令
+	type = country_event
+	placement = root
+	title = joi_flavor_gbr.35.t
+	desc = joi_flavor_gbr.35.d
+	flavor = joi_flavor_gbr.35.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "unspecific_signed_contract"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/tutorial_icon.dds"
+
+	trigger = {
+	}
+
+	immediate = {
+	}
+
+	option = {
+
+		name = joi_flavor_gbr.35.a
+		default_option = yes
+
+		every_subject_or_below = {
+			limit = {
+			       country_has_primary_culture = cu:boer
+				}
+			add_modifier = { name = unify_of_southaferica_1 months = -1 }
+		}
+		create_diplomatic_pact = {
+			country = c:SAF
+			type = dominion
+		}
+		add_journal_entry = {
+			type = conqueror_aferica
+		}
+		add_journal_entry = {
+			type = conqueror_egypt
+		}
+	}
+}
+
+joi_flavor_gbr.36 = {#英属印度事务法
+	type = country_event
+	placement = root
+	title = joi_flavor_gbr.36.t
+	desc = joi_flavor_gbr.36.d
+	flavor = joi_flavor_gbr.36.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "ip2_india_urban_scene"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/tutorial_icon.dds"
+
+	trigger = {
+	}
+
+	immediate = {
+	}
+
+	option = {
+
+		name = joi_flavor_gbr.36.a
+		default_option = yes
+
+		c:BIC = {
+			add_modifier = { name = unify_of_britishindia_1 months = -1 }
+		}
+		create_diplomatic_pact = {
+			country = c:BIC
+			type = british_dominion
+		}
+		add_modifier = { name = unify_of_britishindia_2 months = -1 }
+	}
+
+	option = {
+
+		trigger = {
+			has_variable = seccess_in_company_equity
+		}
+
+		name = joi_flavor_gbr.36.b
+
+		c:BIC = {
+			add_modifier = { name = unify_of_britishindia_1 months = -1 }
+		}
+		if = {
+			limit = { has_variable = seccess_in_company_equity }
+			create_diplomatic_pact = {
+			country = c:BIC
+			type = colony
+			}
+		}
+		add_modifier = { name = unify_of_britishindia_2 months = -1 }
+	}
+}
+
+joi_flavor_gbr.37 = {#威斯敏斯特法令
+	type = country_event
+	placement = root
+	title = joi_flavor_gbr.37.t
+	desc = joi_flavor_gbr.37.d
+	flavor = joi_flavor_gbr.37.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "votp_monarch_holding_court"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+
+	trigger = {
+	}
+
+	immediate = {
+		save_scope_as = GBR_scope
+		c:AST ?= {
+			save_scope_as = AST_scope
+		}
+		c:SAF ?= {
+			save_scope_as = SAF_scope
+		}
+		c:CAN ?= {
+			save_scope_as = CAN_scope
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_gbr.37.a
+		default_option = yes
+
+		create_diplomatic_pact = {
+			country = c:CAN
+			type = british_dominion
+		}
+		create_diplomatic_pact = {
+			country = c:AST
+			type = british_dominion
+		}
+		create_diplomatic_pact = {
+			country = c:SAF
+			type = british_dominion
+		}
+		add_modifier = { name = unify_of_canada_2 months = -1 }
+		add_modifier = { name = unify_of_australia_2 months = -1 }
+		add_modifier = { name = unify_of_southaferica_2 months = -1 }
+	}
+}
+
+joi_flavor_gbr.38 = {#爱尔兰叛乱！
+	type = country_event
+	placement = root
+	title = joi_flavor_gbr.38.t
+	desc = joi_flavor_gbr.38.d
+	flavor = joi_flavor_gbr.38.f
+
+	duration = 1
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "ip3_angry_mob_raiding_minorities"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+
+	trigger = {
+		NOT = { has_variable = irish_rebellion_occured }
+		has_variable = irish_rebellion_possible
+		has_technology_researched = pan-nationalism
+		any_scope_state = {
+			OR = {
+				state_region = s:STATE_CONNAUGHT
+				state_region = s:STATE_LEINSTER
+				state_region = s:STATE_MUNSTER
+			}
+			turmoil >= 0.25
+		}
+	}
+
+	immediate = {
+		set_variable = irish_rebellion_occured
+	}
+
+	option = {
+
+		name = joi_flavor_gbr.38.a
+		default_option = yes
+
+		add_journal_entry = {
+			type = irish_rebellion
+		}
+		create_country = {
+				tag = IRE
+				origin = this
+				state = s:STATE_LEINSTER.region_state:GBR
+				on_created = {
+				activate_law = law_type:law_presidential_republic
+				activate_law = law_type:law_no_colonial_affairs
+				activate_law = law_type:law_interventionism
+				activate_law = law_type:law_census_voting
+				activate_law = law_type:law_elected_bureaucrats
+				activate_law = law_type:law_tenant_farmers
+				add_modifier = {
+				name = irish_troops
+				months = -1
+				}
+				add_modifier = {
+				name = irish_war_of_indepedence
+				years = 5
+				}
+			}
+		}
+		s:STATE_LEINSTER  = {
+			random_scope_state = {
+				set_state_owner = c:IRE
+				}
+		}
+			s:STATE_CONNAUGHT = {
+			random_scope_state = {
+				set_state_owner = c:IRE
+				}
+		}
+			s:STATE_MUNSTER = {
+			random_scope_state = {
+				set_state_owner = c:IRE
+				}
+		}
+		c:GBR ?= {
+		create_diplomatic_play = {
+			name = irish_war_of_indepedence
+
+			target_state = s:STATE_LEINSTER.region_state:IRE
+
+			war = no
+
+			type = dp_annex_war
+
+			add_war_goal = {
+				holder = c:IRE
+				type = conquer_state
+				target_state = s:STATE_ULSTER.region_state:GBR
+				}
+			}
+		}
+	}
+}
+
+joi_flavor_gbr.39 = {#叛乱的结束
+	type = country_event
+	placement = root
+	title = joi_flavor_gbr.39.t
+	desc = joi_flavor_gbr.39.d
+	flavor = joi_flavor_gbr.39.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "ip3_official_reading_dictate"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+
+	trigger = {
+	}
+
+	immediate = {
+	}
+
+	option = {
+
+		name = joi_flavor_gbr.39.a
+		default_option = yes
+
+		custom_tooltip = {
+		text = end_irish_rebellion_tt
+		set_variable = end_irish_rebellion
+		}
+	}
+}
+
+joi_flavor_gbr.40 = {#爱尔兰问题？
+	type = country_event
+	placement = root
+	title = joi_flavor_gbr.40.t
+	desc = joi_flavor_gbr.40.d
+	flavor = joi_flavor_gbr.40.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "ip3_village_school"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+
+	trigger = {
+	}
+
+	immediate = {
+	}
+
+	option = {
+
+		name = joi_flavor_gbr.40.a
+		every_scope_state = {
+			limit = {
+				OR = {
+				state_region = s:STATE_ULSTER
+				state_region = s:STATE_LEINSTER
+				state_region = s:STATE_CONNAUGHT
+				state_region = s:STATE_MUNSTER
+				}
+			}
+			add_modifier = { name = irish_free_state months = -1 }
+			add_modifier = { name = ire_united years = 20 }
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_gbr.40.b
+		default_option = yes
+
+		add_primary_culture = cu:irish
+		add_loyalists = {
+			culture = cu:irish
+			value = 0.3
+		}
+		every_scope_state = {
+			limit = {
+				OR = {
+				state_region = s:STATE_ULSTER
+				state_region = s:STATE_LEINSTER
+				state_region = s:STATE_CONNAUGHT
+				state_region = s:STATE_MUNSTER
+				}
+			}
+			add_modifier = { name = ire_united years = 20 }
+		}
+	}
+}
+
+joi_flavor_gbr.41 = {#珀金爵士
+	type = country_event
+	placement = root
+	title = joi_flavor_gbr.41.t
+	desc = joi_flavor_gbr.41.d
+	flavor = joi_flavor_gbr.41.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "europenorthamerica_art_gallery"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+
+	trigger = {
+		has_technology_researched = rubber_mastication
+		game_date >= 1850.1.1
+		NOT = { has_variable = porking_frs_occured }
+	}
+
+	immediate = {
+		set_variable = porking_frs_occured
+	}
+
+	option = {
+
+		name = joi_flavor_gbr.41.a
+		default_option = yes
+
+		add_technology_researched = aniline
+		hidden_effect = {
+			every_scope_state = {
+				limit = {
+					OR = {
+						state_region = s:STATE_EAST_ANGLIA
+						state_region = s:STATE_WALES
+					}
+				}
+				add_modifier = chemical_synthesis_center_state_modifier
+			}
+			every_state = {
+				limit = {
+					state_region = s:STATE_BADEN
+				}
+				add_modifier = chemical_synthesis_center_state_modifier
+				add_modifier = chemical_synthesis_center_state_ger_modifier
+			}
+		}
+	}
+}
+
+joi_flavor_gbr.42 = {#君主的生日
+	type = country_event
+	placement = root
+	title = joi_flavor_gbr.42.t
+	desc = joi_flavor_gbr.42.d
+	flavor = joi_flavor_gbr.42.f
+
+	duration = 1
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "europenorthamerica_capitalists_meeting"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+
+	trigger = {
+		game_date >= 1836.6.1
+		NOT = { has_variable = kings_birthday_timer }
+	}
+
+	immediate = {
+		set_variable = {
+			name = kings_birthday_timer
+			years = 5
+		}
+	}
+
+	option = {
+
+		trigger = {
+			root = { is_subject = no }
+		}
+
+		name = joi_flavor_gbr.42.a
+		default_option = yes
+
+		ruler = {
+			add_modifier = { name = celebrate_kings_birthday_ruler years = 1 }
+		}
+		every_interest_group = {
+			limit = {
+				law_stance = {
+					law = law_type:law_monarchy
+					value > neutral
+				}
+			}
+			add_modifier = {
+				name = kings_birthday_modifier
+				years = 1
+			}
+		}
+		ig:ig_armed_forces = {
+			add_modifier = { name = kings_birthday_2_modifier years = 1 }
+		}
+		every_country = {
+			limit = {
+				is_subject_of = root
+				OR = {
+					country_has_primary_culture = cu:anglo_canadian
+					country_has_primary_culture = cu:franco_canadian
+					country_has_primary_culture = cu:australian
+					country_has_primary_culture = cu:boer
+					country_has_primary_culture = cu:british
+				}
+			}
+			trigger_event = { id = joi_flavor_gbr.42 }
+		}
+	}
+
+	option = {
+
+		trigger = {
+			root = { is_subject = yes }
+		}
+
+		name = joi_flavor_gbr.42.b
+
+		every_interest_group = {
+			limit = {
+				law_stance = {
+					law = law_type:law_monarchy
+					value > neutral
+				}
+			}
+			add_modifier = {
+				name = kings_birthday_modifier
+				years = 1
+			}
+		}
+	}
+}
+
+joi_flavor_gbr.43 = {#帝国日
+	type = country_event
+	placement = root
+	title = joi_flavor_gbr.43.t
+	desc = joi_flavor_gbr.43.d
+	flavor = joi_flavor_gbr.43.f
+
+	duration = 1
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "unspecific_world_fair"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+
+	trigger = {
+		game_date >= 1856.5.1
+		has_global_variable = imperial_day_allowed_var
+		NOT = { has_variable = empireday_timer }
+	}
+
+	immediate = {
+		set_variable = {
+			name = empireday_timer
+			years = 5
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_gbr.43.a
+		default_option = yes
+
+		if = {
+			limit = {
+				root = { is_subject = no }
+			}
+			every_country = {
+			limit = {
+				is_subject_of = root
+				NOT = { is_country_type = unrecognized }
+				NOT = { is_subject_type = subject_type_protectorate }
+			}
+			add_liberty_desire = -25
+			trigger_event = { id = joi_flavor_gbr.43 }
+			}
+		}
+		else_if = {
+			limit = {
+				root = {
+					is_subject = yes
+					exists = c:GBR
+				}
+			}
+			change_relations = {
+			country = c:GBR
+			value = 10
+			}
+			add_liberty_desire = -5
+		}
+		else_if = {
+			limit = {
+				root = {
+					is_subject = yes
+					exists = c:IMP
+				}
+			}
+			change_relations = {
+			country = c:IMP
+			value = 10
+			}
+			add_liberty_desire = -5
+		}
+	}
+}

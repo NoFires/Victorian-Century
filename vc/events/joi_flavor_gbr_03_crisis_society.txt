@@ -1,0 +1,1996 @@
+﻿namespace = joi_flavor_gbr
+
+joi_flavor_gbr.83 = {#恐怖周
+	type = country_event
+	placement = root
+	title = joi_flavor_gbr.83.t
+	desc = joi_flavor_gbr.83.d
+	flavor = joi_flavor_gbr.83.f
+
+	duration = 1
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "unspecific_factory_closed"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_fire.dds"
+
+	trigger = {
+
+	}
+
+	immediate = {
+		random_country = {
+			limit = {
+				has_technology_researched = railways
+			}
+			save_scope_as = railway_1_power
+		}
+		random_country = {
+			limit = {
+				has_technology_researched = railways
+			}
+			save_scope_as = railway_2_power
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_gbr.83.a
+		default_option = yes
+
+		custom_tooltip = {
+		text = railway_mania_crisis_event_tt
+		remove_global_variable = economic_crisis_colddown_var
+		set_variable = this_is_railway_mania_country
+		}
+		add_modifier = { name = end_of_railway_mania_modifier years = 5 }
+		show_as_tooltip = {
+			add_journal_entry = { type = first_economic_crisis }
+		}
+	}
+}
+
+joi_flavor_gbr.84 = {#黑色星期一
+	type = country_event
+	placement = root
+	title = joi_flavor_gbr.84.t
+	desc = joi_flavor_gbr.84.d
+	flavor = joi_flavor_gbr.84.f
+
+	duration = 1
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "europenorthamerica_political_extremism"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_skull.dds"
+
+	trigger = {
+
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				NOT = { has_global_variable = this_country_cause_economic_crisis }
+			}
+			set_global_variable = { name = this_country_cause_economic_crisis years = 10 }
+			set_variable = { name = this_country_cause_economic_crisis_var years = 1 }
+		}
+		random_country = {
+			limit = { global_country_ranking = 1 }
+			save_scope_as = first_rank_power
+		}
+		if = {
+			limit = {
+				has_journal_entry = first_economic_crisis
+			}
+			je:first_economic_crisis = {
+				save_scope_as = economic_crisis_je_scope
+			}
+		}
+		else_if = {
+			limit = {
+				has_journal_entry = second_economic_crisis
+			}
+			je:second_economic_crisis = {
+				save_scope_as = economic_crisis_je_scope
+			}
+		}
+		else_if = {
+			limit = {
+				has_journal_entry = third_economic_crisis
+			}
+			je:third_economic_crisis = {
+				save_scope_as = economic_crisis_je_scope
+			}
+		}
+		else_if = {
+			limit = {
+				has_journal_entry = forth_economic_crisis
+			}
+			je:forth_economic_crisis = {
+				save_scope_as = economic_crisis_je_scope
+			}
+		}
+		else_if = {
+			limit = {
+				has_journal_entry = fifth_economic_crisis
+			}
+			je:fifth_economic_crisis = {
+				save_scope_as = economic_crisis_je_scope
+			}
+		}
+	}
+
+	option = {
+
+		trigger = {
+			NOT = { c:USA ?= THIS }
+			OR = {
+				country_has_state_religion = rel:catholic
+				country_has_state_religion = rel:protestant
+				country_has_state_religion = rel:orthodox
+				country_has_state_religion = rel:oriental_orthodox
+				country_has_state_religion = rel:jewish
+			}
+		}
+
+		name = joi_flavor_gbr.84.a
+		default_option = yes
+
+		if = {
+			limit = {
+				NOT = { has_global_variable = railway_mania_cause_crisis_var }
+			}
+			set_global_variable = railway_mania_cause_crisis_var
+		}
+		if = {
+			limit = { has_variable = this_country_cause_economic_crisis_var }
+			add_modifier = { name = where_the_crisis_begin_modifier years = 5 }
+		}
+		if = {
+			limit = {
+				OR = {
+					global_country_ranking = 1
+					AND = {
+						global_country_ranking = 2
+						is_ai = no
+						root.market = {
+						market_trade_reliance = {
+                            value >= 0.1
+							}
+						}
+					}
+				}
+			}
+			custom_tooltip = {
+			text = economic_crisis_begin_now_event_tt
+			}
+		}
+		else_if = {
+			limit = {
+				has_technology_researched = stock_exchange
+			}
+			custom_tooltip = {
+			text = economic_crisis_begin_event_tt
+			}
+		}
+		add_event_economic_crisis_je_modifier_effect = yes
+	}
+
+	option = {
+
+		trigger = {
+			NOT = { c:USA ?= THIS }
+			OR = {
+				country_has_state_religion = rel:gelugpa
+				country_has_state_religion = rel:confucian
+				country_has_state_religion = rel:atheist
+			}
+		}
+
+		name = joi_flavor_gbr.84.b
+
+		if = {
+			limit = {
+				NOT = { has_global_variable = railway_mania_cause_crisis_var }
+			}
+			set_global_variable = railway_mania_cause_crisis_var
+		}
+		if = {
+			limit = {
+				OR = {
+					global_country_ranking = 1
+					AND = {
+						global_country_ranking = 2
+						is_ai = no
+						root.market = {
+						market_trade_reliance = {
+                            value >= 0.1
+							}
+						}
+					}
+				}
+			}
+			custom_tooltip = {
+			text = economic_crisis_begin_now_event_tt
+			}
+		}
+		else_if = {
+			limit = {
+				has_technology_researched = stock_exchange
+			}
+			custom_tooltip = {
+			text = economic_crisis_begin_event_tt
+			}
+		}
+		add_event_economic_crisis_je_modifier_effect = yes
+	}
+
+	option = {
+
+		trigger = {
+			NOT = { c:USA ?= THIS }
+			OR = {
+				country_has_state_religion = rel:sunni
+				country_has_state_religion = rel:shiite
+			}
+		}
+
+		name = joi_flavor_gbr.84.c
+
+		if = {
+			limit = {
+				NOT = { has_global_variable = railway_mania_cause_crisis_var }
+			}
+			set_global_variable = railway_mania_cause_crisis_var
+		}
+		if = {
+			limit = {
+				OR = {
+					global_country_ranking = 1
+					AND = {
+						global_country_ranking = 2
+						is_ai = no
+						root.market = {
+						market_trade_reliance = {
+                            value >= 0.1
+							}
+						}
+					}
+				}
+			}
+			custom_tooltip = {
+			text = economic_crisis_begin_now_event_tt
+			}
+		}
+		else_if = {
+			limit = {
+				has_technology_researched = stock_exchange
+			}
+			custom_tooltip = {
+			text = economic_crisis_begin_event_tt
+			}
+		}
+		add_event_economic_crisis_je_modifier_effect = yes
+	}
+
+	option = {
+
+		trigger = {
+			NOT = { c:USA ?= THIS }
+			OR = {
+				country_has_state_religion = rel:mahayana
+				country_has_state_religion = rel:theravada
+				country_has_state_religion = rel:hindu
+				country_has_state_religion = rel:sikh
+				country_has_state_religion = rel:animist
+				country_has_state_religion = rel:shinto
+			}
+		}
+
+		name = joi_flavor_gbr.84.e
+
+		if = {
+			limit = {
+				NOT = { has_global_variable = railway_mania_cause_crisis_var }
+			}
+			set_global_variable = railway_mania_cause_crisis_var
+		}
+		if = {
+			limit = {
+				OR = {
+					global_country_ranking = 1
+					AND = {
+						global_country_ranking = 2
+						is_ai = no
+						root.market = {
+						market_trade_reliance = {
+                            value >= 0.1
+							}
+						}
+					}
+				}
+			}
+			custom_tooltip = {
+			text = economic_crisis_begin_now_event_tt
+			}
+		}
+		else_if = {
+			limit = {
+				has_technology_researched = stock_exchange
+			}
+			custom_tooltip = {
+			text = economic_crisis_begin_event_tt
+			}
+		}
+		add_event_economic_crisis_je_modifier_effect = yes
+	}
+
+	option = {
+
+		trigger = {
+			c:USA ?= THIS
+		}
+
+		name = joi_flavor_gbr.84.h
+
+		if = {
+			limit = {
+				NOT = { has_global_variable = railway_mania_cause_crisis_var }
+			}
+			set_global_variable = railway_mania_cause_crisis_var
+		}
+		if = {
+			limit = {
+				OR = {
+					global_country_ranking = 1
+					AND = {
+						global_country_ranking = 2
+						is_ai = no
+						root.market = {
+						market_trade_reliance = {
+                            value >= 0.1
+							}
+						}
+					}
+				}
+			}
+			custom_tooltip = {
+			text = economic_crisis_begin_now_event_tt
+			}
+		}
+		else_if = {
+			limit = {
+				has_technology_researched = stock_exchange
+			}
+			custom_tooltip = {
+			text = economic_crisis_begin_event_tt
+			}
+		}
+		add_event_economic_crisis_je_modifier_effect = yes
+	}
+}
+
+joi_flavor_gbr.85 = {#关税争议
+	type = country_event
+	placement = root
+	title = joi_flavor_gbr.85.t
+	desc = joi_flavor_gbr.85.d
+	flavor = joi_flavor_gbr.85.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "unspecific_politicians_arguing"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	trigger = {
+		NOT = { has_variable = gbr_event_85_var }
+		NOT = { has_variable = economic_crisis_event_coldown_var }
+		NOT = { has_law_or_variant = law_type:law_isolationism }
+	}
+
+	immediate = {
+		set_variable = { name = economic_crisis_event_coldown_var months = 3 }
+		set_variable = { name = gbr_event_85_var years = 10 }
+		economic_crisis_event_scope_effect = yes
+		random_active_party = {
+			limit = {
+				any_member = {
+					is_in_government = yes
+					is_strongest_ig_in_government = yes
+				}
+			}
+			save_scope_as = ruling_party
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_gbr.85.a
+
+		add_radicals = { value = 0.05 strata = lower }
+		scope:economic_crisis_event = {
+			remove_modifier = global_market_crisis
+			add_modifier = free_trade_market_crisis
+		}
+		if = {
+			limit = {
+				is_enacting_law = law_type:law_free_trade
+			}
+			add_enactment_modifier = crisis_emergency_act
+		}
+		if = {
+			limit = { in_election_campaign = yes }
+			scope:ruling_party = {
+				add_momentum = -0.2
+			}
+		}
+	}
+
+	option = {
+
+		trigger = {
+			OR = {
+				has_law_or_variant = law_type:law_protectionism
+				has_law_or_variant = law_type:law_mercantilism
+			}
+		}
+
+		name = joi_flavor_gbr.85.b
+
+		add_loyalists = { value = 0.02 strata = lower }
+		add_radicals = { value = 0.05 interest_group = ig:ig_industrialists }
+		scope:economic_crisis_event = {
+			remove_modifier = global_market_crisis
+			add_modifier = protectionism_market_crisis
+		}
+	}
+
+	option = {
+
+		trigger = {
+			OR = {
+				ig:ig_petty_bourgeoisie = { is_in_government = yes }
+				ig:ig_rural_folk = { is_in_government = yes }
+				ig:ig_trade_unions = { is_in_government = yes }
+			}
+		}
+
+		name = joi_flavor_gbr.85.c
+		default_option = yes
+
+		add_radicals = { value = 0.05 interest_group = ig:ig_rural_folk }
+		scope:economic_crisis_event = {
+			remove_modifier = global_market_crisis
+			add_modifier = mercantilism_market_crisis
+		}
+		if = {
+			limit = {
+				is_enacting_law = law_type:law_protectionism
+			}
+			add_enactment_modifier = crisis_emergency_act
+		}
+		else_if = {
+			limit = {
+				is_enacting_law = law_type:law_mercantilism
+			}
+			add_enactment_modifier = crisis_emergency_act
+		}
+	}
+}
+
+joi_flavor_gbr.86 = {#信用危机
+	type = country_event
+	placement = root
+	title = joi_flavor_gbr.86.t
+	desc = joi_flavor_gbr.86.d
+	flavor = joi_flavor_gbr.86.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "unspecific_vandalized_storefront"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_fire.dds"
+
+	trigger = {
+		NOT = { has_variable = gbr_event_86_var }
+		NOT = { has_law_or_variant = law_type:law_isolationism }
+		NOT = { has_variable = economic_crisis_event_coldown_var }
+		gold_reserves <= 0
+		NOT = { has_variable = fucking_economic_crisis_comming }
+	}
+
+	immediate = {
+		set_variable = { name = gbr_event_86_var years = 10 }
+		set_variable = { name = economic_crisis_event_coldown_var months = 3 }
+		economic_crisis_event_scope_effect = yes
+		random_active_party = {
+			limit = {
+				any_member = {
+					is_in_government = yes
+					is_strongest_ig_in_government = yes
+				}
+			}
+			save_scope_as = ruling_party
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_gbr.86.a
+		default_option = yes
+
+		add_radicals = { value = 0.05 strata = middle }
+		add_radicals = { value = 0.1 strata = upper }
+		scope:economic_crisis_event = {
+			add_modifier = crisis_severe_inflation
+		}
+		if = {
+			limit = { in_election_campaign = yes }
+			scope:ruling_party = {
+				add_momentum = -0.25
+			}
+		}
+	}
+
+	option = {
+
+		trigger = {
+			has_healthy_economy = yes
+		}
+
+		name = joi_flavor_gbr.86.b
+
+		add_loyalists = { value = 0.05 strata = middle }
+		scope:economic_crisis_event = {
+			add_modifier = crisis_middle_inflation
+			add_modifier = { name = guaranteed_exchange_rate multiplier = money_amount_multiplier_medium }
+		}
+	}
+
+	option = {
+
+		trigger = {
+			has_law_or_variant = law_type:law_interventionism
+		}
+
+		name = joi_flavor_gbr.86.c
+
+		scope:economic_crisis_event = {
+			add_modifier = crisis_middle_inflation
+			add_modifier = asset_restructuring
+		}
+		if = {
+			limit = { in_election_campaign = yes }
+			scope:ruling_party = {
+				add_momentum = -0.1
+			}
+		}
+	}
+
+	option = {
+
+		trigger = {
+			country_rank >= rank_value:great_power
+			leading_producer_of = g:gold
+		}
+
+		name = joi_flavor_gbr.86.e
+
+		change_infamy = 10
+		scope:economic_crisis_event = {
+			add_modifier = crisis_low_inflation
+			add_modifier = forcible_seizure_gold
+		}
+	}
+}
+
+joi_flavor_gbr.87 = {#银行破产
+	type = country_event
+	placement = root
+	title = joi_flavor_gbr.87.t
+	desc = joi_flavor_gbr.87.d
+	flavor = joi_flavor_gbr.87.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "unspecific_factory_closed"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_trade.dds"
+
+	trigger = {
+		NOT = { has_variable = gbr_event_87_var }
+		NOT = { has_law_or_variant = law_type:law_isolationism }
+		NOT = { has_variable = economic_crisis_event_coldown_var }
+		NOT = { has_variable = fucking_economic_crisis_comming }
+	}
+
+	immediate = {
+		set_variable = { name = gbr_event_87_var years = 10 }
+		set_variable = { name = economic_crisis_event_coldown_var months = 3 }
+		economic_crisis_event_scope_effect = yes
+		random_active_party = {
+			limit = {
+				any_member = {
+					is_in_government = yes
+					is_strongest_ig_in_government = yes
+				}
+			}
+			save_scope_as = ruling_party
+		}
+	}
+
+	option = {
+
+		trigger = {
+			has_healthy_economy = yes
+		}
+
+		name = joi_flavor_gbr.87.a
+
+		add_loyalists = { value = 0.05 strata = middle }
+		scope:economic_crisis_event = {
+			remove_modifier = financial_crisis_modifier
+			add_modifier = financial_small_crisis_modifier
+			add_modifier = { name = reconstruction_finance_corporation multiplier = money_amount_multiplier_small }
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_gbr.87.b
+		default_option = yes
+
+		add_radicals = { value = 0.1 strata = middle }
+		add_radicals = { value = 0.1 strata = upper }
+		scope:economic_crisis_event = {
+			remove_modifier = financial_crisis_modifier
+			add_modifier = financial_severe_crisis_modifier
+		}
+		if = {
+			limit = { in_election_campaign = yes }
+			scope:ruling_party = {
+				add_momentum = -0.25
+			}
+		}
+	}
+
+	option = {
+
+		trigger = {
+			has_technology_researched = central_banking
+			OR = {
+				has_law_or_variant = law_type:law_interventionism
+				has_law_or_variant = law_type:law_agrarianism
+			}
+		}
+
+		name = joi_flavor_gbr.87.c
+
+		add_radicals = { value = 0.05 strata = upper }
+		scope:economic_crisis_event = {
+			remove_modifier = financial_crisis_modifier
+			add_modifier = financial_small_crisis_modifier
+			add_modifier = nationalization_measures
+		}
+	}
+}
+
+joi_flavor_gbr.88 = {#赤字危机
+	type = country_event
+	placement = root
+	title = joi_flavor_gbr.88.t
+	desc = joi_flavor_gbr.88.d
+	flavor = joi_flavor_gbr.88.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "ep1_clandestine_meeting"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_fire.dds"
+
+	trigger = {
+		NOT = { has_variable = gbr_event_88_var }
+		NOT = { has_variable = economic_crisis_event_coldown_var }
+		gold_reserves <= 0
+	}
+
+	immediate = {
+		set_variable = { name = gbr_event_88_var years = 10 }
+		set_variable = { name = economic_crisis_event_coldown_var months = 3 }
+		economic_crisis_event_scope_effect = yes
+		random_active_party = {
+			limit = {
+				any_member = {
+					is_in_government = yes
+					is_strongest_ig_in_government = yes
+				}
+			}
+			save_scope_as = ruling_party
+		}
+	}
+
+	option = {
+
+		trigger = {
+			has_technology_researched = central_banking
+			OR = {
+				has_healthy_economy = yes
+				has_law_or_variant = law_type:law_interventionism
+				has_law_or_variant = law_type:law_agrarianism
+			}
+		}
+
+		name = joi_flavor_gbr.88.a
+
+		scope:economic_crisis_event = {
+			add_modifier = expansionary_fiscal_policy_modifier
+			add_modifier = { name = expanding_government_deficits multiplier = money_amount_multiplier_medium }
+		}
+		if = {
+			limit = { in_election_campaign = yes }
+			scope:ruling_party = {
+				add_momentum = 0.1
+			}
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_gbr.88.b
+		default_option = yes
+
+		scope:economic_crisis_event = {
+			add_modifier = contractionary_fiscal_policy_modifier
+		}
+		if = {
+			limit = {
+				is_enacting_law = law_type:law_interventionism
+			}
+			add_enactment_modifier = crisis_emergency_act
+		}
+		if = {
+			limit = { in_election_campaign = yes }
+			scope:ruling_party = {
+				add_momentum = -0.25
+			}
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_gbr.88.c
+
+		add_loyalists = { value = 0.02 strata = lower }
+		change_infamy = 25
+		scope:economic_crisis_event = {
+			add_modifier = expanding_crisis_army_modifier
+			add_modifier = { name = expanding_government_deficits multiplier = money_amount_multiplier_small }
+		}
+		if = {
+			limit = {
+				is_enacting_law = law_type:law_professional_army
+			}
+			add_enactment_modifier = crisis_emergency_act
+		}
+		else_if = {
+			limit = {
+				is_enacting_law = law_type:law_mass_conscription
+			}
+			add_enactment_modifier = crisis_emergency_act
+		}
+		if = {
+			limit = { in_election_campaign = yes }
+			scope:ruling_party = {
+				add_momentum = 0.2
+			}
+		}
+	}
+}
+
+joi_flavor_gbr.89 = {#农民困境
+	type = country_event
+	placement = root
+	title = joi_flavor_gbr.89.t
+	desc = joi_flavor_gbr.89.d
+	flavor = joi_flavor_gbr.89.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "asia_dead_cattle_poor_harvest"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_skull.dds"
+
+	trigger = {
+		OR = {
+			has_law_or_variant = law_type:law_wage_subsidies
+			has_law_or_variant = law_type:law_old_age_pension
+			average_sol < 20
+		}
+		NOT = { has_variable = gbr_event_89_var }
+		NOT = { has_variable = economic_crisis_event_coldown_var }
+	}
+
+	immediate = {
+		set_variable = { name = gbr_event_89_var years = 10 }
+		set_variable = { name = economic_crisis_event_coldown_var months = 3 }
+		economic_crisis_event_scope_effect = yes
+		random_active_party = {
+			limit = {
+				any_member = {
+					is_in_government = yes
+					is_strongest_ig_in_government = yes
+				}
+			}
+			save_scope_as = ruling_party
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_gbr.89.a
+		default_option = yes
+
+		add_radicals = { value = 0.1 strata = lower }
+		add_modifier = { name = give_up_farmers_modifier years = 5 }
+		if = {
+			limit = { in_election_campaign = yes }
+			scope:ruling_party = {
+				add_momentum = -0.5
+			}
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_gbr.89.b
+
+		add_modifier = { name = emergency_unemployment_benefits years = 5 }
+		add_modifier = { name = emergency_unemployment_spend years = 5 multiplier = money_amount_multiplier_medium }
+		if = {
+			limit = { in_election_campaign = yes }
+			scope:ruling_party = {
+				add_momentum = -0.1
+			}
+		}
+	}
+
+	option = {
+
+		trigger = {
+			OR = {
+				has_healthy_economy = yes
+				has_law_or_variant = law_type:law_interventionism
+				has_law_or_variant = law_type:law_agrarianism
+			}
+		}
+
+		name = joi_flavor_gbr.89.c
+
+		add_modifier = { name = expend_infrastructure_projects_modifier years = 5 }
+		add_modifier = { name = expanding_government_deficits years = 5 multiplier = money_amount_multiplier_small }
+		if = {
+			limit = { in_election_campaign = yes }
+			scope:ruling_party = {
+				add_momentum = 0.25
+			}
+		}
+	}
+}
+
+joi_flavor_gbr.90 = {#啤酒馆暴动
+	type = country_event
+	placement = root
+	title = joi_flavor_gbr.90.t
+	desc = joi_flavor_gbr.90.d
+	flavor = joi_flavor_gbr.90.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "ip3_angry_mob_raiding_minorities"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_protest.dds"
+
+	trigger = {
+		NOT = { has_variable = gbr_event_90_var }
+		has_technology_researched = corporatism
+		NOT = { has_variable = economic_crisis_event_coldown_var }
+		NOT = { has_variable = fucking_economic_crisis_comming }
+	}
+
+	immediate = {
+		random_scope_state = {
+			limit = {
+				is_incorporated = yes
+			}
+			save_scope_as = economic_crisis_state
+		}
+		set_variable = { name = gbr_event_90_var years = 10 }
+		set_variable = { name = economic_crisis_event_coldown_var months = 3 }
+	}
+
+	option = {
+
+		name = joi_flavor_gbr.90.a
+
+		ig:ig_petty_bourgeoisie = {
+			add_modifier = { name = fascist_crisis_1_popular years = 10 }
+		}
+		if = {
+			limit = {
+				NOT = {
+					c:GER ?= THIS
+					year >= 1910
+				}
+			}
+			custom_tooltip = {
+			text = create_fascist_leader_during_crisis_tt
+			create_character = {
+				ig_leader = yes
+				ideology = ideology_fascist
+				interest_group = ig:ig_petty_bourgeoisie
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				c:GER ?= THIS
+				year >= 1910
+			}
+			create_character = {
+				template = GER_adolf_hitler
+			}
+			set_variable = choose_adolf_hitler_leader
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_gbr.90.b
+
+		add_modifier = { name = remove_fascist_crisis years = 10 }
+		add_radicals = { value = 0.1 interest_group = ig:ig_petty_bourgeoisie }
+		add_loyalists = { value = 0.05 interest_group = ig:ig_intelligentsia }
+	}
+
+	option = {
+
+		name = joi_flavor_gbr.90.c
+		default_option = yes
+
+		ig:ig_petty_bourgeoisie = {
+			add_modifier = { name = fascist_crisis_2_popular years = 10 }
+		}
+		custom_tooltip = {
+			text = create_fascist_during_crisis_tt
+			create_character = {
+				is_agitator = yes
+				ideology = ideology_fascist
+				interest_group = ig:ig_petty_bourgeoisie
+			}
+		}
+	}
+}
+
+joi_flavor_gbr.91 = {#雄心勃勃的铁路投资者
+	type = country_event
+	placement = root
+	title = joi_flavor_gbr.91.t
+	desc = joi_flavor_gbr.91.d
+	flavor = joi_flavor_gbr.91.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "unspecific_trains"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_industry.dds"
+
+	trigger = {
+		NOT = { has_variable = gbr_event_91_var }
+	}
+
+	immediate = {
+		set_variable = { name = gbr_event_91_var years = 2 }
+		random_scope_state = {
+			limit = {
+				is_incorporated = yes
+				has_building = building_railway
+				NOT = { has_modifier = crazy_railway_mania_investment_modifier }
+				NOT = { has_modifier = stop_railway_mania_investment_modifier }
+			}
+			save_scope_as = railway_mania_state
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_gbr.91.a
+		default_option = yes
+
+		scope:railway_mania_state = {
+			add_modifier = { name = crazy_railway_mania_investment_modifier years = 5 }
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_gbr.91.b
+
+		scope:railway_mania_state = {
+			add_modifier = { name = stop_railway_mania_investment_modifier years = 5 }
+		}
+		add_modifier = { name = stop_railway_mania_hot years = 2 }
+	}
+}
+
+joi_flavor_gbr.92 = {#皇家海军撤离
+	type = country_event
+	placement = root
+	title = joi_flavor_gbr.92.t
+	desc = joi_flavor_gbr.92.d
+	flavor = joi_flavor_gbr.92.f
+
+	duration = 1
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "ip3_angry_mob_raiding_minorities"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	trigger = {
+
+	}
+
+	immediate = {
+		save_scope_as = joi_british_origin
+		kaiserreich_united_kingdom_effect = yes
+		ig:ig_petty_bourgeoisie = {
+			leader = {
+				save_scope_as = red_pm
+			}
+		}
+		if = {
+			limit = {
+				owns_entire_state_region = STATE_HOME_COUNTIES
+			}
+			random_scope_state = {
+				limit = {
+					state_region = s:STATE_HOME_COUNTIES
+				}
+				 save_scope_as = communists_eng_capital
+			}
+		}
+		if = {
+			limit = {
+				NOT = { owns_entire_state_region = STATE_HOME_COUNTIES }
+			}
+			random_scope_state = {
+            limit = {
+                owner = ROOT
+                is_incorporated = yes
+                state_is_in_british_isles = yes
+                }
+            save_scope_as = communists_eng_capital
+            }
+		}
+        random_scope_state = {
+            limit = {
+                owner = ROOT
+                state_is_in_british_isles = no
+            }
+            save_scope_as = loyalists_eng_capital
+        }
+        ROOT = {
+            capital = {
+                region = {
+                    save_scope_as = target_capital_region
+                }
+            }
+        }
+	}
+
+	option = {
+		trigger = { exists = scope:loyalists_eng_capital }
+
+		name = joi_flavor_gbr.92.a
+		default_option = yes
+
+		add_modifier = { name = powerful_british_revolutionary_hotness years = 5 }
+		add_modifier = british_red_army
+		custom_tooltip = {
+		text = royal_navy_je_fail_tt
+		set_variable = british_union_take_power_var
+		}
+		custom_tooltip = {
+		text = royal_navy_run_event_0_tt
+		create_dynamic_country = {
+        country_type = recognized
+        tier = empire
+        origin = scope:joi_british_origin
+        capital = scope:loyalists_eng_capital
+        on_created = {
+            activate_law = law_type:law_monarchy
+            activate_law = law_type:law_wealth_voting
+            activate_law = law_type:law_mass_conscription
+            add_journal_entry = { type = her_majestys_government }
+            add_journal_entry = { type = oak_loyal }
+            add_journal_entry = { type = long_way_to_home }
+            save_scope_as = enemy_loyalists_britain
+            scope:joi_british_origin = {
+
+                        change_relations = {
+                            country = scope:enemy_loyalists_britain
+                            value = -100
+                            }
+                        every_scope_state = {
+                            limit = {
+                                NOR = {
+                                    region = sr:region_western_europe
+                                    region = sr:region_central_europe
+                                }
+                            }
+                        set_state_owner = scope:enemy_loyalists_britain
+                        }
+
+            }
+            }
+        }
+		}
+	}
+
+	option = {
+
+		trigger = {
+			owns_entire_state_region = STATE_ONTARIO
+		}
+
+		name = joi_flavor_gbr.92.b
+
+		add_journal_entry = { type = long_way_to_home }
+		add_journal_entry = { type = oak_loyal }
+		activate_law = law_type:law_monarchy
+		custom_tooltip = {
+		text = royal_navy_run_event_1_tt
+		create_dynamic_country = {
+        country_type = recognized
+        tier = empire
+        origin = scope:joi_british_origin
+        capital = scope:communists_eng_capital
+        on_created = {
+            activate_law = law_type:law_council_republic
+            activate_law = law_type:law_wealth_voting
+            activate_law = law_type:law_mass_conscription
+            save_scope_as = enemy_loyalists_britain
+            add_modifier = { name = powerful_british_revolutionary_hotness years = 5 }
+			add_modifier = british_red_army
+            scope:joi_british_origin = {
+
+                        change_relations = {
+                            country = scope:enemy_loyalists_britain
+                            value = -100
+                            }
+                        every_scope_state = {
+                            limit = {
+                                region = sr:region_western_europe
+                            }
+                        set_state_owner = scope:enemy_loyalists_britain
+                        }
+
+            }
+                every_scope_state = {
+                limit = {
+                    state_is_in_british_isles = yes
+                }
+                set_state_type = incorporated
+                }
+            }
+        }
+		}
+		set_capital = STATE_ONTARIO
+		add_primary_culture = cu:anglo_canadian
+	}
+
+	option = {
+
+		trigger = {
+			country_or_subject_owns_entire_state_region = STATE_VICTORIA
+		}
+
+		name = joi_flavor_gbr.92.c
+
+		add_journal_entry = { type = long_way_to_home }
+		add_journal_entry = { type = oak_loyal }
+		activate_law = law_type:law_monarchy
+		custom_tooltip = {
+		text = royal_navy_run_event_2_tt
+		create_dynamic_country = {
+        country_type = recognized
+        tier = empire
+        origin = scope:joi_british_origin
+        capital = scope:communists_eng_capital
+        on_created = {
+            activate_law = law_type:law_council_republic
+            activate_law = law_type:law_single_party_state
+            activate_law = law_type:law_mass_conscription
+            add_modifier = { name = powerful_british_revolutionary_hotness years = 5 }
+			add_modifier = british_red_army
+            save_scope_as = enemy_loyalists_britain
+            scope:joi_british_origin = {
+
+                        change_relations = {
+                            country = scope:enemy_loyalists_britain
+                            value = -100
+                            }
+                        every_scope_state = {
+                            limit = {
+                                region = sr:region_western_europe
+                            }
+                        set_state_owner = scope:enemy_loyalists_britain
+                        }
+
+            }
+                every_scope_state = {
+                limit = {
+                    state_is_in_british_isles = yes
+                }
+                set_state_type = incorporated
+                }
+            }
+        }
+		}
+		set_capital = STATE_VICTORIA
+		add_primary_culture = cu:australian
+	}
+
+	option = {
+
+		trigger = {
+			country_or_subject_owns_entire_state_region = STATE_DELHI
+		}
+
+		name = joi_flavor_gbr.92.e
+
+		add_journal_entry = { type = long_way_to_home }
+		add_journal_entry = { type = oak_loyal }
+		activate_law = law_type:law_monarchy
+		custom_tooltip = {
+		text = royal_navy_run_event_3_tt
+		kaiserreich_uk_annex_india_effect = yes
+		create_dynamic_country = {
+        country_type = recognized
+        tier = empire
+        origin = scope:joi_british_origin
+        capital = scope:communists_eng_capital
+        on_created = {
+            activate_law = law_type:law_council_republic
+            activate_law = law_type:law_single_party_state
+            activate_law = law_type:law_mass_conscription
+            save_scope_as = enemy_loyalists_britain
+            add_modifier = { name = powerful_british_revolutionary_hotness years = 5 }
+			add_modifier = british_red_army
+            scope:joi_british_origin = {
+
+                        change_relations = {
+                            country = scope:enemy_loyalists_britain
+                            value = -100
+                            }
+                        every_scope_state = {
+                            limit = {
+                               region = sr:region_western_europe
+                            }
+                        set_state_owner = scope:enemy_loyalists_britain
+                        }
+
+            }
+                every_scope_state = {
+                limit = {
+                    state_is_in_british_isles = yes
+                }
+                set_state_type = incorporated
+                }
+            }
+        }
+		}
+		set_capital = STATE_DELHI
+	}
+
+	option = {
+		trigger = { exists = scope:communists_eng_capital }
+
+		name = joi_flavor_gbr.92.h
+
+		add_journal_entry = { type = long_way_to_home }
+		add_journal_entry = { type = oak_loyal }
+		activate_law = law_type:law_monarchy
+		custom_tooltip = {
+		text = royal_navy_run_event_4_tt
+		create_dynamic_country = {
+        country_type = recognized
+        tier = empire
+        origin = scope:joi_british_origin
+        capital = scope:communists_eng_capital
+        on_created = {
+            activate_law = law_type:law_council_republic
+            activate_law = law_type:law_single_party_state
+            activate_law = law_type:law_mass_conscription
+            save_scope_as = enemy_loyalists_britain
+            add_modifier = { name = powerful_british_revolutionary_hotness years = 5 }
+			add_modifier = british_red_army
+            scope:joi_british_origin = {
+
+                        change_relations = {
+                            country = scope:enemy_loyalists_britain
+                            value = -100
+                            }
+                        every_scope_state = {
+                            limit = {
+                                region = sr:region_western_europe
+                            }
+                        set_state_owner = scope:enemy_loyalists_britain
+                        }
+
+            }
+                every_scope_state = {
+                limit = {
+                    state_is_in_british_isles = yes
+                }
+                set_state_type = incorporated
+                }
+            }
+        }
+		}
+	}
+}
+
+joi_flavor_gbr.93 = {#保王党人抵达
+	type = country_event
+	placement = root
+	title = joi_flavor_gbr.93.t
+	desc = joi_flavor_gbr.93.d
+	flavor = joi_flavor_gbr.93.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "unspecific_steam_ship"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	trigger = {
+		NOT = { has_variable = long_way_home_event_var }
+	}
+
+	immediate = {
+		set_variable = long_way_home_event_var
+	}
+
+	option = {
+
+		name = joi_flavor_gbr.93.a
+		default_option = yes
+
+		add_modifier = { name = british_exiles_modifier years = 20 }
+	}
+
+	option = {
+
+		name = joi_flavor_gbr.93.b
+
+		add_modifier = { name = british_exiles_modifier years = 20 }
+	}
+}
+
+joi_flavor_gbr.94 = {#进步时代
+	type = country_event
+	placement = root
+	title = joi_flavor_gbr.94.t
+	desc = joi_flavor_gbr.94.d
+	flavor = joi_flavor_gbr.94.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "southamerica_christianity"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+
+	trigger = {
+
+	}
+
+	immediate = {
+
+	}
+
+	option = {
+
+		name = joi_flavor_gbr.94.a
+		default_option = yes
+
+		ig:ig_devout = {
+			add_modifier = { name = victorian_morality_leader_modifier years = 50 }
+		}
+		ig:ig_petty_bourgeoisie = {
+			add_modifier = { name = victorian_morality_starter_modifier years = 50 }
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_gbr.94.b
+
+		ig:ig_devout = {
+			add_modifier = { name = victorian_morality_leader_modifier years = 50 }
+		}
+		ig:ig_rural_folk = {
+			add_modifier = { name = victorian_morality_starter_modifier years = 50 }
+		}
+		ig:ig_trade_unions = {
+			add_modifier = { name = victorian_morality_starter_modifier years = 50 }
+		}
+	}
+}
+
+joi_flavor_gbr.95 = {#反奴隶制道德
+	type = country_event
+	placement = root
+	title = joi_flavor_gbr.95.t
+	desc = joi_flavor_gbr.95.d
+	flavor = joi_flavor_gbr.95.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "southamerica_slave_chains"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+
+	trigger = {
+		any_country = {
+			NOT = { has_law_or_variant = law_type:law_slavery_banned }
+			OR = {
+				any_scope_state = {
+					is_coastal = yes
+				}
+				is_country_type = recognized
+			}
+		}
+		NOT = { has_variable = gbr_event_95_var }
+	}
+
+	immediate = {
+		set_variable = { name = gbr_event_95_var years = 5 }
+		random_country = {
+			limit = {
+				NOT = { has_law_or_variant = law_type:law_slavery_banned }
+				OR = {
+					any_scope_state = {
+						is_coastal = yes
+					}
+					is_country_type = recognized
+				}
+			}
+			save_scope_as = slave_state
+		}
+		ig:ig_devout = {
+			leader = {
+				save_scope_as = devout_leader
+			}
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_gbr.95.a
+
+		scope:devout_leader = {
+			set_ideology = ideology:ideology_abolitionist
+		}
+		change_relations = {
+			country = scope:slave_state
+			value = -10
+		}
+		scope:slave_state = {
+			change_infamy = 5
+			add_modifier = { name = sst_inhumane_slavery years = 5 }
+			if = {
+				limit = { is_enacting_law = law_type:law_slavery_banned }
+				add_enactment_modifier = british_slavery_banned_actions
+			}
+		}
+		every_interest_group = {
+			limit = {
+				law_stance = {
+					law = law_type:law_slavery_banned
+					value > neutral
+				}
+			}
+			add_modifier = {
+				name = gbr_anti_slavery_interest
+				years = 5
+			}
+		}
+		add_modifier = { name = gbr_anti_slavery years = 5 }
+	}
+
+	option = {
+
+		name = joi_flavor_gbr.95.b
+		default_option = yes
+
+		scope:devout_leader = {
+			set_ideology = ideology:ideology_abolitionist
+		}
+		change_infamy = -5
+		change_relations = {
+			country = scope:slave_state
+			value = -20
+		}
+		scope:slave_state = {
+			change_infamy = 5
+			add_modifier = { name = rn_inhumane_slavery years = 5 }
+			if = {
+				limit = { is_enacting_law = law_type:law_slavery_banned }
+				add_enactment_modifier = british_slavery_banned_actions
+			}
+		}
+		every_interest_group = {
+			limit = {
+				law_stance = {
+					law = law_type:law_slavery_banned
+					value > neutral
+				}
+			}
+			add_modifier = {
+				name = gbr_anti_slavery_interest
+				years = 5
+			}
+		}
+		add_modifier = { name = gbr_anti_slavery years = 5 }
+	}
+
+	option = {
+
+		name = joi_flavor_gbr.95.c
+
+		change_infamy = 5
+		add_modifier = { name = gbr_not_anti_slavery years = 5 }
+	}
+}
+
+joi_flavor_gbr.96 = {#虐待动物的残忍行为
+	type = country_event
+	placement = root
+	title = joi_flavor_gbr.96.t
+	desc = joi_flavor_gbr.96.d
+	flavor = joi_flavor_gbr.96.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "rp1_social_banditry"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_skull.dds"
+
+	trigger = {
+		NOT = { has_variable = gbr_event_96_var }
+	}
+
+	immediate = {
+		set_variable = { name = gbr_event_96_var years = 5 }
+		random_scope_state = {
+			limit = {
+				is_incorporated = yes
+			}
+			save_scope_as = animal_scope
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_gbr.96.a
+		default_option = yes
+
+		add_modifier = { name = prohibited_animal_cruelty_modifier years = 2 }
+	}
+
+	option = {
+
+		name = joi_flavor_gbr.96.b
+
+		add_modifier = { name = prohibited_animal_cruelty_modifier years = 2 multiplier = 0.5 }
+	}
+}
+
+joi_flavor_gbr.97 = {#生活在罪恶中
+	type = country_event
+	placement = root
+	title = joi_flavor_gbr.97.t
+	desc = joi_flavor_gbr.97.d
+	flavor = joi_flavor_gbr.97.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "ip3_village_school"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_protest.dds"
+
+	trigger = {
+		NOT = { has_variable = gbr_event_97_var }
+	}
+
+	immediate = {
+		set_variable = { name = gbr_event_97_var years = 5 }
+	}
+
+	option = {
+
+		name = joi_flavor_gbr.97.a
+		default_option = yes
+
+		add_modifier = { name = gbr_traditional_values_modifier years = 5 }
+		add_radicals = { value = 0.05 interest_group = ig:ig_landowners }
+		add_radicals = { value = 0.05 interest_group = ig:ig_industrialists }
+	}
+
+	option = {
+
+		name = joi_flavor_gbr.97.b
+
+		add_modifier = { name = gbr_new_values_modifier years = 5 }
+		add_radicals = { value = 0.1 interest_group = ig:ig_devout }
+	}
+}
+
+joi_flavor_gbr.98 = {#淫荡之国
+	type = country_event
+	placement = root
+	title = joi_flavor_gbr.98.t
+	desc = joi_flavor_gbr.98.d
+	flavor = joi_flavor_gbr.98.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "southamerica_christianity"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+
+	trigger = {
+		NOT = { has_variable = gbr_event_98_var }
+	}
+
+	immediate = {
+		set_variable = { name = gbr_event_98_var years = 5 }
+		random_scope_state = {
+			limit = {
+				is_incorporated = yes
+			}
+			save_scope_as = prostitution_scope
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_gbr.98.a
+		default_option = yes
+
+		add_modifier = { name = gbr_ban_prostitution_modifier years = 5 }
+		scope:prostitution_scope = {
+			add_modifier = { name = prostitution_ban_state_modifier years = 5 }
+		}
+		add_loyalists = { value = 0.05 interest_group = ig:ig_devout }
+	}
+
+	option = {
+
+		name = joi_flavor_gbr.98.b
+
+		add_modifier = { name = gbr_allow_prostitution_modifier years = 5 }
+		scope:prostitution_scope = {
+			add_modifier = { name = prostitution_state_modifier years = 5 }
+		}
+		add_loyalists = { value = 0.05 interest_group = ig:ig_intelligentsia }
+	}
+}
+
+joi_flavor_gbr.99 = {#英国绅士
+	type = country_event
+	placement = root
+	title = joi_flavor_gbr.99.t
+	desc = joi_flavor_gbr.99.d
+	flavor = joi_flavor_gbr.99.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "europenorthamerica_rich_and_poor"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+
+	trigger = {
+
+	}
+
+	immediate = {
+
+	}
+
+	option = {
+
+		name = joi_flavor_gbr.99.a
+		default_option = yes
+
+		add_modifier = { name = british_gentleman_2_modifer years = 25 }
+		ig:ig_petty_bourgeoisie = {
+			add_modifier = british_gentleman_1_modifer
+		}
+		ig:ig_intelligentsia = {
+			add_modifier = british_gentleman_1_modifer
+		}
+		ig:ig_industrialists = {
+			add_modifier = british_gentleman_1_modifer
+		}
+		ig:ig_devout = {
+			add_modifier = british_gentleman_1_modifer
+		}
+		ig:ig_armed_forces = {
+			add_modifier = british_gentleman_1_modifer
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_gbr.99.b
+
+		add_modifier = { name = british_gentleman_2_modifer years = 25 }
+		ig:ig_petty_bourgeoisie = {
+			add_modifier = british_gentleman_1_modifer
+		}
+		ig:ig_intelligentsia = {
+			add_modifier = british_gentleman_1_modifer
+		}
+		ig:ig_trade_unions = {
+			add_modifier = british_gentleman_1_modifer
+		}
+		ig:ig_devout = {
+			add_modifier = british_gentleman_1_modifer
+		}
+		ig:ig_armed_forces = {
+			add_modifier = british_gentleman_1_modifer
+		}
+	}
+}
+
+joi_flavor_gbr.100 = {#英式下午茶
+	type = country_event
+	placement = root
+	title = joi_flavor_gbr.100.t
+	desc = joi_flavor_gbr.100.d
+	flavor = joi_flavor_gbr.100.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "europenorthamerica_capitalists_meeting"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/goods_icons/tea.dds"
+
+	trigger = {
+
+	}
+
+	immediate = {
+
+	}
+
+	option = {
+
+		name = joi_flavor_gbr.100.a
+		default_option = yes
+
+		if = {
+			limit = {
+				"goods_production_rank(g:tea)" <= 2
+			}
+			add_modifier = english_afternoon_tea_2_modifier
+		}
+		else_if = {
+			limit = {
+				any_country = {
+					is_subject_of = ROOT
+					"goods_production_rank(g:tea)" <= 2
+				}
+			}
+			every_country = {
+				limit = {
+					is_subject_of = ROOT
+					"goods_production_rank(g:tea)" <= 2
+				}
+				add_modifier = english_afternoon_tea_produce_modifier
+			}
+			add_modifier = english_afternoon_tea_modifier
+		}
+		else = {
+			add_modifier = english_afternoon_tea_3_modifier
+		}
+	}
+}
+
+joi_flavor_gbr.101 = {#不道德的童工
+	type = country_event
+	placement = root
+	title = joi_flavor_gbr.101.t
+	desc = joi_flavor_gbr.101.d
+	flavor = joi_flavor_gbr.101.f
+
+	duration = 3
+
+	dlc = dlc_vc
+
+	event_image = {
+		video = "southamerica_child_labor"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_industry.dds"
+
+	trigger = {
+		NOT = { has_variable = gbr_event_101_var }
+		NOT = { has_law_or_variant = law_type:law_compulsory_primary_school }
+	}
+
+	immediate = {
+		set_variable = { name = gbr_event_101_var years = 5 }
+	}
+
+	option = {
+
+		name = joi_flavor_gbr.101.a
+		default_option = yes
+
+		add_modifier = { name = gbr_child_labor_1_modifier years = 5 }
+		every_interest_group = {
+			limit = {
+				law_stance = {
+					law = law_type:law_child_labor_allowed
+					value > neutral
+				}
+			}
+			add_modifier = {
+				name = supportor_of_child_labor_modifier
+				years = 5
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					is_enacting_law = law_type:law_compulsory_primary_school
+					is_enacting_law = law_type:law_restricted_child_labor
+				}
+			}
+			add_enactment_modifier = opponents_of_child_labor_law_modifier
+		}
+	}
+
+	option = {
+
+		name = joi_flavor_gbr.101.b
+
+		add_modifier = { name = gbr_child_labor_2_modifier years = 5 }
+		add_radicals = { value = 0.05 interest_group = ig:ig_industrialists }
+		every_interest_group = {
+			limit = {
+				law_stance = {
+					law = law_type:law_compulsory_primary_school
+					value > neutral
+				}
+			}
+			add_modifier = {
+				name = opponents_of_child_labor_modifier
+				years = 5
+			}
+		}
+	}
+}

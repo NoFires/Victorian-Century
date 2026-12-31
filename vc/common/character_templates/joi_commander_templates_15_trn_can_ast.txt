@@ -1,0 +1,350 @@
+﻿#南非/加澳
+REPLACE_OR_CREATE:TRN_jan_viljoen = {
+    first_name = Jan
+    last_name =  Viljoen
+    historical = yes
+    culture = cu:boer
+    religion = rel:protestant
+    female = no
+    interest_group = ig_rural_folk
+    birth_date = 1812.5.14
+    traits = {
+        trench_rat
+        mountain_commander
+        brave
+        explorer
+        expert_defensive_strategist
+    }
+    commander_usage = {
+        country_trigger = {
+            OR = {
+                c:TRN ?= this
+                AND = {
+                    country_has_primary_culture = cu:boer
+                    any_scope_state = {
+                        state_region = s:STATE_TRANSVAAL
+                    }
+                }
+            }
+        }
+        role = general
+        earliest_usage_date = 1848.1.1
+        latest_usage_date = 1872.1.1
+        #guaranteed to spawn if possible
+    }
+}
+REPLACE_OR_CREATE:TRN_christiaan_de_wet = {
+    first_name = Christiaan
+    last_name = de_Wet
+    historical = yes
+    culture = cu:boer
+    religion = rel:protestant
+    female = no
+    interest_group = ig_intelligentsia
+    birth_date = 1854.10.7
+    traits = {
+        brave
+        persistent
+        bandit
+        explorer
+        expert_offensive_planner
+    }
+    commander_usage = {
+        country_trigger = {
+            OR = {
+                c:TRN ?= this
+                AND = {
+                    country_has_primary_culture = cu:boer
+                    any_scope_state = {
+                        state_region = s:STATE_TRANSVAAL
+                    }
+                }
+            }
+        }
+        role = general
+        earliest_usage_date = 1873.1.1
+        latest_usage_date = 1910.1.1
+        #guaranteed to spawn if possible
+    }
+}
+REPLACE_OR_CREATE:TRN_koos_de_la_rey = {#Commander-in-Chief of Boer Army in the Boer War
+    first_name = Koos
+    last_name = de_la_Rey
+    historical = yes
+    culture = cu:boer
+    religion = rel:protestant
+    female = no
+    home_region = STATE_VRYSTAAT
+    birth_date = 1847.10.22
+    traits = {
+        meticulous
+        brave
+        pious
+        charismatic
+        defense_in_depth_specialist
+        expert_defensive_strategist
+    }
+    commander_usage = {
+        country_trigger = {
+            OR = {
+                c:TRN ?= this
+                AND = {
+                    country_has_primary_culture = cu:boer
+                    any_scope_state = {
+                        state_region = s:STATE_TRANSVAAL
+                    }
+                }
+            }
+        }
+        role = general
+        earliest_usage_date = 1866.1.1
+        latest_usage_date = 1914.1.1
+        #guaranteed to spawn if possible
+    }
+}
+REPLACE_OR_CREATE:TRN_louis_botha = {
+    first_name = Louis
+    last_name = Botha
+    historical = yes
+    culture = cu:boer
+    religion = rel:protestant
+    female = no
+    interest_group = ig_rural_folk
+    birth_date = 1862.9.27
+    traits = {
+        charismatic
+        ambitious
+        inspirational_orator
+        experienced_offensive_planner
+    }
+    commander_usage = {
+        country_trigger = {
+            OR = {
+                c:TRN ?= this
+                AND = {
+                    country_has_primary_culture = cu:boer
+                    any_scope_state = {
+                        state_region = s:STATE_TRANSVAAL
+                    }
+                }
+            }
+        }
+        role = general
+        earliest_usage_date = 1885.1.1
+        latest_usage_date = 1920.1.1
+        #guaranteed to spawn if possible
+    }
+}
+REPLACE_OR_CREATE:TRN_piet_cronje = {
+    first_name = Piet
+    last_name = Cronje
+    historical = yes
+    culture = cu:boer
+    religion = rel:protestant
+    female = no
+    interest_group = ig_rural_folk
+    birth_date = 1836.10.4
+    traits = {
+        celebrity_commander
+        brave
+        defense_in_depth_specialist
+        surveyor
+        expert_defensive_strategist
+    }
+    commander_usage = {
+        country_trigger = {
+            OR = {
+                c:TRN ?= this
+                AND = {
+                    country_has_primary_culture = cu:boer
+                    any_scope_state = {
+                        state_region = s:STATE_TRANSVAAL
+                    }
+                }
+            }
+        }
+        role = general
+        earliest_usage_date = 1862.1.1
+        latest_usage_date = 1900.1.1
+        #guaranteed to spawn if possible
+    }
+}
+REPLACE_OR_CREATE:CAN_arthur_currie = {
+    first_name = Arthur
+    last_name = Currie
+    historical = yes
+    culture = cu:anglo_canadian
+    religion = rel:protestant
+    female = no
+    interest_group = ig_armed_forces
+    birth_date = 1875.12.5
+    traits = {
+        meticulous
+        plains_commander
+        inspirational_orator
+        experienced_offensive_planner
+    }
+    commander_usage = {
+        country_trigger = {
+            country_has_primary_culture = cu:anglo_canadian
+        }
+        role = general
+        earliest_usage_date = 1900.1.1
+        latest_usage_date = 1920.1.1
+        #guaranteed to spawn if possible
+    }
+}
+REPLACE_OR_CREATE:CAN_julian_byng = {
+    first_name = Julian
+    last_name = Byng
+    historical = yes
+    culture = cu:british
+    religion = rel:protestant
+    female = no
+    interest_group = ig_armed_forces
+    birth_date = 1862.9.11
+    traits = {
+        brave
+        charismatic
+        plains_commander
+        expert_offensive_planner
+    }
+    commander_usage = {
+        country_trigger = {
+            country_has_primary_culture = cu:anglo_canadian
+        }
+        role = general
+        earliest_usage_date = 1879.1.1
+        latest_usage_date = 1920.1.1
+        #guaranteed to spawn if possible
+    }
+}
+REPLACE_OR_CREATE:CAN_sam_hughes = {
+    first_name = Sam
+    last_name = Hughes
+    historical = yes
+    culture = cu:anglo_canadian
+    religion = rel:protestant
+    female = no
+    interest_group = ig_petty_bourgeoisie
+    birth_date = 1853.1.8
+    traits = {
+        arrogant
+        wrathful
+        popular_commander
+        expert_offensive_planner
+    }
+    commander_usage = {
+        country_trigger = {
+            country_has_primary_culture = cu:anglo_canadian
+        }
+        role = general
+        earliest_usage_date = 1872.1.1
+        latest_usage_date = 1918.1.1
+        #guaranteed to spawn if possible
+    }
+}
+REPLACE_OR_CREATE:AST_john_monash = {
+    first_name = John
+    last_name = Monash
+    historical = yes
+    culture = cu:australian
+    religion = rel:protestant
+    female = no
+    interest_group = ig_intelligentsia
+    birth_date = 1865.6.27
+    traits = {
+        innovative
+        meticulous
+        engineer
+        charismatic
+        expert_offensive_planner
+    }
+    commander_usage = {
+        country_trigger = {
+            country_has_primary_culture = cu:australian
+        }
+        role = general
+        earliest_usage_date = 1884.1.1
+        latest_usage_date = 1920.1.1
+        #guaranteed to spawn if possible
+    }
+}
+REPLACE_OR_CREATE:AST_harry_chauvel = {
+    first_name = Harry
+    last_name = Chauvel
+    historical = yes
+    culture = cu:australian
+    religion = rel:protestant
+    female = no
+    interest_group = ig_rural_folk
+    birth_date = 1865.4.16
+    traits = {
+        brave
+        persistent
+        plains_commander
+        explorer
+        experienced_offensive_planner
+    }
+    commander_usage = {
+        country_trigger = {
+            country_has_primary_culture = cu:australian
+        }
+        role = general
+        earliest_usage_date = 1884.1.1
+        latest_usage_date = 1920.1.1
+        #guaranteed to spawn if possible
+    }
+}
+REPLACE_OR_CREATE:AST_edward_macarthur = {
+    first_name = Edward
+    last_name = McArthur
+    historical = yes
+    culture = cu:australian
+    religion = rel:protestant
+    female = no
+    interest_group = ig_armed_forces
+    birth_date = 1789.3.16
+    traits = {
+        cautious
+        traditionalist_commander
+        reserved
+        plains_commander
+        experienced_offensive_planner
+    }
+    commander_usage = {
+        country_trigger = {
+            c:GBR ?= THIS
+        }
+        role = general
+        earliest_usage_date = 1836.1.1
+        latest_usage_date = 1860.1.1
+        #guaranteed to spawn if possible
+    }
+}
+REPLACE_OR_CREATE:AST_peter_scratchley = {
+    first_name = Peter
+    last_name = Scratchley
+    historical = yes
+    culture = cu:australian
+    religion = rel:protestant
+    female = no
+    interest_group = ig_intelligentsia
+    birth_date = 1835.6.30
+    traits = {
+        engineer
+        meticulous
+        stalwart_defender
+        cautious
+        expert_offensive_planner
+    }
+    commander_usage = {
+        country_trigger = {
+            country_has_primary_culture = cu:australian
+        }
+        role = general
+        earliest_usage_date = 1855.1.1
+        latest_usage_date = 1885.1.1
+        #guaranteed to spawn if possible
+    }
+}

@@ -5,23 +5,57 @@ import json
 import os
 import re
 import shutil
+import subprocess
+import tarfile
 import tempfile
 import time
 from pathlib import Path
 
 
-def stage(root, version, output, *, resources=False):
+def stage(root, version, output, *, resources=False, commit="HEAD", description=False):
+    if any(output.resolve().is_relative_to((root / folder).resolve())
+           for folder in ("vc", "real-resources", "music-pack")):
+        raise ValueError("Preview must be outside all mod folders")
+    if resources and description:
+        raise ValueError("The VC description cannot be applied to standalone resources")
+
+    def git(*args):
+        result = subprocess.run(["git", "-c", "core.autocrlf=false", *args], cwd=root,
+                                env={**os.environ, "GIT_LFS_SKIP_SMUDGE": "1"}, capture_output=True)
+        if result.returncode:
+            raise ValueError(result.stderr.decode(errors="replace").strip())
+        return result.stdout.decode().strip()
+
+    sha = git("rev-parse", "--verify", "--end-of-options", f"{commit}^{{commit}}")
+    paths = ["real-resources", "workshop/real-resources.md"] if resources else ["vc", "CHANGELOG.md"]
+    if description:
+        paths.append("workshop/description_zh_CN.bbcode")
+    with tempfile.TemporaryDirectory() as temp:
+        source = Path(temp)
+        archive = source / "candidate.tar"
+        git("archive", "--format=tar", f"--output={archive}", sha, "--", "LICENSE", *paths)
+        with tarfile.open(archive) as tree:
+            if any(not (item.isfile() or item.isdir()) for item in tree):
+                raise ValueError("Only regular files and directories may be released")
+            tree.extractall(source, filter="data")
+        text = None
+        if description:
+            text = (source / "workshop/description_zh_CN.bbcode").read_text(encoding="utf-8-sig").strip()
+            if not text or "\0" in text:
+                raise ValueError("Invalid Chinese description")
+        stage_files(source, version, output, resources=resources)
+    (output / "commit.txt").write_text(sha + "\n", encoding="ascii")
+    print(f"Commit: {sha}")
+    return text
+
+
+def stage_files(root, version, output, *, resources=False):
     if not re.fullmatch(r"v[0-9]+\.[0-9]+\.[0-9]+", version):
         raise ValueError("Expected vMAJOR.MINOR.PATCH")
-    mod = root / ("real-resources" if resources else "mod")
-    if resources and not any((mod / "map_data/state_regions").glob("*.txt")):
-        raise ValueError("Missing standalone resource maps")
-    if any(output.resolve().is_relative_to((root / folder).resolve())
-           for folder in ("mod", "real-resources", "music-pack")):
-        raise ValueError("Preview must be outside all mod folders")
+    mod = root / ("real-resources" if resources else "vc")
     meta = mod / ".metadata/metadata.json"
     if not meta.is_file():
-        raise ValueError("Missing mod/.metadata/metadata.json")
+        raise ValueError(f"Missing {mod.name}/.metadata/metadata.json")
     metadata = json.loads(meta.read_text(encoding="utf-8-sig"))
     if not isinstance(metadata, dict) or metadata.get("version") != version[1:] or not metadata.get("name"):
         raise ValueError("Missing name or mismatched metadata version")
@@ -32,17 +66,17 @@ def stage(root, version, output, *, resources=False):
                if s.partition("\n")[0].strip() == version]
     if len(matches) != 1 or not matches[0] or "\0" in matches[0]:
         raise ValueError(f"Expected one non-empty '## {version}' section in {changelog}")
-    count = stage_content(mod, output)
+    count = stage_content(mod, output, resources=resources)
     shutil.copyfile(root / "LICENSE", output / "content/LICENSE")
     (output / "changenote.txt").write_bytes((version + "\n" + matches[0]).encode())
     print(f"{version}: staged {count} files")
 
 
-def stage_content(mod, output):
+def stage_content(mod, output, *, resources=False):
     if any(p.is_symlink() or p.is_junction() for p in (mod, *mod.rglob("*"))):
-        raise ValueError("Links are not allowed in mod/")
+        raise ValueError(f"Links are not allowed in {mod.name}/")
     if output.resolve().is_relative_to(mod.resolve()):
-        raise ValueError("Output must be outside mod/")
+        raise ValueError(f"Output must be outside {mod.name}/")
     files = []
     for path in mod.rglob("*"):
         rel = path.relative_to(mod)
@@ -50,14 +84,18 @@ def stage_content(mod, output):
             continue
         if any(part.startswith(".") and part != ".metadata" for part in rel.parts):
             continue
-        if any(part.lower() in {"tests", "scripted_tests", "tools", "logs", ".git"}
-               for part in rel.parts) or path.suffix.lower() in {".log", ".v3", ".dmp", ".exe", ".dll", ".ps1", ".py", ".bat", ".cmd"}:
+        if any(part.lower() in {"tests", "scripted_tests", "tools", "logs", "__pycache__"}
+               for part in rel.parts) or path.suffix.lower() in {
+                ".log", ".v3", ".dmp", ".exe", ".dll", ".ps1", ".py", ".bat", ".cmd", ".bak", ".pyc"}:
             continue
         with path.open("rb") as source:
             prefix = source.read(43)
         if prefix.startswith(b"version https://git-lfs.github.com/spec/"):
             raise ValueError(f"Unresolved Git LFS file: {rel}")
         files.append(rel)
+    if resources and not any(p.parent == Path("map_data/state_regions") and p.suffix == ".txt"
+                             and (mod / p).stat().st_size for p in files):
+        raise ValueError("Missing standalone resource maps")
     if not any(p.parts[0] in {"events", "common"} and p.suffix == ".txt"
                and (mod / p).stat().st_size for p in files):
         raise ValueError("No VC gameplay scripts found")
@@ -155,6 +193,7 @@ def main(root, argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("version", help="e.g. v1.2.3 (no Git tag required)")
     parser.add_argument("output", nargs="?", type=Path, help="New folder for a local preview")
+    parser.add_argument("--commit", default="HEAD", help="Git commit to stage (default: HEAD)")
     parser.add_argument("--upload", action="store_true")
     parser.add_argument("--description", action="store_true", help="Replace Chinese description")
     parser.add_argument("--game", type=Path, help="Victoria 3/game directory")
@@ -168,20 +207,15 @@ def main(root, argv=None):
             parser.error("--description requires --upload")
         dist = root / "dist/real-resources" if args.resources else root / "dist"
         output = args.output or dist / args.version
-        stage(root, args.version, output, resources=args.resources)
+        stage(root, args.version, output, resources=args.resources, commit=args.commit)
         print(f"Preview only: {output.resolve()}")
         return
     if args.output:
         parser.error("Upload always stages a fresh copy; omit output")
-    description = None
-    if args.description:
-        description = (root / "workshop/description_zh_CN.bbcode").read_text(
-            encoding="utf-8-sig").strip()
-        if not description or "\0" in description:
-            raise ValueError("Invalid Chinese description")
     with tempfile.TemporaryDirectory() as temp:
         bundle = Path(temp) / "vc"
-        stage(root, args.version, bundle, resources=args.resources)
+        description = stage(root, args.version, bundle, resources=args.resources,
+                            commit=args.commit, description=args.description)
         print((bundle / "changenote.txt").read_text(encoding="utf-8"))
         print(f"Workshop {item_id} | Chinese description: {'REPLACE' if description else 'keep'}")
         if input(f"Type {item_id} to upload: ").strip() != str(item_id):
@@ -193,5 +227,5 @@ def main(root, argv=None):
 if __name__ == "__main__":
     try:
         main(Path(__file__).resolve().parents[1])
-    except (OSError, ValueError, RuntimeError, AttributeError) as exc:
+    except (OSError, ValueError, RuntimeError, AttributeError, tarfile.TarError) as exc:
         raise SystemExit(str(exc))

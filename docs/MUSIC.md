@@ -1,6 +1,6 @@
 # 维多利亚世纪音乐包
 
-[Steam 工坊 3786340653](https://steamcommunity.com/sharedfiles/filedetails/?id=3786340653) 是独立模组，使用单独的播放列表、封面和本地化。仓库的 [music-pack/](../music-pack/) 对应它的模组根目录，主模组上传脚本只处理 [mod/](../mod/)。
+[Steam 工坊 3786340653](https://steamcommunity.com/sharedfiles/filedetails/?id=3786340653) 是独立模组，使用单独的播放列表、封面和本地化。仓库的 [music-pack/](../music-pack/) 对应它的模组根目录，主模组上传脚本只处理 [vc/](../vc/)。
 
 ## [中英文曲目表](MUSIC_TRACKS.md)
 
