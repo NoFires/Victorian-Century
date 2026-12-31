@@ -12,7 +12,7 @@
 
 1836 年，维多利亚尚未登上英国王位。在此后的一百年里，有人亲眼见证自己的祖国诞生，也有人目送一个延续数百年的帝国走向终结。
 
-[维多利亚世纪音乐包](https://steamcommunity.com/sharedfiles/filedetails/?id=3786340653)
+[独立音乐包开发说明](docs/MUSIC.md) · [维多利亚世纪音乐包](https://steamcommunity.com/sharedfiles/filedetails/?id=3786340653)
 
 ## 各国风味
 
