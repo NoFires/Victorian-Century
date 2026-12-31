@@ -1,5 +1,5 @@
 ﻿REPLACE_OR_CREATE:gov_british_presidential_dominion = {#自治领
-	transfer_of_power = dictatorial
+	transfer_of_power = presidential_elective
 	new_leader_on_reform_government = no
 
 	male_ruler = "RULER_TITLE_GOVERNOR_GENERAL"
@@ -173,7 +173,7 @@ REPLACE_OR_CREATE:gov_crown_colony_india = {
 }
 
 REPLACE_OR_CREATE:gov_crown_colony = {
-	transfer_of_power = dictatorial
+	transfer_of_power = presidential_elective
 	new_leader_on_reform_government = no
 
 	male_ruler = "RULER_TITLE_GOVERNOR"
@@ -290,49 +290,6 @@ REPLACE_OR_CREATE:gov_colonial_administration = {
 			AND = {
 				has_variable = congo_subject_var
 				is_subject = yes
-			}
-		}
-	}
-
-	on_government_type_change = {
-		change_to_dictatorial = yes
-	}
-	on_post_government_type_change = {
-		post_change_to_dictatorial = yes
-	}
-}
-
-REPLACE_OR_CREATE:gov_colonial_administration_gov_in_chief = {
-	transfer_of_power = dictatorial
-	new_leader_on_reform_government = no
-
-	male_ruler = "RULER_TITLE_GOVERNOR_IN_CHIEF"
-	female_ruler = "RULER_TITLE_GOVERNOR_IN_CHIEF"
-
-	possible = {
-		has_law = law_type:law_colonial_administration
-		NOT = {
-			OR = {
-				AND = {
-					exists = c:GBR
-					is_subject_of = c:GBR
-				}
-				AND = {
-					exists = c:IMP
-					is_subject_of = c:IMP
-				}
-			}
-		}
-		OR = {
-			is_subject_type = subject_type_colony
-			is_subject_type = subject_type_dominion
-		}
-		c:SIL ?= this
-		c:SIL ?= {
-			any_scope_state = {
-				NOT = {
-					state_region = s:STATE_SIERRA_LEONE
-				}
 			}
 		}
 	}

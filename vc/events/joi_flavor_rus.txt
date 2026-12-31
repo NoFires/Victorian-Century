@@ -1406,7 +1406,7 @@ joi_flavor_rus.22 = {#增加的俄国威胁
 					state_region = s:STATE_ASSAM
 					state_region = s:STATE_AWADH
 					state_region = s:STATE_BIHAR
-					state_region = s:STATE_NORTH_BENGAL
+					state_region = s:STATE_WEST_BENGAL
 				}
 			}
 			add_modifier = {
@@ -1567,7 +1567,7 @@ joi_flavor_rus.25 = {#消退的俄国威胁
 					state_region = s:STATE_ASSAM
 					state_region = s:STATE_AWADH
 					state_region = s:STATE_BIHAR
-					state_region = s:STATE_NORTH_BENGAL
+					state_region = s:STATE_WEST_BENGAL
 				}
 			}
 			add_modifier = {
@@ -1812,7 +1812,6 @@ joi_flavor_rus.29 = {#俄国内战！
 				save_scope_as = red_army_general
 			}
 		}
-		set_variable = red_army_var
 	}
 
 	option = {
@@ -1977,7 +1976,7 @@ joi_flavor_rus.31 = {#乌克兰大饥荒
 				OR = {
 					state_region = s:STATE_KIEV
 					state_region = s:STATE_CHERSON
-					state_region = s:STATE_LUHANSK
+					state_region = s:STATE_TAURIDA
 					state_region = s:STATE_VOLHYNIA
 					state_region = s:STATE_CRIMEA
 				}

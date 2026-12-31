@@ -104,18 +104,6 @@
 			type = holy_league_main
 		}
 		
-		if = {
-			limit = { NOT = { has_journal_entry = conservative_order_prussia } }
-			add_journal_entry = {
-			type = conservative_order_prussia
-		}
-		}
-		if = {
-			limit = { NOT = { has_journal_entry = peussia_education } }
-			add_journal_entry = {
-			type = peussia_education
-		}
-		}
 		add_journal_entry = {
 			type = rheinische_homerule
 		}

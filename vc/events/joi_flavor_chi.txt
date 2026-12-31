@@ -496,7 +496,6 @@ joi_flavor_chi.9 = {#总税务司
 		c:GBR ?= {
             save_scope_as = GBR_scope
         }
-        set_global_variable = china_reform_custom_success_var
 	}
 
 	option = {
@@ -1276,7 +1275,6 @@ joi_flavor_chi.16 = {#北洋政变
 	}
 
 	immediate = {
-		set_variable = northern_expedition
 		set_variable = northern_expedition_name_var
 		set_variable = { name = a_civil_war_has_over_china months = 12 }
 		add_journal_entry = { type = northern_expedition }
@@ -2527,10 +2525,7 @@ joi_flavor_chi.29 = {#与中国的劳工合同
 			}
 		}
 
-		custom_tooltip = {
-		text = accept_labor_agreement_tt
-		set_variable = { name = accept_labor_agreement months = 1 }
-		}
+		custom_tooltip = accept_labor_agreement_tt
 		scope:chinese_labor_target_state = {
 			hidden_effect = {
 				create_pop = {
@@ -2584,10 +2579,7 @@ joi_flavor_chi.29 = {#与中国的劳工合同
 			}
 		}
 
-		custom_tooltip = {
-		text = refuse_labor_agreement_tt
-		set_variable = { name = refuse_labor_agreement months = 1 }
-		}
+		custom_tooltip = refuse_labor_agreement_tt
 	}
 }
 

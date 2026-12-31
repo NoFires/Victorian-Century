@@ -685,7 +685,7 @@ the_erbfeind_main_peace_button = {#尝试进行和解
 	cooldown = { years = 5 }
 
 	visible = { 
-		NOT = { has_global_variable = the_erbfeind_peace_pending }
+		NOT = { has_global_variable = is_processing_erbfeind_peace }
 	}
 
 	possible = {

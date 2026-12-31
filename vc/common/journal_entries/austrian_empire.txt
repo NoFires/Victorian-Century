@@ -2565,7 +2565,6 @@ memories_of_the_old = {#旧时代的回忆
 		}
 		effect = {
 			trigger_event = { id = joi_flavor_aus.23 }
-			set_variable = memories_of_the_old_finish_var
 		}
 	}
 

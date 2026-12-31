@@ -102,22 +102,13 @@
 		}
 
 		add_journal_entry = {
-			type = russia_company_vodka_monopoly_character
-		}
-		add_journal_entry = {
 			type = reform_obshchina
-		}
-		add_journal_entry = {
-			type = moscow_patriarchate
 		}
 		add_journal_entry = { 
 			type = siberian_penal_land
 		}
 		add_journal_entry = {
 			type = holy_league_main
-		}
-		add_journal_entry = { 
-			type = peter_instruction 
 		}
 
 		add_modifier = cossacks_host_modifier

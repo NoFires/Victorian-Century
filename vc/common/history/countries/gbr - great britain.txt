@@ -162,29 +162,11 @@
 		add_journal_entry = { 
 			type = je_victoria 
 		}
-		if = {
-			limit = { NOT = { has_journal_entry = uk_parliament_westminster } }
-			add_journal_entry = {
-			type = uk_parliament_westminster
-		}
-		}
 		add_journal_entry = {
 			type = rebuild_westminster
 		}
-		if = {
-			limit = { NOT = { has_journal_entry = poor_law_act } }
-			add_journal_entry = {
-			type = poor_law_act
-		}
-		}
 		add_journal_entry = { 
 			type = ireland_food_problem 
-		}
-		if = {
-			limit = { NOT = { has_journal_entry = stabilize_british_empire } }
-			add_journal_entry = { 
-			type = stabilize_british_empire
-		}
 		}
 		add_journal_entry = { 
 			type = oak_loyal
@@ -195,29 +177,11 @@
 			type = her_majestys_government
 		}
 		}
-		if = {
-			limit = { NOT = { has_journal_entry = gbr_corn_law } }
-			add_journal_entry = {
-			type = gbr_corn_law
-		}
-		}
 		add_journal_entry = {
 			type = rowing_of_united_kingdom
 		}
 		add_journal_entry = {
 			type = england_industrialize
-		}
-		if = {
-			limit = { NOT = { has_journal_entry = company_equity } }
-			add_journal_entry = {
-			type = company_equity
-		}
-		}
-		if = {
-			limit = { NOT = { has_journal_entry = law_of_railway } }
-			add_journal_entry = {
-			type = law_of_railway
-		}
 		}
 		if = {
 			limit = {

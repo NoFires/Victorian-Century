@@ -217,7 +217,6 @@ joi_flavor_aus.2 = {#民族解决方案
 		}
 		set_variable = start_aus_peoples_mission
 		add_journal_entry = { type = hungarian_crown }
-		add_journal_entry = { type = hungarian_nobles_problem }
 		add_journal_entry = { type = bohemian_crown }
 		add_journal_entry = { type = galician_crown }
 		add_journal_entry = { type = illyrian_crown }

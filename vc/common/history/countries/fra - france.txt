@@ -146,7 +146,6 @@
 			value = 1
 		}
 		set_variable = { name = fra_leading_party_progress value = 0 }#设定国民议会防止报错
-		set_variable = { name = communaute_union_france_var value = 0 }#防止法兰西联邦报错
 		set_variable = { name = radicals_seat value = 0 }
 		set_variable = { name = conservative_seat value = 0 }
 		set_variable = { name = communist_seat value = 0 }
@@ -154,18 +153,6 @@
 		add_journal_entry = {
 				type = fra_conqueror_alg
 			}
-		if = {
-			limit = { NOT = { has_journal_entry = paris_politic } }
-			add_journal_entry = {
-				type = paris_politic 
-			}
-		}
-		if = {
-			limit = { NOT = { has_journal_entry = france_company_cgv_character } }
-			add_journal_entry = {
-			type = france_company_cgv_character
-		}
-		}
 		add_journal_entry = {
 				type = french_birthrate
 			}
@@ -178,6 +165,12 @@
 			}
 		}
 		
+		add_company = company_type:company_cgv
+		company:company_cgv = {
+			set_company_establishment_date = 1453.4.19
+			set_company_state_region = s:STATE_CHAMPAGNE
+		}
+
 		add_company = company_type:company_dmc
 		company:company_dmc = {
 			set_company_establishment_date = 1746.1.1

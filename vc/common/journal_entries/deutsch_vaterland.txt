@@ -408,7 +408,7 @@ der_reichstag = {#帝国议会
 		trigger = {
 			custom_tooltip = {
 				text = der_reichstag_complete_tt
-				has_variable = fucking_impossible 
+				always = no
 			}
 		}
 	}

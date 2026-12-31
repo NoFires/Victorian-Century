@@ -177,7 +177,7 @@
     # October Revolution
     joi_flavor_rus.29.t: "Russian Civil War!"
     joi_flavor_rus.29.d: "Years of turmoil culminate on [TimeKeeper.GetCurrentDate.Format('d, m, y')], as #R Bolshevik Red Guards#! storm the Winter Palace, abolish the monarchy, and proclaim a #R Soviet Republic#!."
-    joi_flavor_rus.29.f: ""#bold Comrades!#! Look around you—see the peasant revolts the Tsar sends troops to crush! See the alliance of crown, landlords, and officers!\nSoviet power will declare all land public property!\n\nThe Tsar begs your 'patience'—#bold patience while he massacres peasants!#!\nRemember his 'promise' of a Constituent Assembly? #bold Another lie!#!\nWho trusts the Tsar #bold betrays the people!#!\n\n#bold Down with the exploiter regime! All power to the Soviets!#!""
+    joi_flavor_rus.29.f: "#bold Comrades!#! Look around you—see the peasant revolts the Tsar sends troops to crush! See the alliance of crown, landlords, and officers!\nSoviet power will declare all land public property!\n\nThe Tsar begs your 'patience'—#bold patience while he massacres peasants!#!\nRemember his 'promise' of a Constituent Assembly? #bold Another lie!#!\nWho trusts the Tsar #bold betrays the people!#!\n\n#bold Down with the exploiter regime! All power to the Soviets!#!"
     joi_flavor_rus.29.a: "Long live the revolution!"
 
     # White Army Surrender

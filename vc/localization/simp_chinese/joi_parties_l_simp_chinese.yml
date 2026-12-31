@@ -33,6 +33,9 @@
   from_peers_ideas:0 "皮尔派的遗产"
   from_parti_du_mouvement:0 "运动派"
 
+  from_three_prior_members: "其他三位党派成员"
+  from_more_than_three_prior_members: "其他党派成员超过三位"
+
   party_dzp: "中央党"
 
 

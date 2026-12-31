@@ -7,12 +7,6 @@
  joi_flavor_jap.1.b: "改革的步伐必须大跨步的前进！"
  joi_flavor_jap.1.c: "维新派们将使整个国家都将焕然一新！"
  #
- joi_flavor_jap.2.t: "公武合体"
- joi_flavor_jap.2.d: "随着倒幕派的失势，德川[GetInterestGroupVariant('ig_landowners',GetPlayer).GetName]的征夷大将军[ROOT.GetCountry.GetRuler.GetFirstName] [ROOT.GetCountry.GetRuler.GetLastName]联合全国的[GetInterestGroupVariant('ig_armed_forces',GetPlayer).GetName]们平定了[SCOPE.GetRootScope.GetCountry.GetCapital.GetCityHubName]内的叛乱，控制了天皇的御所，重新巩固了自己的权力。"
- joi_flavor_jap.2.f: "“我本以为他会在大坂之战中一骑绝尘，立下惊世骇俗的战功。然而，他却意外地迟到了，甚至连敌军的旗帜都没见过。这都是因为他的懒惰。即使是父子之间，也存在着一些猜疑。更让我怀疑将军究竟在想什么。”\n\n“即使将军走了，你也不能一刻忘记武道。你必须永远守护这片土地，你对天皇的侍奉，终生不得改变。”"
- joi_flavor_jap.2.a: "就像过去数百年一样，公家和武家将继续掌握大权。"
- joi_flavor_jap.2.b: "必须彻底消灭这些维新派！"
- #
  joi_flavor_jap.3.t: "安政五国条约"
  joi_flavor_jap.3.d: "以[SCOPE.sCountry('GBR_scope').GetName]，[SCOPE.sCountry('FRA_scope').GetName]，[SCOPE.sCountry('NET_scope').GetName]和[SCOPE.sCountry('RUS_scope').GetName]为首的洋人舰队在昨天到达了京都附近的港口，并迫使天皇批准了一系列规定了洋人贸易特权的条约。"
  joi_flavor_jap.3.f: "“长崎港和箱田港应向各国船舶开放，以便进行维修，并获得淡水、粮食和船舶使用所需的任何其他物资；只有因天气原因遇险或无法控制的船只，才允许在未经[ROOT.GetCountry.GetName]政府许可的情况下进入上述条款未指定的其他港口。”\n\n“停泊于[ROOT.GetCountry.GetName]港口的各国船舶应遵守日本法律；如高级军官或舰长违反任何此类法律，将导致港口关闭。如属下级军官或舰长违反此类法律，则应移交其舰长处罚。”\n\n“在日本的港口中，无论是现在开放的，还是今后可能开放的，对于任何外国的船只或臣民，各国船只和臣民都有权进入，并享有荷兰和中国因与日本现有关系而获得的平等利益。”"

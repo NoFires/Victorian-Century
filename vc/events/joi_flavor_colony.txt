@@ -24,7 +24,7 @@ joi_flavor_colony.1 = {#柏林会议
 
 	immediate = {
         set_berilin_conference_player_scope_effect = yes
-       	set_variable = you_can_now_start_to_vote
+		set_variable = you_can_now_start_to_vote
 	}
 
 	option = {
@@ -50,7 +50,7 @@ joi_flavor_colony.1 = {#柏林会议
 
 		add_journal_entry = { type = berlin_conference }
 		add_modifier = berlin_conference_need_peace_modifier
-	}		
+	}
 }
 
 joi_flavor_colony.2 = {#柏林条约
@@ -85,8 +85,8 @@ joi_flavor_colony.2 = {#柏林条约
 		default_option = yes
 
 		if = {
-			limit = { 
-				exists = c:GBR 
+			limit = {
+				exists = c:GBR
 				NOT = { THIS = c:GBR }
 			}
 			ROOT = {
@@ -97,8 +97,8 @@ joi_flavor_colony.2 = {#柏林条约
 		}
 	}
 		if = {
-			limit = { 
-				exists = c:FRA 
+			limit = {
+				exists = c:FRA
 				NOT = { c:FRA ?= THIS }
 			}
 			ROOT = {
@@ -109,8 +109,8 @@ joi_flavor_colony.2 = {#柏林条约
 		}
 	}
 		if = {
-			limit = { 
-				exists = c:GER 
+			limit = {
+				exists = c:GER
 				NOT = { c:GER ?= THIS }
 			}
 			ROOT = {
@@ -121,8 +121,8 @@ joi_flavor_colony.2 = {#柏林条约
 		}
 	}
 		if = {
-			limit = { 
-				exists = c:BEL 
+			limit = {
+				exists = c:BEL
 				NOT = { c:BEL ?= THIS  }
 			}
 			ROOT = {
@@ -131,10 +131,10 @@ joi_flavor_colony.2 = {#柏林条约
 			months = 12
 			}
 		}
-	}	
+	}
 		if = {
-			limit = { 
-				exists = c:SPA 
+			limit = {
+				exists = c:SPA
 				NOT = { c:SPA ?= THIS  }
 			}
 			ROOT = {
@@ -143,10 +143,10 @@ joi_flavor_colony.2 = {#柏林条约
 			months = 12
 			}
 		}
-	}	
+	}
 		if = {
-			limit = { 
-				exists = c:POR 
+			limit = {
+				exists = c:POR
 				NOT = { c:POR ?= THIS  }
 			}
 			ROOT = {
@@ -157,8 +157,8 @@ joi_flavor_colony.2 = {#柏林条约
 		}
 	}
 		if = {
-			limit = { 
-				exists = scope:berlin_conference_1_power 
+			limit = {
+				exists = scope:berlin_conference_1_power
 				NOT = { THIS = scope:berlin_conference_1_power }
 			}
 			ROOT = {
@@ -169,8 +169,8 @@ joi_flavor_colony.2 = {#柏林条约
 		}
 	}
 		if = {
-			limit = { 
-				exists = scope:berlin_conference_2_power 
+			limit = {
+				exists = scope:berlin_conference_2_power
 				NOT = { THIS = scope:berlin_conference_2_power }
 			}
 			ROOT = {
@@ -181,8 +181,8 @@ joi_flavor_colony.2 = {#柏林条约
 		}
 	}
 		if = {
-			limit = { 
-				exists = scope:berlin_conference_3_power 
+			limit = {
+				exists = scope:berlin_conference_3_power
 				NOT = { THIS = scope:berlin_conference_3_power }
 			}
 			ROOT = {
@@ -193,8 +193,8 @@ joi_flavor_colony.2 = {#柏林条约
 		}
 	}
 		if = {
-			limit = { 
-				exists = scope:berlin_conference_4_power 
+			limit = {
+				exists = scope:berlin_conference_4_power
 				NOT = { THIS = scope:berlin_conference_4_power }
 			}
 			ROOT = {
@@ -205,8 +205,8 @@ joi_flavor_colony.2 = {#柏林条约
 		}
 	}
 		if = {
-			limit = { 
-				exists = scope:berlin_conference_5_power 
+			limit = {
+				exists = scope:berlin_conference_5_power
 				NOT = { THIS = scope:berlin_conference_5_power }
 			}
 			ROOT = {
@@ -217,8 +217,8 @@ joi_flavor_colony.2 = {#柏林条约
 		}
 	}
 		if = {
-			limit = { 
-				exists = scope:berlin_conference_6_power 
+			limit = {
+				exists = scope:berlin_conference_6_power
 				NOT = { THIS = scope:berlin_conference_6_power }
 			}
 			ROOT = {
@@ -229,8 +229,8 @@ joi_flavor_colony.2 = {#柏林条约
 		}
 	}
 		if = {
-			limit = { 
-				exists = scope:berlin_conference_7_power 
+			limit = {
+				exists = scope:berlin_conference_7_power
 				NOT = { THIS = scope:berlin_conference_7_power }
 			}
 			ROOT = {
@@ -241,8 +241,8 @@ joi_flavor_colony.2 = {#柏林条约
 			}
 		}
 		if = {
-			limit = { 
-				exists = scope:berlin_conference_8_power 
+			limit = {
+				exists = scope:berlin_conference_8_power
 				NOT = { THIS = scope:berlin_conference_8_power }
 			}
 			ROOT = {
@@ -253,8 +253,8 @@ joi_flavor_colony.2 = {#柏林条约
 			}
 		}
 		if = {
-			limit = { 
-				exists = scope:berlin_conference_9_power 
+			limit = {
+				exists = scope:berlin_conference_9_power
 				NOT = { THIS = scope:berlin_conference_9_power }
 			}
 			ROOT = {
@@ -291,29 +291,12 @@ joi_flavor_colony.3 = {#阿尔及尔章程
 
 	immediate = {
 		remove_variable = you_can_now_start_to_vote
-		set_berilin_conference_player_scope_effect = yes
 	}
 
 	option = {
 
 		trigger = {
-			NOR = {
-				berlin_conference_gbr_proposal_win = yes
-				berlin_conference_fra_proposal_win = yes
-				berlin_conference_bel_proposal_win = yes
-				berlin_conference_por_proposal_win = yes
-				berlin_conference_spa_proposal_win = yes
-				berlin_conference_ger_proposal_win = yes
-				berlin_conference_1_proposal_win = yes
-				berlin_conference_2_proposal_win = yes
-				berlin_conference_3_proposal_win = yes
-				berlin_conference_4_proposal_win = yes
-				berlin_conference_5_proposal_win = yes
-				berlin_conference_6_proposal_win = yes
-				berlin_conference_7_proposal_win = yes
-				berlin_conference_8_proposal_win = yes
-				berlin_conference_9_proposal_win = yes
-			}
+			NOT = { has_variable = berlin_conference_1_winner }
 		}
 
 		name = joi_flavor_colony.3.a
@@ -321,36 +304,17 @@ joi_flavor_colony.3 = {#阿尔及尔章程
 
 		add_journal_entry = { type = berlin_conference_west_africa }
 		set_variable = you_can_now_start_to_vote
-	}	
+	}
 
 	option = {
 
 		trigger = {
-			OR = {
-				berlin_conference_gbr_proposal_win = yes
-				berlin_conference_fra_proposal_win = yes
-				berlin_conference_bel_proposal_win = yes
-				berlin_conference_por_proposal_win = yes
-				berlin_conference_spa_proposal_win = yes
-				berlin_conference_ger_proposal_win = yes
-				berlin_conference_1_proposal_win = yes
-				berlin_conference_2_proposal_win = yes
-				berlin_conference_3_proposal_win = yes
-				berlin_conference_4_proposal_win = yes
-				berlin_conference_5_proposal_win = yes
-				berlin_conference_6_proposal_win = yes
-				berlin_conference_7_proposal_win = yes
-				berlin_conference_8_proposal_win = yes
-				berlin_conference_9_proposal_win = yes
-			}
+			has_variable = berlin_conference_1_winner
 		}
 
 		name = joi_flavor_colony.3.b
 
-		set_global_variable = berlin_conference_1_var
 		set_variable = you_can_now_start_to_vote
-		set_variable = winner_of_north_africa
-		remove_berilin_conference_proposal_scope_effect = yes
 		add_journal_entry = { type = berlin_conference_west_africa }
 		every_state = {
 			limit = {
@@ -364,7 +328,7 @@ joi_flavor_colony.3 = {#阿尔及尔章程
 			}
 			set_state_owner = root
 		}
-	}	
+	}
 }
 
 joi_flavor_colony.4 = {#西非章程
@@ -391,29 +355,12 @@ joi_flavor_colony.4 = {#西非章程
 
 	immediate = {
 		remove_variable = you_can_now_start_to_vote
-		set_berilin_conference_player_scope_effect = yes
 	}
 
 	option = {
 
 		trigger = {
-			NOR = {
-				berlin_conference_gbr_proposal_win = yes
-				berlin_conference_fra_proposal_win = yes
-				berlin_conference_bel_proposal_win = yes
-				berlin_conference_por_proposal_win = yes
-				berlin_conference_spa_proposal_win = yes
-				berlin_conference_ger_proposal_win = yes
-				berlin_conference_1_proposal_win = yes
-				berlin_conference_2_proposal_win = yes
-				berlin_conference_3_proposal_win = yes
-				berlin_conference_4_proposal_win = yes
-				berlin_conference_5_proposal_win = yes
-				berlin_conference_6_proposal_win = yes
-				berlin_conference_7_proposal_win = yes
-				berlin_conference_8_proposal_win = yes
-				berlin_conference_9_proposal_win = yes
-			}
+			NOT = { has_variable = berlin_conference_2_winner }
 		}
 
 		name = joi_flavor_colony.4.a
@@ -421,36 +368,17 @@ joi_flavor_colony.4 = {#西非章程
 
 		add_journal_entry = { type = berlin_conference_equatorial_africa }
 		set_variable = you_can_now_start_to_vote
-	}	
+	}
 
 	option = {
 
 		trigger = {
-			OR = {
-				berlin_conference_gbr_proposal_win = yes
-				berlin_conference_fra_proposal_win = yes
-				berlin_conference_bel_proposal_win = yes
-				berlin_conference_por_proposal_win = yes
-				berlin_conference_spa_proposal_win = yes
-				berlin_conference_ger_proposal_win = yes
-				berlin_conference_1_proposal_win = yes
-				berlin_conference_2_proposal_win = yes
-				berlin_conference_3_proposal_win = yes
-				berlin_conference_4_proposal_win = yes
-				berlin_conference_5_proposal_win = yes
-				berlin_conference_6_proposal_win = yes
-				berlin_conference_7_proposal_win = yes
-				berlin_conference_8_proposal_win = yes
-				berlin_conference_9_proposal_win = yes
-			}
+			has_variable = berlin_conference_2_winner
 		}
 
 		name = joi_flavor_colony.4.b
 
-		set_global_variable = berlin_conference_2_var
 		set_variable = you_can_now_start_to_vote
-		set_variable = winner_of_west_africa
-		remove_berilin_conference_proposal_scope_effect = yes
 		add_journal_entry = { type = berlin_conference_equatorial_africa }
 		every_state = {
 			limit = {
@@ -472,7 +400,7 @@ joi_flavor_colony.4 = {#西非章程
 			}
 			set_state_owner = root
 		}
-	}	
+	}
 }
 
 joi_flavor_colony.5 = {#中非章程
@@ -499,29 +427,12 @@ joi_flavor_colony.5 = {#中非章程
 
 	immediate = {
 		remove_variable = you_can_now_start_to_vote
-		set_berilin_conference_player_scope_effect = yes
 	}
 
 	option = {
 
 		trigger = {
-			NOR = {
-				berlin_conference_gbr_proposal_win = yes
-				berlin_conference_fra_proposal_win = yes
-				berlin_conference_bel_proposal_win = yes
-				berlin_conference_por_proposal_win = yes
-				berlin_conference_spa_proposal_win = yes
-				berlin_conference_ger_proposal_win = yes
-				berlin_conference_1_proposal_win = yes
-				berlin_conference_2_proposal_win = yes
-				berlin_conference_3_proposal_win = yes
-				berlin_conference_4_proposal_win = yes
-				berlin_conference_5_proposal_win = yes
-				berlin_conference_6_proposal_win = yes
-				berlin_conference_7_proposal_win = yes
-				berlin_conference_8_proposal_win = yes
-				berlin_conference_9_proposal_win = yes
-			}
+			NOT = { has_variable = berlin_conference_3_winner }
 		}
 
 		name = joi_flavor_colony.5.a
@@ -529,36 +440,17 @@ joi_flavor_colony.5 = {#中非章程
 
 		add_journal_entry = { type = berlin_conference_cameroon }
 		set_variable = you_can_now_start_to_vote
-	}	
+	}
 
 	option = {
 
 		trigger = {
-			OR = {
-				berlin_conference_gbr_proposal_win = yes
-				berlin_conference_fra_proposal_win = yes
-				berlin_conference_bel_proposal_win = yes
-				berlin_conference_por_proposal_win = yes
-				berlin_conference_spa_proposal_win = yes
-				berlin_conference_ger_proposal_win = yes
-				berlin_conference_1_proposal_win = yes
-				berlin_conference_2_proposal_win = yes
-				berlin_conference_3_proposal_win = yes
-				berlin_conference_4_proposal_win = yes
-				berlin_conference_5_proposal_win = yes
-				berlin_conference_6_proposal_win = yes
-				berlin_conference_7_proposal_win = yes
-				berlin_conference_8_proposal_win = yes
-				berlin_conference_9_proposal_win = yes
-			}
+			has_variable = berlin_conference_3_winner
 		}
 
 		name = joi_flavor_colony.5.b
 
-		set_global_variable = berlin_conference_3_var
 		set_variable = you_can_now_start_to_vote
-		set_variable = winner_of_central_africa
-		remove_berilin_conference_proposal_scope_effect = yes
 		add_journal_entry = { type = berlin_conference_cameroon }
 		every_state = {
 			limit = {
@@ -572,7 +464,7 @@ joi_flavor_colony.5 = {#中非章程
 			}
 			set_state_owner = root
 		}
-	}	
+	}
 }
 
 joi_flavor_colony.6 = {#喀麦隆章程
@@ -599,29 +491,12 @@ joi_flavor_colony.6 = {#喀麦隆章程
 
 	immediate = {
 		remove_variable = you_can_now_start_to_vote
-		set_berilin_conference_player_scope_effect = yes
 	}
 
 	option = {
 
 		trigger = {
-			NOR = {
-				berlin_conference_gbr_proposal_win = yes
-				berlin_conference_fra_proposal_win = yes
-				berlin_conference_bel_proposal_win = yes
-				berlin_conference_por_proposal_win = yes
-				berlin_conference_spa_proposal_win = yes
-				berlin_conference_ger_proposal_win = yes
-				berlin_conference_1_proposal_win = yes
-				berlin_conference_2_proposal_win = yes
-				berlin_conference_3_proposal_win = yes
-				berlin_conference_4_proposal_win = yes
-				berlin_conference_5_proposal_win = yes
-				berlin_conference_6_proposal_win = yes
-				berlin_conference_7_proposal_win = yes
-				berlin_conference_8_proposal_win = yes
-				berlin_conference_9_proposal_win = yes
-			}
+			NOT = { has_variable = berlin_conference_4_winner }
 		}
 
 		name = joi_flavor_colony.6.a
@@ -629,35 +504,17 @@ joi_flavor_colony.6 = {#喀麦隆章程
 
 		add_journal_entry = { type = berlin_conference_niger }
 		set_variable = you_can_now_start_to_vote
-	}	
+	}
 
 	option = {
 
 		trigger = {
-			OR = {
-				berlin_conference_gbr_proposal_win = yes
-				berlin_conference_fra_proposal_win = yes
-				berlin_conference_bel_proposal_win = yes
-				berlin_conference_por_proposal_win = yes
-				berlin_conference_spa_proposal_win = yes
-				berlin_conference_ger_proposal_win = yes
-				berlin_conference_1_proposal_win = yes
-				berlin_conference_2_proposal_win = yes
-				berlin_conference_3_proposal_win = yes
-				berlin_conference_4_proposal_win = yes
-				berlin_conference_5_proposal_win = yes
-				berlin_conference_6_proposal_win = yes
-				berlin_conference_7_proposal_win = yes
-				berlin_conference_8_proposal_win = yes
-				berlin_conference_9_proposal_win = yes
-			}
+			has_variable = berlin_conference_4_winner
 		}
 
 		name = joi_flavor_colony.6.b
 
-		set_global_variable = berlin_conference_4_var
 		set_variable = you_can_now_start_to_vote
-		remove_berilin_conference_proposal_scope_effect = yes
 		add_journal_entry = { type = berlin_conference_niger }
 		every_state = {
 			limit = {
@@ -668,7 +525,7 @@ joi_flavor_colony.6 = {#喀麦隆章程
 			}
 			set_state_owner = root
 		}
-	}	
+	}
 }
 
 joi_flavor_colony.7 = {#尼日尔章程
@@ -695,29 +552,12 @@ joi_flavor_colony.7 = {#尼日尔章程
 
 	immediate = {
 		remove_variable = you_can_now_start_to_vote
-		set_berilin_conference_player_scope_effect = yes
 	}
 
 	option = {
 
 		trigger = {
-			NOR = {
-				berlin_conference_gbr_proposal_win = yes
-				berlin_conference_fra_proposal_win = yes
-				berlin_conference_bel_proposal_win = yes
-				berlin_conference_por_proposal_win = yes
-				berlin_conference_spa_proposal_win = yes
-				berlin_conference_ger_proposal_win = yes
-				berlin_conference_1_proposal_win = yes
-				berlin_conference_2_proposal_win = yes
-				berlin_conference_3_proposal_win = yes
-				berlin_conference_4_proposal_win = yes
-				berlin_conference_5_proposal_win = yes
-				berlin_conference_6_proposal_win = yes
-				berlin_conference_7_proposal_win = yes
-				berlin_conference_8_proposal_win = yes
-				berlin_conference_9_proposal_win = yes
-			}
+			NOT = { has_variable = berlin_conference_5_winner }
 		}
 
 		name = joi_flavor_colony.7.a
@@ -725,36 +565,17 @@ joi_flavor_colony.7 = {#尼日尔章程
 
 		add_journal_entry = { type = berlin_conference_togo }
 		set_variable = you_can_now_start_to_vote
-	}	
+	}
 
 	option = {
 
 		trigger = {
-			OR = {
-				berlin_conference_gbr_proposal_win = yes
-				berlin_conference_fra_proposal_win = yes
-				berlin_conference_bel_proposal_win = yes
-				berlin_conference_por_proposal_win = yes
-				berlin_conference_spa_proposal_win = yes
-				berlin_conference_ger_proposal_win = yes
-				berlin_conference_1_proposal_win = yes
-				berlin_conference_2_proposal_win = yes
-				berlin_conference_3_proposal_win = yes
-				berlin_conference_4_proposal_win = yes
-				berlin_conference_5_proposal_win = yes
-				berlin_conference_6_proposal_win = yes
-				berlin_conference_7_proposal_win = yes
-				berlin_conference_8_proposal_win = yes
-				berlin_conference_9_proposal_win = yes
-			}
+			has_variable = berlin_conference_5_winner
 		}
 
 		name = joi_flavor_colony.7.b
 
-		set_global_variable = berlin_conference_5_var
 		set_variable = you_can_now_start_to_vote
-		set_variable = winner_of_niger
-		remove_berilin_conference_proposal_scope_effect = yes
 		add_journal_entry = { type = berlin_conference_togo }
 		every_state = {
 			limit = {
@@ -771,7 +592,7 @@ joi_flavor_colony.7 = {#尼日尔章程
 			}
 			set_state_owner = root
 		}
-	}	
+	}
 }
 
 joi_flavor_colony.8 = {#多哥章程
@@ -798,29 +619,12 @@ joi_flavor_colony.8 = {#多哥章程
 
 	immediate = {
 		remove_variable = you_can_now_start_to_vote
-		set_berilin_conference_player_scope_effect = yes
 	}
 
 	option = {
 
 		trigger = {
-			NOR = {
-				berlin_conference_gbr_proposal_win = yes
-				berlin_conference_fra_proposal_win = yes
-				berlin_conference_bel_proposal_win = yes
-				berlin_conference_por_proposal_win = yes
-				berlin_conference_spa_proposal_win = yes
-				berlin_conference_ger_proposal_win = yes
-				berlin_conference_1_proposal_win = yes
-				berlin_conference_2_proposal_win = yes
-				berlin_conference_3_proposal_win = yes
-				berlin_conference_4_proposal_win = yes
-				berlin_conference_5_proposal_win = yes
-				berlin_conference_6_proposal_win = yes
-				berlin_conference_7_proposal_win = yes
-				berlin_conference_8_proposal_win = yes
-				berlin_conference_9_proposal_win = yes
-			}
+			NOT = { has_variable = berlin_conference_6_winner }
 		}
 
 		name = joi_flavor_colony.8.a
@@ -828,35 +632,17 @@ joi_flavor_colony.8 = {#多哥章程
 
 		add_journal_entry = { type = berlin_conference_congo }
 		set_variable = you_can_now_start_to_vote
-	}	
+	}
 
 	option = {
 
 		trigger = {
-			OR = {
-				berlin_conference_gbr_proposal_win = yes
-				berlin_conference_fra_proposal_win = yes
-				berlin_conference_bel_proposal_win = yes
-				berlin_conference_por_proposal_win = yes
-				berlin_conference_spa_proposal_win = yes
-				berlin_conference_ger_proposal_win = yes
-				berlin_conference_1_proposal_win = yes
-				berlin_conference_2_proposal_win = yes
-				berlin_conference_3_proposal_win = yes
-				berlin_conference_4_proposal_win = yes
-				berlin_conference_5_proposal_win = yes
-				berlin_conference_6_proposal_win = yes
-				berlin_conference_7_proposal_win = yes
-				berlin_conference_8_proposal_win = yes
-				berlin_conference_9_proposal_win = yes
-			}
+			has_variable = berlin_conference_6_winner
 		}
 
 		name = joi_flavor_colony.8.b
 
-		set_global_variable = berlin_conference_6_var
 		set_variable = you_can_now_start_to_vote
-		remove_berilin_conference_proposal_scope_effect = yes
 		add_journal_entry = { type = berlin_conference_congo }
 		every_state = {
 			limit = {
@@ -866,7 +652,7 @@ joi_flavor_colony.8 = {#多哥章程
 			}
 			set_state_owner = root
 		}
-	}	
+	}
 }
 
 joi_flavor_colony.9 = {#刚果章程
@@ -893,29 +679,12 @@ joi_flavor_colony.9 = {#刚果章程
 
 	immediate = {
 		remove_variable = you_can_now_start_to_vote
-		set_berilin_conference_player_scope_effect = yes
 	}
 
 	option = {
 
 		trigger = {
-			NOR = {
-				berlin_conference_gbr_proposal_win = yes
-				berlin_conference_fra_proposal_win = yes
-				berlin_conference_bel_proposal_win = yes
-				berlin_conference_por_proposal_win = yes
-				berlin_conference_spa_proposal_win = yes
-				berlin_conference_ger_proposal_win = yes
-				berlin_conference_1_proposal_win = yes
-				berlin_conference_2_proposal_win = yes
-				berlin_conference_3_proposal_win = yes
-				berlin_conference_4_proposal_win = yes
-				berlin_conference_5_proposal_win = yes
-				berlin_conference_6_proposal_win = yes
-				berlin_conference_7_proposal_win = yes
-				berlin_conference_8_proposal_win = yes
-				berlin_conference_9_proposal_win = yes
-			}
+			NOT = { has_variable = berlin_conference_7_winner }
 		}
 
 		name = joi_flavor_colony.9.a
@@ -923,36 +692,17 @@ joi_flavor_colony.9 = {#刚果章程
 
 		add_journal_entry = { type = berlin_conference_angola }
 		set_variable = you_can_now_start_to_vote
-	}	
+	}
 
 	option = {
 
 		trigger = {
-			OR = {
-				berlin_conference_gbr_proposal_win = yes
-				berlin_conference_fra_proposal_win = yes
-				berlin_conference_bel_proposal_win = yes
-				berlin_conference_por_proposal_win = yes
-				berlin_conference_spa_proposal_win = yes
-				berlin_conference_ger_proposal_win = yes
-				berlin_conference_1_proposal_win = yes
-				berlin_conference_2_proposal_win = yes
-				berlin_conference_3_proposal_win = yes
-				berlin_conference_4_proposal_win = yes
-				berlin_conference_5_proposal_win = yes
-				berlin_conference_6_proposal_win = yes
-				berlin_conference_7_proposal_win = yes
-				berlin_conference_8_proposal_win = yes
-				berlin_conference_9_proposal_win = yes
-			}
+			has_variable = berlin_conference_7_winner
 		}
 
 		name = joi_flavor_colony.9.b
 
-		set_global_variable = berlin_conference_7_var
 		set_variable = you_can_now_start_to_vote
-		set_variable = winner_of_congo
-		remove_berilin_conference_proposal_scope_effect = yes
 		add_journal_entry = { type = berlin_conference_angola }
 		every_state = {
 			limit = {
@@ -966,7 +716,7 @@ joi_flavor_colony.9 = {#刚果章程
 			}
 			set_state_owner = root
 		}
-	}	
+	}
 }
 
 joi_flavor_colony.10 = {#安哥拉章程
@@ -993,29 +743,12 @@ joi_flavor_colony.10 = {#安哥拉章程
 
 	immediate = {
 		remove_variable = you_can_now_start_to_vote
-		set_berilin_conference_player_scope_effect = yes
 	}
 
 	option = {
 
 		trigger = {
-			NOR = {
-				berlin_conference_gbr_proposal_win = yes
-				berlin_conference_fra_proposal_win = yes
-				berlin_conference_bel_proposal_win = yes
-				berlin_conference_por_proposal_win = yes
-				berlin_conference_spa_proposal_win = yes
-				berlin_conference_ger_proposal_win = yes
-				berlin_conference_1_proposal_win = yes
-				berlin_conference_2_proposal_win = yes
-				berlin_conference_3_proposal_win = yes
-				berlin_conference_4_proposal_win = yes
-				berlin_conference_5_proposal_win = yes
-				berlin_conference_6_proposal_win = yes
-				berlin_conference_7_proposal_win = yes
-				berlin_conference_8_proposal_win = yes
-				berlin_conference_9_proposal_win = yes
-			}
+			NOT = { has_variable = berlin_conference_8_winner }
 		}
 
 		name = joi_flavor_colony.10.a
@@ -1023,36 +756,18 @@ joi_flavor_colony.10 = {#安哥拉章程
 
 		add_journal_entry = { type = berlin_conference_mozambique }
 		set_variable = you_can_now_start_to_vote
-	}	
+	}
 
 	option = {
 
 		trigger = {
-			OR = {
-				berlin_conference_gbr_proposal_win = yes
-				berlin_conference_fra_proposal_win = yes
-				berlin_conference_bel_proposal_win = yes
-				berlin_conference_por_proposal_win = yes
-				berlin_conference_spa_proposal_win = yes
-				berlin_conference_ger_proposal_win = yes
-				berlin_conference_1_proposal_win = yes
-				berlin_conference_2_proposal_win = yes
-				berlin_conference_3_proposal_win = yes
-				berlin_conference_4_proposal_win = yes
-				berlin_conference_5_proposal_win = yes
-				berlin_conference_6_proposal_win = yes
-				berlin_conference_7_proposal_win = yes
-				berlin_conference_8_proposal_win = yes
-				berlin_conference_9_proposal_win = yes
-			}
+			has_variable = berlin_conference_8_winner
 		}
 
 		name = joi_flavor_colony.10.b
 
-		set_global_variable = berlin_conference_8_var
 		set_variable = you_can_now_start_to_vote
 		set_variable = winner_of_angola
-		remove_berilin_conference_proposal_scope_effect = yes
 		add_journal_entry = { type = berlin_conference_mozambique }
 		every_state = {
 			limit = {
@@ -1064,7 +779,7 @@ joi_flavor_colony.10 = {#安哥拉章程
 			}
 			set_state_owner = root
 		}
-	}	
+	}
 }
 
 joi_flavor_colony.11 = {#莫桑比克章程
@@ -1091,29 +806,12 @@ joi_flavor_colony.11 = {#莫桑比克章程
 
 	immediate = {
 		remove_variable = you_can_now_start_to_vote
-		set_berilin_conference_player_scope_effect = yes
 	}
 
 	option = {
 
 		trigger = {
-			NOR = {
-				berlin_conference_gbr_proposal_win = yes
-				berlin_conference_fra_proposal_win = yes
-				berlin_conference_bel_proposal_win = yes
-				berlin_conference_por_proposal_win = yes
-				berlin_conference_spa_proposal_win = yes
-				berlin_conference_ger_proposal_win = yes
-				berlin_conference_1_proposal_win = yes
-				berlin_conference_2_proposal_win = yes
-				berlin_conference_3_proposal_win = yes
-				berlin_conference_4_proposal_win = yes
-				berlin_conference_5_proposal_win = yes
-				berlin_conference_6_proposal_win = yes
-				berlin_conference_7_proposal_win = yes
-				berlin_conference_8_proposal_win = yes
-				berlin_conference_9_proposal_win = yes
-			}
+			NOT = { has_variable = berlin_conference_9_winner }
 		}
 
 		name = joi_flavor_colony.11.a
@@ -1121,36 +819,18 @@ joi_flavor_colony.11 = {#莫桑比克章程
 
 		add_journal_entry = { type = berlin_conference_namibia }
 		set_variable = you_can_now_start_to_vote
-	}	
+	}
 
 	option = {
 
 		trigger = {
-			OR = {
-				berlin_conference_gbr_proposal_win = yes
-				berlin_conference_fra_proposal_win = yes
-				berlin_conference_bel_proposal_win = yes
-				berlin_conference_por_proposal_win = yes
-				berlin_conference_spa_proposal_win = yes
-				berlin_conference_ger_proposal_win = yes
-				berlin_conference_1_proposal_win = yes
-				berlin_conference_2_proposal_win = yes
-				berlin_conference_3_proposal_win = yes
-				berlin_conference_4_proposal_win = yes
-				berlin_conference_5_proposal_win = yes
-				berlin_conference_6_proposal_win = yes
-				berlin_conference_7_proposal_win = yes
-				berlin_conference_8_proposal_win = yes
-				berlin_conference_9_proposal_win = yes
-			}
+			has_variable = berlin_conference_9_winner
 		}
 
 		name = joi_flavor_colony.11.b
 
-		set_global_variable = berlin_conference_9_var
 		set_variable = you_can_now_start_to_vote
 		set_variable = winner_of_mozambique
-		remove_berilin_conference_proposal_scope_effect = yes
 		add_journal_entry = { type = berlin_conference_namibia }
 		every_state = {
 			limit = {
@@ -1162,7 +842,7 @@ joi_flavor_colony.11 = {#莫桑比克章程
 			}
 			set_state_owner = root
 		}
-	}	
+	}
 }
 
 joi_flavor_colony.12 = {#纳米比亚章程
@@ -1189,29 +869,12 @@ joi_flavor_colony.12 = {#纳米比亚章程
 
 	immediate = {
 		remove_variable = you_can_now_start_to_vote
-		set_berilin_conference_player_scope_effect = yes
 	}
 
 	option = {
 
 		trigger = {
-			NOR = {
-				berlin_conference_gbr_proposal_win = yes
-				berlin_conference_fra_proposal_win = yes
-				berlin_conference_bel_proposal_win = yes
-				berlin_conference_por_proposal_win = yes
-				berlin_conference_spa_proposal_win = yes
-				berlin_conference_ger_proposal_win = yes
-				berlin_conference_1_proposal_win = yes
-				berlin_conference_2_proposal_win = yes
-				berlin_conference_3_proposal_win = yes
-				berlin_conference_4_proposal_win = yes
-				berlin_conference_5_proposal_win = yes
-				berlin_conference_6_proposal_win = yes
-				berlin_conference_7_proposal_win = yes
-				berlin_conference_8_proposal_win = yes
-				berlin_conference_9_proposal_win = yes
-			}
+			NOT = { has_variable = berlin_conference_10_winner }
 		}
 
 		name = joi_flavor_colony.12.a
@@ -1219,35 +882,17 @@ joi_flavor_colony.12 = {#纳米比亚章程
 
 		add_journal_entry = { type = berlin_conference_east_africa }
 		set_variable = you_can_now_start_to_vote
-	}	
+	}
 
 	option = {
 
 		trigger = {
-			OR = {
-				berlin_conference_gbr_proposal_win = yes
-				berlin_conference_fra_proposal_win = yes
-				berlin_conference_bel_proposal_win = yes
-				berlin_conference_por_proposal_win = yes
-				berlin_conference_spa_proposal_win = yes
-				berlin_conference_ger_proposal_win = yes
-				berlin_conference_1_proposal_win = yes
-				berlin_conference_2_proposal_win = yes
-				berlin_conference_3_proposal_win = yes
-				berlin_conference_4_proposal_win = yes
-				berlin_conference_5_proposal_win = yes
-				berlin_conference_6_proposal_win = yes
-				berlin_conference_7_proposal_win = yes
-				berlin_conference_8_proposal_win = yes
-				berlin_conference_9_proposal_win = yes
-			}
+			has_variable = berlin_conference_10_winner
 		}
 
 		name = joi_flavor_colony.12.b
 
-		set_global_variable = berlin_conference_10_var
 		set_variable = you_can_now_start_to_vote
-		remove_berilin_conference_proposal_scope_effect = yes
 		add_journal_entry = { type = berlin_conference_east_africa }
 		every_state = {
 			limit = {
@@ -1258,7 +903,7 @@ joi_flavor_colony.12 = {#纳米比亚章程
 			}
 			set_state_owner = root
 		}
-	}	
+	}
 }
 
 joi_flavor_colony.13 = {#东非章程
@@ -1285,29 +930,12 @@ joi_flavor_colony.13 = {#东非章程
 
 	immediate = {
 		remove_variable = you_can_now_start_to_vote
-		set_berilin_conference_player_scope_effect = yes
 	}
 
 	option = {
 
 		trigger = {
-			NOR = {
-				berlin_conference_gbr_proposal_win = yes
-				berlin_conference_fra_proposal_win = yes
-				berlin_conference_bel_proposal_win = yes
-				berlin_conference_por_proposal_win = yes
-				berlin_conference_spa_proposal_win = yes
-				berlin_conference_ger_proposal_win = yes
-				berlin_conference_1_proposal_win = yes
-				berlin_conference_2_proposal_win = yes
-				berlin_conference_3_proposal_win = yes
-				berlin_conference_4_proposal_win = yes
-				berlin_conference_5_proposal_win = yes
-				berlin_conference_6_proposal_win = yes
-				berlin_conference_7_proposal_win = yes
-				berlin_conference_8_proposal_win = yes
-				berlin_conference_9_proposal_win = yes
-			}
+			NOT = { has_variable = berlin_conference_11_winner }
 		}
 
 		name = joi_flavor_colony.13.a
@@ -1315,36 +943,18 @@ joi_flavor_colony.13 = {#东非章程
 
 		add_journal_entry = { type = berlin_conference_kenya }
 		set_variable = you_can_now_start_to_vote
-	}	
+	}
 
 	option = {
 
 		trigger = {
-			OR = {
-				berlin_conference_gbr_proposal_win = yes
-				berlin_conference_fra_proposal_win = yes
-				berlin_conference_bel_proposal_win = yes
-				berlin_conference_por_proposal_win = yes
-				berlin_conference_spa_proposal_win = yes
-				berlin_conference_ger_proposal_win = yes
-				berlin_conference_1_proposal_win = yes
-				berlin_conference_2_proposal_win = yes
-				berlin_conference_3_proposal_win = yes
-				berlin_conference_4_proposal_win = yes
-				berlin_conference_5_proposal_win = yes
-				berlin_conference_6_proposal_win = yes
-				berlin_conference_7_proposal_win = yes
-				berlin_conference_8_proposal_win = yes
-				berlin_conference_9_proposal_win = yes
-			}
+			has_variable = berlin_conference_11_winner
 		}
 
 		name = joi_flavor_colony.13.b
 
-		set_global_variable = berlin_conference_11_var
 		set_variable = you_can_now_start_to_vote
 		set_variable = winner_of_east_africa
-		remove_berilin_conference_proposal_scope_effect = yes
 		add_journal_entry = { type = berlin_conference_kenya }
 		every_state = {
 			limit = {
@@ -1356,7 +966,7 @@ joi_flavor_colony.13 = {#东非章程
 			}
 			set_state_owner = root
 		}
-	}	
+	}
 }
 
 joi_flavor_colony.14 = {#肯尼亚章程
@@ -1383,29 +993,12 @@ joi_flavor_colony.14 = {#肯尼亚章程
 
 	immediate = {
 		remove_variable = you_can_now_start_to_vote
-		set_berilin_conference_player_scope_effect = yes
 	}
 
 	option = {
 
 		trigger = {
-			NOR = {
-				berlin_conference_gbr_proposal_win = yes
-				berlin_conference_fra_proposal_win = yes
-				berlin_conference_bel_proposal_win = yes
-				berlin_conference_por_proposal_win = yes
-				berlin_conference_spa_proposal_win = yes
-				berlin_conference_ger_proposal_win = yes
-				berlin_conference_1_proposal_win = yes
-				berlin_conference_2_proposal_win = yes
-				berlin_conference_3_proposal_win = yes
-				berlin_conference_4_proposal_win = yes
-				berlin_conference_5_proposal_win = yes
-				berlin_conference_6_proposal_win = yes
-				berlin_conference_7_proposal_win = yes
-				berlin_conference_8_proposal_win = yes
-				berlin_conference_9_proposal_win = yes
-			}
+			NOT = { has_variable = berlin_conference_12_winner }
 		}
 
 		name = joi_flavor_colony.14.a
@@ -1413,35 +1006,17 @@ joi_flavor_colony.14 = {#肯尼亚章程
 
 		add_journal_entry = { type = berlin_conference_south_africa }
 		set_variable = you_can_now_start_to_vote
-	}	
+	}
 
 	option = {
 
 		trigger = {
-			OR = {
-				berlin_conference_gbr_proposal_win = yes
-				berlin_conference_fra_proposal_win = yes
-				berlin_conference_bel_proposal_win = yes
-				berlin_conference_por_proposal_win = yes
-				berlin_conference_spa_proposal_win = yes
-				berlin_conference_ger_proposal_win = yes
-				berlin_conference_1_proposal_win = yes
-				berlin_conference_2_proposal_win = yes
-				berlin_conference_3_proposal_win = yes
-				berlin_conference_4_proposal_win = yes
-				berlin_conference_5_proposal_win = yes
-				berlin_conference_6_proposal_win = yes
-				berlin_conference_7_proposal_win = yes
-				berlin_conference_8_proposal_win = yes
-				berlin_conference_9_proposal_win = yes
-			}
+			has_variable = berlin_conference_12_winner
 		}
 
 		name = joi_flavor_colony.14.b
 
-		set_global_variable = berlin_conference_12_var
 		set_variable = you_can_now_start_to_vote
-		remove_berilin_conference_proposal_scope_effect = yes
 		add_journal_entry = { type = berlin_conference_south_africa }
 		every_state = {
 			limit = {
@@ -1453,7 +1028,7 @@ joi_flavor_colony.14 = {#肯尼亚章程
 			}
 			set_state_owner = root
 		}
-	}	
+	}
 }
 
 joi_flavor_colony.15 = {#南非章程
@@ -1480,29 +1055,12 @@ joi_flavor_colony.15 = {#南非章程
 
 	immediate = {
 		remove_variable = you_can_now_start_to_vote
-		set_berilin_conference_player_scope_effect = yes
 	}
 
 	option = {
 
 		trigger = {
-			NOR = {
-				berlin_conference_gbr_proposal_win = yes
-				berlin_conference_fra_proposal_win = yes
-				berlin_conference_bel_proposal_win = yes
-				berlin_conference_por_proposal_win = yes
-				berlin_conference_spa_proposal_win = yes
-				berlin_conference_ger_proposal_win = yes
-				berlin_conference_1_proposal_win = yes
-				berlin_conference_2_proposal_win = yes
-				berlin_conference_3_proposal_win = yes
-				berlin_conference_4_proposal_win = yes
-				berlin_conference_5_proposal_win = yes
-				berlin_conference_6_proposal_win = yes
-				berlin_conference_7_proposal_win = yes
-				berlin_conference_8_proposal_win = yes
-				berlin_conference_9_proposal_win = yes
-			}
+			NOT = { has_variable = berlin_conference_13_winner }
 		}
 
 		name = joi_flavor_colony.15.a
@@ -1510,36 +1068,18 @@ joi_flavor_colony.15 = {#南非章程
 
 		add_journal_entry = { type = berlin_conference_zambia }
 		set_variable = you_can_now_start_to_vote
-	}	
+	}
 
 	option = {
 
 		trigger = {
-			OR = {
-				berlin_conference_gbr_proposal_win = yes
-				berlin_conference_fra_proposal_win = yes
-				berlin_conference_bel_proposal_win = yes
-				berlin_conference_por_proposal_win = yes
-				berlin_conference_spa_proposal_win = yes
-				berlin_conference_ger_proposal_win = yes
-				berlin_conference_1_proposal_win = yes
-				berlin_conference_2_proposal_win = yes
-				berlin_conference_3_proposal_win = yes
-				berlin_conference_4_proposal_win = yes
-				berlin_conference_5_proposal_win = yes
-				berlin_conference_6_proposal_win = yes
-				berlin_conference_7_proposal_win = yes
-				berlin_conference_8_proposal_win = yes
-				berlin_conference_9_proposal_win = yes
-			}
+			has_variable = berlin_conference_13_winner
 		}
 
 		name = joi_flavor_colony.15.b
 
-		set_global_variable = berlin_conference_13_var
 		set_variable = you_can_now_start_to_vote
 		set_variable = winner_of_south_africa
-		remove_berilin_conference_proposal_scope_effect = yes
 		add_journal_entry = { type = berlin_conference_zambia }
 		every_state = {
 			limit = {
@@ -1556,7 +1096,7 @@ joi_flavor_colony.15 = {#南非章程
 			}
 			set_state_owner = root
 		}
-	}	
+	}
 }
 
 joi_flavor_colony.16 = {#赞比亚章程
@@ -1583,29 +1123,12 @@ joi_flavor_colony.16 = {#赞比亚章程
 
 	immediate = {
 		remove_variable = you_can_now_start_to_vote
-		set_berilin_conference_player_scope_effect = yes
 	}
 
 	option = {
 
 		trigger = {
-			NOR = {
-				berlin_conference_gbr_proposal_win = yes
-				berlin_conference_fra_proposal_win = yes
-				berlin_conference_bel_proposal_win = yes
-				berlin_conference_por_proposal_win = yes
-				berlin_conference_spa_proposal_win = yes
-				berlin_conference_ger_proposal_win = yes
-				berlin_conference_1_proposal_win = yes
-				berlin_conference_2_proposal_win = yes
-				berlin_conference_3_proposal_win = yes
-				berlin_conference_4_proposal_win = yes
-				berlin_conference_5_proposal_win = yes
-				berlin_conference_6_proposal_win = yes
-				berlin_conference_7_proposal_win = yes
-				berlin_conference_8_proposal_win = yes
-				berlin_conference_9_proposal_win = yes
-			}
+			NOT = { has_variable = berlin_conference_14_winner }
 		}
 
 		name = joi_flavor_colony.16.a
@@ -1613,35 +1136,17 @@ joi_flavor_colony.16 = {#赞比亚章程
 
 		add_journal_entry = { type = berlin_conference_libya }
 		set_variable = you_can_now_start_to_vote
-	}	
+	}
 
 	option = {
 
 		trigger = {
-			OR = {
-				berlin_conference_gbr_proposal_win = yes
-				berlin_conference_fra_proposal_win = yes
-				berlin_conference_bel_proposal_win = yes
-				berlin_conference_por_proposal_win = yes
-				berlin_conference_spa_proposal_win = yes
-				berlin_conference_ger_proposal_win = yes
-				berlin_conference_1_proposal_win = yes
-				berlin_conference_2_proposal_win = yes
-				berlin_conference_3_proposal_win = yes
-				berlin_conference_4_proposal_win = yes
-				berlin_conference_5_proposal_win = yes
-				berlin_conference_6_proposal_win = yes
-				berlin_conference_7_proposal_win = yes
-				berlin_conference_8_proposal_win = yes
-				berlin_conference_9_proposal_win = yes
-			}
+			has_variable = berlin_conference_14_winner
 		}
 
 		name = joi_flavor_colony.16.b
 
-		set_global_variable = berlin_conference_14_var
 		set_variable = you_can_now_start_to_vote
-		remove_berilin_conference_proposal_scope_effect = yes
 		add_journal_entry = { type = berlin_conference_libya }
 		every_state = {
 			limit = {
@@ -1652,7 +1157,7 @@ joi_flavor_colony.16 = {#赞比亚章程
 			}
 			set_state_owner = root
 		}
-	}	
+	}
 }
 
 joi_flavor_colony.17 = {#利比亚章程
@@ -1677,34 +1182,15 @@ joi_flavor_colony.17 = {#利比亚章程
 	trigger = {
 	}
 
-	immediate = {
-	}
-
 	option = {
 
 		trigger = {
-			NOR = {
-				berlin_conference_gbr_proposal_win = yes
-				berlin_conference_fra_proposal_win = yes
-				berlin_conference_bel_proposal_win = yes
-				berlin_conference_por_proposal_win = yes
-				berlin_conference_spa_proposal_win = yes
-				berlin_conference_ger_proposal_win = yes
-				berlin_conference_1_proposal_win = yes
-				berlin_conference_2_proposal_win = yes
-				berlin_conference_3_proposal_win = yes
-				berlin_conference_4_proposal_win = yes
-				berlin_conference_5_proposal_win = yes
-				berlin_conference_6_proposal_win = yes
-				berlin_conference_7_proposal_win = yes
-				berlin_conference_8_proposal_win = yes
-				berlin_conference_9_proposal_win = yes
-			}
+			NOT = { has_variable = berlin_conference_15_winner }
 		}
 
 		name = joi_flavor_colony.17.a
 		default_option = yes
-		
+
 		set_global_variable = all_berlin_conference_has_finished
 		if = {
 			limit = {
@@ -1716,32 +1202,15 @@ joi_flavor_colony.17 = {#利比亚章程
 			value = -20
 			}
 		}
-	}	
+	}
 
 	option = {
 
 		trigger = {
-			OR = {
-				berlin_conference_gbr_proposal_win = yes
-				berlin_conference_fra_proposal_win = yes
-				berlin_conference_bel_proposal_win = yes
-				berlin_conference_por_proposal_win = yes
-				berlin_conference_spa_proposal_win = yes
-				berlin_conference_ger_proposal_win = yes
-				berlin_conference_1_proposal_win = yes
-				berlin_conference_2_proposal_win = yes
-				berlin_conference_3_proposal_win = yes
-				berlin_conference_4_proposal_win = yes
-				berlin_conference_5_proposal_win = yes
-				berlin_conference_6_proposal_win = yes
-				berlin_conference_7_proposal_win = yes
-				berlin_conference_8_proposal_win = yes
-				berlin_conference_9_proposal_win = yes
-			}
+			has_variable = berlin_conference_15_winner
 		}
 
 		name = joi_flavor_colony.17.b
-		remove_berilin_conference_proposal_scope_effect = yes
 		set_global_variable = all_berlin_conference_has_finished
 		if = {
 			limit = {
@@ -1764,5 +1233,5 @@ joi_flavor_colony.17 = {#利比亚章程
 			}
 			set_state_owner = root
 		}
-	}	
+	}
 }

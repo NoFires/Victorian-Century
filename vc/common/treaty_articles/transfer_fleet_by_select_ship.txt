@@ -24,14 +24,20 @@
 	}
 
 	can_ratify = {
-		custom_tooltip = {
-            text = TREATY_SHIP_IN_BATTLE
-            scope:article ?= {
-                input_ship.ship_fleet = {
-                    any_scope_ship = { is_in_battle = no }
-                }
-            }
-        }
+		scope:target_country = { has_port_country = yes }
+		scope:article ?= {
+			exists = input_ship
+			input_ship = {
+				owner = scope:source_country
+				exists = ship_fleet
+				custom_tooltip = {
+					text = joi_fleet_transfer_not_in_battle
+					ship_fleet = {
+						NOT = { any_scope_ship = { is_in_battle = yes } }
+					}
+				}
+			}
+		}
 		custom_tooltip = {
 			text = DUPLICATE_ARTICLE_SHIP_TRANSFER
 			NOT = {
@@ -48,33 +54,39 @@
 		scope:input = {
 			owner = root
 			scope:other_country = { has_port_country = yes }
+			exists = ship_fleet
 			ship_fleet = {
-				any_scope_ship = { is_in_battle = no }
+				NOT = { any_scope_ship = { is_in_battle = yes } }
 			}
 		}
 	}
 
 	on_entry_into_force = {
 		scope:article_options = {
-			custom_description = {
-				text = "transfer_fleet_effect"
-				subject = input_ship.ship_fleet
-				object = target_country
-				target_country = {
-					save_scope_as = ship_taker
-				}
-				if = {
-					limit = { exists = input_ship }
-					input_ship = { 
-						ship_fleet = {
-							every_scope_ship = {
-								set_ship_owner_multiple = scope:ship_taker
-							}
-						}
+			if = {
+				limit = {
+					exists = input_ship.ship_fleet
+					input_ship = { owner = scope:article_options.source_country }
+					target_country = { has_port_country = yes }
+					input_ship.ship_fleet = {
+						NOT = { any_scope_ship = { is_in_battle = yes } }
 					}
 				}
-				source_country = {
-					clear_ownership_transfer_fleet = yes
+				custom_description = {
+					text = "transfer_fleet_effect"
+					subject = input_ship.ship_fleet
+					object = target_country
+					target_country = {
+						save_scope_as = ship_taker
+					}
+					input_ship.ship_fleet = {
+						every_scope_ship = {
+							set_ship_owner_multiple = scope:ship_taker
+						}
+					}
+					target_country = {
+						clear_ownership_transfer_fleet = yes
+					}
 				}
 			}
 		}

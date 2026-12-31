@@ -31,12 +31,12 @@ NEconomy = {
 NPops = {	
 	#劳动力比例
 	WORKING_ADULT_RATIO_BASE = 0.35				# Base ratio of working adults to dependents, this can be overridden by pop type definition and country modifiers.
-	WORKING_ADULT_RATIO_SKEW_MAXIMUM = 50		# When the ratio of working adults to dependents is skewed, it tends to correct itself, this value clamps the maximum effect of this
+	WORKING_ADULT_RATIO_SKEW_MAXIMUM = 10.0		# When the ratio of working adults to dependents is skewed, it tends to correct itself, this value clamps the maximum effect of this
 	DEPENDENT_CONSUMPTION_RATIO = 0.75			# Dependents consume this multiple of Needs compared to Working Adults
 
 	#文化社区生成
 	CULTURAL_COMMUNITY_LINGER_TIME_WEEKS = 120									# When the last pop of a given culture leaves a state, the corresponding cultural community will be removed after this long
-	CULTURAL_COMMUNITY_MAX_PER_MONTH_CHANCE = 0.1	
+	CULTURAL_COMMUNITY_MAX_PER_MONTH_CHANCE = 0.08
 
 	#殖民速度
 	COLONIZATION_RIGHTS_GROWTH_MULTIPLIER = 3			
@@ -73,13 +73,6 @@ NPops = {
 	POP_GROWTH_TRANSITION_SOL = 15
 	POP_GROWTH_MAX_SOL = 20
 	POP_GROWTH_STABLE_SOL = 32
-
-	WORKING_ADULT_RATIO_BASE = 0.35
-	DEPENDENT_CONSUMPTION_RATIO = 0.75
-
-	WORKING_ADULT_RATIO_SKEW_MAXIMUM = 10.0
-
-	CULTURAL_COMMUNITY_MAX_PER_MONTH_CHANCE = 0.08	
 
 	MARKET_MIGRATION_PER_WEEK_FACTOR = 10
    	MARKET_MIGRATION_PER_WEEK_PER_TOTAL_POPULATION = 50000

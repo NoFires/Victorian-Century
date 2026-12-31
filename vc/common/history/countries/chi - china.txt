@@ -87,25 +87,5 @@
 		add_journal_entry = { type = je_warlord_china }
 		add_journal_entry = { type = imperial_examination_system }
 		add_journal_entry = { type = grand_council }
-		if = {
-			limit = { NOT = { has_journal_entry = isolationist_policies } }
-			add_journal_entry = { type = isolationist_policies }
-		}
-		if = {
-			limit = { NOT = { has_journal_entry = chinsese_royal_court } }
-			add_journal_entry = { type = chinsese_royal_court }
-		}
-		if = {
-			limit = { NOT = { has_journal_entry = beijing_and_state } }
-			add_journal_entry = { type = beijing_and_state }
-		}
-		if = {
-			limit = { NOT = { has_journal_entry = way_of_neisheng } }
-			add_journal_entry = { type = way_of_neisheng }
-		}
-		if = {
-			limit = { NOT = { has_journal_entry = china_company_jingdezhen_character } }
-			add_journal_entry = { type = china_company_jingdezhen_character }
-		}
 	}
 }

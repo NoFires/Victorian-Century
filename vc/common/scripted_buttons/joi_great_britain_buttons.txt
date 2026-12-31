@@ -1434,10 +1434,6 @@ commonwealth_council_army_button = {#强化帝国征兵
 	}
 
 	effect = {
-		set_variable = {
-			name = has_imp_army_council_act
-			years = 10
-		}
 		custom_tooltip = {
 		text = has_imp_council_conscription_act_tt
 			every_state = {

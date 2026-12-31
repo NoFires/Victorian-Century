@@ -139,7 +139,6 @@
  road_to_civil_rights_complete_tt:0 "[GetLawType('law_multicultural').GetName]和[GetLawType('law_universal_suffrage').GetName]已经#V 稳定执行了至少5年。#!"
  road_to_civil_rights_status:0 "#B 反对[GetLawType('law_racial_segregation').GetName]政策的运动正在[ROOT.GetCountry.GetNameNoFlag]持续发展#!"
  #昭昭天命系列
- manifest_destiny:0 "昭昭天命"
  manifest_destiny_agendas_header:0 "昭昭天命的目标"
  manifest_destiny_reason:0 "#bold [ROOT.GetCountry.GetName]的人民起源于许多其他民族#!，#variable 《独立宣言》#!完全基于自由平等的伟大原则，相比于那些旧大陆陈旧的帝国，我们和他们的#bold 荣耀和罪行#!均没有联系；我们[concept_country]的诞生是一段新历史的开始，是一个全新制度的形成和进步，它将我们远离过去的罪，只将我们与未来的荣耀联系在一起，使得我们的[concept_country]注定会成为未来的领袖。\n\n没有一个重视人类自由和文明的智者能够审视古代[GetLawType('law_monarchy').GetName]和贵族政体的过去历史时不为它们的存在而感到遗憾，没有哲学家能够在思考它们对人类大众造成的压迫，残酷和不公正时而感到道德的恐惧；正因此，我们才命中注定会取代他们，因为我们是所有民族和被压迫者的保卫者，是良心和自由的保卫者：#bold 我们的头脑中有上帝的真理，我们的心中有仁慈的胸怀，并且带着没有被过去玷污的清白的良心#!；我们是象征着人类进步的[concept_country]，没有任何敌人能够限制我们前进的步伐。\n\n深远无垠的未来将是[ROOT.GetCountry.GetName]最伟大的时代，我们的[concept_country]有着注定要向人类拉入我们自由帝国的职责；我们理应扩大到包括整个世界：#variable 从美洲的海岸到亚洲的平原，从欧洲的城市到非洲的森林，这就是我们的昭昭天命！#!"
  manifest_destiny_status:0 "#bold 命中注定我们伟大的[concept_country]要横跨整个大陆#!"

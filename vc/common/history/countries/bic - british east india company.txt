@@ -94,29 +94,6 @@
 			value = 0 
 		}
 
-		
-
-		if = {
-			limit = { NOT = { has_journal_entry = company_equity } }
-			add_journal_entry = {
-			type = company_equity
-		}
-		}
-
-		if = {
-			limit = { NOT = { has_journal_entry = strengthening_colonial_rule } }
-			add_journal_entry = {
-			type = strengthening_colonial_rule
-		}
-		}
-
-		if = {
-			limit = { NOT = { has_journal_entry = bic_company_debts } }
-			add_journal_entry = {
-			type = bic_company_debts
-		}
-		}
-
 		add_journal_entry = {
 			type = bic_english_education_act
 		}

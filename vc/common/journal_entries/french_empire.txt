@@ -189,9 +189,6 @@ second_napoleon_empire = {#波拿巴王朝
     		}
     		on_created = {
        			add_modifier = new_bonaparte_emperor     
-       			set_variable = {
-					name = bonapartist_leader
-				}        
    			}
 		}
 	}
@@ -2001,13 +1998,6 @@ france_company_cgv_character = {#葡萄酒产业
 		cu:han = {
 			save_scope_as = han_scope
 		}
-		ROOT = {
-				add_company = company_type:company_cgv
-				company:company_cgv = {
-					set_company_establishment_date = 1453.4.19
-					set_company_state_region = s:STATE_CHAMPAGNE
-				}
-			}
 		hidden_effect = {
 				s:STATE_CHAMPAGNE = {
 				region_state:FRA = {

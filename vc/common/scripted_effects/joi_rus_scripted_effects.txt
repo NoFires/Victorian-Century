@@ -72,7 +72,7 @@
 			create_diplomatic_play = {
 				name = july_revolution
 		
-				target_state = s:STATE_ESTONIA.region_state:EST
+				target_state = s:STATE_TALINN.region_state:EST
 			
 				war = yes
 			
@@ -467,7 +467,7 @@
 						state_region = s:STATE_AKMOLINSK
 						state_region = s:STATE_SYRDARYA
 						state_region = s:STATE_CHELYABINSK
-						state_region = s:STATE_GALICH
+						state_region = s:STATE_KOSTROMA
 						state_region = s:STATE_NENETSIA
 						state_region = s:STATE_AKTOBE
 						state_region = s:STATE_ARKHANGELSK
@@ -559,6 +559,11 @@ REPLACE:character_russia_ruler_succession_chain_effect = {
 		}
 		owner ?= {
 			trigger_event = { id = russia_monarchy.11 popup = yes }
+		}
+	}
+	else = {
+		owner ?= {
+			trigger_event = { id = russia_monarchy.12 popup = yes }
 		}
 	}
 }

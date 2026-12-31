@@ -95,7 +95,6 @@ joi_flavor_gov.1 = {#官方民族性
 		}
 		je_tsarpoints_add_low = yes
 		add_loyalists = { value = 0.03 }
-		set_global_variable = government_leader_nicholas_i_alldone_var
 		add_modifier = { 
 			name = government_leader_nicholas_i_success_modifier 
 			years = 10

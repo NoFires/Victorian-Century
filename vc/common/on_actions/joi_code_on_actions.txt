@@ -32,7 +32,53 @@
 	on_actions = { 
 		joi_gbr_monarchy_action 
 		joi_pru_monarchy_action
+		joi_fra_touggourt_action
 		joi_add_law_a_action
+	}
+}
+
+joi_fra_touggourt_action = {
+	trigger = {
+		has_variable = joi_fra_touggourt_pending
+		c:FRA ?= this
+	}
+	effect = {
+		if = {
+			limit = {
+				OR = {
+					NOT = { exists = s:STATE_EAST_SAHARA.region_state:TUG }
+					c:TUG ?= { is_subject = yes }
+				}
+			}
+			remove_variable = joi_fra_touggourt_pending
+		}
+		else_if = {
+			limit = {
+				c:TUG ?= {
+					NOR = {
+						has_war_with = c:FRA
+						is_in_war_together = c:FRA
+						has_truce_with = c:FRA
+						is_diplomatic_play_enemy_of = c:FRA
+						is_diplomatic_play_ally_of = c:FRA
+					}
+				}
+				s:STATE_EAST_SAHARA.region_state:TUG = {
+					any_neighbouring_state = {
+						state_region = s:STATE_CONSTANTINE
+						owner = c:FRA
+					}
+				}
+			}
+			remove_variable = joi_fra_touggourt_pending
+			create_diplomatic_play = {
+				name = france_invasion_of_algiers
+				escalation = 25
+				target_state = s:STATE_EAST_SAHARA.region_state:TUG
+				war = no
+				type = dp_annex_war
+			}
+		}
 	}
 }
 
@@ -147,7 +193,7 @@ joi_compat_game_started = {
 			}
 			add_modifier = royal_swedish_academy_of_sciences_modifier
 		}
-		s:SWE ?= {
+		c:SWE ?= {
 			set_variable = this_country_has_national_academy
 		}
 		create_gbr_aus_start_military_army_general_effect = yes

@@ -803,7 +803,6 @@ REPLACE_OR_CREATE:je_red_summer = {
 			red_summer_radical_victory_trigger = yes
 		}
 		effect = {
-			set_variable = joi_peoples_springtime_victory_var
 			trigger_event = { id = peoples_springtime.7 popup = yes }
 			je_red_summer_cleanup = yes
 		}
@@ -825,7 +824,6 @@ REPLACE_OR_CREATE:je_red_summer = {
 			red_summer_liberal_victory_trigger = yes
 		}
 		effect = {
-			set_variable = joi_peoples_springtime_victory_var
 			trigger_event = { id = peoples_springtime.71 popup = yes }
 			je_red_summer_cleanup = yes
 		}

@@ -1281,6 +1281,9 @@ ottoman_conqueror_syria = {#收复叙利亚
 		}
 		c:EGY ?= {
 			save_scope_as = EGY_scope
+			ruler ?= {
+				save_scope_as = EGY_leader
+			}
 		}
 	}
 
@@ -1427,7 +1430,6 @@ ottoman_conqueror_egypy = {#收复埃及
 			}
 		}
 		effect = {
-			set_variable = ottoman_conqueror_egypy_complete_var
 			add_loyalists = { value = 0.1 culture = cu:misri }
 			trigger_event = { id = joi_flavor_tur.25 }
 			s:STATE_EQUATORIA = {
@@ -4943,7 +4945,7 @@ ottoman_public_debt = {#奥斯曼公共债务
 	}
 
 	is_shown_when_inactive = {
-		NOT = { has_global_variable = ottoman_public_debt_happend }
+		NOT = { has_global_variable = ottoman_public_debt_amount }
 		exists = c:TUR
 	}
 

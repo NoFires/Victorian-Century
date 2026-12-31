@@ -15,11 +15,14 @@
 
 	scripted_progress_bar = company_equity_progress_bar
 
-	is_shown_when_inactive = {		
+	is_shown_when_inactive = {
 		exists = c:GBR
-        c:BIC ?= THIS
-        is_subject = yes
-        ROOT = {
+		exists = c:BIC
+		OR = {
+			c:BIC ?= THIS
+			c:GBR ?= THIS
+		}
+		c:BIC = {
 			is_subject_of = c:GBR
 		}
 		c:GBR = {
@@ -120,7 +123,6 @@
 					trigger_event = { id = joi_flavor_raj.3 }
 				}
 				set_variable = there_was_company_equity
-				set_variable = bic_win_at_company_equity
 				remove_modifier = company_equity_law_problem
 			}
 			if = {
@@ -3335,14 +3337,15 @@ raj_towards_independence = {#走向独立
 		effect = {
 			if = {
 				limit = {
-					has_variable = raj_solve_muslism_problem
+					OR = {
+						has_variable = selected_federal_solution_var
+						has_modifier = united_in_diversity_modifier
+						has_modifier = marching_as_one_modifier
+					}
 				}
 				trigger_event = { id = joi_flavor_raj.21 }#独立宣言
 			}
-			if = {
-				limit = {
-					NOT = { has_variable = raj_solve_muslism_problem }
-				}
+			else = {
 				trigger_event = { id = joi_flavor_raj.22 }#【总督名】方案
 			}
 			if = {

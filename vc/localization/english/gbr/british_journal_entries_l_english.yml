@@ -31,7 +31,7 @@
     gbr_burma_disappear_tt:0 "Burma no longer exists or is now our subject."
 
     conqueror_punjab:0 "Unify the Subcontinent: The River Valleys"
-    conqueror_punjab_reason:0 "Since the #bold Anglo-Maratha Wars (1803–1818)#!, our frontier has edged toward the #bold Indus Valley#!—a breadbasket of the subcontinent. The [SCOPE.sCountry('PAN_scope').GetName] boasts a vast but ill-disciplined army, while their aging Maharaja’s court drowns in intrigue. As for [SCOPE.sCountry('SND_scope').GetName], their weakness is manifest. Now is the time to march into Sindh and Punjab!"
+    conqueror_punjab_reason:0 "Since the #bold Anglo-Maratha Wars (1803–1818)#!, our frontier has edged toward the #bold Indus Valley#!—a breadbasket of the subcontinent. The [SCOPE.sCountry('PAN_scope').GetName] boasts a vast but ill-disciplined army, while their aging Maharaja’s court drowns in intrigue. As for [SCOPE.sCountry('SIN_scope').GetName], their weakness is manifest. Now is the time to march into Sindh and Punjab!"
     gbr_punjab_disappear_tt:0 "The Sikh Empire no longer exist."
     british_empire_conqueror_punjab_button:0 "Enforce the Doctrine of Lapse in Punjab"
     british_empire_conqueror_punjab_button_desc:0 "We shall establish administrative control over Punjab’s borderlands, integrating them with Delhi. The local princely states are obstacles—but isolated. Let us dispatch commissioners to annex their lands outright."
@@ -81,7 +81,7 @@
     british_dominion_australia_tt:0 "Australia shall adopt a new autonomous constitution."
 
     # South African Dominion
-    british_dominion_africa:0 "Autonomy Act: South African Union"
+    british_dominion_aferica:0 "Autonomy Act: South African Union"
     british_dominion_aferica_reason:0 "The #bold Anglo-Dutch Treaty of 1814#! cemented [ROOT.GetCountry.GetName]’s control over the Cape Colony, forcing [SCOPE.sCountry('NET_scope').GetName] to surrender its southern African holdings. Today, [SCOPE.sCountry('SAF_scope').GetName] is the linchpin of imperial trade between Europe and Asia—yet Dutch settlers, fleeing British rule, have established the rogue republics of [SCOPE.sCountry('ORA_scope').GetName] and [SCOPE.sCountry('TRN_scope').GetName] inland.\n\nTo secure our shipping lanes and enable further expansion, we must crush these Boer states and unify South Africa’s fractured colonies into a single [concept_dominion]. Only then can we resolve the #bold racial tensions#! festering in this strategic jewel."
     british_dominion_aferica_tt:0 "South Africa shall adopt a new autonomous constitution."
 
@@ -113,7 +113,7 @@
     loss_irish_rebellion_tt:0 "Ireland has won its war for independence."
 
     # South African Administration
-    british_empire_africa:0 "British Empire: South African Administration"
+    british_empire_aferica:0 "British Empire: South African Administration"
     british_empire_aferica_reason:0 "The #bold Anglo-Dutch Treaty of 1814#! secured [ROOT.GetCountry.GetName]'s control over the Cape Colony, forcing [SCOPE.sCountry('NET_scope').GetName] to surrender its southern African holdings. Today, [SCOPE.sCountry('SAF_scope').GetName] is vital to imperial shipping routes between Asia and Europe.\n\nYet Dutch settlers have fled inland, establishing the rogue republics of [SCOPE.sCountry('ORA_scope').GetName] and [SCOPE.sCountry('TRN_scope').GetName]. To safeguard our trade lanes and enable further African expansion, we must eliminate these threats—abolishing local autonomy and transforming South Africa into a directly ruled imperial territory."
     adm_aferica_tt:0 "We will lose opportunities to leverage South Africa for imperial finance."
     gbr_strong_3_tt:0 "South Africa's resources will fuel the Empire's economic prosperity."
@@ -251,6 +251,7 @@
     indian_office_2_button:0 "Suppress Dissent"
     indian_office_2_button_desc:0 "Sedition lurks among the discontented masses. The Raj must act decisively—show them the cost of rebellion."
     indian_office_2_button_tt:0 "+50 Indian Stability\nOnly once per 25 years!"
+    indian_office_2_button_effect_tt:0 "All states in the [concept_indian_subcontinent] will receive the modifier shown below."
     indian_office_3_button:0 "Impose Mahalwari Land Tax"
     indian_office_3_button_desc:0 "The 'Mahal' system taxes landholdings by village units—a legacy of the abolished zamindari system. Increasing this revenue stream will bolster imperial coffers."
     indian_office_3_button_tt:0 "-25 Indian Stability\nOnly once per 20 years!"
@@ -313,6 +314,7 @@
     england_industrialize:0 "England's Industrial Revolution"
     england_industrialize_reason:0 "#bold Centuries of colonial wealth#! fueled this transformation. While [SCOPE.sCountry('FRA_scope').GetName] squandered riches on armies and [SCOPE.sCountry('SPA_scope').GetName] on luxuries, we invested in #variable industry#!.\n\n#bold Watt's steam engine (1769)#! and #bold Stephenson's railways (1825)#! shattered pre-industrial constraints. Our abundant [SCOPE.sGoods('coal_scope').GetName] powered factories that reshaped the landscape—replacing rural idylls with #bold 'dark satanic mills'#!.\n\nLet us cement [ROOT.GetCountry.GetName] as the world's first industrial [concept_country]!"
     england_industrialize_status:0 "Forge England into the world's first industrial heartland"
+    finish_scotland_industrialize_tt:0 "Has completed the [concept_journal_entry] #V The Industrialisation of Scotland#!"
 
     #2nd update
     rebuild_westminster:0 "Rebuild the seat of Parliament"
@@ -733,3 +735,14 @@
  joi_westminster_caretaker_pm:0 "#O Caretaker#! [concept_prime_minister]"
  joi_westminster_current_pm_tt:0 "[AccessPlayer.GetHighestProminenceCharacterOfRole('character_role_joi_prime_minister').GetFullName] is the current [Concept('concept_prime_minister', '$concept_prime_minister|q$')].\n\nThe office is held by the leader of the strongest governing [concept_interest_group] that belongs to a [concept_party]. The Prime Minister is determined automatically by the composition of government and cannot be appointed manually. Their personal [concept_ideology] influences law enactment."
  joi_westminster_caretaker_pm_tt:0 "[AccessPlayer.GetHighestProminenceCharacterOfRole('character_role_joi_prime_minister').GetFullName] is the current #O Caretaker#! [Concept('concept_prime_minister', '$concept_prime_minister|q$')].\n\nDuring an election campaign, the incumbent remains in office until the #O Prime Minister#! is determined again after the election. Their personal [concept_ideology] continues to influence law enactment."
+
+    scotland_industrialize:0 "The Industrialisation of Scotland"
+    scotland_industrialize_reason:0 "The bar shows the progress of #V dredging#! on the Upper Clyde.\n\n#yellow Scotland#! is one of the most important parts of [ROOT.GetCountry.GetName], yet industry has been slower to take root there than in much of the country. With a fine harbour facing the Americas, #B Glasgow#! prospered on the trade in [SCOPE.sGoods('fabric_scope').GetName] and [SCOPE.sGoods('tobacco_scope').GetName]. Soon, however, the city ran up against the limits of its good fortune. The #blue #B #L Clyde#!#!#! was too shallow for oceangoing vessels, so cargoes had to be transferred to smaller craft at Greenock. Inland, the #B rugged terrain of the Highlands and glens#! hampered transport and trade. Once prosperous, #yellow Scotland#! now finds itself in decline.\n\nThe prosperity and glory of [ROOT.GetCountry.GetName] ought to extend to our [GetCulture('scottish').GetName] neighbours in the north. Our #v $engineers$#! propose to dredge the #blue #B #L Clyde#!#!#! on a grand scale, clearing millions of cubic feet of silt and blasting away the great mass of #v Elderslie Rock#! that obstructs the channel. A deeper, wider river would open up the rich deposits of [SCOPE.sGoods('coal_scope').GetName] in the Scottish valleys. With these works complete, the #blue #B #L Clyde#!#!#! might well become #b one of the world’s greatest centres of shipbuilding and manufacture#!."
+    scotland_industrialize_status:0 "Turn the Firth of Clyde and Scotland’s resource-rich hinterland into a centre of industry."
+    scotland_industrialize_complete_tt:0 "Has successfully #V dredged the Upper Clyde#! and taken the #V Declare the Greenock–Glasgow Channel Open#! action"
+    scotland_industrialize_1_button:0 "Begin Dredging the Upper Clyde"
+    scotland_industrialize_1_button_desc:0 "As early as 1768, our engineers tried to clear the sandbanks and gravel from the Upper Clyde. A report by James Watt in 1769 led to the construction of a series of breakwaters at Dumbuck Shoal. The aim was to close off the southern channel and force the waters of the two shallow channels into one. Even this proved insufficient.\n\nToday, at last, the means are in our hands! With explosives and steel we can turn the course of the river, blast away the boulders, clear the gravel and deepen the channel along its entire length. Let nature bow to [ROOT.GetCountry.GetAdjectiveNoFormatting] ingenuity, and let this great work stand as a testament to the power of our industry and science!"
+    scotland_industrialize_1_button_tt:0 "Has not yet taken the #V Declare the Greenock–Glasgow Channel Open#! action"
+    scotland_industrialize_2_button:0 "Declare the Greenock–Glasgow Channel Open"
+    scotland_industrialize_2_button_desc:0 "With industry flourishing in Glasgow, the moment has come to proclaim the success of our dredging works and reopen the Clyde to shipping between Greenock and Glasgow! Our great shipbuilders will surely waste no time in setting up their yards on the shores of the Firth of Clyde, now fashioned by human hands into an ideal site for their trade."
+    scotland_industrialize_2_button_tt:0 "#V Dredging progress#! has reached 60"

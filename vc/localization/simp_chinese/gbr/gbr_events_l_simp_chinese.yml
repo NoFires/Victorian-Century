@@ -541,7 +541,7 @@
  #功利主义事件
  joi_flavor_gbr.102.t: "[ROOT.GetCountry.GetRuler.GetPrimaryRoleTitle]陛下的文官队伍"
  joi_flavor_gbr.102.d: "[GetIdeology('ideology_utilitarian_millian').GetName]的原则成功在[ROOT.GetCountry.GetAdjective]的政策制定中发挥了核心作用：文官体系得到了改组，运作效率得到提升，这一政治观念也深入人心。"
- joi_flavor_gbr.102.f: "[SCOPE.sCharacter('relevant_character').GetFullNameNoFormatting]对功利主义的贡献随着[ROOT.GetCountry.GetNameNoFormatting]发展的成功而加深；尽管一些人仍然质疑[GetIdeology('ideology_utilitarian_millian').GetName]对于[ROOT.GetCountry.GetRuler.GetPrimaryRoleTitle]陛下的文官队伍的价值，但[GetInterestGroupVariant('ig_industrialists',GetPlayer).GetName]已经挺身而出，宣扬功利主义的办事准则：一个常设、统一和政治中立的公务员队伍，任人唯贤，并明确划分负责日常工作。\n\n它成功地消除了腐败，即使在战争压力下也能提供公共服务，并且有效地应对了政治变革；以公共利益为动机，并且愿意执行最终由大臣决定的政策。"
+ joi_flavor_gbr.102.f: "随着[ROOT.GetCountry.GetNameNoFormatting]日益繁荣，功利主义改革者的贡献也愈发受到认可。尽管一些人仍然质疑[GetIdeology('ideology_utilitarian_millian').GetName]对于[ROOT.GetCountry.GetRuler.GetPrimaryRoleTitle]陛下的文官队伍的价值，但[GetInterestGroupVariant('ig_industrialists',GetPlayer).GetName]已经挺身而出，宣扬功利主义的办事准则：一个常设、统一和政治中立的公务员队伍，任人唯贤，并明确划分负责日常工作。\n\n它成功地消除了腐败，即使在战争压力下也能提供公共服务，并且有效地应对了政治变革；以公共利益为动机，并且愿意执行最终由大臣决定的政策。"
  joi_flavor_gbr.102.a: "可靠的公务员制度是[ROOT.GetCountry.GetName]坚不可摧的脊柱。"
  #议会事件
  joi_flavor_gbr.103.t: "考拉议员"

@@ -20,6 +20,8 @@
     change_ger_dip_2_tt:0 "If we hold fewer than 17 overseas territories, Weltpolitik will end.\nWe will revert to Continental Policy!"  
     weltpolitik_des_deutschen_status:0 "#V #U Germany's colonial expansion, prioritizing overseas interests.#!#!"  
     ger_event_1_2_tt:0 "If conditions are unmet, we will revert to Continental Policy."  
+    region_west_africa_state_tt:0 "The [concept_strategic_region] is [SCOPE.sStrategicRegion('platz_an_der_sonne_scope').GetName]"
+    indonesia_or_indochina_state_tt:0 "The [concept_strategic_region] is either [SCOPE.sStrategicRegion('region_indochina_scope').GetName] or [SCOPE.sStrategicRegion('region_indonesia_scope').GetName]"
 
     # Austro-German Alliance (Zweibund)  
     dip_zweibund:0 "The Zweibund"  

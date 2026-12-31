@@ -1091,10 +1091,7 @@ gbr_corn_law = {#谷物法
 			has_law_or_variant = law_type:law_free_trade
 		}
 		effect = {
-			custom_tooltip = {
-			text = gbr_corn_law_on_complete_tt
-			set_variable = gbr_corn_laws_done_var
-			}
+			custom_tooltip = gbr_corn_law_on_complete_tt
 			trigger_event = { id = joi_flavor_gbr.57 }#废除法案
 		}
 	}
@@ -1108,10 +1105,7 @@ gbr_corn_law = {#谷物法
 			has_law_or_variant = law_type:law_mercantilism
 		}
 		effect = {
-			custom_tooltip = {
-			text = gbr_corn_law_on_fail_tt
-			set_variable = gbr_corn_laws_done_var
-			}
+			custom_tooltip = gbr_corn_law_on_fail_tt
 			trigger_event = { id = joi_flavor_gbr.58 }#航海法案
 		}
 	}
@@ -1176,7 +1170,6 @@ rn_naval_defence_act = {#海军防御法案
 	}
 
 	immediate = {
-		set_global_variable = rn_naval_defence_act_desclared_var
 		set_variable = { name = royal_navy_very_strong months = 1 }
 		random_country = {
 			limit = { 
@@ -1613,7 +1606,6 @@ check_the_poor_law_act = {#调查济贫院
 		conclusion_desc = JOURNAL_ENTRY_TIMEOUT_CONCLUSION_DESC
 		effect = {
 			remove_variable = is_checking_poor_law
-			set_variable = check_the_poor_law_act_fail_var
 			trigger_event = { id = joi_flavor_gbr.74 }
 		}
 	}

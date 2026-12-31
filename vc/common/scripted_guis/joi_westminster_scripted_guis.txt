@@ -1,4 +1,4 @@
-joi_westminster_is_prime_minister_ig = {
+﻿joi_westminster_is_prime_minister_ig = {
 	scope = interest_group
 	is_shown = {
 		always = yes

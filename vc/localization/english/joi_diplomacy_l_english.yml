@@ -55,7 +55,7 @@
     commonwealth_realm_trigger_desc_global: "Recognizes British monarch ceremonially"
     commonwealth_realm_trigger_false_desc_global: "#b Maintains republican constitution#! independent of Crown ties"
     # Commonwealth Realm: East India Company
-    SUBJECT_HAS_FINISH_CONPAMY_EQUITY: "#variable East India Company Charter#![Concept('concept_journal_entry', '$concept_journal_entries$')] has lapsed without renewal, ending the #bold Company's#! special trading privileges and territorial authority."
+    SUBJECT_HAS_FINISH_CONPAMY_EQUITY: "#variable East India Company Charter#![Concept('concept_journal_entry', '$concept_journal_entries|q$')] has lapsed without renewal, ending the #bold Company's#! special trading privileges and territorial authority."
 
     # Crown Lands
     subject_type_lander_der_krone: "Imperial Crownland"
@@ -93,7 +93,7 @@
     franco_state_action_propose_name: "Establish [concept_franco_state]"
     franco_state_action_break_name: "Grant Independence"
     franco_state_action_ask_to_break_name: "Request Independence"
-    franco_state_desc: "Establish a [concept_franco_state] between two [Concept('concept_country', '$concept_countries$')]\n$TOOLTIP_DELIMITER$\nA type of [concept_diplomatic_pact] creating a [concept_subject] relationship between two [Concept('concept_country', '$concept_countries$')]."
+    franco_state_desc: "Establish a [concept_franco_state] between two [Concept('concept_country', '$concept_countries|q$')]\n$TOOLTIP_DELIMITER$\nA type of [concept_diplomatic_pact] creating a [concept_subject] relationship between two [Concept('concept_country', '$concept_countries|q$')]."
     franco_state_pact_desc: "[SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName] is a [concept_franco_state] of [SCOPE.GetRootScope.GetDiplomaticPact.GetFirstCountry.GetName]."
     franco_state_action_notification_name: "[concept_franco_state] Ultimatum"
     franco_state_action_notification_desc: "[INITIATOR_COUNTRY.GetName] demands our submission to become their [concept_franco_state]."

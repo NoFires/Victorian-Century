@@ -2125,7 +2125,10 @@ xinhai_revolution = {#辛亥革命
 			text = xinhai_revolution_possible_1_tt
 			has_variable = western_affairs_movement_failed
 			has_variable = hundred_days_reform_failed
-			var:beijing_and_state_var >= 400
+			has_journal_entry = beijing_and_state
+			je:beijing_and_state = {
+				"scripted_bar_progress(beijing_and_state_var_progress_bar)" >= 400
+			}
 			}
 			custom_tooltip = {
 			text = xinhai_revolution_possible_3_tt

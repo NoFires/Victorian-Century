@@ -215,10 +215,18 @@ chi_royal_court_influence = {#朝廷派系影响
 }
 
 chi_change_chinsese_royal_court_progress = {
-	change_variable = { name = chinsese_royal_court_bureaucrat_var add = var:chinsese_royal_court_bureaucrat_progress }
-	change_variable = { name = chinsese_royal_court_emperor_var add = var:chinsese_royal_court_emperor_progress }
-	change_variable = { name = chinsese_royal_court_eunuch_var add = var:chinsese_royal_court_eunuch_progress }
-	change_variable = { name = chinsese_royal_court_woman_var add = var:chinsese_royal_court_woman_progress }
+	if = {
+		limit = {
+			has_variable = chinsese_royal_court_bureaucrat_progress
+			has_variable = chinsese_royal_court_emperor_progress
+			has_variable = chinsese_royal_court_eunuch_progress
+			has_variable = chinsese_royal_court_woman_progress
+		}
+		change_variable = { name = chinsese_royal_court_bureaucrat_var add = var:chinsese_royal_court_bureaucrat_progress }
+		change_variable = { name = chinsese_royal_court_emperor_var add = var:chinsese_royal_court_emperor_progress }
+		change_variable = { name = chinsese_royal_court_eunuch_var add = var:chinsese_royal_court_eunuch_progress }
+		change_variable = { name = chinsese_royal_court_woman_var add = var:chinsese_royal_court_woman_progress }
+	}
 }
 
 beijing_and_state_influence = {#地方自治度

@@ -145,128 +145,6 @@ joi_flavor_jap.1 = {#大政奉还
 	}
 }
 
-joi_flavor_jap.2 = {#公武合体
-	type = country_event
-	placement = root
-	title = joi_flavor_jap.2.t
-	desc = joi_flavor_jap.2.d
-	flavor = joi_flavor_jap.2.f
-
-	duration = 3
-
-	dlc = dlc_vc
-
-	gui_window = event_window_1char_tabloid_halloween
-
-	left_icon = scope:shogunate_ig_leader
-
-	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
-	on_opened_soundeffect = "event:/SFX/Events/misc/1Character_Banner"
-
-	icon = "gfx/interface/icons/event_icons/event_scales.dds"
-
-	trigger = {
-	}
-
-	immediate = {
-		ig:ig_intelligentsia = {
-			save_scope_as = meiji_ig
-			leader = {
-				save_scope_as = meiji_ig_leader
-			}
-		}
-		ig:ig_industrialists = {
-			save_scope_as = meiji_ig
-			leader = {
-				save_scope_as = meiji_ig_2_leader
-			}
-		}
-		ig:ig_landowners = {
-			save_scope_as = shogunate_ig
-			leader = {
-				save_scope_as = shogunate_ig_leader
-			}
-		}
-		ig:ig_armed_forces = {
-			save_scope_as = shogunate_army_ig
-			leader = {
-				save_scope_as = shogunate_army_ig_leader
-			}
-		}
-	}
-
-	option = {
-
-		name = joi_flavor_jap.2.a
-
-		custom_tooltip = {
-		text = shogunate_restoration_add_je_tt
-		add_journal_entry = { type = shogunate_restoration }
-		}
-		ig:ig_intelligentsia = {
-			add_modifier = { name = shogunate_take_all_power years = 20 }
-		}
-		ig:ig_landowners = {
-			add_modifier = { name = shogunate_control_all_power years = 20 }
-		}
-		ig:ig_armed_forces = {
-			add_modifier = { name = shogunate_control_all_power years = 20 }
-		}
-        if = {
-			limit = {
-				NOT = {
-					any_political_movement = {
-						is_political_movement_type = movement_modernizer
-					}
-				}
-			}
-			create_political_movement = { type = movement_modernizer }
-		}
-		scope:meiji_ig_leader = { # honorable sudoku
-			kill_character = yes
-		}
-	}
-
-	option = {
-
-		name = joi_flavor_jap.2.b
-		default_option = yes
-
-		custom_tooltip = {
-		text = shogunate_restoration_add_je_tt
-		add_journal_entry = { type = shogunate_restoration }
-		}
-		ig:ig_intelligentsia = {
-			add_modifier = { name = shogunate_take_all_power years = 20 }
-		}
-		ig:ig_industrialists = {
-			add_modifier = { name = shogunate_take_some_power years = 10 }
-		}
-		ig:ig_landowners = {
-			add_modifier = { name = shogunate_control_all_power years = 20 }
-		}
-		ig:ig_armed_forces = {
-			add_modifier = { name = shogunate_control_all_power years = 20 }
-		}
-        if = {
-			limit = {
-				NOT = {
-					any_political_movement = {
-						is_political_movement_type = movement_modernizer
-					}
-				}
-			}
-			create_political_movement = { type = movement_modernizer }
-		}
-		scope:meiji_ig_leader = { # honorable sudoku
-			kill_character = yes
-		}
-		scope:meiji_ig_2_leader = { # honorable sudoku
-			kill_character = yes
-		}
-	}
-}
-
 joi_flavor_jap.3 = {#安政五国条约
 	type = country_event
 	placement = root
@@ -1714,9 +1592,6 @@ joi_flavor_jap.20 = {#华族令
 			template = JAP_joi_2_ito_hirobumi
 			}
 		}
-		create_character = {
-			template = JAP_joi_ito_hirobumi
-		}
 		add_loyalists = {
 			value = 0.1
 			interest_group = ig:ig_landowners
@@ -1940,7 +1815,7 @@ joi_flavor_jap.24 = {#江户开城
 		add_radicals = { value = 0.1 interest_group = ig:ig_intelligentsia }
 		custom_tooltip = {
 		text = boshin_war_lose_1_tt
-		set_variable = { name = boshin_war_lose_1_var months = 6 }
+		set_variable = { name = boshin_war_lose_2_var months = 6 }
 		}
 	}
 
@@ -1996,7 +1871,7 @@ joi_flavor_jap.25 = {#列藩同盟
 		add_radicals = { value = 0.1 interest_group = ig:ig_intelligentsia }
 		custom_tooltip = {
 		text = boshin_war_lose_1_tt
-		set_variable = { name = boshin_war_lose_1_var months = 6 }
+		set_variable = { name = boshin_war_lose_3_var months = 6 }
 		}
 	}
 
@@ -3704,7 +3579,15 @@ joi_flavor_jap.45 = {#雨后阳光
 				remove_homeland = cu:japanese
 				add_homeland = cu:western_japanese
 			}
-		s:STATE_CHUBU = {
+		s:STATE_HOKUSHINETSU = {
+				remove_homeland = cu:japanese
+				add_homeland = cu:western_japanese
+			}
+		s:STATE_TOKAI = {
+				remove_homeland = cu:japanese
+				add_homeland = cu:western_japanese
+			}
+		s:STATE_KYOTO = {
 				remove_homeland = cu:japanese
 				add_homeland = cu:western_japanese
 			}
@@ -3717,10 +3600,6 @@ joi_flavor_jap.45 = {#雨后阳光
 				add_homeland = cu:western_japanese
 			}
 		s:STATE_SHIKOKU = {
-				remove_homeland = cu:japanese
-				add_homeland = cu:western_japanese
-			}
-		s:STATE_KYUSHU = {
 				remove_homeland = cu:japanese
 				add_homeland = cu:western_japanese
 			}

@@ -894,10 +894,7 @@ the_erbfeind_deep_into_heartland = {#深入腹地
 			}
 		}
 		effect = {
-			custom_tooltip = {
-			text = the_erbfeind_pulse_100_fail_main_tt
-			set_variable = lost_the_erbfeind_deep_into_heartland
-			}
+			custom_tooltip = the_erbfeind_pulse_100_fail_main_tt
 			add_radicals = { value = 0.05 }
 		}
 	}
@@ -1422,7 +1419,6 @@ european_reconciliation_main = {#欧洲和解
 	}
 
 	immediate_all_involved = {
-		set_variable = european_reconciliation_state_var
 		trigger_event = { id = joi_flavor_ger.28 }
 	}
 
@@ -1491,8 +1487,7 @@ european_reconciliation_main = {#欧洲和解
 		trigger = {
 			custom_tooltip = {
 			text = european_reconciliation_main_fail_tt
-			has_global_variable = european_union_broken_var
-			#has_variable = leave_european_union_var
+			always = no
 			}
 		}
 	}

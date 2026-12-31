@@ -81,7 +81,7 @@
 
     gbr_give_crown_dependencies: "Grant Crown Dependency Status to Overseas Islands"
     gbr_give_crown_dependencies_desc: "Though the major imperial questions have been resolved, the status of many smaller overseas islands remains unsettled. To resolve this residual issue, we may grant them the special status of Crown Dependencies, fostering their self-government as a solution."
-    gbr_give_crown_dependencies_possible: "Completed either the #V Imperial Autonomy#! or #V Imperial Federation#! [Concept('concept_journal_entry', '$concept_journal_entries$')]"
+    gbr_give_crown_dependencies_possible: "Completed either the #V Imperial Autonomy#! or #V Imperial Federation#! [Concept('concept_journal_entry', '$concept_journal_entries|q$')]"
     gbr_give_crown_dependencies_taken_tt: "All overseas islands will become #O English#! cultural homelands and receive a modifier with the following effects:"
 
     set_the_balfour_declaration: "Commit to a Jewish Homeland"

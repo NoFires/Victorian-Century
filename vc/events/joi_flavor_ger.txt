@@ -59,14 +59,12 @@ joi_flavor_ger.1 = {#帝国的宪法问题
 				}
 			}
 		}
-		set_variable = ger_will_have_bismark_constitution_var
 		custom_tooltip = {
 		text = verfassung_event_2_tt
 		set_variable = {
 			name = ger_bismark_constitution_var
 			months = 12
 			}
-		set_variable = der_reichstag_bismark
 		}
 	}
 
@@ -91,7 +89,6 @@ joi_flavor_ger.1 = {#帝国的宪法问题
 			name = ger_liber_constitution_var
 			months = 12
 			}
-		set_variable = der_reichstag_liberalism
 		}
 	}
 }
@@ -859,10 +856,7 @@ joi_flavor_ger.14 = {#签署德意同盟
 
 		name = joi_flavor_ger.14.a
 
-		custom_tooltip = {
-			text = refuse_stahlpakt_tt
-			set_global_variable = ita_refuse_stahlpakt
-			}
+		custom_tooltip = refuse_stahlpakt_tt
 		}	
 		
 	option = {
@@ -2785,7 +2779,7 @@ joi_flavor_ger.30 = {#欧洲宣言
 
 	immediate = {
 		random_country = {
-			limit = { has_variable = treaty_of_paris_eu_var }
+			limit = { has_variable = treaty_of_paris_vaild_var }
 			save_scope_as = paris_scope
 		}
 		set_global_variable = treaty_of_paris_eu_global_var
@@ -2804,7 +2798,7 @@ joi_flavor_ger.30 = {#欧洲宣言
 		add_modifier = treaty_of_paris_modifier
 		add_loyalists = { value = 0.025 }
 		if = {
-			limit = { has_variable = treaty_of_paris_eu_var }
+			limit = { has_variable = treaty_of_paris_vaild_var }
 			every_country = {
 				limit = {
 					is_involved_in_journal_entry = european_reconciliation_main
@@ -2826,7 +2820,7 @@ joi_flavor_ger.30 = {#欧洲宣言
 	option = {
 
 		trigger = {
-			NOT = { has_variable = treaty_of_paris_eu_var }
+			NOT = { has_variable = treaty_of_paris_vaild_var }
 		}
 
 		ai_chance = {
@@ -2882,7 +2876,7 @@ joi_flavor_ger.31 = {#罗马条约
 
 	immediate = {
 		random_country = {
-			limit = { has_variable = treaty_of_rome_eu_var }
+			limit = { has_variable = treaty_of_rome_vaild_var }
 			save_scope_as = rome_scope
 			ruler ?= {
 				save_scope_as = ruler_scope
@@ -2904,7 +2898,7 @@ joi_flavor_ger.31 = {#罗马条约
 		add_modifier = treaty_of_rome_modifier
 		add_loyalists = { value = 0.025 }
 		if = {
-			limit = { has_variable = treaty_of_rome_eu_var }
+			limit = { has_variable = treaty_of_rome_vaild_var }
 			every_country = {
 				limit = {
 					is_involved_in_journal_entry = european_reconciliation_main
@@ -2930,7 +2924,7 @@ joi_flavor_ger.31 = {#罗马条约
 		}
 
 		trigger = {
-			NOT = { has_variable = treaty_of_rome_eu_var }
+			NOT = { has_variable = treaty_of_rome_vaild_var }
 		}
 
 		name = joi_flavor_ger.31.b
@@ -3242,7 +3236,7 @@ joi_flavor_ger.33 = {#防务一体化？
 
 	immediate = {
 		random_country = {
-			limit = { has_variable = defense_integration_eu_var }
+			limit = { has_variable = eu_union_proposer }
 			save_scope_as = defense_scope
 			ruler ?= {
 				save_scope_as = ruler_scope
@@ -4015,298 +4009,3 @@ joi_flavor_ger.38 = {#谋杀案？
 		add_loyalists = { value = 0.1 interest_group = ig:ig_landowners }
 	}
 }
-
-joi_flavor_ger.39 = {#
-	type = country_event
-	placement = root
-	title = joi_flavor_ger.39.t
-	desc = joi_flavor_ger.39.d
-	flavor = joi_flavor_ger.39.f
-
-	duration = 3
-
-	dlc = dlc_vc
-
-	event_image = {
-		video = "ip3_official_reading_dictate"
-	}
-
-	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
-
-	icon = "gfx/interface/icons/event_icons/event_scales.dds"
-
-	trigger = {
-	}
-
-	immediate = {
-	}
-
-	option = {
-
-		name = joi_flavor_ger.39.a
-		default_option = yes
-
-		
-	}
-
-	option = {
-
-		name = joi_flavor_ger.39.b
-		default_option = yes
-
-		
-	}
-}
-
-joi_flavor_ger.40 = {#
-	type = country_event
-	placement = root
-	title = joi_flavor_ger.40.t
-	desc = joi_flavor_ger.40.d
-	flavor = joi_flavor_ger.40.f
-
-	duration = 3
-
-	dlc = dlc_vc
-
-	event_image = {
-		video = "ip3_official_reading_dictate"
-	}
-
-	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
-
-	icon = "gfx/interface/icons/event_icons/event_scales.dds"
-
-	trigger = {
-	}
-
-	immediate = {
-	}
-
-	option = {
-
-		name = joi_flavor_ger.40.a
-		default_option = yes
-
-		
-	}
-
-	option = {
-
-		name = joi_flavor_ger.40.b
-		default_option = yes
-
-		
-	}
-}
-
-joi_flavor_ger.41 = {#
-	type = country_event
-	placement = root
-	title = joi_flavor_ger.41.t
-	desc = joi_flavor_ger.41.d
-	flavor = joi_flavor_ger.41.f
-
-	duration = 3
-
-	dlc = dlc_vc
-
-	event_image = {
-		video = "ip3_official_reading_dictate"
-	}
-
-	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
-
-	icon = "gfx/interface/icons/event_icons/event_scales.dds"
-
-	trigger = {
-	}
-
-	immediate = {
-	}
-
-	option = {
-
-		name = joi_flavor_ger.41.a
-		default_option = yes
-
-		
-	}
-
-	option = {
-
-		name = joi_flavor_ger.41.b
-		default_option = yes
-
-		
-	}
-}
-
-joi_flavor_ger.42 = {#
-	type = country_event
-	placement = root
-	title = joi_flavor_ger.42.t
-	desc = joi_flavor_ger.42.d
-	flavor = joi_flavor_ger.42.f
-
-	duration = 3
-
-	dlc = dlc_vc
-
-	event_image = {
-		video = "ip3_official_reading_dictate"
-	}
-
-	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
-
-	icon = "gfx/interface/icons/event_icons/event_scales.dds"
-
-	trigger = {
-	}
-
-	immediate = {
-	}
-
-	option = {
-
-		name = joi_flavor_ger.42.a
-		default_option = yes
-
-		
-	}
-
-	option = {
-
-		name = joi_flavor_ger.42.b
-		default_option = yes
-
-		
-	}
-}
-
-joi_flavor_ger.43 = {#
-	type = country_event
-	placement = root
-	title = joi_flavor_ger.43.t
-	desc = joi_flavor_ger.43.d
-	flavor = joi_flavor_ger.43.f
-
-	duration = 3
-
-	dlc = dlc_vc
-
-	event_image = {
-		video = "ip3_official_reading_dictate"
-	}
-
-	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
-
-	icon = "gfx/interface/icons/event_icons/event_scales.dds"
-
-	trigger = {
-	}
-
-	immediate = {
-	}
-
-	option = {
-
-		name = joi_flavor_ger.43.a
-		default_option = yes
-
-		
-	}
-
-	option = {
-
-		name = joi_flavor_ger.43.b
-		default_option = yes
-
-		
-	}
-}
-
-joi_flavor_ger.44 = {#
-	type = country_event
-	placement = root
-	title = joi_flavor_ger.44.t
-	desc = joi_flavor_ger.44.d
-	flavor = joi_flavor_ger.44.f
-
-	duration = 3
-
-	dlc = dlc_vc
-
-	event_image = {
-		video = "ip3_official_reading_dictate"
-	}
-
-	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
-
-	icon = "gfx/interface/icons/event_icons/event_scales.dds"
-
-	trigger = {
-	}
-
-	immediate = {
-	}
-
-	option = {
-
-		name = joi_flavor_ger.44.a
-		default_option = yes
-
-		
-	}
-
-	option = {
-
-		name = joi_flavor_ger.44.b
-		default_option = yes
-
-		
-	}
-}
-
-joi_flavor_ger.45 = {#
-	type = country_event
-	placement = root
-	title = joi_flavor_ger.45.t
-	desc = joi_flavor_ger.45.d
-	flavor = joi_flavor_ger.45.f
-
-	duration = 3
-
-	dlc = dlc_vc
-
-	event_image = {
-		video = "ip3_official_reading_dictate"
-	}
-
-	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
-
-	icon = "gfx/interface/icons/event_icons/event_scales.dds"
-
-	trigger = {
-	}
-
-	immediate = {
-	}
-
-	option = {
-
-		name = joi_flavor_ger.45.a
-		default_option = yes
-
-		
-	}
-
-	option = {
-
-		name = joi_flavor_ger.45.b
-		default_option = yes
-
-		
-	}
-}
-

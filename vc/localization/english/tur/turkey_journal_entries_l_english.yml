@@ -18,7 +18,6 @@
  tanzimat_main_possible_tt:0 "#yellow Mahmud II#! Padishah has died, and the Edict of the Rose Chamber has been proclaimed."
  tanzimat_main_status:0 "#U #B Complete the modernisation and revival of [ROOT.GetCountry.GetName]#!#!"
  tanzimat_main_complete_tt:0 "Completed 7 #V Tanzimat#! [concept_journal_entry]s"
- failed_sick_man_main_tt:0 "Failed to complete the #V Tanzimat Reforms#! or the #V Tanzimat: Centralisation#! [concept_journal_entry]"
  tanzimat_main_1_button:0 "Promulgate the Imperial Reform Edict"
  tanzimat_main_1_button_desc:0 "The reforms undertaken thus far are no longer sufficient to meet the Empire’s present needs. The Padishah must sign a decree, based upon the reform draft of [GetInterestGroupVariant('ig_intelligentsia',GetPlayer).GetLeader.GetFullName], further advancing religious equality within the Empire so as to win the confidence of the Christian Great Powers and to ease the internal tensions of our state."
  tanzimat_main_1_button_possible_tt:0 "At least 3 #V Tanzimat#! [concept_journal_entry]s have already been completed"
@@ -618,6 +617,7 @@
  event_tur_99_a_tt:0 "Our request for a loan has been refused."
  event_tur_99_e_tt:0 "We shall refuse the loan request of $dyn_c_ottoman_empire$."
  reduce_building_gold_reserves_tt:0 "@information!Our private [concept_building_owners] will extend loans to $dyn_c_ottoman_empire$ by drawing from the [concept_cash_reserves] of the [concept_building] in which they hold [concept_ownership_share], covering #V 75%#! of its outstanding debt.\n@information!#R #B The remaining #L #V 25%#!#! of the #L Ottoman debt#! will be assumed and financed by the #L government#!#!."
+ tur_refuse_debt_tt:0 "We will refuse to borrow from abroad. The #V $ottoman_public_debt$#! [concept_journal_entry] will end without further effect."
  ottoman_public_debt_1_button_possible_tt:0 "No #V Unilaterally Default on One Debt#! in the past 5 years"
  #共和/立宪的改革日志
  liberalism_of_turkey:0 "Secularism in Turkey"

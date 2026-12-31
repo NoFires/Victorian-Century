@@ -308,7 +308,7 @@ REPLACE_OR_CREATE:je_cement_the_rightful_dynasty = {
 			limit = {
 				any_scope_character = {
 					is_ruler_of_own_country = yes
-					has_variable = house_orleans
+					var:dynasty_var ?= flag:house_orleans
 				}
 			}
 			set_variable = {
@@ -319,7 +319,7 @@ REPLACE_OR_CREATE:je_cement_the_rightful_dynasty = {
 			limit = {
 				any_scope_character = {
 					is_ruler_of_own_country = yes
-					has_variable = house_bonaparte
+					var:dynasty_var ?= flag:house_bonaparte
 				}
 			}
 			set_variable = {
@@ -417,7 +417,7 @@ REPLACE_OR_CREATE:je_cement_the_rightful_dynasty = {
 								ruler = {
 									OR = {
 										has_variable = legitimist_leader
-										has_variable = house_bonaparte
+										var:dynasty_var ?= flag:house_bonaparte
 									}
 								}
 							}
@@ -427,8 +427,8 @@ REPLACE_OR_CREATE:je_cement_the_rightful_dynasty = {
 							OR = {
 								ruler = {
 									OR = {
-										has_variable = house_orleans
-										has_variable = house_bonaparte
+										var:dynasty_var ?= flag:house_orleans
+										var:dynasty_var ?= flag:house_bonaparte
 									}
 								}
 							}
@@ -438,7 +438,7 @@ REPLACE_OR_CREATE:je_cement_the_rightful_dynasty = {
 							OR = {
 								ruler = {
 									OR = {
-										has_variable = house_orleans
+										var:dynasty_var ?= flag:house_orleans
 										has_variable = legitimist_leader
 									}
 								}

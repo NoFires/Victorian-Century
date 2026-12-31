@@ -6,12 +6,6 @@
     joi_flavor_jap.1.b: "The pace of reform must advance in great strides!"
     joi_flavor_jap.1.c: "The Restorationists shall transform the entire nation anew!"
 
-    joi_flavor_jap.2.t: "Kōbu Gattai (Union of Court and Shogunate)"
-    joi_flavor_jap.2.d: "With anti-bakufu factions in retreat, Shōgun [ROOT.GetCountry.GetRuler.GetFirstName] [ROOT.GetCountry.GetRuler.GetLastName] of the Tokugawa [GetInterestGroupVariant('ig_landowners',GetPlayer).GetName] has united the nation's [GetInterestGroupVariant('ig_armed_forces',GetPlayer).GetName] to crush rebellion in [SCOPE.GetRootScope.GetCountry.GetCapital.GetCityHubName], securing the Imperial Palace and consolidating power."
-    joi_flavor_jap.2.f: "\"I expected him to charge gloriously at Osaka, yet he arrived late—never even glimpsing enemy banners. Such indolence! Even between father and son, suspicion grows. What plots occupy the Shōgun's mind?\"\n\n\"Though the Shōgun departs, never forget bushido. Guard this land eternally; your service to the Emperor ends only with death.\""
-    joi_flavor_jap.2.a: "As for centuries, court nobles and military houses shall rule jointly."
-    joi_flavor_jap.2.b: "These restorationists must be eradicated!"
-
     joi_flavor_jap.3.t: "Ansei Five-Power Treaties"
     joi_flavor_jap.3.d: "Fleets from [SCOPE.sCountry('GBR_scope').GetName], [SCOPE.sCountry('FRA_scope').GetName], [SCOPE.sCountry('NET_scope').GetName], and [SCOPE.sCountry('RUS_scope').GetName] have anchored near Kyoto, coercing the Emperor to ratify treaties granting foreigners trade privileges."
     joi_flavor_jap.3.f: "\"Nagasaki and Hakodate shall open for ship repairs and provisioning. Only vessels in distress may enter other ports without [ROOT.GetCountry.GetName]'s permission.\"\n\n\"Foreign ships in our ports obey Japanese law. Violations by officers shall close harbors; by crew, they face their captains' justice.\"\n\n\"All open ports shall grant equal privileges to every foreign power, matching those long held by the Dutch and Chinese.\""

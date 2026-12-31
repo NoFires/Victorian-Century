@@ -448,6 +448,10 @@ standardizing_nursing_mother_industry = {#规范化乳母行业
 
 	dlc = dlc_vc
 
+	activation_description = {
+		always = yes
+	}
+
 	immediate = {
 		set_variable = { name = standardizing_nursing_mother_var value = 0 }
 	}
@@ -580,7 +584,7 @@ franch_national_assembly = {#国民议会
 		trigger = {
 			custom_tooltip = {
 				text = franch_national_assembly_complete_tt
-				has_variable = fucking_impossible 
+				always = no
 			}
 		}
 	}
@@ -1202,7 +1206,6 @@ fra_conqueror_sahara = {#跨越撒哈拉
 				name = fra_aferica_terrirory
 				add = 1
 			}
-			set_variable = complete_fra_conqueror_sahara_var
 		}
 	}
 

@@ -19,6 +19,25 @@
     status_company_equity_gbr:0 "#U #B Government equity currently exceeds Company holdings#!#!"
     company_equity_redeem_button:0 "Redeem Company Shares"
     company_equity_redeem_button_desc:0 "Alongside private shareholders, Whitehall holds a government stake in the Company. Under the East India Company Act of 1697, the Company’s Board may subscribe to redeem government-held shares"
+    company_equity_redeem_button_1_tt:0 "The Company has repaid all its debts to the #bold Bank of England.#!"
+    company_equity_redeem_button_2_tt:0 "The British government holds shares the Company can redeem"
+    company_equity_stop_redeem_button:0 "Stop Redeeming Shares"
+    company_equity_stop_redeem_button_desc:0 "The Company can no longer afford to buy back its shares. We should suspend redemptions for now. #bold Share redemptions will stop automatically if the Company faces financial collapse.#!"
+    company_equity_selling_shares_button:0 "Sell Company Shares"
+    company_equity_selling_shares_button_desc:0 "The Company’s deficit threatens to grow. Selling some of our shares to Whitehall could ease the strain on our finances."
+    company_equity_selling_shares_tt:0 "The Company still holds shares it can sell."
+    commonwealth_stop_selling_shares_button:0 "Stop Selling Shares"
+    commonwealth_stop_selling_shares_button_desc:0 "Our finances look set to improve. Selling shares was only ever a stopgap, and we can now put an end to it."
+    commonwealth_nationalize_company_button:0 "Nationalize Company Shares"
+    commonwealth_nationalize_company_button_desc:0 "Corruption is rife in the East India Company. Whitehall proposes that Parliament fund the gradual purchase of its shares. This would give the government a lawful means to take control of the Company and strengthen British rule in India."
+    commonwealth_nationalize_company_button_tt:0 "The Company still holds shares that can be nationalized"
+    commonwealth_stop_nationalize_company_button:0 "Stop Buying Shares"
+    commonwealth_stop_nationalize_company_button_desc:0 "The Treasury protests at the enormous cost of buying up Company shares. Perhaps Parliament should suspend this special appropriation for the time being."
+    commonwealth_end_company_rule_button:0 "Enact the Dividend Redemption Act"
+    commonwealth_end_company_rule_button_desc:0 "The time has come to make provision for the redemption of dividends on East India Company stock. Whitehall should give the Company written notice that Parliament intends to redeem those dividends in the manner prescribed by the Act."
+    commonwealth_end_company_rule_button_1_tt:0 "The British government owns more than 75% of the Company’s shares"
+    commonwealth_end_company_rule_button_2_tt:0 "The Act has not yet been passed"
+    commonwealth_end_company_rule_button_3_tt:0 "Parliament will debate and enact the #bold Dividend Redemption Act#!, settling the East India Company question #bold in Whitehall’s favor.#!"
 
     #Company Debt Resolution
     bic_company_debts:0 "Company Debt Resolution"
@@ -63,6 +82,7 @@
     bic_strengthening_tibet_complete_sik_tt:0 "Annexed Sikkim"
     bic_strengthening_tibet_fail_tt:0 "Recently failed in the war against Tibet."
     bic_strengthening_tibet_complete_tt:0 "Completed #variable Tibetan Expedition#![Concept('concept_journal_entry', '$concept_journal_entries|q$')]"
+    uneasy_raj_finish_unify_subcont_tt:0 "Has completed the #V Unifying the Subcontinent#! [concept_journal_entry]"
 
     #Reforming East India
     reform_east_india:0 "Reforming East India"
@@ -92,6 +112,7 @@
     ganges_irrigation_start_button:0 "Start Irrigation Project"
     ganges_irrigation_start_button_desc:0 "The government has allocated sufficient financial budget for this year’s irrigation project—it’s time to expand our agricultural conditions."
     ganges_irrigation_start_button_tt:0 "Has not been #variable stopped irrigation projects#! in the last year"
+    ganges_irrigation_start_button_2_tt:0 "The irrigation project is unfinished (progress is below 300)"
     ganges_irrigation_stop_button:0 "Stop Irrigation Project"
     ganges_irrigation_stop_button_desc:0 "The government has instructed us to temporarily redirect the economic budget to other critical areas; perhaps halting this project is advisable."
     ganges_irrigation_stop_button_tt:0 "Has not been #variable started irrigation projects#! in the last year"
@@ -125,6 +146,7 @@
     #Bengal Industrialization"
     bangladesh_industrialize:0 "Bengal Industrialization"
     bangladesh_industrialize_reason:0 "#variable Bengal Delta#! was one of the most prosperous regions during the #bold Mughal Empire#!. Under [concept_company] rule, it became the hub of [ROOT.GetCountry.GetName]'s native industries. Kolkata held the status of Asia's largest city and was the East India Company's capital for an extended time.\n\nHowever, Bengal's so-called industry cannot compete with [SCOPE.sCountry('RUS_scope').GetName] in Europe, with low export value and reliance solely on #bold high tariffs#! for survival. Its workshops consist largely of poorly treated, impoverished workers without adequate legal protections or wages sufficient to meet basic needs, forced into low-cost labor.\n\n[ROOT.GetCountry.GetRuler.GetFirstName][ROOT.GetCountry.GetRuler.GetPrimaryRoleTitle] of [SCOPE.GetRootScope.GetCountry.GetCapital.GetCityHubName] has committed publicly to addressing this. We must introduce #bold advanced foreign technology and capital#! to transform Bengal's conditions."
+    bangladesh_industrialize_possible_tt:0 "Has the #variable Indian Industrialization#! [concept_journal_entry]"
     bangladesh_industrialize_status:0 "Transform Kolkata's workshops into Bengal's industrial hub"
 
     #Bombay Urbanization

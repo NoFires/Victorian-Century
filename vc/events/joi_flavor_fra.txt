@@ -1582,7 +1582,6 @@ joi_flavor_fra.27 = {#执行委员会
 		set_global_variable = { name = french_provisional_republic_republican_event_support_var months = 3 }
 		}
 		activate_law = law_type:law_universal_suffrage
-		set_variable = choose_republican_provisional_leader
 		set_variable = { name = french_provisional_republic_event_cooldown months = 3 }
 		add_radicals = { value = 0.1 interest_group = ig:ig_petty_bourgeoisie }
 		add_radicals = { value = 0.1 interest_group = ig:ig_landowners }
@@ -1617,7 +1616,6 @@ joi_flavor_fra.27 = {#执行委员会
 		set_variable = { name = french_provisional_republic_event_cooldown months = 3 }
 		add_loyalists = { value = 0.05 interest_group = ig:ig_intelligentsia }
 		add_loyalists = { value = 0.05 interest_group = ig:ig_petty_bourgeoisie }
-		set_variable = choose_republican_provisional_leader
 		create_character = {#朱尔斯 法弗尔
 				first_name = Jules
 				last_name = Favre
@@ -2272,7 +2270,6 @@ joi_flavor_fra.33 = {#社会天主教主义？
 			remove_ideology = ideology_pious
 			add_ideology = ideology_catholicisme_social
 		}
-		set_variable = special_church_ideology_var
 	}
 
 	option = {
@@ -2286,7 +2283,6 @@ joi_flavor_fra.33 = {#社会天主教主义？
 			add_modifier = { name = support_catholicisme_social years = 10 }
 		}
 		add_loyalists = { value = 0.1 }
-		set_variable = special_church_ideology_var
 	}
 }
 
@@ -4382,9 +4378,6 @@ joi_flavor_fra.59 = {#修宪公投
 	trigger = {
 	}
 
-	immediate = {
-		set_variable = allow_ideology_liberal_bonapartist
-	}
 
 	option = {
 
@@ -5616,7 +5609,7 @@ joi_flavor_fra.68 = {#火烧莫斯科
 						c:RUS ?= THIS
 					}
 				}
-				state_region = s:STATE_KAUNAS
+				state_region = s:STATE_LITHUANIA
 			}
 			set_state_owner = c:LIT
 		}

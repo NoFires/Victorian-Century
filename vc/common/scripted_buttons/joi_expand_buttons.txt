@@ -1611,9 +1611,9 @@ deutsch_frankfurter_nationalversammlung_1_button = {#退出国民议会
 				has_variable = against_kleindeutsche
 				has_variable = against_grossdeutsche
 				}
-			NOT = { has_variable = used_leave_nationalversammlung_button_var }
 			}
 		}
+		NOT = { has_variable = used_leave_nationalversammlung_button_var }
 		is_at_war = no
 		is_diplomatic_play_target = no
 	}
@@ -1638,7 +1638,6 @@ deutsch_frankfurter_nationalversammlung_1_button = {#退出国民议会
 	effect = {
 		custom_tooltip = {
 		text = deutsch_frankfurter_nationalversammlung_1_button_tt
-		set_variable = this_country_has_leave_frankfurter
 		set_variable = used_leave_nationalversammlung_button_var
 		}
 		add_modifier = { name = liber_interests_angry years = 5 }
@@ -1687,9 +1686,9 @@ deutsch_frankfurter_nationalversammlung_2_button = {#退出国民议会
 				has_variable = against_kleindeutsche
 				has_variable = against_grossdeutsche
 				}
-			NOT = { has_variable = used_leave_nationalversammlung_button_var }
 			}
 		}
+		NOT = { has_variable = used_leave_nationalversammlung_button_var }
 		is_at_war = no
 		is_diplomatic_play_target = no
 	}

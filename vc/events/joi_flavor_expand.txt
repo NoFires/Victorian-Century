@@ -1224,11 +1224,11 @@ joi_flavor_expand.9 = {#德意志临时政府？
 			text = frankfurter_republic_stronger
 			if = {
 				limit = { country_rank >= rank_value:great_power }
-				set_global_variable = { name = mother_power_support_republic months = 1 }
+				set_global_variable = { name = great_power_support_republic months = 1 }
 			}
 			if = {
 				limit = { country_rank = rank_value:major_power }
-				set_global_variable = { name = mother_power_support_republic months = 1 }
+				set_global_variable = { name = major_power_support_republic months = 1 }
 			}
 			if = {
 				limit = { country_rank <= rank_value:minor_power }
@@ -1543,11 +1543,11 @@ joi_flavor_expand.11 = {#西蒙-加格恩协定
 			text = frankfurter_republic_stronger
 			if = {
 				limit = { country_rank >= rank_value:great_power }
-				set_global_variable = { name = mother_power_support_republic months = 1 }
+				set_global_variable = { name = great_power_support_republic months = 1 }
 			}
 			if = {
 				limit = { country_rank = rank_value:major_power }
-				set_global_variable = { name = mother_power_support_republic months = 1 }
+				set_global_variable = { name = major_power_support_republic months = 1 }
 			}
 			if = {
 				limit = { country_rank <= rank_value:minor_power }
@@ -2216,10 +2216,7 @@ joi_flavor_expand.16 = {#邦联完整性
 
 		name = joi_flavor_expand.16.b
 
-		custom_tooltip = {
-			text = not_perfer_a_complete_deutsch_reich
-			set_variable = not_perfer_a_complete_deutsch_reich
-		}
+		custom_tooltip = not_perfer_a_complete_deutsch_reich
 		if = {
 			limit = { exists = c:GBR }
 			change_relations = {
@@ -2279,10 +2276,7 @@ joi_flavor_expand.16 = {#邦联完整性
 
 		name = joi_flavor_expand.16.c
 
-		custom_tooltip = {
-			text = not_perfer_a_complete_deutsch_reich
-			set_variable = not_perfer_a_complete_deutsch_reich
-		}
+		custom_tooltip = not_perfer_a_complete_deutsch_reich
 		if = {
 			limit = { exists = c:GBR }
 			change_relations = {
@@ -2349,10 +2343,7 @@ joi_flavor_expand.16 = {#邦联完整性
 
 		name = joi_flavor_expand.16.e
 
-		custom_tooltip = {
-			text = not_perfer_a_complete_deutsch_reich
-			set_variable = not_perfer_a_complete_deutsch_reich
-		}
+		custom_tooltip = not_perfer_a_complete_deutsch_reich
 		if = {
 			limit = { exists = c:GBR }
 			change_relations = {
@@ -3054,7 +3045,7 @@ joi_flavor_expand.21 = {#贱民的皇冠（小德意志版）
 		has_variable = frankfurter_event_13_var#否决了大德意志
 		has_variable = against_grossdeutsche
 		OR = {
-			NOT = { has_variable = someone_support_grossdeutsche }
+			NOT = { has_global_variable = someone_support_grossdeutsche }
 			has_global_variable = frankfurter_event_14_happend_var
 		}
 		NOT = { has_global_variable = some_country_accept_crossdeutsche_crown }
@@ -3183,7 +3174,6 @@ joi_flavor_expand.21 = {#贱民的皇冠（小德意志版）
 		text = refuse_kleindeutsche_crown_tt
 		set_variable = against_kleindeutsche
 		set_global_variable = other_refuse_crown_event_var
-		set_global_variable = great_power_refuse_the_crown
 		change_global_variable = { name = great_power_refuse_all_crown_var add = 1 }
 		}
 		every_country = {

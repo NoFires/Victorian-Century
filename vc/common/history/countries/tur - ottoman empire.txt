@@ -51,10 +51,6 @@
 		trigger_event = { id = joi_flavor_tur.37 }
 		
 		add_journal_entry = { type = peter_the_great_of_turkey }
-		if = {
-			limit = { NOT = { has_journal_entry = tur_sublime_porte } }
-			add_journal_entry = { type = tur_sublime_porte }
-		}
 		add_journal_entry = { type = ottoman_conqueror_syria }
 		add_journal_entry = { type = ottoman_conqueror_greek }
 		add_journal_entry = { type = muhtar_system }

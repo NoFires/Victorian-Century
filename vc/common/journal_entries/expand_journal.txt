@@ -476,7 +476,6 @@ belgium_interest = {#欧洲大陆的门户
 		c:BEL ?= {
             save_scope_as = BEL_scope
         }
-        set_global_variable = belgium_interest_happened
 	}
 
 	immediate_all_involved = {
@@ -554,10 +553,7 @@ belgium_interest = {#欧洲大陆的门户
 			}
 		}
 		effect_all_involved = {
-			custom_tooltip = {
-			text = end_belgium_interest
-			set_global_variable = someone_win_belgium_interest
-			}
+			custom_tooltip = end_belgium_interest
 			if = {
 				limit = {
 					has_variable = completed_natural_borders_je
@@ -600,7 +596,7 @@ belgium_interest = {#欧洲大陆的门户
 			c:FRA ?= {
 				NOT = { 
 					has_variable = get_victory_in_belgium
-					has_variable = joi_complete_natural_borders_var
+					has_variable = completed_natural_borders_je
 				}
 			}
 			NOT = { exists = c:BEL }
@@ -756,10 +752,7 @@ holy_league_main = {#神圣同盟
 			}
 		}
 		effect = {
-			custom_tooltip = {
-					text = equal_leave_holy_league_tt
-					set_variable = end_of_holy_league
-					}
+			custom_tooltip = equal_leave_holy_league_tt
 			    	c:PRU = {
 			    		change_variable = {
 			    			name = holy_league_var
@@ -803,10 +796,7 @@ holy_league_main = {#神圣同盟
 			}
 		}
 		effect = {
-			custom_tooltip = {
-			text = equal_leave_holy_league_tt
-			set_variable = end_of_holy_league
-			}
+			custom_tooltip = equal_leave_holy_league_tt
 		}
 	}
 
@@ -821,7 +811,6 @@ holy_league_main = {#神圣同盟
 			}
 		}
 		effect = {
-			set_variable = end_of_holy_league
 			c:PRU = {
 				change_variable = {
 					name = holy_league_var
@@ -1285,9 +1274,6 @@ deutsch_frankfurter_nationalversammlung = {#法兰克福国民议会
         set_variable = frankfurter_filter
         set_global_variable = { name = great_power_leave_frankfurter value = 0 }
         set_global_variable = { name = great_power_refuse_all_crown_var value = 0 }
-        set_variable = { name = frankfurter_liberalism_var value = 90 }
-        set_variable = { name = frankfurter_monarchy_var value = 80 }
-        set_variable = { name = frankfurter_republic_var value = 20 }
 	}
 
 	scripted_button = deutsch_frankfurter_nationalversammlung_1_button
@@ -1320,11 +1306,6 @@ deutsch_frankfurter_nationalversammlung = {#法兰克福国民议会
 			50 = joi_flavor_expand.19#贱民的皇冠（大德意志版）14
 			50 = joi_flavor_expand.21#贱民的皇冠（小德意志版）15
 		}
-		effect = {
-			define_deutsch_frankfurter_nationalversammlung_liberalism_progress = yes
-			define_deutsch_frankfurter_nationalversammlung_republic_progress = yes
-			define_deutsch_frankfurter_nationalversammlung_monarchy_progress = yes
-		}
 	}
 
 	outcome = {
@@ -1335,7 +1316,7 @@ deutsch_frankfurter_nationalversammlung = {#法兰克福国民议会
 		trigger = {
 			custom_tooltip = {
 				text = deutsch_frankfurter_nationalversammlung_complete_1_tt
-				var:frankfurter_liberalism_var >= 70
+				scope:journal_entry = { "scripted_bar_progress(deutsch_frankfurter_nationalversammlung_liberalism_progress_bar)" >= 70 }
 				}
 				custom_tooltip = {
 				text = deutsch_frankfurter_nationalversammlung_complete_2_tt
@@ -1343,6 +1324,8 @@ deutsch_frankfurter_nationalversammlung = {#法兰克福国民议会
 			}
 		}
 		effect = {
+			set_variable = { name = frankfurter_republic_var value = "scope:journal_entry.scripted_bar_progress(deutsch_frankfurter_nationalversammlung_republic_progress_bar)" }
+			set_variable = { name = frankfurter_monarchy_var value = "scope:journal_entry.scripted_bar_progress(deutsch_frankfurter_nationalversammlung_monarchy_progress_bar)" }
 			trigger_event = { id = joi_flavor_expand.4 }#保罗教堂宪法
 			set_variable = deutsch_frankfurter_nationalversammlung_journal_has_finish_var
 			set_global_variable = deutsch_frankfurter_nationalversammlung_victory_news_var
@@ -1363,7 +1346,7 @@ deutsch_frankfurter_nationalversammlung = {#法兰克福国民议会
 			OR = {
 				custom_tooltip = {
 				text = deutsch_frankfurter_nationalversammlung_fail_1_tt
-				var:frankfurter_liberalism_var <= 20
+				scope:journal_entry = { "scripted_bar_progress(deutsch_frankfurter_nationalversammlung_liberalism_progress_bar)" <= 20 }
 				}
 				custom_tooltip = {
 				text = deutsch_frankfurter_nationalversammlung_fail_2_tt
@@ -1612,7 +1595,6 @@ war_of_german_unification_frankfurter_crossdeutsche = {#德意志统一战争
 		effect = {
 			custom_tooltip = {
 			text = war_of_german_unification_frankfurter_crossdeutsche_fail_tt
-			set_variable = noone_successfully_unify_germany
 			set_global_variable = war_of_unify_germany_fail
 			}
 		}
@@ -1626,7 +1608,6 @@ war_of_german_unification_frankfurter_crossdeutsche = {#德意志统一战争
 		effect = {
 			custom_tooltip = {
 			text = war_of_german_unification_frankfurter_crossdeutsche_fail_tt
-			set_variable = noone_successfully_unify_germany
 			set_global_variable = war_of_unify_germany_fail
 			}
 		}
@@ -1813,7 +1794,6 @@ war_of_german_unification_frankfurter_kleindeutsche = {#德意志统一战争
 		effect = {
 			custom_tooltip = {
 			text = war_of_german_unification_frankfurter_kleindeutsche_fail_tt
-			set_variable = noone_successfully_unify_germany
 			set_global_variable = war_of_unify_germany_fail
 			}
 		}
@@ -1827,7 +1807,6 @@ war_of_german_unification_frankfurter_kleindeutsche = {#德意志统一战争
 		effect = {
 			custom_tooltip = {
 			text = war_of_german_unification_frankfurter_kleindeutsche_fail_tt
-			set_variable = noone_successfully_unify_germany
 			set_global_variable = war_of_unify_germany_fail
 			}
 		}

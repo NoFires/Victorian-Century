@@ -1,5 +1,6 @@
 ﻿character_role_joi_grand_vizier = {
 	texture = "gfx/interface/icons/character_role_icons/favorite.dds"
+	type = other
 	priority = 75
 	auto_assigned = no
 	law_enactment_ideology_effect = 0.05

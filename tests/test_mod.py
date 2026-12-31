@@ -78,6 +78,120 @@ class ModTests(unittest.TestCase):
 
     def test_mod_sources(self):
         self.check_sources(MOD)
+        for path in MOD.rglob("*.txt"):
+            self.assertTrue(path.read_bytes().startswith(codecs.BOM_UTF8), path)
+
+    def test_115_flag_and_subject_syntax(self):
+        flags = script(MOD / "common/flag_definitions/joi_flag_definitions.txt")
+        for name in ("coa_width", "coa_height", "canton_scale_cross_x", "canton_scale_cross_y"):
+            self.assertIn(f"@{name} =", flags.split("REPLACE_OR_CREATE:IMP")[0])
+        subjects = script(MOD / "common/subject_types/joi_subject_types.txt")
+        self.assertNotIn("breaks_if_subject_not_protected", subjects)
+
+    def test_british_governors_follow_their_transfer_effects(self):
+        text = script(MOD / "common/government_types/joi_republics.txt")
+        # British West Africa uses the vanilla governor-in-chief while it holds several regions.
+        self.assertNotIn("gov_colonial_administration_gov_in_chief", text)
+        for key in ("gov_crown_colony", "gov_british_presidential_dominion"):
+            with self.subTest(key=key):
+                block = definition(text, "REPLACE_OR_CREATE:" + key)
+                self.assertIn("change_to_presidential_elective = yes", block)
+                self.assertIn("post_change_to_presidential_elective = yes", block)
+                self.assertIn("transfer_of_power = presidential_elective", block)
+
+    def test_state_references(self):
+        regions = set()
+        for path in (MOD / "map_data/state_regions").glob("*.txt"):
+            regions.update(re.findall(r"(?m)^\s*(STATE_\w+)\s*=\s*\{", script(path)))
+        self.assertTrue(regions)
+        for folder in ("common", "events"):
+            for path in (MOD / folder).rglob("*.txt"):
+                missing = set(re.findall(r"\bs:(\w+)", script(path))) - regions
+                self.assertFalse(missing, f"{path}: {missing}")
+
+    def test_vc_event_references(self):
+        defined, referenced, labels = set(), set(), set()
+        for folder in ("events", "common"):
+            for path in (MOD / folder).rglob("*.txt"):
+                text = script(path)
+                if folder == "events":
+                    namespaces = re.findall(r"(?m)^\s*namespace\s*=\s*(\w+)", text)
+                    for key in re.findall(r"(?m)^\s*(?:[A-Z_]+:)?(joi_\w+\.\d+)\s*=\s*\{", text):
+                        self.assertIn(key.partition(".")[0], namespaces, f"{path}: {key}")
+                        self.assertNotIn(key, defined, f"{path}: duplicate {key}")
+                        defined.add(key)
+                referenced.update(re.findall(r"(?<![\w.])joi_\w+\.\d+(?![\w.])", text))
+                labels.update(re.findall(
+                    r'\b(?:name|title|flavor|desc|text)\s*=\s*"?(joi_\w+\.\d+\.\w+)', text))
+        self.assertTrue(defined and labels)
+        self.assertFalse(referenced - defined, referenced - defined)
+        for language in ("english", "simp_chinese"):
+            localized = {}
+            for path in sorted((MOD / "localization" / language).rglob("*.yml")):
+                localized.update(check_localization(path.read_bytes(), language))
+            empty = {key for key in labels if not localized.get(key, "").strip()}
+            self.assertFalse(empty, f"{language}: {empty}")
+            for file, key, label in (
+                ("events/joi_flavor_gbr_01_empire.txt", "joi_flavor_gbr.37", "joi_flavor_gbr.37.d"),
+                ("events/joi_flavor_gbr_04_government.txt", "joi_flavor_gbr.102", "joi_flavor_gbr.102.f"),
+                ("common/journal_entries/british_empire.txt", "conqueror_punjab", "conqueror_punjab_reason"),
+                ("common/journal_entries/ottoman_empire.txt", "ottoman_conqueror_syria",
+                 "ottoman_conqueror_syria_reason"),
+            ):
+                block = definition(script(MOD / file), key)
+                saved = set(re.findall(r"\bsave_scope_as\s*=\s*(\w+)", block))
+                used = set(re.findall(r"SCOPE\.s\w+\('(\w+)'\)", localized[label]))
+                self.assertFalse(used - saved, f"{language} {label}: {used - saved}")
+
+    def test_supreme_court_prohibition(self):
+        journal = script(MOD / "common/journal_entries/united_states.txt")
+        events = script(MOD / "events/joi_flavor_usa.txt")
+        buttons = script(MOD / "common/scripted_buttons/joi_usa_buttons.txt")
+        for number in (18, 19, 20):
+            self.assertIn(f"scripted_button = supreme_court_{number}_button", journal)
+        ban = definition(buttons, "supreme_court_18_button")
+        repeal = definition(buttons, "supreme_court_20_button")
+        self.assertIn("set_variable = prohibition_has_done", definition(events, "joi_flavor_usa.26"))
+        self.assertIn("has_variable = prohibition_has_done", ban)
+        self.assertNotIn("has_cultural_obsession", ban)
+        self.assertIn("set_variable = set_prohibition_var", ban)
+        for number, event in ((19, 30), (20, 31)):
+            block = definition(events, f"joi_flavor_usa.{event}")
+            self.assertIn("has_variable = set_prohibition_var", block)
+            self.assertIn(f"set_variable = pass_{number}th_amendments", block)
+            self.assertIn(f"has_variable = pass_{number}th_amendments",
+                          definition(buttons, f"supreme_court_{number}_button"))
+        self.assertIn("remove_variable = set_prohibition_var", repeal)
+        self.assertIn("set_variable = prohibition_removed_var", repeal)
+        self.assertIn("NOT = { has_variable = prohibition_removed_var }", ban)
+
+    def test_frankfurt_outcome(self):
+        events = script(MOD / "events/joi_flavor_expand.txt")
+        journal = script(MOD / "common/journal_entries/expand_journal.txt")
+        bars = script(MOD / "common/scripted_progress_bars/joi_ger_scripted_progress_bars.txt")
+        before_constitution = journal[:journal.index("trigger_event = { id = joi_flavor_expand.4 }")]
+        # The original bars and existing saves use "mother" for minor republic supporters.
+        for side, minor in (("republic", "mother"), ("monarchy", "other")):
+            for rank in ("great", "major", minor):
+                flag = f"{rank}_power_support_{side}"
+                self.assertEqual(events.count(f"name = {flag} "), 2)
+                self.assertEqual(bars.count(f"has_global_variable = {flag}"), 2)
+            bar = f"deutsch_frankfurter_nationalversammlung_{side}_progress_bar"
+            snapshot = f'name = frankfurter_{side}_var value = "scope:journal_entry.scripted_bar_progress({bar})"'
+            self.assertIn(snapshot, before_constitution)
+        self.assertIn("var:frankfurter_republic_var > var:frankfurter_monarchy_var", events)
+
+    def test_scripted_buttons_unique(self):
+        buttons = set()
+        for path in (MOD / "common/scripted_buttons").glob("*.txt"):
+            for key in re.findall(r"(?m)^(?:REPLACE_OR_CREATE:)?(\w+)\s*=\s*\{", script(path)):
+                self.assertNotIn(key, buttons, f"{path}: {key}")
+                buttons.add(key)
+
+    def test_population_defines(self):
+        pops = script(MOD / "common/defines/joi_defines.txt").split("NPops = {")[1].split("}")[0]
+        keys = re.findall(r"(?m)^\s*(\w+)\s*=", pops)
+        self.assertEqual(len(keys), len(set(keys)))
 
     def test_real_resources(self):
         root = MOD.parent / "real-resources"

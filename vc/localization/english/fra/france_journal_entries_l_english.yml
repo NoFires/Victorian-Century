@@ -199,7 +199,7 @@
     fra_west_aferica_province_reason:0 "Progress will track the number of provinces converted to [concept_incorporated_state].\n\nWest Africa exists almost #bold isolated from the world#!, with a dense [concept_pop] of Muslim inhabitants. Its distance from our homeland makes North African-style [concept_migration] policies impractical here.\n\nYet the weakening of traditional beliefs presents an opportunity: these natives lack strong national consciousness. Through proper education and influence, we can [concept_assimilation] multitudes of dark-skinned 'Frenchmen'. By creating these spiritually loyal subjects, we may transform this colony into a true overseas province - solving our [concept_pop] shortages and [concept_working_adults] deficits."
     fra_west_aferica_province_complete:0 "Complete incorporation of French West Africa."
     fra_west_aferica_province_button:0 "Consolidate West African Colonies"
-    fra_safrica_province_button_tt:0 "This action cannot be repeated within 3 months"
+    fra_saferica_province_button_tt:0 "This action cannot be repeated within 3 months"
     fra_west_aferica_province_button_desc:0 "West Africa was initially classified as colonial territory. Full integration would provoke nationalist backlash at home."
 
     # Conquest of Chad
@@ -263,12 +263,15 @@
     communaute_union_france_4_button:0 "Accelerate Colonial Development"
     communaute_union_france_4_button_desc:0 "Regardless of approach, colonial modernization remains our priority. Let us channel resources into Africa's transformation."
     communaute_union_france_4_button_possible_tt:0 "Cannot repeat within 5 years"
+    communaute_union_france_button_25_effect_tt:0 "Reduces support for independence by 5 each month for 5 months."
 
     communaute_union_france_5_button:0 "Expand Colonial Conscription"
     communaute_union_france_5_button_desc:0 "France's wars demand colonial manpower. With metropolitan forces stretched thin, conscription orders must be issued!"
     communaute_union_france_5_button_possible_tt:0 "Cannot repeat within 5 years"
 
     communaute_union_france_button_100_effect_tt:0 "+100 Independence Movement"
+    communaute_union_france_progress_bar:0 "Overseas Independence Movements"
+    communaute_union_france_progress_bar_desc:0 "Support for independence in the overseas departments: #v [JournalEntry.GetCurrentBarProgress(ScriptedProgressBar.Self)|%]#! ([JournalEntry.GetCurrentBarValue(ScriptedProgressBar.Self)|1]/1000)"
 
     # Franco-Russian Alliance
     russian_franco_alliance:0 "The Franco-Russian Alliance"
@@ -473,6 +476,7 @@
     napoleonic_wars_russia_moscow_tt:0 "Our [concept_front] has reached [SCOPE.sState('napoleonic_wars_russia_moscow').GetCityHubName]"
     napoleonic_wars_russia_petersburg_tt:0 "Our [concept_front] has reached [SCOPE.sState('napoleonic_wars_russia_petersburg').GetCityHubName]"
     napoleonic_wars_russia_tsaritsyn_tt:0 "Our [concept_front] has reached [SCOPE.sState('napoleonic_wars_russia_tsaritsyn').GetCityHubName]"
+    nap_sign_peace_treaty_with_rus_tt:0 "#P #B We will take direct control of the territories we occupy in Eastern Europe and establish three subject states there.#!#!"
 
     napoleonic_wars_austria:0 "Napoleonic Wars: Break Austria"
     napoleonic_wars_austria_reason:0 "In the #V Napoleonic Wars#!, [SCOPE.sCountry('AUS_scope').GetName] was our most stubborn foe—defeated at #V Marengo, Austerlitz#!, and #V Wagram#!, yet never eradicated. This #B Habsburg tumor#! still festers along the Danube.#!\n\nNow, with the #V Vienna System#! crumbling, we shall #B surpass Napoleon#! and fly the Imperial Eagle over Schönbrunn Palace!"
@@ -513,6 +517,8 @@
     entente_cordiale_4_button_desc:0 "Our pact with the islanders has outlived its purpose. Notify them of its dissolution."
     entente_cordiale_4_button_possible_tt:0 "Entente remains active"
     entente_cordiale_4_button_effect_tt:0 "We will abandon the Entente, permanently removing its [concept_journal_entry]!"
+    aus_not_exists_tt:0 "The #B Greater German Solution#! has been realized"
+    zweibund_exists_tt:0 "The #B Dual Alliance#! has been concluded"
     # French Champagne Industry
     france_company_cgv_character:0 "Viticultural Heritage"
     france_company_cgv_character_reason:0 "Since #V Roman Gaul#!, [ROOT.GetCountry.GetName]'s lands have never ceased producing @wine!#V wine#!. Though the #B Revolution#! devastated Champagne's vineyards, Bordeaux's @wine!industry thrived—especially after #V Count Chantelou's 1807 sugaring technique#! revolutionized global markets.\n\nHere, @wine!#V wine#! transcends commerce: #B It is tradition, craft, national identity—a testament to terroir and loyalty#!. The very term #V 'French @wine!Champagne'#! commands worldwide reverence.\n\nNow, as technology advances, [ROOT.GetCountry.GetName]'s @wine!viticulture evolves from agriculture into a #B national industrial system#!, intertwining [concept_government], [concept_company], and diplomacy. With proper policies, @wine!#V wine#! could become #B the emblem of French soft power#!."
@@ -520,6 +526,10 @@
     defensive_line_in_alsace_lorraine:0 "Construction of the Alsace–Lorraine Defensive Line"
     defensive_line_in_alsace_lorraine_reason:0 "The #B military threat#! posed by [SCOPE.sCountry('french_enemy_scope').GetName] to the core territories of [ROOT.GetCountry.GetName] remains a matter of grave concern. Yet the effectiveness of carefully constructed fortifications has been amply demonstrated in recent [concept_war]. Accordingly, our Minister of War, [GetInterestGroupVariant('ig_armed_forces',GetPlayer).GetLeader.GetFullName], has proposed that the government finance the construction of an extensive #V system of concrete fortifications#! in the region of [GetStateRegion('STATE_ALSACE_LORRAINE').GetName]. This line shall feature a #B robust and flexible defensive organisation#!, built upon the twin principles of #B exploiting terrain to the fullest#! and establishing continuous fields of fire across all positions#!.\n\nThrough this fortification, we shall compel [SCOPE.sCountry('french_enemy_scope').GetName] to shift the focus of its offensive in any future [concept_war], thereby buying precious time for mobilisation and preparing the ground for a prolonged war of attrition.\n\n@information!This project is expected to #V take 8 years#! to complete, and will add a #O state trait#! to [GetStateRegion('STATE_ALSACE_LORRAINE').GetName]."
     defensive_line_in_alsace_lorraine_tt:0 "Construction has been completed"
+    offensive_a_outrance:0 "Mind over Matter"
+    offensive_a_outrance_reason:0 "“There is no victory without the offensive. Victory demands blood, and war is but barbarity and brutality. It recognises only one means of achieving its ends, that of bloodshed.”\n\nNew weapons of supposedly #B devastating power#! are appearing in quick succession. Yet the long tradition of the charge keeps the #V doctrine of the offensive#! in high regard in [ROOT.GetCountry.GetName]. Its champions in the officer corps argue that enemy fire can do little harm to advancing troops. Modern rifles, they say, are so light that their bullets can scarcely pierce the skin. A man may therefore cross the battlefield head held high, in full view of the enemy, with little to fear. Besides, the General Staff has calculated that an enemy infantryman needs at least forty seconds to load his rifle, shoulder it and take aim. In that time, [ROOT.GetCountry.GetAdjective] troops can cover a hundred metres or more and carry the position.\n\nSo thoroughly has the #V cult of the offensive#! won over the senior officers at headquarters that almost all now devote themselves to perfecting the theory of the all-out attack. Whether it will stand the #B test of battle#! remains to be seen."
+    offensive_a_outrance_status:0 "The cult of the offensive prevails in the French Army."
+    num_country_dead_least_1m_tt:0 "At least #R 1M#! [ROOT.GetCountry.GetAdjectiveNoFlag] soldiers have died in this war"
     average_sol_higher_15_tt:0 "#O Average#! [concept_sol] is at least #V 15#!"
 
     je_the_paris_commune_france:0 "$je_paris_commune$"

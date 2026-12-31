@@ -159,7 +159,7 @@ imperial_system_raj_trigger = {
 	country_or_subject_owns_entire_state_region = STATE_HYDERABAD
 }
 
-coa_def_british_ensign_trigger = {
+REPLACE:coa_def_british_ensign_trigger = {
 	OR = {
 		AND = {
 			exists = c:GBR

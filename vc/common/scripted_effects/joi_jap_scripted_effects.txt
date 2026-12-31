@@ -187,19 +187,19 @@ seikanron_korean_adm_effect = {#朝鲜统治
 		limit = {
 			has_law_or_variant = law_type:law_national_guard
 		}
-		change_variable = { name = law_guaranteed_liberties add = 0.5 }
+		change_variable = { name = seikanron_korean_adm_var add = 0.5 }
 	}
 	if = {
 		limit = {
 			has_law_or_variant = law_type:law_guaranteed_liberties
 		}
-		change_variable = { name = law_guaranteed_liberties add = 0.25 }
+		change_variable = { name = seikanron_korean_adm_var add = 0.25 }
 	}
 	if = {
 		limit = {
 			has_law_or_variant = law_type:law_no_home_affairs
 		}
-		change_variable = { name = law_guaranteed_liberties add = -0.25 }
+		change_variable = { name = seikanron_korean_adm_var add = -0.25 }
 	}
 	if = {
 		limit = {
@@ -208,7 +208,7 @@ seikanron_korean_adm_effect = {#朝鲜统治
 				has_law_or_variant = law_type:law_census_voting
 			}
 		}
-		change_variable = { name = law_guaranteed_liberties add = 0.25 }
+		change_variable = { name = seikanron_korean_adm_var add = 0.25 }
 	}
 }
 

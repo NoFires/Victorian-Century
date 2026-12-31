@@ -1295,7 +1295,6 @@ the_unruly_arabs_5_button = {#宣扬阿拉伯语文学
 	}
 
 	effect = {
-		set_variable = { name = the_unruly_arabs_ara_action_var years = 1 }
 		custom_tooltip = {
 		text = the_unruly_arabs_ara_act_benifit_1_tt
 		c:TUR ?= {
@@ -1366,7 +1365,6 @@ the_unruly_arabs_6_button = {#袭击奥斯曼统治区
 
 	effect = {
 		set_global_variable = { name = the_unruly_arabs_6_button_global_var months = 3 }
-		set_variable = { name = the_unruly_arabs_ara_action_var years = 1 }
 		custom_tooltip = {
 		text = the_unruly_arabs_ara_act_benifit_2_tt
 		c:TUR ?= {
@@ -1442,7 +1440,6 @@ the_unruly_arabs_7_button = {#与外国列强沟通
 	}
 
 	effect = {
-		set_variable = { name = the_unruly_arabs_ara_action_var years = 1 }
 		set_global_variable = { name = the_unruly_arabs_7_button_global_var years = 1 }
 		set_variable = { name = is_in_arabs_7_trying_var months = 3 }
 		random_country = {

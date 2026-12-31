@@ -548,14 +548,12 @@ supreme_court_18_button = {#第18修正案
 	desc = "supreme_court_18_button_desc"
 
 	visible = {
-		has_variable = pass_18th_amendments
+		has_variable = prohibition_has_done
 	}
 
 	possible = {
 		NOT = { has_variable = set_prohibition_var }
-		any_primary_culture = {
-			has_cultural_obsession = liquor
-		}
+		NOT = { has_variable = prohibition_removed_var }
 	}
 
 	selected = {
@@ -567,7 +565,10 @@ supreme_court_18_button = {#第18修正案
 	}
 
 	effect = {
-		add_banned_goods = g:liquor
+		if = {
+			limit = { NOT = { is_banning_goods = g:liquor } }
+			add_banned_goods = g:liquor
+		}
 		set_variable = set_prohibition_var
 		change_variable = { name = real_supreme_court_authority add = 1 }
 	}
@@ -629,8 +630,12 @@ supreme_court_20_button = {#第20修正案，布莱恩法案
 	}
 
 	effect = {
-		remove_banned_goods = g:liquor
-		remove_variable = prohibition_movement_var
+		if = {
+			limit = { is_banning_goods = g:liquor }
+			remove_banned_goods = g:liquor
+		}
+		remove_modifier = liqour_ban_authority
+		remove_variable = set_prohibition_var
 		change_variable = { name = real_supreme_court_authority add = 1 }
 		set_variable = prohibition_removed_var
 	}

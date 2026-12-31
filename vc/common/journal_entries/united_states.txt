@@ -122,6 +122,7 @@
 	scripted_button = supreme_court_17_button
 	scripted_button = supreme_court_18_button
 	scripted_button = supreme_court_19_button
+	scripted_button = supreme_court_20_button
 
 	status_desc = {
 		first_valid = {
@@ -280,7 +281,7 @@ united_states_congress = {#国会山
 		trigger = {
 			custom_tooltip = {
 			text = united_states_congress_complete_tt
-			has_variable = fucking_impossible
+			always = no
 			}
 		}
 	}
@@ -688,7 +689,6 @@ american_gilded_age = {#镀金时代
     }
 
 	immediate = {
-		set_variable = usa_gilded_age
 		add_journal_entry = { type = road_to_civil_rights }
 			g:steel = {
 				save_scope_as = steel_scope
@@ -785,7 +785,6 @@ road_to_civil_rights = {#民权运动
     }
 
 	immediate = {
-		set_variable = usa_road_to_civil_rights
 		set_variable = { name = usa_road_to_civil_rights_goal_var value = 0 }
 		cu:afro_american = {
 			save_scope_as = afro_american_culture_scope
@@ -1323,9 +1322,6 @@ progressive_era = {#进步主义时代
 		always = yes
 	}
 
-	immediate = {
-		set_variable = usa_progressive_era
-	}
 
 	outcome = {
 		header = je_standard_completion_header
@@ -1951,7 +1947,7 @@ american_anglo_special_relationship = {#英美特殊关系
 			custom_tooltip = {
 			text = american_anglo_special_relationship_tt
 			var:usa_infulence_var > 100
-			has_variable = fucking_impossible
+			always = no
 			}
 		}
 	}
@@ -2498,10 +2494,6 @@ REPLACE:je_acw_reincorporate = {
 		effect = {
 			clear_variable_list = acw_dixie_states
 			custom_tooltip = {
-				text = dont_lose_dixie_culture
-				set_variable = acw_keep_dixie
-			}
-			custom_tooltip = {
 				text = reconstruction_progress
 				change_variable = {
 					name = reconstruction_var
@@ -2516,11 +2508,18 @@ REPLACE:je_acw_reincorporate = {
 		flags = { hidden invalid_outcome }
 		conclusion_desc = je_standard_failure_conclusion_desc
 		trigger = {
-			NOT = {
-				any_scope_state = {
-					state_region = {
-						is_homeland = cu:dixie
+			OR = {
+				NOT = {
+					any_scope_state = {
+						state_region = {
+							is_homeland = cu:dixie
+						}
 					}
+				}
+				has_variable = joi_usa_reconstruction_finished
+				NOR = {
+					has_journal_entry = american_reconstraction
+					has_journal_entry = je_acw_reconstruction
 				}
 			}
 		}
@@ -2587,24 +2586,6 @@ REPLACE:je_acw_reincorporate = {
 	}
 
 	timeout = 4380
-
-	outcome = {
-		flags = { hidden invalid_outcome }
-		conclusion_desc = je_standard_failure_conclusion_desc
-		trigger = {
-			OR = {
-				has_variable = joi_usa_reconstruction_finished
-				NOR = {
-					has_journal_entry = american_reconstraction
-					has_journal_entry = je_acw_reconstruction
-				}
-			}
-		}
-		effect = {
-			clear_variable_list = acw_dixie_states
-			je_acw_reincorporate_cleanup = yes
-		}
-	}
 }
 
 
@@ -2848,6 +2829,10 @@ REPLACE:je_acw_reconstruction = {
 		conclusion_desc = je_standard_failure_conclusion_desc
 		trigger = { always = yes }
 		effect = {
+			if = {
+				limit = { has_variable = acw_keep_dixie }
+				remove_variable = acw_keep_dixie
+			}
 			if = {
 				limit = {
 					NOT = { has_journal_entry = american_reconstraction }

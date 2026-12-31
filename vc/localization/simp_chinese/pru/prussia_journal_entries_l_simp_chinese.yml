@@ -1,6 +1,5 @@
 ﻿l_simp_chinese:
  #总参谋部
- general_staff:0 "总参谋部"
  general_staff_reason:0 "#bold 指挥点#!的数值由多个#tooltippable;tooltip:[Country.GetTooltipTag],general_staff_tooltip_advance 正面#!或#tooltippable;tooltip:[Country.GetTooltipTag],general_staff_tooltip_delete 负面#!条件决定。\n\n#variable 总参谋部#!是[ROOT.GetCountry.GetName][GetInterestGroupVariant('ig_armed_forces',GetPlayer).GetName]中对[concept_war]进行#bold 规划和决策的高级军事机构#!，是当代所有军队总参谋部的样板。#bold 总参谋部#!的#bold 崛起#!和#bold 发展#!是我军与其对手相比最大的#bold 优势#!，也是我军在战场上#variable 令人生畏的主因。#!\n\n#bold 1806年#!由#bold 沙恩霍斯特将军#!和#bold 格奈森瑙元帅#!建立的#bold 参谋本部#!被设计为[concept_army]的中枢，负责对[concept_war]各方面的研究，制定部队机动方案及战役实施方案，拟定作战和[concept_mobilize_army]的计划，而#bold 1821年#!首任#bold 总参谋长卡尔·冯·米夫林男爵#!的上任则标志着#bold 总参谋部#!的正式成立。\n\n#bold 总参谋部#!的培训机制并不只为了培养出合格的参谋人员，更为了为[ROOT.GetCountry.GetName]的战争机器开足马力，使军队长胜不败。\n\n吾乃普鲁士人，汝可知我颜色？\n普鲁士的旗帜在猎猎飘扬，\n普鲁士的雄鹰在云端翱翔；\n普鲁士的旗挥向的是无上荣耀，\n普鲁士的剑指向的是胜利之路；\n而在普鲁士的光辉之上，\n我将如磐石和橡树般守望！"
  general_staff_status:0 "#V #I #B 总参谋长和军需总监负责指挥总参谋部。#!#!#!"
  general_staff_1_button:0 "轮换军官"

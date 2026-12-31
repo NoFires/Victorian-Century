@@ -1,4 +1,4 @@
-STATE_MAZOVIA = {
+﻿STATE_MAZOVIA = {
     traits = { "state_trait_vistula_river" "state_trait_north_german_plains" }
     id = 154
     subsistence_building = "building_subsistence_farm"

@@ -1,4 +1,4 @@
-STATE_TALINN = {
+﻿STATE_TALINN = {
     traits = { "state_trait_east_europe_plains" }
     id = 151
     subsistence_building = "building_subsistence_farm"

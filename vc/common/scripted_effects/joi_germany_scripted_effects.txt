@@ -176,14 +176,12 @@ the_erbfeind_return_occupation_effect = {
 		
 		c:FRA ?= { add_liberty_desire = -50 }
 		change_relations = { country = c:FRA value = 50 }
-		set_variable = the_erbfeind_occupation_returned
 	}
 	if = {
 		limit = { c:FRA ?= THIS the_erbfeind_enemy_subject_trigger = yes }
 		
 		c:GER ?= { add_liberty_desire = -50 }
 		change_relations = { country = c:GER value = 50 }
-		set_variable = the_erbfeind_occupation_returned
 	}
 }
 

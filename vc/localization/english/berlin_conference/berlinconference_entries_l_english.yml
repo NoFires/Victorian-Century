@@ -1,13 +1,13 @@
 ﻿l_english:
     rule_berlin_conference_rules: "Scramble for Africa"
     setting_berlin_conference_enable_event: "#tooltippable #tooltip:[GetPlayer.GetTooltipTag],setting_berlin_conference_enable_event_desc #high Enable the Berlin Conference#!#!#!"
-    setting_berlin_conference_enable_event_desc: "#V Scramble for Africa#![Concept('concept_journal_entry', '$concept_journal_entries$')] will convene an #O international conference#! upon completion, where a voting mechanism will #O re-partition Africa#![Concept('concept_state_region','$concept_state_regions$')], eliminating most [concept_split_state]."
+    setting_berlin_conference_enable_event_desc: "#V Scramble for Africa#![Concept('concept_journal_entry', '$concept_journal_entries|q$')] will convene an #O international conference#! upon completion, where a voting mechanism will #O re-partition Africa#![Concept('concept_state_region','$concept_state_regions|q$')], eliminating most [concept_split_state]."
     setting_berlin_conference_disable_event: "#tooltippable #tooltip:[GetPlayer.GetTooltipTag],setting_berlin_conference_disable_event_desc #high Disable the Berlin Conference#!#!#!"
-    setting_berlin_conference_disable_event_desc: "This will disable the #V Berlin Conference#![Concept('concept_journal_entry', '$concept_journal_entries$')]."
+    setting_berlin_conference_disable_event_desc: "This will disable the #V Berlin Conference#![Concept('concept_journal_entry', '$concept_journal_entries|q$')]."
     # Pre-content
     berlin_conference_begin_1_tt:0 "The nations participating in the Partition of Africa will convene a formal conference to establish protocols for demarcating African territorial boundaries."
 
-    scramble_for_africa_complete_3_tt:0 "Africa#header 75%#! [Concept('concept_state_region','$concept_state_regions$')] must be fully controlled by either: 1) Any nation with its capital outside Africa, 2) A [concept_subject] of such nation, or 3) An African [concept_recognized_power]."
+    scramble_for_africa_complete_3_tt:0 "Africa#header 75%#! [Concept('concept_state_region','$concept_state_regions|q$')] must be fully controlled by either: 1) Any nation with its capital outside Africa, 2) A [concept_subject] of such nation, or 3) An African [concept_recognized_power]."
 
     scramble_for_africa_has_start:0 "The Scramble for Africa has commenced"
 
@@ -36,7 +36,7 @@
 
     berlin_conference_some_journal_complete_tt:0 "#V #N When deliberation time expires, the region will be awarded to the participating power with the most votes!#!#!"
 
-    finish_berlin_conference_tt:0 "Completed the#V Berlin Conference#! [Concept('concept_journal_entry', '$concept_journal_entries$')]"
+    finish_berlin_conference_tt:0 "Completed the#V Berlin Conference#! [Concept('concept_journal_entry', '$concept_journal_entries|q$')]"
 
     # Button States
     berlin_conference_proposal_possible_tt:0 "No votes have yet been cast for this session's agenda"

@@ -577,7 +577,6 @@ tenpo_famine = {#天保饥荒
 			}
 			add_modifier = { name = tenpo_famine_state_modifier years = 2 }
 			save_scope_as = famine_state
-			set_variable = famine_var
 		}
 	}
 
@@ -1369,7 +1368,10 @@ meiji_boshin_war = {#王政复古 没用了，留作纪念
 	immediate = {
 		change_variable = { name = meiji_boshin_war_var add = 150 }
 		if = {
-			limit = { has_variable = heir_meiji_spawned }
+			limit = {
+				ruler ?= { has_template = JAP_komei_yamato }
+				heir ?= { has_template = JAP_meiji_yamato }
+			}
 			ruler = {
 				set_variable = komei_emperor_should_die_var
 			}
@@ -1402,7 +1404,6 @@ meiji_boshin_war = {#王政复古 没用了，留作纪念
 			}
 		}
 		effect = {
-			set_variable = finish_meiji_boshin_war_var
 					trigger_event = { id = joi_flavor_jap.20 }
 					if = {
 						limit = {
@@ -1559,7 +1560,6 @@ meiji_restoration_dip = {#维新：巩固主权
 			change_variable = { name = meiji_var add = 1 }
 			}
 			trigger_event = { id = joi_flavor_jap.27 }
-			set_variable = finsih_meiji_diplomat_var
 			set_variable = completed_je_meiji_diplomacy
 		}
 	}
@@ -2210,7 +2210,6 @@ shogunate_restoration = {#幕府新政
 			}
 		}
 		effect = {
-			set_variable = finish_shogunate_reform_var
 			trigger_event = { id = joi_flavor_jap.31 }
 		}
 	}
@@ -3590,7 +3589,6 @@ jap_conqueror_taiwan = {#征服台湾
 			}
 		}
 		effect = {
-			set_global_variable = jap_finish_conqueror_taiwan
 			trigger_event = { id = joi_flavor_jap.53 }
 		}
 	}

@@ -287,7 +287,6 @@ peter_instruction_cenasia = {#平定草原
 		effect = {
 			custom_tooltip = {
 			text = peter_instruction_cenasia_1_tt
-			set_global_variable = rus_finsih_peter_instruction_cenasia_var
 			set_global_variable = kazakhstan_victory_var
 			}
 			set_variable = c_asia_conquerored_by_russians_var
@@ -1987,7 +1986,7 @@ siberian_penal_land = {#西伯利亚流放地
 		trigger = {
 			custom_tooltip = {
 			text = siberian_penal_land_tt_1
-			has_variable = fucking_impossible
+			always = no
 			}
 		}
 		effect = {
@@ -2450,7 +2449,6 @@ first_five_years_plan = {#第一个五年计划
 	}
 
 	immediate = {
-		set_variable = first_five_years_plan_var
 			g:fertilizer = {
 				save_scope_as = fertilizer_scope
 			}
@@ -2540,7 +2538,6 @@ second_five_years_plan = {#第二个五年计划
 	}
 
 	immediate = {
-		set_variable = second_five_years_plan_var
 			g:steel = {
 				save_scope_as = steel_scope
 			}
@@ -2640,7 +2637,6 @@ third_five_years_plan = {#第三个五年计划
 	}
 
 	immediate = {
-		set_variable = third_five_years_plan_var
 			g:ammunition = {
 				save_scope_as = ammunition_scope
 			}
@@ -2870,7 +2866,6 @@ ukrian_holodomor = {#乌克兰大饥荒
 				}
 			}
 				save_scope_as = famine_state
-				set_variable = famine_var
 				add_modifier = { name = ukriane_great_famine years = 5 }
 		}
 		set_variable = ukriane_great_famine_news_var

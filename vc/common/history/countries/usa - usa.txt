@@ -161,14 +161,6 @@
 		}
 
 		add_journal_entry = { type = before_us_civil_war }
-		if = {
-			limit = { NOT = { has_journal_entry = supreme_court } }
-			add_journal_entry = { type = supreme_court }
-		}
-		if = {
-			limit = { NOT = { has_journal_entry = united_states_congress } }
-			add_journal_entry = { type = united_states_congress }
-		}
 		add_journal_entry = { type = westward_movement }
 		add_journal_entry = { type = je_texas_usa }
 		add_journal_entry = { type = je_seminole_wars }

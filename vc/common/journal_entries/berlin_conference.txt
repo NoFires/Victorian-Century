@@ -10,7 +10,6 @@
 	}
 
 	immediate = {
-		set_variable = you_join_the_berlin_conference_var
 		set_berilin_conference_player_scope_effect = yes
 		add_journal_entry = { type = berlin_conference_north_africa }
 		set_variable = you_can_now_start_to_vote
@@ -29,7 +28,6 @@
 		}
 		effect = {
 			trigger_event = { id = joi_flavor_colony.2 }#柏林会议闭幕
-			set_global_variable = berlin_conference_finished_var
 			remove_modifier = berlin_conference_need_peace_modifier
 			trigger_event = {
 				id = africa_colonial_events.2
@@ -147,14 +145,7 @@ berlin_conference_north_africa = {#柏林会议：北非
 	}
 
 	immediate = {
-		set_berilin_conference_player_scope_effect = yes
-		set_berilin_conference_proposal_scope_effect = yes
-		if = {
-			limit = {
-				NOT = { has_global_variable = berlin_conference_1_timer }
-			}
-			set_global_variable = { name = berlin_conference_1_timer days = 60 }
-		}
+		joi_open_berlin_round = { ROUND = 1 }
 		set_variable = you_can_now_start_to_vote
 	}
 
@@ -187,17 +178,11 @@ berlin_conference_north_africa = {#柏林会议：北非
 		}
 		effect = {
 			custom_tooltip = {
-			text = berlin_conference_some_journal_complete_tt
-			if = {
-				limit = {
-					NOT = { has_global_variable = berlin_conference_1_var }
-				}
-				consider_if_equal_vote_exists_in_berilin_conference = yes
-				}
+				text = berlin_conference_some_journal_complete_tt
+				joi_settle_berlin_round = { ROUND = 1 }
 			}
 			trigger_event = { id = joi_flavor_colony.3 }
 			remove_variable = you_have_voted_in_berlin_conference
-			remove_global_variable = berlin_conference_1_timer
 		}
 	}
 
@@ -208,17 +193,11 @@ berlin_conference_north_africa = {#柏林会议：北非
 		conclusion_desc = JOURNAL_ENTRY_TIMEOUT_CONCLUSION_DESC
 		effect = {
 			custom_tooltip = {
-			text = berlin_conference_some_journal_complete_tt
-			if = {
-				limit = {
-					NOT = { has_global_variable = berlin_conference_1_var }
-				}
-				consider_if_equal_vote_exists_in_berilin_conference = yes
-				}
+				text = berlin_conference_some_journal_complete_tt
+				joi_settle_berlin_round = { ROUND = 1 }
 			}
 			trigger_event = { id = joi_flavor_colony.3 }
 			remove_variable = you_have_voted_in_berlin_conference
-			remove_global_variable = berlin_conference_1_timer
 		}
 	}
 
@@ -248,20 +227,7 @@ berlin_conference_west_africa = {#柏林会议：西非
 	}
 
 	immediate = {
-		set_berilin_conference_player_scope_effect = yes
-		set_berilin_conference_proposal_scope_effect = yes
-		if = {
-			limit = {
-				NOT = { has_global_variable = berlin_conference_2_timer }
-			}
-			set_global_variable = { name = berlin_conference_2_timer days = 60 }
-		}
-		if = {
-			limit = {
-				has_global_variable = berlin_conference_2_var
-			}
-			remove_berilin_conference_proposal_scope_effect = yes
-		}
+		joi_open_berlin_round = { ROUND = 2 }
 	}
 
 	scripted_button = berlin_conference_proposal_1#顺序为英法比德西葡1234567
@@ -293,17 +259,11 @@ berlin_conference_west_africa = {#柏林会议：西非
 		}
 		effect = {
 			custom_tooltip = {
-			text = berlin_conference_some_journal_complete_tt
-			if = {
-				limit = {
-					NOT = { has_global_variable = berlin_conference_2_var }
-				}
-				consider_if_equal_vote_exists_in_berilin_conference = yes
-				}
+				text = berlin_conference_some_journal_complete_tt
+				joi_settle_berlin_round = { ROUND = 2 }
 			}
 			trigger_event = { id = joi_flavor_colony.4 }
 			remove_variable = you_have_voted_in_berlin_conference
-			remove_global_variable = berlin_conference_2_timer
 		}
 	}
 
@@ -314,17 +274,11 @@ berlin_conference_west_africa = {#柏林会议：西非
 		conclusion_desc = JOURNAL_ENTRY_TIMEOUT_CONCLUSION_DESC
 		effect = {
 			custom_tooltip = {
-			text = berlin_conference_some_journal_complete_tt
-			if = {
-				limit = {
-					NOT = { has_global_variable = berlin_conference_2_var }
-				}
-				consider_if_equal_vote_exists_in_berilin_conference = yes
-				}
+				text = berlin_conference_some_journal_complete_tt
+				joi_settle_berlin_round = { ROUND = 2 }
 			}
 			trigger_event = { id = joi_flavor_colony.4 }
 			remove_variable = you_have_voted_in_berlin_conference
-			remove_global_variable = berlin_conference_2_timer
 		}
 	}
 
@@ -354,20 +308,7 @@ berlin_conference_equatorial_africa = {#柏林会议：赤道非洲
 	}
 
 	immediate = {
-		set_berilin_conference_player_scope_effect = yes
-		set_berilin_conference_proposal_scope_effect = yes
-		if = {
-			limit = {
-				NOT = { has_global_variable = berlin_conference_3_timer }
-			}
-			set_global_variable = { name = berlin_conference_3_timer days = 60 }
-		}
-		if = {
-			limit = {
-				has_global_variable = berlin_conference_3_var
-			}
-			remove_berilin_conference_proposal_scope_effect = yes
-		}
+		joi_open_berlin_round = { ROUND = 3 }
 	}
 
 	scripted_button = berlin_conference_proposal_1#顺序为英法比德西葡1234567
@@ -399,17 +340,11 @@ berlin_conference_equatorial_africa = {#柏林会议：赤道非洲
 		}
 		effect = {
 			custom_tooltip = {
-			text = berlin_conference_some_journal_complete_tt
-			if = {
-				limit = {
-					NOT = { has_global_variable = berlin_conference_3_var }
-				}
-				consider_if_equal_vote_exists_in_berilin_conference = yes
-				}
+				text = berlin_conference_some_journal_complete_tt
+				joi_settle_berlin_round = { ROUND = 3 }
 			}
 			trigger_event = { id = joi_flavor_colony.5 }
 			remove_variable = you_have_voted_in_berlin_conference
-			remove_global_variable = berlin_conference_3_timer
 		}
 	}
 
@@ -420,17 +355,11 @@ berlin_conference_equatorial_africa = {#柏林会议：赤道非洲
 		conclusion_desc = JOURNAL_ENTRY_TIMEOUT_CONCLUSION_DESC
 		effect = {
 			custom_tooltip = {
-			text = berlin_conference_some_journal_complete_tt
-			if = {
-				limit = {
-					NOT = { has_global_variable = berlin_conference_3_var }
-				}
-				consider_if_equal_vote_exists_in_berilin_conference = yes
-				}
+				text = berlin_conference_some_journal_complete_tt
+				joi_settle_berlin_round = { ROUND = 3 }
 			}
 			trigger_event = { id = joi_flavor_colony.5 }
 			remove_variable = you_have_voted_in_berlin_conference
-			remove_global_variable = berlin_conference_3_timer
 		}
 	}
 
@@ -460,20 +389,7 @@ berlin_conference_cameroon = {#柏林会议：喀麦隆
 	}
 
 	immediate = {
-		set_berilin_conference_player_scope_effect = yes
-		set_berilin_conference_proposal_scope_effect = yes
-		if = {
-			limit = {
-				NOT = { has_global_variable = berlin_conference_4_timer }
-			}
-			set_global_variable = { name = berlin_conference_4_timer days = 60 }
-		}
-		if = {
-			limit = {
-				has_global_variable = berlin_conference_4_var
-			}
-			remove_berilin_conference_proposal_scope_effect = yes
-		}
+		joi_open_berlin_round = { ROUND = 4 }
 	}
 
 	scripted_button = berlin_conference_proposal_1#顺序为英法比德西葡1234567
@@ -505,17 +421,11 @@ berlin_conference_cameroon = {#柏林会议：喀麦隆
 		}
 		effect = {
 			custom_tooltip = {
-			text = berlin_conference_some_journal_complete_tt
-			if = {
-				limit = {
-					NOT = { has_global_variable = berlin_conference_4_var }
-				}
-				consider_if_equal_vote_exists_in_berilin_conference = yes
-				}
+				text = berlin_conference_some_journal_complete_tt
+				joi_settle_berlin_round = { ROUND = 4 }
 			}
 			trigger_event = { id = joi_flavor_colony.6 }
 			remove_variable = you_have_voted_in_berlin_conference
-			remove_global_variable = berlin_conference_4_timer
 		}
 	}
 
@@ -526,17 +436,11 @@ berlin_conference_cameroon = {#柏林会议：喀麦隆
 		conclusion_desc = JOURNAL_ENTRY_TIMEOUT_CONCLUSION_DESC
 		effect = {
 			custom_tooltip = {
-			text = berlin_conference_some_journal_complete_tt
-			if = {
-				limit = {
-					NOT = { has_global_variable = berlin_conference_4_var }
-				}
-				consider_if_equal_vote_exists_in_berilin_conference = yes
-				}
+				text = berlin_conference_some_journal_complete_tt
+				joi_settle_berlin_round = { ROUND = 4 }
 			}
 			trigger_event = { id = joi_flavor_colony.6 }
 			remove_variable = you_have_voted_in_berlin_conference
-			remove_global_variable = berlin_conference_4_timer
 		}
 	}
 
@@ -566,20 +470,7 @@ berlin_conference_niger = {#柏林会议：尼日尔
 	}
 
 	immediate = {
-		set_berilin_conference_player_scope_effect = yes
-		set_berilin_conference_proposal_scope_effect = yes
-		if = {
-			limit = {
-				NOT = { has_global_variable = berlin_conference_5_timer }
-			}
-			set_global_variable = { name = berlin_conference_5_timer days = 60 }
-		}
-		if = {
-			limit = {
-				has_global_variable = berlin_conference_5_var
-			}
-			remove_berilin_conference_proposal_scope_effect = yes
-		}
+		joi_open_berlin_round = { ROUND = 5 }
 	}
 
 	scripted_button = berlin_conference_proposal_1#顺序为英法比德西葡1234567
@@ -611,17 +502,11 @@ berlin_conference_niger = {#柏林会议：尼日尔
 		}
 		effect = {
 			custom_tooltip = {
-			text = berlin_conference_some_journal_complete_tt
-			if = {
-				limit = {
-					NOT = { has_global_variable = berlin_conference_5_var }
-				}
-				consider_if_equal_vote_exists_in_berilin_conference = yes
-				}
+				text = berlin_conference_some_journal_complete_tt
+				joi_settle_berlin_round = { ROUND = 5 }
 			}
 			trigger_event = { id = joi_flavor_colony.7 }
 			remove_variable = you_have_voted_in_berlin_conference
-			remove_global_variable = berlin_conference_5_timer
 		}
 	}
 
@@ -632,17 +517,11 @@ berlin_conference_niger = {#柏林会议：尼日尔
 		conclusion_desc = JOURNAL_ENTRY_TIMEOUT_CONCLUSION_DESC
 		effect = {
 			custom_tooltip = {
-			text = berlin_conference_some_journal_complete_tt
-			if = {
-				limit = {
-					NOT = { has_global_variable = berlin_conference_5_var }
-				}
-				consider_if_equal_vote_exists_in_berilin_conference = yes
-				}
+				text = berlin_conference_some_journal_complete_tt
+				joi_settle_berlin_round = { ROUND = 5 }
 			}
 			trigger_event = { id = joi_flavor_colony.7 }
 			remove_variable = you_have_voted_in_berlin_conference
-			remove_global_variable = berlin_conference_5_timer
 		}
 	}
 
@@ -672,20 +551,7 @@ berlin_conference_togo = {#柏林会议：多哥
 	}
 
 	immediate = {
-		set_berilin_conference_player_scope_effect = yes
-		set_berilin_conference_proposal_scope_effect = yes
-		if = {
-			limit = {
-				NOT = { has_global_variable = berlin_conference_6_timer }
-			}
-			set_global_variable = { name = berlin_conference_6_timer days = 60 }
-		}
-		if = {
-			limit = {
-				has_global_variable = berlin_conference_6_var
-			}
-			remove_berilin_conference_proposal_scope_effect = yes
-		}
+		joi_open_berlin_round = { ROUND = 6 }
 	}
 
 	scripted_button = berlin_conference_proposal_1#顺序为英法比德西葡1234567
@@ -717,17 +583,11 @@ berlin_conference_togo = {#柏林会议：多哥
 		}
 		effect = {
 			custom_tooltip = {
-			text = berlin_conference_some_journal_complete_tt
-			if = {
-				limit = {
-					NOT = { has_global_variable = berlin_conference_6_var }
-				}
-				consider_if_equal_vote_exists_in_berilin_conference = yes
-				}
+				text = berlin_conference_some_journal_complete_tt
+				joi_settle_berlin_round = { ROUND = 6 }
 			}
 			trigger_event = { id = joi_flavor_colony.8 }
 			remove_variable = you_have_voted_in_berlin_conference
-			remove_global_variable = berlin_conference_6_timer
 		}
 	}
 
@@ -738,17 +598,11 @@ berlin_conference_togo = {#柏林会议：多哥
 		conclusion_desc = JOURNAL_ENTRY_TIMEOUT_CONCLUSION_DESC
 		effect = {
 			custom_tooltip = {
-			text = berlin_conference_some_journal_complete_tt
-			if = {
-				limit = {
-					NOT = { has_global_variable = berlin_conference_6_var }
-				}
-				consider_if_equal_vote_exists_in_berilin_conference = yes
-				}
+				text = berlin_conference_some_journal_complete_tt
+				joi_settle_berlin_round = { ROUND = 6 }
 			}
 			trigger_event = { id = joi_flavor_colony.8 }
 			remove_variable = you_have_voted_in_berlin_conference
-			remove_global_variable = berlin_conference_6_timer
 		}
 	}
 
@@ -778,20 +632,7 @@ berlin_conference_congo = {#柏林会议：刚果
 	}
 
 	immediate = {
-		set_berilin_conference_player_scope_effect = yes
-		set_berilin_conference_proposal_scope_effect = yes
-		if = {
-			limit = {
-				NOT = { has_global_variable = berlin_conference_7_timer }
-			}
-			set_global_variable = { name = berlin_conference_7_timer days = 60 }
-		}
-		if = {
-			limit = {
-				has_global_variable = berlin_conference_7_var
-			}
-			remove_berilin_conference_proposal_scope_effect = yes
-		}
+		joi_open_berlin_round = { ROUND = 7 }
 	}
 
 	scripted_button = berlin_conference_proposal_1#顺序为英法比德西葡1234567
@@ -823,17 +664,11 @@ berlin_conference_congo = {#柏林会议：刚果
 		}
 		effect = {
 			custom_tooltip = {
-			text = berlin_conference_some_journal_complete_tt
-			if = {
-				limit = {
-					NOT = { has_global_variable = berlin_conference_7_var }
-				}
-				consider_if_equal_vote_exists_in_berilin_conference = yes
-				}
+				text = berlin_conference_some_journal_complete_tt
+				joi_settle_berlin_round = { ROUND = 7 }
 			}
 			trigger_event = { id = joi_flavor_colony.9 }
 			remove_variable = you_have_voted_in_berlin_conference
-			remove_global_variable = berlin_conference_7_timer
 		}
 	}
 
@@ -844,17 +679,11 @@ berlin_conference_congo = {#柏林会议：刚果
 		conclusion_desc = JOURNAL_ENTRY_TIMEOUT_CONCLUSION_DESC
 		effect = {
 			custom_tooltip = {
-			text = berlin_conference_some_journal_complete_tt
-			if = {
-				limit = {
-					NOT = { has_global_variable = berlin_conference_7_var }
-				}
-				consider_if_equal_vote_exists_in_berilin_conference = yes
-				}
+				text = berlin_conference_some_journal_complete_tt
+				joi_settle_berlin_round = { ROUND = 7 }
 			}
 			trigger_event = { id = joi_flavor_colony.9 }
 			remove_variable = you_have_voted_in_berlin_conference
-			remove_global_variable = berlin_conference_7_timer
 		}
 	}
 
@@ -884,20 +713,7 @@ berlin_conference_angola = {#柏林会议：安哥拉
 	}
 
 	immediate = {
-		set_berilin_conference_player_scope_effect = yes
-		set_berilin_conference_proposal_scope_effect = yes
-		if = {
-			limit = {
-				NOT = { has_global_variable = berlin_conference_8_timer }
-			}
-			set_global_variable = { name = berlin_conference_8_timer days = 60 }
-		}
-		if = {
-			limit = {
-				has_global_variable = berlin_conference_8_var
-			}
-			remove_berilin_conference_proposal_scope_effect = yes
-		}
+		joi_open_berlin_round = { ROUND = 8 }
 	}
 
 	scripted_button = berlin_conference_proposal_1#顺序为英法比德西葡1234567
@@ -929,17 +745,11 @@ berlin_conference_angola = {#柏林会议：安哥拉
 		}
 		effect = {
 			custom_tooltip = {
-			text = berlin_conference_some_journal_complete_tt
-			if = {
-				limit = {
-					NOT = { has_global_variable = berlin_conference_8_var }
-				}
-				consider_if_equal_vote_exists_in_berilin_conference = yes
-				}
+				text = berlin_conference_some_journal_complete_tt
+				joi_settle_berlin_round = { ROUND = 8 }
 			}
 			trigger_event = { id = joi_flavor_colony.10 }
 			remove_variable = you_have_voted_in_berlin_conference
-			remove_global_variable = berlin_conference_8_timer
 		}
 	}
 
@@ -950,17 +760,11 @@ berlin_conference_angola = {#柏林会议：安哥拉
 		conclusion_desc = JOURNAL_ENTRY_TIMEOUT_CONCLUSION_DESC
 		effect = {
 			custom_tooltip = {
-			text = berlin_conference_some_journal_complete_tt
-			if = {
-				limit = {
-					NOT = { has_global_variable = berlin_conference_8_var }
-				}
-				consider_if_equal_vote_exists_in_berilin_conference = yes
-				}
+				text = berlin_conference_some_journal_complete_tt
+				joi_settle_berlin_round = { ROUND = 8 }
 			}
 			trigger_event = { id = joi_flavor_colony.10 }
 			remove_variable = you_have_voted_in_berlin_conference
-			remove_global_variable = berlin_conference_8_timer
 		}
 	}
 
@@ -990,20 +794,7 @@ berlin_conference_mozambique = {#柏林会议：莫桑比克
 	}
 
 	immediate = {
-		set_berilin_conference_player_scope_effect = yes
-		set_berilin_conference_proposal_scope_effect = yes
-		if = {
-			limit = {
-				NOT = { has_global_variable = berlin_conference_9_timer }
-			}
-			set_global_variable = { name = berlin_conference_9_timer days = 60 }
-		}
-		if = {
-			limit = {
-				has_global_variable = berlin_conference_9_var
-			}
-			remove_berilin_conference_proposal_scope_effect = yes
-		}
+		joi_open_berlin_round = { ROUND = 9 }
 	}
 
 	scripted_button = berlin_conference_proposal_1#顺序为英法比德西葡1234567
@@ -1035,17 +826,11 @@ berlin_conference_mozambique = {#柏林会议：莫桑比克
 		}
 		effect = {
 			custom_tooltip = {
-			text = berlin_conference_some_journal_complete_tt
-			if = {
-				limit = {
-					NOT = { has_global_variable = berlin_conference_9_var }
-				}
-				consider_if_equal_vote_exists_in_berilin_conference = yes
-				}
+				text = berlin_conference_some_journal_complete_tt
+				joi_settle_berlin_round = { ROUND = 9 }
 			}
 			trigger_event = { id = joi_flavor_colony.11 }
 			remove_variable = you_have_voted_in_berlin_conference
-			remove_global_variable = berlin_conference_9_timer
 		}
 	}
 
@@ -1056,17 +841,11 @@ berlin_conference_mozambique = {#柏林会议：莫桑比克
 		conclusion_desc = JOURNAL_ENTRY_TIMEOUT_CONCLUSION_DESC
 		effect = {
 			custom_tooltip = {
-			text = berlin_conference_some_journal_complete_tt
-			if = {
-				limit = {
-					NOT = { has_global_variable = berlin_conference_9_var }
-				}
-				consider_if_equal_vote_exists_in_berilin_conference = yes
-				}
+				text = berlin_conference_some_journal_complete_tt
+				joi_settle_berlin_round = { ROUND = 9 }
 			}
 			trigger_event = { id = joi_flavor_colony.11 }
 			remove_variable = you_have_voted_in_berlin_conference
-			remove_global_variable = berlin_conference_9_timer
 		}
 	}
 
@@ -1096,20 +875,7 @@ berlin_conference_namibia = {#柏林会议：纳米比亚
 	}
 
 	immediate = {
-		set_berilin_conference_player_scope_effect = yes
-		set_berilin_conference_proposal_scope_effect = yes
-		if = {
-			limit = {
-				NOT = { has_global_variable = berlin_conference_10_timer }
-			}
-			set_global_variable = { name = berlin_conference_10_timer days = 60 }
-		}
-		if = {
-			limit = {
-				has_global_variable = berlin_conference_10_var
-			}
-			remove_berilin_conference_proposal_scope_effect = yes
-		}
+		joi_open_berlin_round = { ROUND = 10 }
 	}
 
 	scripted_button = berlin_conference_proposal_1#顺序为英法比德西葡1234567
@@ -1141,17 +907,11 @@ berlin_conference_namibia = {#柏林会议：纳米比亚
 		}
 		effect = {
 			custom_tooltip = {
-			text = berlin_conference_some_journal_complete_tt
-			if = {
-				limit = {
-					NOT = { has_global_variable = berlin_conference_10_var }
-				}
-				consider_if_equal_vote_exists_in_berilin_conference = yes
-				}
+				text = berlin_conference_some_journal_complete_tt
+				joi_settle_berlin_round = { ROUND = 10 }
 			}
 			trigger_event = { id = joi_flavor_colony.12 }
 			remove_variable = you_have_voted_in_berlin_conference
-			remove_global_variable = berlin_conference_10_timer
 		}
 	}
 
@@ -1162,17 +922,11 @@ berlin_conference_namibia = {#柏林会议：纳米比亚
 		conclusion_desc = JOURNAL_ENTRY_TIMEOUT_CONCLUSION_DESC
 		effect = {
 			custom_tooltip = {
-			text = berlin_conference_some_journal_complete_tt
-			if = {
-				limit = {
-					NOT = { has_global_variable = berlin_conference_10_var }
-				}
-				consider_if_equal_vote_exists_in_berilin_conference = yes
-				}
+				text = berlin_conference_some_journal_complete_tt
+				joi_settle_berlin_round = { ROUND = 10 }
 			}
 			trigger_event = { id = joi_flavor_colony.12 }
 			remove_variable = you_have_voted_in_berlin_conference
-			remove_global_variable = berlin_conference_10_timer
 		}
 	}
 
@@ -1202,20 +956,7 @@ berlin_conference_east_africa = {#柏林会议：东非
 	}
 
 	immediate = {
-		set_berilin_conference_player_scope_effect = yes
-		set_berilin_conference_proposal_scope_effect = yes
-		if = {
-			limit = {
-				NOT = { has_global_variable = berlin_conference_11_timer }
-			}
-			set_global_variable = { name = berlin_conference_11_timer days = 60 }
-		}
-		if = {
-			limit = {
-				has_global_variable = berlin_conference_11_var
-			}
-			remove_berilin_conference_proposal_scope_effect = yes
-		}
+		joi_open_berlin_round = { ROUND = 11 }
 	}
 
 	scripted_button = berlin_conference_proposal_1#顺序为英法比德西葡1234567
@@ -1247,17 +988,11 @@ berlin_conference_east_africa = {#柏林会议：东非
 		}
 		effect = {
 			custom_tooltip = {
-			text = berlin_conference_some_journal_complete_tt
-			if = {
-				limit = {
-					NOT = { has_global_variable = berlin_conference_11_var }
-				}
-				consider_if_equal_vote_exists_in_berilin_conference = yes
-				}
+				text = berlin_conference_some_journal_complete_tt
+				joi_settle_berlin_round = { ROUND = 11 }
 			}
 			trigger_event = { id = joi_flavor_colony.13 }
 			remove_variable = you_have_voted_in_berlin_conference
-			remove_global_variable = berlin_conference_11_timer
 		}
 	}
 
@@ -1268,17 +1003,11 @@ berlin_conference_east_africa = {#柏林会议：东非
 		conclusion_desc = JOURNAL_ENTRY_TIMEOUT_CONCLUSION_DESC
 		effect = {
 			custom_tooltip = {
-			text = berlin_conference_some_journal_complete_tt
-			if = {
-				limit = {
-					NOT = { has_global_variable = berlin_conference_11_var }
-				}
-				consider_if_equal_vote_exists_in_berilin_conference = yes
-				}
+				text = berlin_conference_some_journal_complete_tt
+				joi_settle_berlin_round = { ROUND = 11 }
 			}
 			trigger_event = { id = joi_flavor_colony.13 }
 			remove_variable = you_have_voted_in_berlin_conference
-			remove_global_variable = berlin_conference_11_timer
 		}
 	}
 
@@ -1308,20 +1037,7 @@ berlin_conference_kenya = {#柏林会议：肯尼亚
 	}
 
 	immediate = {
-		set_berilin_conference_player_scope_effect = yes
-		set_berilin_conference_proposal_scope_effect = yes
-		if = {
-			limit = {
-				NOT = { has_global_variable = berlin_conference_12_timer }
-			}
-			set_global_variable = { name = berlin_conference_12_timer days = 60 }
-		}
-		if = {
-			limit = {
-				has_global_variable = berlin_conference_12_var
-			}
-			remove_berilin_conference_proposal_scope_effect = yes
-		}
+		joi_open_berlin_round = { ROUND = 12 }
 	}
 
 	scripted_button = berlin_conference_proposal_1#顺序为英法比德西葡1234567
@@ -1353,17 +1069,11 @@ berlin_conference_kenya = {#柏林会议：肯尼亚
 		}
 		effect = {
 			custom_tooltip = {
-			text = berlin_conference_some_journal_complete_tt
-			if = {
-				limit = {
-					NOT = { has_global_variable = berlin_conference_12_var }
-				}
-				consider_if_equal_vote_exists_in_berilin_conference = yes
-				}
+				text = berlin_conference_some_journal_complete_tt
+				joi_settle_berlin_round = { ROUND = 12 }
 			}
 			trigger_event = { id = joi_flavor_colony.14 }
 			remove_variable = you_have_voted_in_berlin_conference
-			remove_global_variable = berlin_conference_12_timer
 		}
 	}
 
@@ -1374,17 +1084,11 @@ berlin_conference_kenya = {#柏林会议：肯尼亚
 		conclusion_desc = JOURNAL_ENTRY_TIMEOUT_CONCLUSION_DESC
 		effect = {
 			custom_tooltip = {
-			text = berlin_conference_some_journal_complete_tt
-			if = {
-				limit = {
-					NOT = { has_global_variable = berlin_conference_12_var }
-				}
-				consider_if_equal_vote_exists_in_berilin_conference = yes
-				}
+				text = berlin_conference_some_journal_complete_tt
+				joi_settle_berlin_round = { ROUND = 12 }
 			}
 			trigger_event = { id = joi_flavor_colony.14 }
 			remove_variable = you_have_voted_in_berlin_conference
-			remove_global_variable = berlin_conference_12_timer
 		}
 	}
 
@@ -1414,20 +1118,7 @@ berlin_conference_south_africa = {#柏林会议：南非
 	}
 
 	immediate = {
-		set_berilin_conference_player_scope_effect = yes
-		set_berilin_conference_proposal_scope_effect = yes
-		if = {
-			limit = {
-				NOT = { has_global_variable = berlin_conference_13_timer }
-			}
-			set_global_variable = { name = berlin_conference_13_timer days = 60 }
-		}
-		if = {
-			limit = {
-				has_global_variable = berlin_conference_13_var
-			}
-			remove_berilin_conference_proposal_scope_effect = yes
-		}
+		joi_open_berlin_round = { ROUND = 13 }
 	}
 
 	scripted_button = berlin_conference_proposal_1#顺序为英法比德西葡1234567
@@ -1459,17 +1150,11 @@ berlin_conference_south_africa = {#柏林会议：南非
 		}
 		effect = {
 			custom_tooltip = {
-			text = berlin_conference_some_journal_complete_tt
-			if = {
-				limit = {
-					NOT = { has_global_variable = berlin_conference_13_var }
-				}
-				consider_if_equal_vote_exists_in_berilin_conference = yes
-				}
+				text = berlin_conference_some_journal_complete_tt
+				joi_settle_berlin_round = { ROUND = 13 }
 			}
 			trigger_event = { id = joi_flavor_colony.15 }
 			remove_variable = you_have_voted_in_berlin_conference
-			remove_global_variable = berlin_conference_13_timer
 		}
 	}
 
@@ -1480,17 +1165,11 @@ berlin_conference_south_africa = {#柏林会议：南非
 		conclusion_desc = JOURNAL_ENTRY_TIMEOUT_CONCLUSION_DESC
 		effect = {
 			custom_tooltip = {
-			text = berlin_conference_some_journal_complete_tt
-			if = {
-				limit = {
-					NOT = { has_global_variable = berlin_conference_13_var }
-				}
-				consider_if_equal_vote_exists_in_berilin_conference = yes
-				}
+				text = berlin_conference_some_journal_complete_tt
+				joi_settle_berlin_round = { ROUND = 13 }
 			}
 			trigger_event = { id = joi_flavor_colony.15 }
 			remove_variable = you_have_voted_in_berlin_conference
-			remove_global_variable = berlin_conference_13_timer
 		}
 	}
 
@@ -1520,20 +1199,7 @@ berlin_conference_zambia = {#柏林会议：赞比亚
 	}
 
 	immediate = {
-		set_berilin_conference_player_scope_effect = yes
-		set_berilin_conference_proposal_scope_effect = yes
-		if = {
-			limit = {
-				NOT = { has_global_variable = berlin_conference_14_timer }
-			}
-			set_global_variable = { name = berlin_conference_14_timer days = 60 }
-		}
-		if = {
-			limit = {
-				has_global_variable = berlin_conference_14_var
-			}
-			remove_berilin_conference_proposal_scope_effect = yes
-		}
+		joi_open_berlin_round = { ROUND = 14 }
 	}
 
 	scripted_button = berlin_conference_proposal_1#顺序为英法比德西葡1234567
@@ -1565,17 +1231,11 @@ berlin_conference_zambia = {#柏林会议：赞比亚
 		}
 		effect = {
 			custom_tooltip = {
-			text = berlin_conference_some_journal_complete_tt
-			if = {
-				limit = {
-					NOT = { has_global_variable = berlin_conference_14_var }
-				}
-				consider_if_equal_vote_exists_in_berilin_conference = yes
-				}
+				text = berlin_conference_some_journal_complete_tt
+				joi_settle_berlin_round = { ROUND = 14 }
 			}
 			trigger_event = { id = joi_flavor_colony.16 }
 			remove_variable = you_have_voted_in_berlin_conference
-			remove_global_variable = berlin_conference_14_timer
 		}
 	}
 
@@ -1586,17 +1246,11 @@ berlin_conference_zambia = {#柏林会议：赞比亚
 		conclusion_desc = JOURNAL_ENTRY_TIMEOUT_CONCLUSION_DESC
 		effect = {
 			custom_tooltip = {
-			text = berlin_conference_some_journal_complete_tt
-			if = {
-				limit = {
-					NOT = { has_global_variable = berlin_conference_14_var }
-				}
-				consider_if_equal_vote_exists_in_berilin_conference = yes
-				}
+				text = berlin_conference_some_journal_complete_tt
+				joi_settle_berlin_round = { ROUND = 14 }
 			}
 			trigger_event = { id = joi_flavor_colony.16 }
 			remove_variable = you_have_voted_in_berlin_conference
-			remove_global_variable = berlin_conference_14_timer
 		}
 	}
 
@@ -1626,20 +1280,7 @@ berlin_conference_libya = {#柏林会议：利比亚
 	}
 
 	immediate = {
-		set_berilin_conference_player_scope_effect = yes
-		set_berilin_conference_proposal_scope_effect = yes
-		if = {
-			limit = {
-				NOT = { has_global_variable = berlin_conference_15_timer }
-			}
-			set_global_variable = { name = berlin_conference_15_timer days = 60 }
-		}
-		if = {
-			limit = {
-				has_global_variable = berlin_conference_15_var
-			}
-			remove_berilin_conference_proposal_scope_effect = yes
-		}
+		joi_open_berlin_round = { ROUND = 15 }
 	}
 
 	scripted_button = berlin_conference_proposal_1#顺序为英法比德西葡1234567
@@ -1671,17 +1312,11 @@ berlin_conference_libya = {#柏林会议：利比亚
 		}
 		effect = {
 			custom_tooltip = {
-			text = berlin_conference_some_journal_complete_tt
-			if = {
-				limit = {
-					NOT = { has_global_variable = berlin_conference_15_var }
-				}
-				consider_if_equal_vote_exists_in_berilin_conference = yes
-				}
+				text = berlin_conference_some_journal_complete_tt
+				joi_settle_berlin_round = { ROUND = 15 }
 			}
 			trigger_event = { id = joi_flavor_colony.17 }
 			remove_variable = you_have_voted_in_berlin_conference
-			remove_global_variable = berlin_conference_15_timer
 		}
 	}
 
@@ -1692,17 +1327,11 @@ berlin_conference_libya = {#柏林会议：利比亚
 		conclusion_desc = JOURNAL_ENTRY_TIMEOUT_CONCLUSION_DESC
 		effect = {
 			custom_tooltip = {
-			text = berlin_conference_some_journal_complete_tt
-			if = {
-				limit = {
-					NOT = { has_global_variable = berlin_conference_15_var }
-				}
-				consider_if_equal_vote_exists_in_berilin_conference = yes
-				}
+				text = berlin_conference_some_journal_complete_tt
+				joi_settle_berlin_round = { ROUND = 15 }
 			}
 			trigger_event = { id = joi_flavor_colony.17 }
 			remove_variable = you_have_voted_in_berlin_conference
-			remove_global_variable = berlin_conference_15_timer
 		}
 	}
 

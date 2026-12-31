@@ -274,7 +274,6 @@ joi_flavor_usa.4 = {#第二银行续约
 		default_option = yes
 
 		add_modifier = { name = us_second_bank months = -1 }
-		set_variable = win_the_bank_war
 	}
 }
 
@@ -328,10 +327,7 @@ joi_flavor_usa.5 = {#清算法案
 			}
 		}
 		add_modifier = privatization_of_second_bank
-		custom_tooltip = {
-		text = disable_second_bank_tt
-		set_variable = has_close_2_bank
-		}
+		custom_tooltip = disable_second_bank_tt
 	}
 }
 
@@ -440,9 +436,6 @@ joi_flavor_usa.6 = {#南方宣布独立！
     		}   
 		}
 		ruler = { set_variable = joi_usa_abraham_lincoln_var }
-		}
-		ig:ig_petty_bourgeoisie = {
-			set_variable = abolitionist_lincoln_var
 		}
 	
 		}
@@ -733,7 +726,6 @@ joi_flavor_usa.9 = {#内战的终结
 			}
 			remove_modifier = fully_prepared_union
 		}
-		set_variable = pass_13th_amendments
 	}
 }
 
@@ -936,10 +928,7 @@ joi_flavor_usa.12 = {#科尔法克斯大屠杀
 			culture = cu:dixie
 			value = 0.25
 		}
-		custom_tooltip = {
-		text = flavor_usa12_tt
-		set_variable = allow_colfax_massacre
-		}
+		custom_tooltip = flavor_usa12_tt
 	}
 }
 

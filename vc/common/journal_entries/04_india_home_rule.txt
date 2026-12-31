@@ -17,7 +17,7 @@
 		c:BIC ?= this
 		is_subject = yes
 		has_technology_researched = pan-nationalism
-		has_variable = fucking_impossible
+		always = no
 	}
 
 	possible = {
@@ -205,7 +205,10 @@ REPLACE_OR_CREATE:je_india_nationalism_britain = {
 			trigger_if = {
 				limit = {
 					c:BIC ?= {
-						has_journal_entry = je_india_home_rule
+						OR = {
+							has_journal_entry = je_india_home_rule
+							has_variable = indian_home_rule_success_var
+						}
 					}
 				}
 				custom_tooltip = {

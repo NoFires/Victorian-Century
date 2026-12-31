@@ -1,4 +1,4 @@
-STATE_MALAYA = {
+﻿STATE_MALAYA = {
     id = 540
     subsistence_building = "building_subsistence_rice_farm"
     traits = { "state_trait_singapore_port" "state_trait_east_indies_coast" }

@@ -1,4 +1,4 @@
-namespace = acw_je_events
+﻿namespace = acw_je_events
 
 # ACW startup
 acw_je_events.1 = {
@@ -208,56 +208,6 @@ acw_je_events.2 = {
 	}
 	after = {
 		je_acw_war_cleanup = yes
-	}
-}
-
-# Reconstruction ending event
-acw_je_events.3 = {
-	type = country_event
-	event_image = {
-		video = "europenorthamerica_london_center"
-	}
-
-	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
-
-	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
-
-	title = acw_je_events.3.t
-	desc = acw_je_events.3.d
-	flavor = acw_je_events.3.f
-
-	duration = 3
-
-	fire_only_once = yes
-
-	trigger = {
-		# triggered by je_acw_war completion
-	}
-
-	immediate = {
-	}
-
-	option = {
-		name = acw_je_events.3.a
-
-		if = {
-			limit = {
-				has_variable = acw_gain_african_american
-			}
-			add_primary_culture = cu:afro_american
-		}
-		# revise this if we split the JE's
-		if = {
-			limit = {
-				NOT = {
-					has_variable = acw_keep_dixie
-				}
-			}
-			remove_primary_culture = cu:dixie
-		}
-	}
-	after = {
-		je_acw_reconstruction_cleanup = yes
 	}
 }
 

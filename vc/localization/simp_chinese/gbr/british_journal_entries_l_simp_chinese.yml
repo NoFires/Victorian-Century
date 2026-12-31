@@ -25,7 +25,7 @@
  conqueror_burma_reason:0 "“问题不在于你们将割让给我们多少，而在于我们将归还给你们多少...我们将通知你们全国的土人，以前由你们的君主统治的领土将不再受他的统治，而是成为[ROOT.GetCountry.GetRuler.GetPrimaryRoleTitle]陛下领土的一部分，并且在[ROOT.GetCountry.GetRuler.GetPrimaryRoleTitle]陛下乐意的情况下，负责统治你们的[Concept('concept_ruler','$RULER_TITLE_GOVERNOR_GENERAL|q$')]和官员将由我们全权任命...而你们除了接受，别无他法。”\n\n在#bold 1826年的《杨达波条约》#!之后，[SCOPE.sCountry('BUR_scope').GetName]割让了阿拉干地区，后者则被划归#yellow 东印度公司#!管治。\n\n然而，对[SCOPE.sCountry('BUR_scope').GetName]的征服尚未完成，我们有必要将缅甸的全部领土纳入统治之中，以#V 保证[ROOT.GetCountry.GetName]在印度支那的利益#!。"
  gbr_burma_disappear_tt:0 "#yellow 缅甸#!是我们的[concept_subject]。"
  conqueror_punjab:0 "统一次大陆：征服河谷"
- conqueror_punjab_reason:0 "自我们在#variable 1803年的马拉塔战争#!中将印度边境推进到#bold 印度河谷#!已经过去了许久，在这段时间里恒河流域的富饶为我们带来了许多财富。印度河谷环境浑然天成，可谓是#bold 次大陆的粮仓#!。\n\n占据着那里的[SCOPE.sCountry('PAN_scope').GetName]虽然拥有着规模庞大的军队，但却缺乏训练。不仅如此，有消息称他们的大君已经垂垂老矣，宫廷斗争正愈演愈烈；而[SCOPE.sCountry('SND_scope').GetName]则虚弱不堪，脱离了强权保护的他们#bold 根本不值一提#!。\n\n这正是派出我们的军队入主印度河谷的好时机，让我们吹起进军西尔欣德的号角吧！"
+ conqueror_punjab_reason:0 "自我们在#variable 1803年的马拉塔战争#!中将印度边境推进到#bold 印度河谷#!已经过去了许久，在这段时间里恒河流域的富饶为我们带来了许多财富。印度河谷环境浑然天成，可谓是#bold 次大陆的粮仓#!。\n\n占据着那里的[SCOPE.sCountry('PAN_scope').GetName]虽然拥有着规模庞大的军队，但却缺乏训练。不仅如此，有消息称他们的大君已经垂垂老矣，宫廷斗争正愈演愈烈；而[SCOPE.sCountry('SIN_scope').GetName]则虚弱不堪，脱离了强权保护的他们#bold 根本不值一提#!。\n\n这正是派出我们的军队入主印度河谷的好时机，让我们吹起进军西尔欣德的号角吧！"
  gbr_punjab_disappear_tt:0 "#yellow 卡尔萨帝国#!不存在。"
  british_empire_conqueror_punjab_button:0 "在旁遮普山执行无嗣失权"
  british_empire_conqueror_punjab_button_desc:0 "我们计划在旁遮普山的边境建立起可靠的机构来确保德里与旁遮普的持续联系。因此当地的土邦毫无疑问非常碍事，然而他们距离其他土邦颇为遥远，我们或许可以直接派遣专员宣布剥夺他们的领地。"

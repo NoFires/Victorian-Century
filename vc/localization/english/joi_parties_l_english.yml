@@ -41,4 +41,7 @@
     #
 
 
+    from_three_prior_members: "Three other party members"
+    from_more_than_three_prior_members: "More than three other party members"
+
     party_dzp: "Centre Party"

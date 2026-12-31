@@ -1,4 +1,4 @@
-glossary_joi_napoleonic_wars = {}
+﻿glossary_joi_napoleonic_wars = {}
 
 glossary_joi_george_stephenson = {}
 

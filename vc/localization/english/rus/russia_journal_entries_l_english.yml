@@ -7,6 +7,7 @@
     peter_instruction_2_tt:0 "Russia's greatest ambition will be realized; we will become the Roman Empire of a new era!"
     peter_instruction_3_tt:0 "Peter the Great's grand strategy ultimately turns to nothing, perhaps this era is not where our glory lies..."
     peter_instruction_status:0 "#bold #O Turn Peter the Great's will of a great empire into reality.#!#!"
+    form_third_rome_tt:0 "#variable If we are a monarchy, our country will be renamed the Third Rome!#!"
 
     # Central Asia Expansion
     peter_instruction_cenasia:0 "Peter Instruction: Pacify the Steppe"
@@ -203,19 +204,19 @@
     # Soviet Exclusive Journal
     first_five_years_plan:0 "First Five-Year Plan"
     first_five_years_plan_reason:0 "Although our agricultural technology level remains low, agriculture still holds a paramount position in the entire economy of [ROOT.GetCountry.GetName].\n\nThe duration of agriculture's dominant position in the [concept_country] economy depends not only on domestic economic achievements but also on the development progress abroad. Therefore, in assessing each step, we must not forget or ignore the fact that agriculture occupies a dominant position for even a minute.\n\nIn our overall economic structure, the recovery of [concept_country] industry must be closely linked with agricultural development! Before the industry can make decisive progress, the necessary working capital must be obtained from agriculture, from the surplus agricultural products that exceed rural needs. Therefore, we must complete the reform of agriculture and thoroughly socialize the agriculture of [ROOT.GetCountry.GetName]."
-    first_five_years_plan_gdp_tt:0 "GDP of at least 300M"
+    first_five_years_plan_gdp_tt:0 "$first_five_years_plan_goal$"
     first_five_years_plan_tt:0 "#bold Simultaneously be the main producer of #![SCOPE.sGoods('fertilizer_scope').GetName]and [SCOPE.sGoods('grain_scope').GetName]"
     first_five_years_status:0 "#bold Implement comprehensive reforms in agricultural production for the Soviet Motherland#!"
 
     second_five_years_plan:0 "Second Five-Year Plan"
     second_five_years_plan_reason:0 "Only with the true development of industrial enterprises, the restoration of heavy industry as the sole solid foundation of the [GetLawType('law_council_republic').GetName], and the actual completion of railway construction work, can the proportion of agriculture in the entire [concept_country] economy change, and it must change, with the center of gravity shifting from agriculture to industry.\n\nThe party should systematically, resolutely, and with all efforts and sacrifices, strive to develop industry and heavy industry as quickly as possible and accelerate this process. Only an industry that produces more than it consumes can be victorious. Relying on the budget, that is, an industry that depends on agriculture for survival, cannot establish a long-term stable pillar for the proletarian dictatorship.\n\nTherefore, the issue of creating surplus value in the national industry is a matter of the fate of [ROOT.GetCountry.GetName] and the fate of the proletariat. Thus, we must develop the domestic industry."
-    second_five_years_plan_gdp_tt:0 "GDP of at least 600M"
+    second_five_years_plan_gdp_tt:0 "$second_five_years_plan_goal$"
     second_five_years_plan_tt:0 "#bold Simultaneously be the main producer of #![SCOPE.sGoods('steel_scope').GetName], [SCOPE.sGoods('coal_scope').GetName], and [SCOPE.sGoods('iron_scope').GetName]"
     second_five_years_status:0 "#bold Achieve the transformation of the Soviet Motherland from an agricultural country to an industrial country#!"
 
     third_five_years_plan:0 "Third Five-Year Plan"
     third_five_years_plan_reason:0 "The necessary conditions for the revitalization and development of industry, especially heavy industry, are the proper reorganization of [concept_country] [concept_tax] to align with the actual reserves of the state and the implementation of planned expenditures.\n\nThe success of the first two five-year plans has demonstrated one thing: there is no fortress that the Bolsheviks cannot conquer! We must continue to implement plans to significantly increase industrial production. Only through continuous struggle can we achieve a communist society.\n\nIf we do not completely end economic backwardness, advanced countries will crush us. We must achieve a thorough dominant position in industrial production!"
-    third_five_years_plan_gdp_tt:0 "GDP of at least 1B"
+    third_five_years_plan_gdp_tt:0 "$third_five_years_plan_goal$"
     third_five_years_plan_tt:0 "#bold Simultaneously be the main producer of #![SCOPE.sGoods('ammunition_scope').GetName], [SCOPE.sGoods('artillery_scope').GetName], [SCOPE.sGoods('small_arms_scope').GetName], and [SCOPE.sGoods('electricity_scope').GetName]"
     third_five_years_status:0 "#bold Build the Soviet Union into a powerful industrial nation#!"
 
