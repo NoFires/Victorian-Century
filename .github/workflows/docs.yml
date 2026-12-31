@@ -1,12 +1,15 @@
-name: 文档链接检查
-on: [push, pull_request]
+name: 文档与模组检查
+on:
+  push:
+    branches: ['**']
+  pull_request:
 permissions:
   contents: read
 jobs:
-  links:
+  tests:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - run: python3 -m unittest discover -s tests -p test_docs.py
+      - run: python3 -m unittest discover -s tests -bv
