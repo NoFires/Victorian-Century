@@ -1,0 +1,384 @@
+﻿#西班牙王国
+REPLACE_OR_CREATE:spa_general_espartero = {
+	first_name = Baldomero
+	last_name = Espartero
+	historical = yes
+	culture = cu:spanish
+	female = no
+	religion = rel:catholic
+	birth_date = 1793.2.27
+	traits = {
+		experienced_defensive_strategist
+		mountain_commander
+		charismatic
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:SPA
+			this = c:SPA
+		}
+		role = general
+		earliest_usage_date = 1836.1.1
+		latest_usage_date = 1852.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:spa_general_narvaez = {
+	first_name = Ramon
+	last_name = Narvaez
+	historical = yes
+	culture = cu:spanish
+	female = no
+	religion = rel:catholic
+	birth_date = 1800.8.5
+	traits = {
+		basic_offensive_planner
+		direct
+		ambitious
+		experienced_artillery_commander
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:SPA
+			this = c:SPA
+		}
+		role = general
+		earliest_usage_date = 1836.1.1
+		latest_usage_date = 1868.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:spa_general_odonnell = {
+	first_name = Leopoldo
+	last_name = ODonnell
+	historical = yes
+	culture = cu:spanish
+	female = no
+	religion = rel:catholic
+	birth_date = 1809.1.12
+	traits = {
+		experienced_offensive_planner
+		honorable
+		popular_commander
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:SPA
+			this = c:SPA
+		}
+		role = general
+		earliest_usage_date = 1844.1.1
+		latest_usage_date = 1867.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:spa_general_prim = {
+	first_name = Juan
+	last_name = Prim
+	historical = yes
+	culture = cu:spanish
+	female = no
+	religion = rel:catholic
+	birth_date = 1814.12.6
+	traits = {
+		experienced_offensive_planner
+		charismatic
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:SPA
+			this = c:SPA
+		}
+		role = general
+		earliest_usage_date = 1845.1.1
+		latest_usage_date = 1870.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:spa_general_cisneros = {
+	first_name = Baltasar
+	last_name = Cisneros
+	historical = yes
+	culture = cu:spanish
+	female = no
+	religion = rel:catholic
+	birth_date = 1805.4.3
+	traits = {
+		experienced_defensive_strategist
+		cautious
+		experienced_colonial_administrator
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:SPA
+			this = c:SPA
+		}
+		role = general
+		earliest_usage_date = 1839.1.1
+		latest_usage_date = 1865.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:spa_general_iradier = {
+	first_name = joi_sebastian
+	last_name = Iradier
+	historical = yes
+	culture = cu:spanish
+	female = no
+	religion = rel:catholic
+	birth_date = 1830.3.9
+	traits = {
+		basic_offensive_planner
+		tactful
+		cruel
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:SPA
+			this = c:SPA
+		}
+		role = general
+		earliest_usage_date = 1855.1.1
+		latest_usage_date = 1885.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:spa_general_campos = {
+	first_name = Julio
+	last_name = Campos
+	historical = yes
+	culture = cu:spanish
+	female = no
+	religion = rel:catholic
+	birth_date = 1844.5.12
+	traits = {
+		experienced_defensive_strategist
+		cautious
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:SPA
+			this = c:SPA
+		}
+		role = general
+		earliest_usage_date = 1875.1.1
+		latest_usage_date = 1900.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:spa_general_concha = {
+	first_name = Manuel
+	last_name = Concha
+	historical = yes
+	culture = cu:spanish
+	female = no
+	religion = rel:catholic
+	birth_date = 1825.8.22
+	traits = {
+		traditionalist_commander
+		stalwart_defender
+		honorable
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:SPA
+			this = c:SPA
+		}
+		role = general
+		earliest_usage_date = 1850.1.1
+		latest_usage_date = 1880.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:spa_general_velasco = {
+	first_name = Francisco
+	last_name = Velasco
+	historical = yes
+	culture = cu:spanish
+	female = no
+	religion = rel:catholic
+	birth_date = 1855.6.14
+	traits = {
+		mountain_commander
+		experienced_defensive_strategist
+		reserved
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:SPA
+			this = c:SPA
+		}
+		role = general
+		earliest_usage_date = 1885.1.1
+		latest_usage_date = 1915.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:spa_general_primo = {
+	first_name = Miguel
+	last_name = Primo
+	historical = yes
+	culture = cu:spanish
+	female = no
+	religion = rel:catholic
+	birth_date = 1870.1.8
+	traits = {
+		experienced_offensive_planner
+		bigoted
+		expert_political_operator
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:SPA
+			this = c:SPA
+		}
+		role = general
+		earliest_usage_date = 1895.1.1
+		latest_usage_date = 1920.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:spa_admiral_cervera = {
+	first_name = Pascual
+	last_name = Cervera
+	historical = yes
+	culture = cu:spanish
+	female = no
+	religion = rel:catholic
+	birth_date = 1839.2.18
+	traits = {
+		experienced_naval_commander
+		cautious
+		alcoholic
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:SPA
+			this = c:SPA
+		}
+		role = admiral
+		earliest_usage_date = 1875.1.1
+		latest_usage_date = 1905.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:spa_admiral_montojo = {
+	first_name = Patricio
+	last_name = Montojo
+	historical = yes
+	culture = cu:spanish
+	female = no
+	religion = rel:catholic
+	birth_date = 1839.9.22
+	traits = {
+		basic_naval_commander
+		imposing
+		reserved
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:SPA
+			this = c:SPA
+		}
+		role = admiral
+		earliest_usage_date = 1875.1.1
+		latest_usage_date = 1901.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:spa_admiral_villaurrutia = {
+	first_name = Felipe
+	last_name = Villa_Urrutia
+	historical = yes
+	culture = cu:spanish
+	female = no
+	religion = rel:catholic
+	birth_date = 1850.3.5
+	traits = {
+		basic_naval_commander
+		tactful
+		experienced_diplomat
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:SPA
+			this = c:SPA
+		}
+		role = admiral
+		earliest_usage_date = 1885.1.1
+		latest_usage_date = 1915.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:spa_admiral_armero = {
+	first_name = Francisco
+	last_name = Armero
+	historical = yes
+	culture = cu:spanish
+	female = no
+	religion = rel:catholic
+	birth_date = 1804.5.8
+	traits = {
+		experienced_naval_commander
+		dockyard_master
+		cautious
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:SPA
+			this = c:SPA
+		}
+		role = admiral
+		earliest_usage_date = 1836.1.1
+		latest_usage_date = 1850.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:spa_admiral_camara = {
+	first_name = Manuel
+	last_name = Camara
+	historical = yes
+	culture = cu:spanish
+	female = no
+	religion = rel:catholic
+	birth_date = 1835.6.12
+	traits = {
+		experienced_naval_commander
+		honorable
+		dockyard_master
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:SPA
+			this = c:SPA
+		}
+		role = admiral
+		earliest_usage_date = 1865.1.1
+		latest_usage_date = 1895.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:spa_admiral_pamplona = {
+	first_name = Federico
+	last_name = Pamplona
+	historical = yes
+	culture = cu:spanish
+	female = no
+	religion = rel:catholic
+	birth_date = 1846.10.30
+	traits = {
+		basic_naval_commander
+		direct
+		dockyard_master
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:SPA
+			this = c:SPA
+		}
+		role = admiral
+		earliest_usage_date = 1870.1.1
+		latest_usage_date = 1900.1.1
+		#guaranteed to spawn if possible
+	}
+}

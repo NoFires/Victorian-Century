@@ -73,11 +73,6 @@ REPLACE_OR_CREATE:gbr_albert_edward_template = {
         experienced_diplomat
         honorable
     }
-    on_created = {
-        set_variable = {
-            name = is_albert_edward
-        }
-    }
 }
 REPLACE_OR_CREATE:gbr_george_v_template = {
     # George V
@@ -97,11 +92,6 @@ REPLACE_OR_CREATE:gbr_george_v_template = {
         charismatic
         experienced_political_operator
         inspirational_orator
-    }
-    on_created = {
-        set_variable = {
-            name = is_george_v
-        }
     }
 }
 REPLACE_OR_CREATE:gbr_rus_alex_edward_template = {#罗曼诺夫-汉诺威王朝版爱德华七世
@@ -124,11 +114,6 @@ REPLACE_OR_CREATE:gbr_rus_alex_edward_template = {#罗曼诺夫-汉诺威王朝�
         experienced_diplomat
         honorable
     }
-    on_created = {
-        set_variable = {
-            name = is_albert_edward
-        }
-    }
 }
 REPLACE_OR_CREATE:gbr_rus_george_v_template = {#罗曼诺夫-汉诺威王朝版乔治五世
     # George V with alex
@@ -148,11 +133,6 @@ REPLACE_OR_CREATE:gbr_rus_george_v_template = {#罗曼诺夫-汉诺威王朝版�
         charismatic
         experienced_political_operator
         inspirational_orator
-    }
-    on_created = {
-        set_variable = {
-            name = is_george_v
-        }
     }
 }
 

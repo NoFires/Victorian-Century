@@ -1,0 +1,564 @@
+﻿###政治人物日志修正####################################################################
+government_leader_nicholas_i_je_modifier = {#反动主义的宪兵
+	icon = gfx/interface/icons/joi_icons/government_leader_nicholas_i.png
+	country_authority_add = 100
+	country_suppression_attraction_factor = -0.5
+	state_peasants_education_access_add = -0.1
+	interest_group_in_government_approval_add = 1
+	country_aristocrats_pol_str_mult = 0.25
+	country_clergymen_pol_str_mult = 0.5
+	country_influence_mult = 0.15
+}
+
+law_official_nationalism_modifier = {#官方民族性
+	icon = gfx/interface/icons/law_icons/imperial_subjecthood.dds
+	country_radicalism_increases_violent_hostility_mult = 0.2
+	country_radicalism_increases_cultural_erasure_mult = 0.1
+	country_loyalism_increases_second_rate_citizen_mult = 0.05
+	country_loyalism_increases_full_acceptance_mult = 0.1
+
+	country_allow_voting_violent_hostility_bool = no
+	country_allow_voting_cultural_erasure_bool = no
+	country_allow_voting_open_prejudice_bool = yes
+	country_voting_power_open_prejudice_mult = -0.25
+	country_allow_voting_second_rate_citizen_bool = yes
+	country_allow_voting_full_acceptance_bool = yes
+
+	country_allow_assimilation_cultural_erasure_bool = yes
+	country_allow_assimilation_open_prejudice_bool = yes
+	country_allow_assimilation_second_rate_citizen_bool = yes
+	country_allow_assimilation_full_acceptance_bool = yes
+
+	country_political_strength_violent_hostility_mult = -0.4
+	country_political_strength_cultural_erasure_mult = -0.3
+	country_political_strength_open_prejudice_mult = -0.2
+	country_political_strength_second_rate_citizen_mult = -0.1
+
+	country_wage_violent_hostility_mult = -0.4
+	country_wage_cultural_erasure_mult = -0.3
+	country_wage_open_prejudice_mult = -0.2
+	country_wage_second_rate_citizen_mult = -0.1
+
+	country_qualification_growth_violent_hostility_mult = -0.5
+	country_qualification_growth_cultural_erasure_mult = -0.3
+	country_qualification_growth_open_prejudice_mult = -0.1
+	country_qualification_growth_second_rate_citizen_mult = 0.1
+	country_qualification_growth_full_acceptance_mult = 0.2
+
+	country_disallow_military_work_violent_hostility_bool = yes
+	country_disallow_military_work_cultural_erasure_bool = no
+	country_disallow_military_work_open_prejudice_bool = no
+	country_disallow_military_work_second_rate_citizen_bool = no
+	country_disallow_military_work_full_acceptance_bool = no
+
+	country_disallow_government_work_violent_hostility_bool = yes
+	country_disallow_government_work_cultural_erasure_bool = yes
+	country_disallow_government_work_open_prejudice_bool = no
+	country_disallow_government_work_second_rate_citizen_bool = no
+	country_disallow_government_work_full_acceptance_bool = no
+
+	country_allow_conversion_violent_hostility_bool = yes
+	country_allow_conversion_cultural_erasure_bool = yes
+	country_allow_conversion_open_prejudice_bool = yes
+	country_allow_conversion_second_rate_citizen_bool = yes
+	country_allow_conversion_full_acceptance_bool = yes
+}
+
+government_leader_nicholas_i_success_modifier = {#反动主义的遗产
+	icon = gfx/interface/icons/joi_icons/government_leader_nicholas_i.png
+	country_authority_mult = 0.029
+	country_influence_mult = 0.029
+	unit_morale_loss_mult = -0.0143
+	country_legitimacy_base_add = 1.43
+}
+
+government_leader_nicholas_i_fail_modifier = {#焦虑式专制集权
+	icon = gfx/interface/icons/joi_icons/government_leader_nicholas_i.png
+	building_government_administration_throughput_add = -0.1
+	country_authority_mult = 0.15
+	country_tech_research_speed_mult = 0.1
+	interest_group_ig_landowners_pol_str_mult = -0.5
+	interest_group_ig_devout_pol_str_mult = -0.25
+}
+
+government_leader_william_gladstone_je_modifier = {#人民的威廉
+	icon = gfx/interface/icons/joi_icons/william_gladstone.png
+	country_academics_voting_power_add = 20
+	country_clerks_voting_power_add = 10
+	interest_group_ig_intelligentsia_approval_add = 1
+	country_company_construction_efficiency_bonus_add = 0.1
+	state_tariff_import_add = -0.1
+	state_capitalists_investment_pool_efficiency_mult = 0.1
+	state_shopkeepers_investment_pool_efficiency_mult = 0.1
+}
+
+government_leader_william_gladstone_success_modifier = {#伟大的老人
+	icon = gfx/interface/icons/joi_icons/william_gladstone.png
+	state_education_access_add = 0.013
+	political_movement_radicalism_add = -0.025
+	state_shopkeepers_investment_pool_efficiency_mult = 0.019
+	state_capitalists_investment_pool_efficiency_mult = 0.019
+}
+
+government_leader_william_gladstone_fail_modifier = {#上帝唯一的错误
+	icon = gfx/interface/icons/joi_icons/william_gladstone.png
+	interest_group_ig_intelligentsia_approval_add = -3
+	interest_group_ig_intelligentsia_pol_str_mult = -0.25
+	state_shopkeepers_investment_pool_efficiency_mult = -0.1
+	state_capitalists_investment_pool_efficiency_mult = -0.1
+}
+
+reformed_tory_conservatism = {#现代保守党
+	icon = gfx/interface/icons/joi_icons/benjamin_disraeli.png
+	interest_group_ig_petty_bourgeoisie_pol_str_mult = 0.25
+	interest_group_ig_petty_bourgeoisie_pop_attraction_mult = 0.1
+}
+
+disagree_reformed_tory_conservatism = {#保守党还是激进派？
+	icon = gfx/interface/icons/joi_icons/benjamin_disraeli.png
+	interest_group_ig_petty_bourgeoisie_pol_str_mult = -0.25
+	interest_group_ig_petty_bourgeoisie_pop_attraction_mult = -0.1
+}
+
+government_leader_benjamin_disraeli_je_modifier = {#托利党民主
+	icon = gfx/interface/icons/joi_icons/benjamin_disraeli.png
+	country_authority_add = 100
+	country_diplomatic_play_maneuvers_add = 25
+	country_shopkeepers_voting_power_add = 20
+	country_machinists_voting_power_add = 10
+	interest_group_ig_petty_bourgeoisie_approval_add = 1
+	state_colony_growth_speed_mult = 0.1
+	country_infamy_generation_mult = 0.1
+}
+
+government_leader_benjamin_disraeli_success_modifier = {#恩底弥翁的故事
+	icon = gfx/interface/icons/joi_icons/benjamin_disraeli.png
+	country_loyalism_increases_full_acceptance_mult = 0.0125
+	country_legitimacy_base_add = 2.5
+	country_influence_mult = 0.019
+	country_authority_mult = 0.019
+}
+
+government_leader_benjamin_disraeli_fail_modifier = {#未完成的猎鹰
+	icon = gfx/interface/icons/joi_icons/benjamin_disraeli.png
+	country_influence_mult = -0.1
+	country_authority_mult = -0.1
+	country_legitimacy_base_add = -10
+}
+
+one_nation_conservatismig_modifier = {#迪斯雷利的保守党
+	interest_group_pop_attraction_mult = 0.1
+	interest_group_pol_str_mult = 0.25
+	interest_group_approval_add = 3
+}
+
+government_leader_polk_je_modifier = {#小山胡桃木
+	icon = gfx/interface/icons/joi_icons/james_polk.png
+	interest_group_ig_armed_forces_pop_attraction_mult = 0.25
+	interest_group_ig_armed_forces_pol_str_mult = 0.5
+	interest_group_ig_rural_folk_approval_add = 1
+	interest_group_ig_landowners_approval_add = 1
+	country_infamy_decay_mult = 0.15
+}
+
+government_leader_james_polk_success_modifier = {#凯旋的黑马
+	icon = gfx/interface/icons/joi_icons/james_polk.png
+	unit_morale_loss_mult = -0.025
+	political_movement_radicalism_add = -0.025
+    building_training_rate_mult = 0.025
+	state_aristocrats_investment_pool_efficiency_mult = 0.02
+	state_capitalists_investment_pool_efficiency_mult = 0.02
+}
+
+government_leader_james_polk_fail_modifier = { #失败的事业
+	icon = gfx/interface/icons/joi_icons/james_polk.png
+	country_radicals_from_legitimacy_mult = 0.10
+	state_loyalism_increases_full_acceptance_mult = -0.10
+}
+
+###矿业修正####################################################################
+alsace_lorraine_mining = {#开发阿尔萨斯-洛林
+	icon = gfx/interface/icons/invention_icons/prospecting_tech.dds
+	state_construction_mult = 0.05
+	state_migration_pull_mult = 0.15
+	state_infrastructure_mult = 0.05
+	state_market_access_price_impact = 0.025
+}
+
+alsace_lorraine_mining_community = {#阿尔萨斯-洛林矿区
+	icon = gfx/interface/icons/invention_icons/shaft_mining.dds
+	state_infrastructure_mult = 0.05
+	state_migration_pull_mult = 0.15
+	building_group_bg_mining_throughput_add = 0.1
+	building_group_bg_mining_employee_mult = -0.1
+	state_market_access_price_impact = 0.025
+}
+
+ural_mining = {#开发乌拉尔山
+	icon = gfx/interface/icons/invention_icons/prospecting_tech.dds
+	state_construction_mult = 0.05
+	state_migration_pull_mult = 0.25
+	state_infrastructure_mult = 0.05
+	state_market_access_price_impact = 0.025
+}
+
+ural_mining_community = {#乌拉尔山矿区
+	icon = gfx/interface/icons/invention_icons/shaft_mining.dds
+	state_infrastructure_mult = 0.1
+	state_migration_pull_mult = 0.25
+	building_group_bg_mining_throughput_add = 0.1
+	building_group_bg_mining_employee_mult = -0.1
+	state_market_access_price_impact = 0.025
+}
+
+ruhr_mining = {#开发鲁尔区
+	icon = gfx/interface/icons/invention_icons/prospecting_tech.dds
+	state_construction_mult = 0.05
+	state_migration_pull_mult = 0.15
+	state_infrastructure_mult = 0.05
+	state_market_access_price_impact = 0.025
+}
+
+ruhr_mining_community = {#鲁尔区
+	icon = gfx/interface/icons/invention_icons/shaft_mining.dds
+	state_infrastructure_mult = 0.1
+	state_migration_pull_mult = 0.15
+	building_group_bg_mining_throughput_add = 0.1
+	building_group_bg_mining_employee_mult = -0.1
+	state_market_access_price_impact = 0.025
+}
+
+english_mining = {#开发英格兰
+	icon = gfx/interface/icons/invention_icons/prospecting_tech.dds
+	state_construction_mult = 0.05
+	state_migration_pull_mult = 0.15
+	state_infrastructure_mult = 0.05
+	state_market_access_price_impact = 0.025
+}
+
+english_mining_community = {#英格兰矿区
+	icon = gfx/interface/icons/invention_icons/shaft_mining.dds
+	state_infrastructure_mult = 0.05
+	state_migration_pull_mult = 0.15
+	building_group_bg_mining_throughput_add = 0.1
+	building_group_bg_mining_employee_mult = -0.1
+	state_market_access_price_impact = 0.025
+}
+
+biscay_mining = {#开采比斯开
+	icon = gfx/interface/icons/invention_icons/prospecting_tech.dds
+	state_construction_mult = 0.05
+	state_migration_pull_mult = 0.15
+	state_infrastructure_mult = 0.05
+	state_market_access_price_impact = 0.025
+}
+
+biscay_mining_community = {#北方矿区
+	icon = gfx/interface/icons/invention_icons/shaft_mining.dds
+	state_infrastructure_mult = 0.05
+	state_migration_pull_mult = 0.15
+	building_group_bg_mining_throughput_add = 0.1
+	building_group_bg_mining_employee_mult = -0.1
+	state_market_access_price_impact = 0.025
+}
+
+kiruna_mining = {#开采基律纳
+	icon = gfx/interface/icons/invention_icons/prospecting_tech.dds
+	state_construction_mult = 0.05
+	state_migration_pull_mult = 0.15
+	state_infrastructure_mult = 0.05
+	state_market_access_price_impact = 0.025
+}
+
+kiruna_mining_community = {#基律纳矿山
+	icon = gfx/interface/icons/goods_icons/iron.dds
+	state_infrastructure_mult = 0.05
+	state_migration_pull_mult = 0.15
+	building_group_bg_mining_throughput_add = 0.1
+	building_group_bg_mining_employee_mult = -0.05
+	state_market_access_price_impact = 0.025
+}
+
+sicily_mining = {#开发西西里
+	icon = gfx/interface/icons/invention_icons/prospecting_tech.dds
+	state_construction_mult = 0.05
+	state_migration_pull_mult = 0.15
+	state_infrastructure_mult = 0.05
+	state_market_access_price_impact = 0.025
+}
+
+sicily_mining_community = {#西西里硫矿区
+	icon = gfx/interface/icons/goods_icons/sulfur.dds
+	state_infrastructure_mult = 0.05
+	state_migration_pull_mult = 0.15
+	building_group_bg_mining_throughput_add = 0.1
+	building_group_bg_mining_employee_mult = -0.1
+	state_market_access_price_impact = 0.025
+}
+
+donbas_mining = {#开发顿涅茨
+	icon = gfx/interface/icons/invention_icons/prospecting_tech.dds
+	state_construction_mult = 0.05
+	state_migration_pull_mult = 0.15
+	state_infrastructure_mult = 0.05
+	state_market_access_price_impact = 0.025
+}
+
+donbas_mining_community = {#顿涅茨矿区
+	icon = gfx/interface/icons/invention_icons/shaft_mining.dds
+	state_infrastructure_mult = 0.05
+	state_migration_pull_mult = 0.15
+	building_group_bg_mining_throughput_add = 0.1
+	building_group_bg_mining_employee_mult = -0.05
+	state_market_access_price_impact = 0.025
+}
+
+wyoming_mining = {#怀俄明煤矿开发
+	icon = gfx/interface/icons/invention_icons/prospecting_tech.dds
+	state_construction_mult = 0.1
+	state_migration_pull_mult = 0.25
+	state_infrastructure_mult = 0.05
+	state_market_access_price_impact = 0.025
+}
+
+wyoming_mining_community = {#南方盆地矿区
+	icon = gfx/interface/icons/goods_icons/coal.dds
+	state_infrastructure_mult = 0.1
+	state_migration_pull_mult = 0.25
+	building_group_bg_mining_throughput_add = 0.1
+	building_group_bg_mining_employee_mult = -0.15
+	state_market_access_price_impact = 0.025
+}
+
+pilbara_mining = {#开发皮尔巴拉
+	icon = gfx/interface/icons/invention_icons/prospecting_tech.dds
+	state_construction_mult = 0.1
+	state_migration_pull_mult = 0.25
+	state_infrastructure_mult = 0.1
+	state_market_access_price_impact = 0.025
+}
+
+pilbara_mining_community = {#皮尔巴拉矿区
+	icon = gfx/interface/icons/goods_icons/iron.dds
+	state_infrastructure_mult = 0.1
+	state_migration_pull_mult = 0.25
+	building_group_bg_mining_throughput_add = 0.1
+	building_group_bg_mining_employee_mult = -0.15
+	state_market_access_price_impact = 0.025
+}
+
+ironquadrangle_mining = {#开发河谷铁矿
+	icon = gfx/interface/icons/invention_icons/prospecting_tech.dds
+	state_construction_mult = 0.1
+	state_migration_pull_mult = 0.25
+	state_infrastructure_mult = 0.1
+	state_market_access_price_impact = 0.025
+}
+
+ironquadrangle_mining_community = {#新铁四边形
+	icon = gfx/interface/icons/goods_icons/iron.dds
+	state_infrastructure_mult = 0.1
+	state_migration_pull_mult = 0.25
+	building_group_bg_mining_throughput_add = 0.1
+	building_group_bg_mining_employee_mult = -0.15
+	state_market_access_price_impact = 0.025
+}
+
+mesabi_mining = {#开发苏必利尔湖
+	icon = gfx/interface/icons/invention_icons/prospecting_tech.dds
+	state_construction_mult = 0.05
+	state_migration_pull_mult = 0.15
+	state_infrastructure_mult = 0.05
+	state_market_access_price_impact = 0.025
+}
+
+mesabi_mining_community = {#苏必利尔湖矿区
+	icon = gfx/interface/icons/goods_icons/iron.dds
+	state_infrastructure_mult = 0.05
+	state_migration_pull_mult = 0.15
+	building_group_bg_mining_throughput_add = 0.1
+	building_group_bg_mining_employee_mult = -0.05
+	state_market_access_price_impact = 0.025
+}
+
+serbia_mining = {#开采塞尔维亚
+	icon = gfx/interface/icons/invention_icons/prospecting_tech.dds
+	state_construction_mult = 0.05
+	state_migration_pull_mult = 0.15
+	state_infrastructure_mult = 0.05
+	state_market_access_price_impact = 0.025
+}
+
+serbia_mining_community = {#塞尔维亚煤矿区
+	icon = gfx/interface/icons/goods_icons/coal.dds
+	state_infrastructure_mult = 0.05
+	state_migration_pull_mult = 0.25
+	building_group_bg_mining_throughput_add = 0.05
+	building_group_bg_mining_employee_mult = -0.05
+	state_market_access_price_impact = 0.025
+}
+
+shanxi_mining = {#开采山西
+	icon = gfx/interface/icons/invention_icons/prospecting_tech.dds
+	state_construction_mult = 0.05
+	state_migration_pull_mult = 0.15
+	state_infrastructure_mult = 0.05
+	state_market_access_price_impact = 0.025
+}
+
+shanxi_mining_community = {#山西煤矿区
+	icon = gfx/interface/icons/goods_icons/coal.dds
+	state_infrastructure_mult = 0.05
+	state_migration_pull_mult = 0.25
+	building_group_bg_mining_throughput_add = 0.1
+	building_group_bg_mining_employee_mult = -0.05
+	state_market_access_price_impact = 0.025
+}
+
+###柏林会议修正####################################################################
+berlin_conference_need_peace_modifier = {#正在参加柏林会议
+	icon = gfx/interface/icons/joi_icons/berlin_conference.png
+	country_disallow_aggressive_plays_bool = yes
+}
+
+sign_the_berlin_treaty = {#柏林条约缔约国
+	icon = gfx/interface/icons/joi_icons/berlin_conference.png
+	country_infamy_generation_mult = 0.1
+	interest_group_in_government_approval_add = 1
+	state_trade_advantage_mult = 0.25
+}
+
+###伟人事件修正####################################################################
+lord_kelvin_modifier = {#开尔文勋爵
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_positive.dds
+	country_production_tech_research_speed_mult = 0.025
+}
+
+michael_faraday_modifier = {#迈克尔·法拉第
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_positive.dds
+	country_production_tech_research_speed_mult = 0.025
+}
+
+charles_darwin_modifier = {#查尔斯·达尔文
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_positive.dds
+	country_society_tech_research_speed_mult = 0.025
+	interest_group_ig_devout_approval_add = -2
+}
+
+refuse_charles_darwin = {#反对进化论
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_positive.dds
+	interest_group_approval_add = 1
+}
+
+david_livingstone_modifier = {#大卫·利文斯通
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	state_colony_growth_speed_mult = 0.1
+	state_non_contiguous_incorporation_speed_mult = 0.1
+	country_expedition_events_explorer_mult = 0.25
+}
+
+luke_howard_modifier = {#卢克·霍华德
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_positive.dds
+	country_weekly_innovation_max_add = 10
+}
+
+alexander_fleming_modifier = {#青霉素
+	icon = gfx/interface/icons/invention_icons/antibiotics.dds
+	state_mortality_mult = -0.05
+}
+
+james_joule_modifier = {#詹姆斯·焦耳
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_positive.dds
+	country_production_tech_research_speed_mult = 0.025
+}
+
+charlotte_bronte_modifier = {#《简·爱》
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	interest_group_ig_intelligentsia_pop_attraction_mult = 0.25
+}
+
+george_eliot_modifier = {#玛丽安·埃文斯
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	state_education_access_add = 0.025
+}
+
+thomas_carlyle_modifier = {#托马斯·卡莱尔
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	building_university_throughput_add = 0.1
+	country_influence_mult = 0.05
+}
+
+waldo_emerson_modifier = {#拉尔夫·沃尔多·爱默生
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	interest_group_ig_intelligentsia_pop_attraction_mult = 0.1
+	country_society_tech_research_speed_mult = 0.025
+}
+
+walden_modifier = {#瓦尔登湖
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_legitimacy_govt_total_votes_add = 5
+	state_radicals_from_political_movements_mult = 0.1
+}
+
+civil_disobedience_modifier = {#论公民抗命的责任
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	political_movement_radicalism_add = 0.1
+	country_society_tech_research_speed_mult = 0.025
+}
+
+alfred_marshall_modifier = {#经济学原理
+	icon = gfx/interface/icons/invention_icons/macroeconomics.dds
+	country_minting_mult = 0.1
+	state_education_access_wealth_add = 0.005
+}
+
+on_liberty_modifier = {#论自由
+	icon = gfx/interface/icons/law_icons/parliamentary_republic.dds
+	state_radicals_from_political_movements_mult = 0.1
+	country_legitimacy_govt_total_votes_add = 5
+}
+
+friedrich_nietzsche_modifier = {#尼采
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_society_tech_research_speed_mult = 0.025
+	building_university_throughput_add = 0.1
+}
+
+refuse_friedrich_nietzsche = {#拒绝尼采式虚无主义
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_positive.dds
+	interest_group_approval_add = 1
+}
+
+friedrich_gauss_modifier = {#卡尔·弗里德里希·高斯
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_positive.dds
+	country_production_tech_research_speed_mult = 0.025
+}
+
+george_ohm_modifier = {#乔治·欧姆
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_positive.dds
+	country_production_tech_research_speed_mult = 0.025
+}
+
+joseph_konig_modifier = {#约瑟夫·克尼格
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_positive.dds
+	building_food_industry_throughput_add = 0.1
+	country_production_tech_research_speed_mult = 0.025
+}
+
+wilhelm_siemens_modifier = {#西门子
+	icon = gfx/interface/icons/invention_icons/combustion_engine.dds
+	country_production_tech_research_speed_mult = 0.025
+	building_motor_industry_throughput_add = 0.1
+}
+
+alfred_krupp_modifier = {#阿尔弗雷德·克虏伯
+	icon = gfx/interface/icons/invention_icons/breech_loading_artillery.dds
+	country_production_tech_research_speed_mult = 0.025
+	building_steel_mill_throughput_add = 0.1
+}
+
+
+ontroversial_grand_vizier_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	interest_group_approval_add = -1
+}

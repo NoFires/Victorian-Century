@@ -1284,7 +1284,7 @@ REPLACE_OR_CREATE:pru_wilhelm_III_hohenzollern_template = {#腓特烈 威廉三�
     }
     on_created = {
         set_variable = is_married
-        set_variable = house_hohenzollern
+        set_variable = { name = dynasty_var value = flag:house_hohenzollern }
     }
 }
 
@@ -1391,7 +1391,7 @@ REPLACE_OR_CREATE:pru_wilhelm_IV_hohenzollern_template = {
     }
     on_created = {
         set_variable = is_married
-        set_variable = house_hohenzollern
+        set_variable = { name = dynasty_var value = flag:house_hohenzollern }
     }
 }
 

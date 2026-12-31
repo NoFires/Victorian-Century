@@ -1,0 +1,1321 @@
+﻿#日本帝国
+REPLACE_OR_CREATE:jap_general_terauchi = {
+	first_name = Masatake
+	last_name = Terauchi
+	historical = yes
+	culture = cu:japanese
+	female = no
+	religion = rel:shinto
+	birth_date = 1852.2.5
+	traits = {
+		experienced_defensive_strategist
+		experienced_political_operator
+		honorable
+		direct
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:JAP
+			this = c:JAP
+		}
+		role = general
+		earliest_usage_date = 1873.1.1
+		latest_usage_date = 1919.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:jap_general_kuroki = {
+	first_name = Tamemoto
+	last_name = Kuroki
+	historical = yes
+	culture = cu:japanese
+	female = no
+	religion = rel:shinto
+	birth_date = 1844.5.3
+	traits = {
+		experienced_offensive_planner
+		tactful
+		resupply_commander
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:JAP
+			this = c:JAP
+		}
+		role = general
+		earliest_usage_date = 1865.1.1
+		latest_usage_date = 1909.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:jap_general_yamagata = {
+	first_name = Aritomo
+	last_name = Yamagata
+	historical = yes
+	culture = cu:japanese
+	female = no
+	religion = rel:shinto
+	birth_date = 1838.8.3
+	traits = {
+		experienced_defensive_strategist
+		expert_political_operator
+		surveyor
+		cruel
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:JAP
+			this = c:JAP
+		}
+		role = general
+		earliest_usage_date = 1863.1.1
+		latest_usage_date = 1905.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:jap_general_oyama = {
+	first_name = Iwao
+	last_name = Oyama
+	historical = yes
+	culture = cu:japanese
+	female = no
+	religion = rel:shinto
+	birth_date = 1842.11.12
+	traits = {
+		basic_offensive_planner
+		expert_artillery_commander
+		innovative
+		erudite
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:JAP
+			this = c:JAP
+		}
+		role = general
+		earliest_usage_date = 1862.1.1
+		latest_usage_date = 1904.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:jap_general_kodama = {
+	first_name = Gentaro
+	last_name = Kodama
+	historical = yes
+	culture = cu:japanese
+	female = no
+	religion = rel:shinto
+	birth_date = 1852.3.16
+	traits = {
+		expert_defensive_strategist
+		engineer
+		meticulous
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:JAP
+			this = c:JAP
+		}
+		role = general
+		earliest_usage_date = 1880.1.1
+		latest_usage_date = 1906.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:jap_general_nogi = {
+	first_name = Maresuke
+	last_name = Nogi
+	historical = yes
+	culture = cu:japanese
+	female = no
+	religion = rel:shinto
+	birth_date = 1849.12.25
+	traits = {
+		celebrity_commander
+		expert_offensive_planner
+		reckless
+		brave
+		direct
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:JAP
+			this = c:JAP
+		}
+		role = general
+		earliest_usage_date = 1868.1.1
+		latest_usage_date = 1908.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:jap_general_fukushima = {
+	first_name = Yasumasa
+	last_name = Fukushima
+	historical = yes
+	culture = cu:japanese
+	female = no
+	religion = rel:shinto
+	birth_date = 1852.1.10
+	traits = {
+		explorer
+		basic_defensive_strategist
+		forest_commander
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:JAP
+			this = c:JAP
+		}
+		role = general
+		earliest_usage_date = 1882.1.1
+		latest_usage_date = 1910.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:jap_general_okubo = {
+	first_name = Haruno
+	last_name = Okubo
+	historical = yes
+	culture = cu:japanese
+	female = no
+	religion = rel:shinto
+	birth_date = 1857.8.25
+	traits = {
+		basic_offensive_planner
+		experienced_artillery_commander
+		tactful
+		innovative
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:JAP
+			this = c:JAP
+		}
+		role = general
+		earliest_usage_date = 1887.1.1
+		latest_usage_date = 1915.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:jap_general_kawakami = {
+	first_name = Soroku
+	last_name = Kawakami
+	historical = yes
+	culture = cu:japanese
+	female = no
+	religion = rel:shinto
+	birth_date = 1848.12.6
+	traits = {
+		experienced_offensive_planner
+		cautious
+		surveyor
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:JAP
+			this = c:JAP
+		}
+		role = general
+		earliest_usage_date = 1875.1.1
+		latest_usage_date = 1899.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:jap_general_oga = {
+	first_name = Tatsunosuke
+	last_name = Oga
+	historical = yes
+	culture = cu:japanese
+	female = no
+	religion = rel:shinto
+	birth_date = 1854.10.25
+	traits = {
+		forest_commander
+		reserved
+		traditionalist_commander
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:JAP
+			this = c:JAP
+		}
+		role = general
+		earliest_usage_date = 1884.1.1
+		latest_usage_date = 1908.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:jap_general_arakawa = {
+	first_name = Noriyoshi
+	last_name = Arakawa
+	historical = yes
+	culture = cu:japanese
+	female = no
+	religion = rel:shinto
+	birth_date = 1855.6.12
+	traits = {
+		experienced_defensive_strategist
+		pious
+		meticulous
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:JAP
+			this = c:JAP
+		}
+		role = general
+		earliest_usage_date = 1885.1.1
+		latest_usage_date = 1910.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:jap_general_masatake = {
+	first_name = Terauchi
+	last_name = Masatake
+	historical = yes
+	culture = cu:japanese
+	female = no
+	religion = rel:shinto
+	birth_date = 1852.2.5
+	traits = {
+		resupply_commander
+		engineer
+		basic_defensive_strategist
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:JAP
+			this = c:JAP
+		}
+		role = general
+		earliest_usage_date = 1878.1.1
+		latest_usage_date = 1916.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:jap_general_yui = {
+	first_name = Mitsue
+	last_name = Yui
+	historical = yes
+	culture = cu:japanese
+	female = no
+	religion = rel:shinto
+	birth_date = 1854.5.4
+	traits = {
+		basic_offensive_planner
+		brave
+		romantic
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:JAP
+			this = c:JAP
+		}
+		role = general
+		earliest_usage_date = 1883.1.1
+		latest_usage_date = 1909.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:jap_general_hasegawa = {
+	first_name = Yoshimichi
+	last_name = Hasegawa
+	historical = yes
+	culture = cu:japanese
+	female = no
+	religion = rel:shinto
+	birth_date = 1850.10.1
+	traits = {
+		experienced_offensive_planner
+		pillager
+		cautious
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:JAP
+			this = c:JAP
+		}
+		role = general
+		earliest_usage_date = 1880.1.1
+		latest_usage_date = 1915.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:jap_general_ishimoto = {
+	first_name = Shinroku
+	last_name = Ishimoto
+	historical = yes
+	culture = cu:japanese
+	female = no
+	religion = rel:shinto
+	birth_date = 1854.12.5
+	traits = {
+		experienced_defensive_strategist
+		meticulous
+		engineer
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:JAP
+			this = c:JAP
+		}
+		role = general
+		earliest_usage_date = 1884.1.1
+		latest_usage_date = 1912.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:jap_general_tani = {
+	first_name = Tateki
+	last_name = Tani
+	historical = yes
+	culture = cu:japanese
+	female = no
+	religion = rel:shinto
+	birth_date = 1846.7.3
+	traits = {
+		basic_artillery_commander
+		popular_commander
+		ambitious
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:JAP
+			this = c:JAP
+		}
+		role = general
+		earliest_usage_date = 1876.1.1
+		latest_usage_date = 1905.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:jap_general_michitsura = {
+	first_name = Nozu
+	last_name = Michitsura
+	historical = yes
+	culture = cu:japanese
+	female = no
+	religion = rel:shinto
+	birth_date = 1840.12.17
+	traits = {
+		experienced_offensive_planner
+		tactful
+		forest_commander
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:JAP
+			this = c:JAP
+		}
+		role = general
+		earliest_usage_date = 1870.1.1
+		latest_usage_date = 1904.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:jap_general_yamaguchi = {
+	first_name = Oku
+	last_name = Yasukata
+	historical = yes
+	culture = cu:japanese
+	female = no
+	religion = rel:shinto
+	birth_date = 1847.5.1
+	traits = {
+		surveyor
+		experienced_offensive_planner
+		basic_defensive_strategist
+		reserved
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:JAP
+			this = c:JAP
+		}
+		role = general
+		earliest_usage_date = 1862.1.1
+		latest_usage_date = 1909.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:jap_admiral_suzuki = {
+	first_name = Kantaro
+	last_name = Suzuki
+	historical = yes
+	culture = cu:japanese
+	female = no
+	religion = rel:shinto
+	birth_date = 1868.1.18
+	traits = {
+		basic_naval_commander
+		experienced_political_operator
+		honorable
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:JAP
+			this = c:JAP
+		}
+		role = admiral
+		earliest_usage_date = 1888.1.1
+		latest_usage_date = 1920.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:jap_admiral_togo = {
+	first_name = Heihachiro
+	last_name = Togo
+	historical = yes
+	culture = cu:japanese
+	female = no
+	religion = rel:shinto
+	birth_date = 1848.1.27
+	traits = {
+		expert_naval_commander
+		basic_offensive_planner
+		celebrity_commander
+		brave
+		charismatic
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:JAP
+			this = c:JAP
+		}
+		role = admiral
+		earliest_usage_date = 1868.1.1
+		latest_usage_date = 1910.1.1
+		#guaranteed to spawn if possible
+	}
+}
+# Source: Admiral Togo Heihachiro - Commander at Battle of Tsushima, Russo-Japanese War
+
+REPLACE_OR_CREATE:jap_admiral_kawakami = {
+	first_name = Kiyotaka
+	last_name = Kawakami
+	historical = yes
+	culture = cu:japanese
+	female = no
+	religion = rel:shinto
+	birth_date = 1837.12.6
+	traits = {
+		basic_naval_commander
+		reserved
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:JAP
+			this = c:JAP
+		}
+		role = admiral
+		earliest_usage_date = 1860.1.1
+		latest_usage_date = 1895.1.1
+		#guaranteed to spawn if possible
+	}
+}
+# Source: Kawakami Kiyotaka - Meiji navy admiral and Satsuma domain samurai
+
+REPLACE_OR_CREATE:jap_admiral_arichi = {
+	first_name = Shinanojo
+	last_name = Arichi
+	historical = yes
+	culture = cu:japanese
+	female = no
+	religion = rel:shinto
+	birth_date = 1843.12.12
+	traits = {
+		basic_naval_commander
+		meticulous
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:JAP
+			this = c:JAP
+		}
+		role = admiral
+		earliest_usage_date = 1872.1.1
+		latest_usage_date = 1897.1.1
+		#guaranteed to spawn if possible
+	}
+}
+# Source: Arichi Shinanojo - Admiral in early Meiji navy
+
+REPLACE_OR_CREATE:jap_admiral_ito = {
+	first_name = Sukeyuki
+	last_name = Ito
+	historical = yes
+	culture = cu:japanese
+	female = no
+	religion = rel:shinto
+	birth_date = 1843.6.20
+	traits = {
+		experienced_naval_commander
+		direct
+		persistent
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:JAP
+			this = c:JAP
+		}
+		role = admiral
+		earliest_usage_date = 1873.1.1
+		latest_usage_date = 1900.1.1
+		#guaranteed to spawn if possible
+	}
+}
+# Source: Admiral Ito Sukeyuki - Commander of Combined Fleet in First Sino-Japanese War
+
+REPLACE_OR_CREATE:jap_admiral_kamimura = {
+	first_name = Hikonojo
+	last_name = Kamimura
+	historical = yes
+	culture = cu:japanese
+	female = no
+	religion = rel:shinto
+	birth_date = 1849.11.1
+	traits = {
+		experienced_naval_commander
+		brave
+		persistent
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:JAP
+			this = c:JAP
+		}
+		role = admiral
+		earliest_usage_date = 1870.1.1
+		latest_usage_date = 1910.1.1
+		#guaranteed to spawn if possible
+	}
+}
+# Source: Kamimura Hikonojo - Admiral during Russo-Japanese War
+
+REPLACE_OR_CREATE:jap_general_egawa = {
+	first_name = Hidetatsu
+	last_name = Egawa
+	historical = yes
+	culture = cu:japanese
+	female = no
+	religion = rel:shinto
+	birth_date = 1801.1.1
+	traits = {
+		engineer
+		experienced_defensive_strategist
+		meticulous
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:JAP
+			this = c:JAP
+		}
+		role = general
+		earliest_usage_date = 1836.1.1
+		latest_usage_date = 1855.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:jap_general_takashima = {
+	first_name = Shuhan
+	last_name = Takashima
+	historical = yes
+	culture = cu:japanese
+	female = no
+	religion = rel:shinto
+	birth_date = 1798.1.1
+	traits = {
+		innovative
+		basic_offensive_planner
+		charismatic
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:JAP
+			this = c:JAP
+		}
+		role = general
+		earliest_usage_date = 1836.1.1
+		latest_usage_date = 1860.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:jap_admiral_urita = {
+	first_name = Tadamichi
+	last_name = Urita
+	historical = yes
+	culture = cu:japanese
+	female = no
+	religion = rel:shinto
+	birth_date = 1850.4.30
+	traits = {
+		basic_naval_commander
+		direct
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:JAP
+			this = c:JAP
+		}
+		role = admiral
+		earliest_usage_date = 1880.1.1
+		latest_usage_date = 1905.1.1
+		#guaranteed to spawn if possible
+	}
+}
+# Source: Urita Tadamichi - Rear Admiral during Meiji era
+
+REPLACE_OR_CREATE:jap_admiral_yamamoto = {
+	first_name = Gonnohyoe
+	last_name = Yamamoto
+	historical = yes
+	culture = cu:japanese
+	female = no
+	religion = rel:shinto
+	birth_date = 1852.11.26
+	traits = {
+		experienced_naval_commander
+		ambitious
+		master_bureaucrat
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:JAP
+			this = c:JAP
+		}
+		role = admiral
+		earliest_usage_date = 1880.1.1
+		latest_usage_date = 1915.1.1
+		#guaranteed to spawn if possible
+	}
+}
+# Source: Yamamoto Gonnohyoe - Fleet Admiral, later Navy Minister and Prime Minister
+REPLACE_OR_CREATE:jap_admiral_yamaya_tanin = {
+	first_name = Tanin
+	last_name = Yamaya
+	historical = yes
+	culture = cu:japanese
+	female = no
+	religion = rel:shinto
+	birth_date = 1866.10.11
+	traits = {
+		experienced_naval_commander
+		meticulous
+		charismatic
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:JAP
+			this = c:JAP
+		}
+		role = admiral
+		earliest_usage_date = 1898.1.1
+		latest_usage_date = 1926.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:jap_admiral_kawase_masataka = {
+	first_name = Masataka
+	last_name = Kawase
+	historical = yes
+	culture = cu:japanese
+	female = no
+	religion = rel:shinto
+	birth_date = 1840.5.10
+	traits = {
+		basic_naval_commander
+		traditionalist_commander
+		brave
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:JAP
+			this = c:JAP
+		}
+		role = admiral
+		earliest_usage_date = 1870.1.1
+		latest_usage_date = 1895.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:jap_admiral_saito_makoto = {
+	first_name = Makotojp
+	last_name = Saito
+	historical = yes
+	culture = cu:japanese
+	female = no
+	religion = rel:shinto
+	birth_date = 1858.10.27
+	traits = {
+		experienced_naval_commander
+		cautious
+		pious
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:JAP
+			this = c:JAP
+		}
+		role = admiral
+		earliest_usage_date = 1895.1.1
+		latest_usage_date = 1926.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:jap_admiral_shimada_shigetaro = {
+	first_name = Shigetaro
+	last_name = Shimada
+	historical = yes
+	culture = cu:japanese
+	female = no
+	religion = rel:shinto
+	birth_date = 1883.9.24
+	traits = {
+		basic_naval_commander
+		charismatic
+		ambitious
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:JAP
+			this = c:JAP
+		}
+		role = admiral
+		earliest_usage_date = 1908.1.1
+		latest_usage_date = 1941.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:jap_admiral_hara_takashi = {
+	first_name = Takashi
+	last_name = Hara
+	historical = yes
+	culture = cu:japanese
+	female = no
+	religion = rel:shinto
+	birth_date = 1856.2.9
+	traits = {
+		basic_naval_commander
+		reserved
+		meticulous
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:JAP
+			this = c:JAP
+		}
+		role = admiral
+		earliest_usage_date = 1890.1.1
+		latest_usage_date = 1919.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:jap_admiral_kato_hiroharu = {
+	first_name = Hiroharu
+	last_name = Kato
+	historical = yes
+	culture = cu:japanese
+	female = no
+	religion = rel:shinto
+	birth_date = 1870.3.28
+	traits = {
+		experienced_naval_commander
+		brave
+		honorable
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:JAP
+			this = c:JAP
+		}
+		role = admiral
+		earliest_usage_date = 1900.1.1
+		latest_usage_date = 1926.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:jap_admiral_namiki_shuzo = {
+	first_name = Shuzo
+	last_name = Namiki
+	historical = yes
+	culture = cu:japanese
+	female = no
+	religion = rel:shinto
+	birth_date = 1866.9.12
+	traits = {
+		basic_naval_commander
+		innovative
+		honorable
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:JAP
+			this = c:JAP
+		}
+		role = admiral
+		earliest_usage_date = 1895.1.1
+		latest_usage_date = 1919.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:jap_admiral_yoshida_masujima = {
+	first_name = Masujima
+	last_name = Yoshida
+	historical = yes
+	culture = cu:japanese
+	female = no
+	religion = rel:shinto
+	birth_date = 1871.1.22
+	traits = {
+		basic_naval_commander
+		cautious
+		honorable
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:JAP
+			this = c:JAP
+		}
+		role = admiral
+		earliest_usage_date = 1900.1.1
+		latest_usage_date = 1926.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:jap_general_fujita = {
+	first_name = Toko
+	last_name = Fujita
+	historical = yes
+	culture = cu:japanese
+	female = no
+	birth_date = 1806.5.4
+	ideology = ideology_mitogaku
+	traits = {
+		charismatic
+		innovative
+		erudite
+		basic_offensive_planner
+	}
+
+	commander_usage = {
+		country_trigger = {
+			exists = c:JAP
+			this = c:JAP
+		}
+		role = general
+		earliest_usage_date = 1836.1.1
+		latest_usage_date = 1855.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:jap_admiral_katsu = {
+	first_name = Kaishu
+	last_name = Katsu
+	historical = yes
+	culture = cu:japanese
+	female = no
+	birth_date = 1823.3.12
+	ideology = ideology_traditionalist
+	traits = {
+		experienced_naval_commander
+		innovative
+		tactful
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:JAP
+			this = c:JAP
+		}
+		role = admiral
+		earliest_usage_date = 1844.1.1
+		latest_usage_date = 1899.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:jap_admiral_nakajima = {
+	first_name = Saburosuke
+	last_name = Nakajima
+	historical = yes
+	culture = cu:japanese
+	female = no
+	birth_date = 1821.1.1
+	ideology = ideology_traditionalist
+	traits = {
+		brave
+		basic_naval_commander
+		honorable
+	}
+
+	commander_usage = {
+		country_trigger = {
+			exists = c:JAP
+			this = c:JAP
+		}
+		role = admiral
+		earliest_usage_date = 1842.1.1
+		latest_usage_date = 1869.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:jap_admiral_mukai = {
+	first_name = Tadamasa
+	last_name = Mukai
+	historical = yes
+	culture = cu:japanese
+	female = no
+	birth_date = 1797.1.1
+	ideology = ideology_traditionalist
+	traits = {
+		basic_naval_commander
+		honorable
+		cautious
+	}
+
+	commander_usage = {
+		country_trigger = {
+			exists = c:JAP
+			this = c:JAP
+		}
+		role = admiral
+		earliest_usage_date = 1836.1.1
+		latest_usage_date = 1855.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:jap_admiral_ono = {
+	first_name = Tomogoro
+	last_name = Ono
+	historical = yes
+	culture = cu:japanese
+	female = no
+	birth_date = 1818.1.1
+	ideology = ideology_traditionalist
+	traits = {
+		engineer
+		innovative
+		basic_naval_commander
+	}
+
+	commander_usage = {
+		country_trigger = {
+			exists = c:JAP
+			this = c:JAP
+		}
+		role = admiral
+		earliest_usage_date = 1845.1.1
+		latest_usage_date = 1868.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:jap_general_omura = {
+	first_name = Masujiro
+	last_name = Omura
+	historical = yes
+	culture = cu:japanese
+	female = no
+	birth_date = 1824.5.30
+	ideology = ideology_shojoi
+	traits = {
+		engineer
+		innovative
+		expert_offensive_planner
+		experienced_artillery_commander
+	}
+
+	commander_usage = {
+		country_trigger = {
+			exists = c:JAP
+			this = c:JAP
+		}
+		role = general
+		earliest_usage_date = 1846.1.1
+		latest_usage_date = 1869.12.7
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:jap_general_yamada = {
+	first_name = Akiyoshi
+	last_name = Yamada
+	historical = yes
+	culture = cu:japanese
+	female = no
+	birth_date = 1844.7.18
+	ideology = ideology_shojoi
+	traits = {
+		experienced_offensive_planner
+		experienced_defensive_strategist
+		tactful
+		forest_commander
+	}
+
+	commander_usage = {
+		country_trigger = {
+			exists = c:JAP
+			this = c:JAP
+		}
+		role = general
+		earliest_usage_date = 1866.1.1
+		latest_usage_date = 1892.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:jap_general_itagaki = {
+	first_name = Taisuke
+	last_name = Itagaki
+	historical = yes
+	culture = cu:japanese
+	female = no
+	birth_date = 1837.5.21
+	ideology = ideology_shojoi
+	traits = {
+		charismatic
+		brave
+		basic_offensive_planner
+		experienced_political_operator
+	}
+
+	commander_usage = {
+		country_trigger = {
+			exists = c:JAP
+			this = c:JAP
+		}
+		role = general
+		earliest_usage_date = 1857.1.1
+		latest_usage_date = 1885.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:jap_general_saigo = {
+	first_name = Takamori
+	last_name = Saigo
+	historical = yes
+	culture = cu:japanese
+	female = no
+	birth_date = 1828.1.23
+	ideology = ideology_shojoi
+	traits = {
+		charismatic
+        brave
+        celebrity_commander
+        experienced_political_operator
+        expert_offensive_planner
+        plains_commander
+	}
+
+	commander_usage = {
+		country_trigger = {
+			exists = c:JAP
+			this = c:JAP
+		}
+		role = general
+		earliest_usage_date = 1847.1.1
+		latest_usage_date = 1877.9.24
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:jap_general_kirino = {
+	first_name = Toshiaki
+	last_name = Kirino
+	historical = yes
+	culture = cu:japanese
+	female = no
+	birth_date = 1838.12.11
+	ideology = ideology_shojoi
+	traits = {
+		brave
+		reckless
+		experienced_offensive_planner
+		experienced_artillery_commander
+	}
+
+	commander_usage = {
+		country_trigger = {
+			exists = c:JAP
+			this = c:JAP
+		}
+		role = general
+		earliest_usage_date = 1858.1.1
+		latest_usage_date = 1877.9.24
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:jap_general_shinohara = {
+	first_name = Kunimoto
+	last_name = Shinohara
+	historical = yes
+	culture = cu:japanese
+	female = no
+	birth_date = 1837.1.1
+	ideology = ideology_shojoi
+	traits = {
+		brave
+		direct
+		experienced_offensive_planner
+		surveyor
+	}
+
+	commander_usage = {
+		country_trigger = {
+			exists = c:JAP
+			this = c:JAP
+		}
+		role = general
+		earliest_usage_date = 1858.1.1
+		latest_usage_date = 1877.8.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:jap_general_otori = {
+	first_name = Keisuke
+	last_name = Otori
+	historical = yes
+	culture = cu:japanese
+	female = no
+	birth_date = 1833.4.9
+	traits = {
+		engineer
+		experienced_defensive_strategist
+		innovative
+	}
+
+	commander_usage = {
+		country_trigger = {
+			exists = c:JAP
+			this = c:JAP
+		}
+		role = general
+		earliest_usage_date = 1858.1.1
+		latest_usage_date = 1880.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:jap_general_hijikata = {
+	first_name = Toshizo
+	last_name = Hijikata
+	historical = yes
+	culture = cu:japanese
+	female = no
+	birth_date = 1835.5.31
+	dna = ecchi_dna_hijikata_toshizo #副组长
+	home_region = STATE_KANTO
+	traits = {
+		brave
+		direct
+		reckless
+		expert_offensive_planner
+		surveyor
+	}
+
+	commander_usage = {
+		country_trigger = {
+			exists = c:JAP
+			this = c:JAP
+		}
+		role = general
+		earliest_usage_date = 1864.1.1
+		latest_usage_date = 1869.6.20
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:jap_admiral_enomoto = {
+	first_name = Takeaki
+	last_name = Enomoto
+	historical = yes
+	culture = cu:japanese
+	female = no
+	birth_date = 1836.8.25
+	traits = {
+		experienced_naval_commander
+		innovative
+		brave
+	}
+
+	commander_usage = {
+		country_trigger = {
+			exists = c:JAP
+			this = c:JAP
+		}
+		role = admiral
+		earliest_usage_date = 1855.1.1
+		latest_usage_date = 1908.10.26
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:jap_general_katamori = {
+	first_name = Katamori
+	last_name = Matsudaira
+	historical = yes
+	culture = cu:japanese
+	female = no
+	birth_date = 1836.2.15
+	ideology = ideology_traditionalist
+	traits = {
+		honorable
+		experienced_defensive_strategist
+		pious
+		experienced_political_operator
+	}
+
+	commander_usage = {
+		country_trigger = {
+			exists = c:JAP
+			this = c:JAP
+		}
+		role = general
+		earliest_usage_date = 1858.1.1
+		latest_usage_date = 1893.12.5
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:jap_general_sadamichi = {
+	first_name = Sadamichi
+	last_name = Matsudaira
+	historical = yes
+	culture = cu:japanese
+	female = no
+	birth_date = 1847.9.15
+	ideology = ideology_traditionalist
+	traits = {
+		brave
+		direct
+		experienced_offensive_planner
+		honorable
+	}
+
+	commander_usage = {
+		country_trigger = {
+			exists = c:JAP
+			this = c:JAP
+		}
+		role = general
+		earliest_usage_date = 1865.1.1
+		latest_usage_date = 1908.7.26
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:jap_general_ijichi = {
+	first_name = Masaharu
+	last_name = Ijichi
+	historical = yes
+	culture = cu:japanese
+	female = no
+	birth_date = 1845.9.20
+	ideology = ideology_shojoi
+	traits = {
+		expert_defensive_strategist
+		trench_rat
+		surveyor
+		experienced_political_operator
+	}
+
+	commander_usage = {
+		country_trigger = {
+			exists = c:JAP
+			this = c:JAP
+		}
+		role = general
+		earliest_usage_date = 1864.1.1
+		latest_usage_date = 1917.1.1
+		#guaranteed to spawn if possible
+	}
+}

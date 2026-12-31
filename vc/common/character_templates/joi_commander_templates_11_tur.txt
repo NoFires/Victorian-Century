@@ -1,0 +1,555 @@
+﻿#奥斯曼帝国
+REPLACE_OR_CREATE:tur_general_omer = {
+	first_name = Omer
+	last_name = Pasha
+	historical = yes
+	culture = cu:serb
+	female = no
+	religion = rel:sunni
+	birth_date = 1806.9.20
+	traits = {
+		experienced_offensive_planner
+		brave
+		innovative
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:TUR
+			this = c:TUR
+		}
+		role = general
+		earliest_usage_date = 1836.1.1
+		latest_usage_date = 1871.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:tur_general_abdulkerim = {
+	first_name = Abdulkerim
+	last_name = Pasha
+	historical = yes
+	culture = cu:turkish
+	female = no
+	religion = rel:sunni
+	birth_date = 1807.1.1
+	traits = {
+		experienced_defensive_strategist
+		traditionalist_commander
+		meticulous
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:TUR
+			this = c:TUR
+		}
+		role = general
+		earliest_usage_date = 1853.1.1
+		latest_usage_date = 1877.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:tur_general_mukhtar = {
+	first_name = Muhtar
+	last_name = Pasha
+	historical = yes
+	culture = cu:turkish
+	female = no
+	religion = rel:sunni
+	birth_date = 1839.3.1
+	traits = {
+		experienced_offensive_planner
+		engineer
+		brave
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:TUR
+			this = c:TUR
+		}
+		role = general
+		earliest_usage_date = 1867.1.1
+		latest_usage_date = 1910.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:tur_general_rustu = {
+	first_name = Rustu
+	last_name = Pasha
+	historical = yes
+	culture = cu:turkish
+	female = no
+	religion = rel:sunni
+	birth_date = 1835.6.10
+	traits = {
+		stalwart_defender
+		direct
+		traditionalist_commander
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:TUR
+			this = c:TUR
+		}
+		role = general
+		earliest_usage_date = 1865.1.1
+		latest_usage_date = 1898.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:tur_general_mehmed_emin_namik = {
+	first_name = Mehmed_Emin
+	last_name = Namik
+	historical = yes
+	culture = cu:turkish
+	female = no
+	religion = rel:sunni
+	birth_date = 1804.1.1
+	traits = {
+		experienced_defensive_strategist
+		engineer
+		master_bureaucrat
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:TUR
+			this = c:TUR
+		}
+		role = general
+		earliest_usage_date = 1836.1.1
+		latest_usage_date = 1852.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:tur_general_mehmed_hafiz = {
+	first_name = Mehmed
+	last_name = Hafiz
+	historical = yes
+	culture = cu:turkish
+	female = no
+	religion = rel:sunni
+	birth_date = 1790.1.1
+	traits = {
+		experienced_defensive_strategist
+		cautious
+		reserved
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:TUR
+			this = c:TUR
+		}
+		role = general
+		earliest_usage_date = 1836.1.1
+		latest_usage_date = 1842.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:tur_general_aziz = {
+	first_name = Aziz
+	last_name = Pasha
+	historical = yes
+	culture = cu:turkish
+	female = no
+	religion = rel:sunni
+	birth_date = 1834.1.1
+	traits = {
+		experienced_defensive_strategist
+		cautious
+		surveyor
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:TUR
+			this = c:TUR
+		}
+		role = general
+		earliest_usage_date = 1865.1.1
+		latest_usage_date = 1890.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:tur_general_edhem = {
+	first_name = Edhem
+	last_name = Pasha
+	historical = yes
+	culture = cu:turkish
+	female = no
+	religion = rel:sunni
+	birth_date = 1844.1.1
+	traits = {
+		expert_offensive_planner
+		direct
+		engineer
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:TUR
+			this = c:TUR
+		}
+		role = general
+		earliest_usage_date = 1875.1.1
+		latest_usage_date = 1909.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:tur_general_kamil = {
+	first_name = Kamil
+	last_name = Pasha
+	historical = yes
+	culture = cu:turkish
+	female = no
+	religion = rel:sunni
+	birth_date = 1858.4.1
+	traits = {
+		persistent
+		experienced_political_operator
+		basic_defensive_strategist
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:TUR
+			this = c:TUR
+		}
+		role = general
+		earliest_usage_date = 1895.1.1
+		latest_usage_date = 1920.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:tur_general_mahmud = {
+	first_name = Mahmud
+	last_name = Muhtar
+	historical = yes
+	culture = cu:turkish
+	female = no
+	religion = rel:sunni
+	birth_date = 1867.5.20
+	traits = {
+		experienced_offensive_planner
+		charismatic
+		engineer
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:TUR
+			this = c:TUR
+		}
+		role = general
+		earliest_usage_date = 1895.1.1
+		latest_usage_date = 1919.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:tur_general_abdullah = {
+	first_name = Abdullah
+	last_name = Pasha
+	historical = yes
+	culture = cu:turkish
+	female = no
+	religion = rel:sunni
+	birth_date = 1861.2.1
+	traits = {
+		experienced_defensive_strategist
+		meticulous
+		traditionalist_commander
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:TUR
+			this = c:TUR
+		}
+		role = general
+		earliest_usage_date = 1895.1.1
+		latest_usage_date = 1914.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:tur_general_azizsami = {
+	first_name = Aziz
+	last_name = Sami
+	historical = yes
+	culture = cu:turkish
+	female = no
+	religion = rel:sunni
+	birth_date = 1864.7.1
+	traits = {
+		surveyor
+		reserved
+		basic_defensive_strategist
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:TUR
+			this = c:TUR
+		}
+		role = general
+		earliest_usage_date = 1895.1.1
+		latest_usage_date = 1918.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:tur_general_izzet = {
+	first_name = Izzet
+	last_name = Pasha
+	historical = yes
+	culture = cu:turkish
+	female = no
+	religion = rel:sunni
+	birth_date = 1864.9.30
+	traits = {
+		experienced_political_operator
+		experienced_defensive_strategist
+		cautious
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:TUR
+			this = c:TUR
+		}
+		role = general
+		earliest_usage_date = 1905.1.1
+		latest_usage_date = 1919.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:tur_general_salih = {
+	first_name = Salih
+	last_name = Zeki
+	historical = yes
+	culture = cu:turkish
+	female = no
+	religion = rel:sunni
+	birth_date = 1860.5.1
+	traits = {
+		plains_commander
+		direct
+		experienced_offensive_planner
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:TUR
+			this = c:TUR
+		}
+		role = general
+		earliest_usage_date = 1890.1.1
+		latest_usage_date = 1919.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:tur_general_halil = {
+	first_name = Halil
+	last_name = Kut
+	historical = yes
+	culture = cu:turkish
+	female = no
+	religion = rel:sunni
+	birth_date = 1881.1.1
+	traits = {
+		expert_offensive_planner
+		brave
+		pillager
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:TUR
+			this = c:TUR
+		}
+		role = general
+		earliest_usage_date = 1910.1.1
+		latest_usage_date = 1920.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:tur_general_kemal = {#凯末尔
+	first_name = Mustafa
+	last_name = Kemal
+	historical = yes
+	culture = cu:turkish
+	female = no
+	religion = rel:sunni
+	birth_date = 1881.5.19
+	traits = {
+		expert_defensive_strategist
+		charismatic
+		innovative
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:TUR
+			this = c:TUR
+		}
+		role = general
+		earliest_usage_date = 1911.1.1
+		latest_usage_date = 1920.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:tur_general_ihsan = {
+	first_name = Ihsan
+	last_name = Sabis
+	historical = yes
+	culture = cu:turkish
+	female = no
+	religion = rel:sunni
+	birth_date = 1882.6.1
+	traits = {
+		experienced_naval_commander
+		engineer
+		direct
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:TUR
+			this = c:TUR
+		}
+		role = general
+		earliest_usage_date = 1912.1.1
+		latest_usage_date = 1920.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:tur_admiral_hassan = {
+	first_name = Hassan
+	last_name = Rami
+	historical = yes
+	culture = cu:turkish
+	female = no
+	religion = rel:sunni
+	birth_date = 1842.1.1
+	traits = {
+		experienced_naval_commander
+		engineer
+		traditionalist_commander
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:TUR
+			this = c:TUR
+		}
+		role = admiral
+		earliest_usage_date = 1875.1.1
+		latest_usage_date = 1905.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:tur_admiral_ismail = {
+	first_name = Ismail
+	last_name = Hakki
+	historical = yes
+	culture = cu:turkish
+	female = no
+	religion = rel:sunni
+	birth_date = 1863.4.15
+	traits = {
+		experienced_naval_commander
+		explorer
+		cautious
+		innovative
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:TUR
+			this = c:TUR
+		}
+		role = admiral
+		earliest_usage_date = 1890.1.1
+		latest_usage_date = 1918.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:tur_admiral_ali = {
+	first_name = Ali
+	last_name = Saib
+	historical = yes
+	culture = cu:turkish
+	female = no
+	religion = rel:sunni
+	birth_date = 1859.8.10
+	traits = {
+		experienced_naval_commander
+		reserved
+		dockyard_master
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:TUR
+			this = c:TUR
+		}
+		role = admiral
+		earliest_usage_date = 1885.1.1
+		latest_usage_date = 1919.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:tur_admiral_mahmud = {
+	first_name = Mahmud
+	last_name = Pasha
+	historical = yes
+	culture = cu:turkish
+	female = no
+	religion = rel:sunni
+	birth_date = 1800.1.1
+	traits = {
+		experienced_naval_commander
+		direct
+		innovative
+		traditionalist_commander
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:TUR
+			this = c:TUR
+		}
+		role = admiral
+		earliest_usage_date = 1845.1.1
+		latest_usage_date = 1858.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:tur_admiral_kayserili_ahmed = {
+	first_name = Ahmed
+	last_name = Kayserili
+	historical = yes
+	culture = cu:turkish
+	female = no
+	religion = rel:sunni
+	birth_date = 1806.1.1
+	traits = {
+		experienced_naval_commander
+		ambitious
+		dockyard_master
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:TUR
+			this = c:TUR
+		}
+		role = admiral
+		earliest_usage_date = 1836.1.1
+		latest_usage_date = 1855.1.1
+		#guaranteed to spawn if possible
+	}
+}
+REPLACE_OR_CREATE:tur_admiral_ahmed_fevzi = {
+	first_name = Ahmed
+	last_name = Fevzi
+	historical = yes
+	culture = cu:turkish
+	female = no
+	religion = rel:sunni
+	birth_date = 1780.1.1
+	traits = {
+		basic_naval_commander
+		cocaine_addiction
+		traditionalist_commander
+	}
+	commander_usage = {
+		country_trigger = {
+			exists = c:TUR
+			this = c:TUR
+		}
+		role = admiral
+		earliest_usage_date = 1836.1.1
+		latest_usage_date = 1842.1.1
+		#guaranteed to spawn if possible
+	}
+}

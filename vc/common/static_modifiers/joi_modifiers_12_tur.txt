@@ -1,0 +1,1583 @@
+﻿###奥斯曼修正####################################################################
+edict_of_gulhane_1_modifier = {#马哈茂德的遗产
+	icon = gfx/interface/icons/joi_icons/peter_the_great_of_turkey.png
+	country_authority_mult = 0.0625
+	state_decree_cost_mult = -0.0375
+	country_law_enactment_success_add = 0.025
+	country_legitimacy_headofstate_add = 3.75
+	country_tech_spread_mult = 0.055
+}
+
+edict_of_gulhane_2_modifier = {#重塑正规军
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	building_training_rate_mult = 0.25
+	interest_group_ig_armed_forces_approval_add = 3
+	country_military_goods_cost_mult = -0.1
+	country_military_tech_research_speed_mult = 0.1
+}
+
+edict_of_gulhane_3_modifier = {#马哈茂德的遗产
+	icon = gfx/interface/icons/joi_icons/peter_the_great_of_turkey.png
+	country_authority_mult = 0.0375
+	country_legitimacy_headofstate_add = 3.75
+	country_tech_spread_mult = 0.0375
+	state_decree_cost_mult = -0.025
+}
+
+edict_of_gulhane_4_modifier = {#马哈茂德的遗产
+	icon = gfx/interface/icons/joi_icons/peter_the_great_of_turkey.png
+	country_authority_mult = 0.025
+	country_legitimacy_headofstate_add = 1.25
+	country_influence_mult = 0.0375
+	state_decree_cost_mult = -0.025
+}
+
+peter_the_great_of_turkey_je_modifier = {#马哈茂德改革
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	political_movement_radicalism_from_enactment_approval_mult = 0.1
+	political_movement_radicalism_from_enactment_disapproval_mult = -0.1
+	country_tech_spread_add = 50
+	country_law_enactment_speed_mult = 0.25
+	interest_group_ig_intelligentsia_pol_str_mult = 1
+}
+
+tanzimat_main_modifier = {#花厅御诏
+	icon = gfx/interface/icons/joi_icons/tanzimat_main.png
+	country_law_enactment_speed_mult = 0.1
+	political_movement_radicalism_add = -0.15
+	political_movement_radicalism_from_enactment_approval_mult = 0.25
+	political_movement_radicalism_from_enactment_disapproval_mult = -0.25
+}
+
+ottoman_reform_edict_modifier = {#帝国改革敕令
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	political_movement_radicalism_add = -0.1
+	interest_group_ig_devout_approval_add = -10
+	state_pop_support_movement_religious_majority_mult = 0.25
+	state_pop_support_movement_religious_minority_mult = 0.25
+}
+
+tanzimat_modern_army_modifier = {#尼扎米奥尔杜
+	icon = gfx/interface/icons/joi_icons/tanzimat_main.png
+	country_infamy_generation_mult = -0.25
+	unit_kill_rate_add = 0.05
+	unit_morale_damage_mult = 0.15
+}
+
+tanzimat_modern_laws_modifier = {#杜斯图尔法典
+	icon = gfx/interface/icons/joi_icons/tanzimat_main.png
+	state_loyalism_increases_full_acceptance_mult = 0.10
+	state_working_adult_ratio_add = 0.025
+	country_acceptance_no_shared_heritage_trait_add = 10
+}
+
+tanzimat_modern_economy_modifier = {#奥斯曼工业规划局
+	icon = gfx/interface/icons/joi_icons/tanzimat_main.png
+	country_max_companies_add = 1
+	country_tech_spread_mult = 0.1
+	building_group_bg_manufacturing_throughput_add = 0.1
+}
+
+tanzimat_modern_education_modifier = {#奥斯曼世俗化
+	icon = gfx/interface/icons/joi_icons/tanzimat_main.png
+	country_weekly_innovation_max_add = 10
+	state_education_access_add = 0.1
+	country_acceptance_shared_religious_trait_group_add = 10
+}
+
+tanzimat_powerful_interest_group = {#坦齐马特改革家
+	icon = gfx/interface/icons/joi_icons/tanzimat_main.png
+	interest_group_pol_str_mult = 1
+	interest_group_pop_attraction_mult = 0.15
+}
+
+leader_of_mahsusa_modifier = {#马赫苏萨委员会
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	interest_group_pol_str_mult = 1
+	interest_group_approval_add = -2
+}
+
+refuse_islamic_laws_modifier = {#世俗法统治
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	interest_group_pol_str_mult = 0.5
+	interest_group_approval_add = 1
+}
+
+ottoman_civil_code_modifier = {#奥斯曼民法典
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_loyalists_from_legitimacy_mult = 0.15
+	state_turmoil_effects_mult = -0.2
+	state_tax_capacity_mult = 0.1
+}
+
+keep_islamic_laws_modifier = {#保留伊斯兰教法
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	interest_group_pol_str_mult = 1
+	interest_group_approval_add = 3
+}
+
+vilayet_act_event_1_modifier = {#维拉耶特制度
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_positive.dds
+	country_tech_spread_mult = 0.15
+	country_loyalism_increases_full_acceptance_mult = 0.1
+	state_capitalists_investment_pool_efficiency_mult = 0.2
+	state_aristocrats_investment_pool_efficiency_mult = 0.2
+}
+
+vilayet_act_event_2_modifier = {#维拉耶特制度
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_positive.dds
+	state_capitalists_investment_pool_efficiency_mult = 0.1
+	country_bureaucracy_mult = 0.15
+	state_capitalists_investment_pool_efficiency_mult = 0.2
+	state_aristocrats_investment_pool_efficiency_mult = 0.2
+}
+
+vilayet_act_event_3_modifier = {#维拉耶特制度
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_positive.dds
+	country_authority_add = 100
+	political_movement_radicalism_add = -0.15
+	state_capitalists_investment_pool_efficiency_mult = 0.2
+	state_aristocrats_investment_pool_efficiency_mult = 0.2
+}
+
+mansur_army_1_modifier = {#奥斯曼军官学院
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	unit_army_experience_gain_mult = 0.25
+	country_military_tech_research_speed_mult = 0.1
+}
+
+mansur_army_2_modifier = {#普遍士兵训练
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_positive.dds
+	building_training_rate_mult = -0.5
+	state_pop_qualifications_mult = 0.5
+	state_education_access_add = 0.1
+	building_mobilization_cost_mult = 0.1
+}
+
+tur_education_act_1_modifier = {#制度化教法教育
+	icon = gfx/interface/icons/law_icons/religious_schools.dds
+	state_birth_rate_mult = 0.1
+	state_conversion_mult = 0.25
+	interest_group_ig_devout_approval_add = 3
+}
+
+tur_education_act_2_modifier = {#世俗化教育体系
+	icon = gfx/interface/icons/law_icons/public_schools.dds
+	country_tech_research_speed_mult = 0.1
+	state_assimilation_mult = 0.25
+	interest_group_ig_intelligentsia_approval_add = 3
+}
+
+angry_landowners_tur_modifier = {#对土地政策不满
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	interest_group_ig_landowners_approval_add = -5
+}
+
+angry_farmers_tur_modifier = {#对土地政策不满
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	interest_group_ig_rural_folk_approval_add = -5
+}
+
+great_eastern_railways_privatization = {#东方铁路特许状
+	icon = gfx/interface/icons/company_icons/historical_company_icons/chemins_de_fer_orientaux.dds
+	country_max_companies_add = 1
+	state_capitalists_investment_pool_efficiency_mult = 0.1
+	country_leverage_resistance_mult = -0.25
+}
+
+great_eastern_railways_nationalization = {#东方铁路事务局
+	icon = gfx/interface/icons/company_icons/historical_company_icons/chemins_de_fer_orientaux.dds
+	country_max_companies_add = 1
+	country_government_dividends_efficiency_add = 0.05
+	country_bureaucrats_pol_str_mult = 0.15
+}
+
+reform_imperial_arsenal_spending_modifier = {#聘请外国工程师
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_expenses_add = 1
+}
+
+reform_imperial_arsenal_icome_modifier = {#遣奥斯曼技术援助
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	country_tax_income_add = 1
+}
+
+ottoman_imperial_arsenal_company_character_modifier = {#金角湾与加拉塔帝国军械库
+	icon = gfx/interface/icons/company_icons/historical_company_icons/imperial_arsenal.dds
+	country_free_charters_add = 2
+	country_max_companies_add = 1
+}
+
+ottoman_imperial_arsenal_bad_shipyards = {#过时的造船厂
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_negative.dds
+	building_shipyard_throughput_add = -0.33
+	ship_hull_damage_mult = -0.1
+	ship_crew_damage_mult = -0.1
+}
+
+ottoman_imperial_arsenal_bad_arms_industy = {#低效的火炮铸造
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
+	building_artillery_foundry_throughput_add = -0.33
+	unit_combat_unit_type_cannon_artillery_offense_mult = -0.15
+	unit_combat_unit_type_mobile_artillery_offense_mult = -0.15
+}
+
+ottoman_imperial_arsenal_bad_mechanical = {#陈旧的机械工坊
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_negative.dds
+	country_company_throughput_bonus_add = -0.15
+	building_arms_industry_throughput_add = -0.33
+}
+
+muhtar_system_old_modifier = {#穆赫塔尔宗族
+	icon = gfx/interface/icons/law_icons/manorialism.dds
+	state_tax_capacity_mult = 0.15
+	state_birth_rate_mult = 0.1
+	state_radicals_from_political_movements_mult = 0.25
+}
+
+muhtar_system_general_modifier = {#穆赫塔尔体系
+	icon = gfx/interface/icons/law_icons/manorialism.dds
+	state_bureaucracy_population_base_cost_factor_mult = -0.05
+	country_government_dividends_efficiency_add = -0.1
+	state_farmers_investment_pool_efficiency_mult = 0.1
+	country_farmers_pol_str_mult = 0.5
+}
+
+muhtar_system_new_modifier = {#法定穆赫塔尔
+	icon = gfx/interface/icons/law_icons/freeholders.dds
+	state_tax_capacity_mult = 0.25
+	state_working_adult_ratio_add = 0.05
+	state_pop_pol_str_mult = 0.15
+}
+
+healthy_man_of_europe_modifier = {#欧洲健夫
+	icon = gfx\interface\icons\achievements\healthy_man_of_europe.dds
+	state_working_adult_ratio_add = 0.025
+	country_prestige_mult = 0.1
+	interest_group_ig_intelligentsia_pol_str_mult = 0.5
+	interest_group_ig_intelligentsia_approval_add = 3
+}
+
+hejaz_railway_donate_modifier = {#圣城铁路募捐款
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	country_influence_mult = 0.05
+	state_aristocrats_investment_pool_efficiency_mult = 0.1
+	state_capitalists_investment_pool_efficiency_mult = 0.1
+	state_clergymen_investment_pool_efficiency_mult = 0.1
+}
+
+hejaz_railway_donate_state_modifier = {#宗教热情
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	building_group_bg_infrastructure_construction_efficiency_add = 0.1
+	state_migration_pull_add = 5
+}
+
+master_of_syria_tur_modifier = {#重夺叙利亚
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_prestige_add = 100
+	country_diplomatic_play_maneuvers_add = 20
+	state_contiguous_incorporation_speed_mult = 0.33
+}
+
+ottoman_conquest_modifier = {#真主之剑
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_diplomatic_play_maneuvers_add = 30
+	country_radicals_from_conquest_mult = -0.15
+	state_conscription_rate_add = 0.01
+}
+
+ottoman_conquest_fail_modifier = {#失败的征服
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_diplomatic_play_maneuvers_add = -25
+	country_prestige_mult = -0.2
+	country_authority_mult = -0.2
+}
+
+sharia_law_loser = {#法律问题失败
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	interest_group_pol_str_mult = -0.25
+	interest_group_approval_add = -2
+}
+
+sharia_law_winner = {#法律问题获胜
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	interest_group_pol_str_mult = 0.25
+	interest_group_approval_add = 2
+}
+
+sharia_law_leader = {#沙里亚法的捍卫者
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	character_popularity_add = 50
+}
+
+gurush_devaluation_leads_inflation = {#古鲁什币贬损带来通货膨胀
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_minting_mult = -0.15
+	state_capitalists_investment_pool_efficiency_mult = -0.1
+	state_shopkeepers_investment_pool_efficiency_mult = -0.1
+}
+
+acceptance_of_new_currency = {#担保承兑里拉
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	country_loan_interest_rate_mult = 0.15
+	power_bloc_leverage_generation_mult = 0.25
+	state_capitalists_investment_pool_efficiency_mult = 0.1
+	state_shopkeepers_investment_pool_efficiency_mult = 0.1
+}
+
+acceptance_of_new_currency_by_others = {#挂钩他国货币
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	country_loan_interest_rate_mult = -0.15
+	country_leverage_resistance_mult = -0.25
+	state_capitalists_investment_pool_efficiency_mult = -0.1
+	state_shopkeepers_investment_pool_efficiency_mult = -0.1
+}
+
+ottoman_local_authority = {#地方权威
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	interest_group_pol_str_mult = 0.5
+	interest_group_approval_add = 3
+}
+
+ottoman_lanowners_local_authority = {#地方总督维持权威
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_authority_mult = -0.15
+	country_bureaucracy_mult = 0.1
+	country_legitimacy_govt_total_clout_add = 5
+}
+
+ottoman_intelligentsia_local_authority = {#宫廷确立权威
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_bureaucracy_mult = -0.1
+	country_authority_mult = 0.15
+	country_legitimacy_govt_total_clout_add = -5
+}
+
+stop_jizya_taxes = {#暂停吉兹亚税
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	tax_heathen_add = -0.25
+}
+
+maintain_jizya_taxes = {#维持吉兹亚税
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	tax_heathen_add = 0.25
+}
+
+great_baghdad_railway_imm_modifier = {#繁荣的伊拉克
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	state_migration_pull_mult = 0.5
+	state_migration_pull_add = 10
+}
+
+iraq_oil_exploration = {#伊拉克石油勘探
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	country_resource_discovery_chance_mult = 0.33
+}
+
+great_baghdad_railway_modifier = {#巴格达-科斯坦丁尼耶铁路
+	icon = gfx/interface/icons/invention_icons/steel_railway_cars.dds
+	state_infrastructure_mult = 0.1
+	state_market_access_price_impact = 0.025
+}
+
+great_baghdad_railway_mil_modifier = {#军用铁路
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	state_building_conscription_center_max_level_add = 25
+	state_conscription_rate_add = 0.05
+}
+
+great_hejaz_railway_modifier = {#圣城铁路
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	state_infrastructure_mult = 0.1
+	state_market_access_price_impact = 0.025
+}
+
+great_hejaz_railway_rel_modifier = {#伊斯兰主义铁路线
+	icon = gfx/interface/icons/invention_icons/steel_railway_cars.dds
+	interest_group_ig_devout_pop_attraction_mult = 0.5
+	country_legitimacy_base_add = 10
+	state_migration_pull_mult = 0.25
+}
+
+REPLACE_OR_CREATE:modifier_syrian_ambitions = {#叙利亚野心
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	country_diplomatic_play_maneuvers_add = 35
+}
+
+egypt_vilayet_modifier = {#埃及维拉耶特
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	state_turmoil_effects_mult = -0.25
+	building_group_bg_plantations_throughput_add = 0.1
+	building_group_bg_agriculture_throughput_add = 0.1
+}
+
+egypt_vilayet_2_modifier = {#埃及行省
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_liberty_desire_add = -1
+	country_legitimacy_headofstate_add = 10
+	state_turmoil_effects_mult = -0.5
+}
+
+egypt_khedive_modifier = {#埃及赫迪夫
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	country_liberty_desire_add = 0.5
+	country_influence_mult = 0.15
+	country_legitimacy_headofstate_add = 10
+}
+
+syria_vilayet_modifier = {#叙利亚维拉耶特
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	state_turmoil_effects_mult = -0.1
+	state_tax_capacity_mult = 0.25
+}
+
+industrialized_anatolia = {#安纳托利亚工业区
+	icon = gfx/interface/icons/invention_icons/open_hearth_process.dds
+	building_throughput_add = 0.1
+	state_migration_pull_mult = 0.25
+	building_group_bg_manufacturing_employee_mult = -0.05
+	state_market_access_price_impact = 0.025
+}
+
+build_anatolia = {#建设安纳托利亚
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	state_construction_mult = 0.1
+	state_migration_pull_mult = 0.25
+	state_market_access_price_impact = 0.025
+}
+
+industrialized_rumeli = {#鲁米利亚城市群
+	icon = gfx/interface/icons/invention_icons/elevator.dds
+	building_throughput_add = 0.1
+	state_migration_pull_mult = 0.25
+	building_group_bg_manufacturing_employee_mult = -0.05
+	state_market_access_price_impact = 0.025
+}
+
+build_rumeli = {#新兴的鲁米利亚
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	state_construction_mult = 0.1
+	state_migration_pull_mult = 0.25
+	state_market_access_price_impact = 0.025
+}
+
+industrialized_egypt = {#埃及工业区
+	icon = gfx/interface/icons/invention_icons/open_hearth_process.dds
+	building_throughput_add = 0.1
+	state_migration_pull_mult = 0.33
+	building_group_bg_manufacturing_employee_mult = -0.05
+	state_market_access_price_impact = 0.025
+}
+
+build_egypt = {#规划尼罗河开发
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	state_construction_mult = 0.1
+	state_migration_pull_mult = 0.25
+	state_market_access_price_impact = 0.025
+}
+
+mesopotamia_agriculture_development = {#两河农田复垦 农业化
+	icon = gfx/interface/icons/invention_icons/steam_turbines.dds
+	state_construction_mult = 0.15
+	state_birth_rate_mult = 0.1
+	state_market_access_price_impact = 0.025
+}
+
+mesopotamia_agriculture_region = {#美索不达米亚农业区
+	icon = gfx/interface/icons/invention_icons/steam_turbines.dds
+	building_group_bg_agriculture_throughput_add = 0.10
+	building_group_bg_plantations_throughput_add = 0.10
+	building_group_bg_plantations_employee_mult = -0.33
+	state_market_access_price_impact = 0.025
+}
+
+mesopotamia_management_modifier = {#治理两河流域
+	icon = gfx/interface/icons/invention_icons/steam_turbines.dds
+	country_expenses_add = 1
+}
+
+mesopotamia_food_supply_1_modifier = {#农业繁荣
+	icon = gfx/interface/icons/invention_icons/improved_fertilizer.dds
+	state_food_security_add = 0.1
+	state_mortality_mult = -0.05
+}
+
+mesopotamia_food_supply_2_modifier = {#本地投资
+	icon = gfx/interface/icons/invention_icons/improved_fertilizer.dds
+	state_construction_mult = 0.1
+	state_pop_qualifications_mult = 0.5
+}
+
+ottoman_conqueror_greek_success_modifier = {#被希腊的灭亡所震慑
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_positive.dds
+	political_movement_pop_attraction_mult = -0.25
+	political_movement_radicalism_add = -0.25
+}
+
+industrialize_istanbul_trade = {#复兴地中海贸易
+	icon = gfx/interface/icons/joi_icons/great_city_icon.png
+	state_trade_advantage_mult = 0.15
+	country_max_companies_add = 1
+}
+
+build_istanbul = {#科斯坦丁尼耶现代化
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	state_construction_mult = 0.1
+	state_migration_pull_mult = 0.33
+	state_infrastructure_mult = 0.1
+	building_group_bg_service_employee_mult = -0.05
+	state_market_access_price_impact = 0.025
+}
+
+industrialized_1_istanbul = {#众城之女王
+	icon = gfx/interface/icons/joi_icons/great_city_icon.png
+	building_throughput_add = 0.15
+	state_trade_capacity_mult = 0.1
+	state_migration_pull_mult = 0.33
+	building_group_bg_infrastructure_employee_mult = -0.1
+	building_group_bg_manufacturing_employee_mult = -0.05
+	state_market_access_price_impact = 0.025
+}
+
+industrialized_2_istanbul = {#世界渴望之城
+	icon = gfx/interface/icons/joi_icons/great_city_icon.png
+	building_throughput_add = 0.15
+	state_infrastructure_mult = 0.1
+	state_migration_pull_mult = 0.33
+	building_group_bg_infrastructure_employee_mult = -0.1
+	building_group_bg_manufacturing_employee_mult = -0.05
+	state_market_access_price_impact = 0.025
+}
+
+industrialize_istanbul_city = {#旧大陆之心
+	icon = gfx/interface/icons/joi_icons/great_city_icon.png
+	country_minting_mult = 0.15
+	country_max_companies_add = 1
+}
+
+supreme_sublime_caesar = {#英白拉多凯撒
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	character_popularity_add = 300
+	unit_army_offense_add = 5
+	unit_army_defense_add = 5
+}
+
+supreme_true_caesar = {#英白拉多奥古斯都
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	character_popularity_add = 200
+	unit_army_offense_add = 5
+}
+
+true_caesar_of_roman_empire = {#普世帝国
+	icon = gfx/interface/icons/joi_icons/ottoman_conquest.png
+	country_authority_mult = 0.33
+	country_acceptance_no_shared_heritage_trait_add = 10
+    country_influence_mult = 0.2
+    state_migration_pull_mult = 0.15
+    country_prestige_mult = 0.1
+    country_liberty_desire_of_subjects_add = -0.25
+}
+
+supreme_sublime_caliph = {#至高哈里发
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	character_popularity_add = 200
+	unit_army_offense_add = 5
+	unit_army_defense_add = 5
+}
+
+supreme_true_caliph = {#正统哈里发
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	character_popularity_add = 100
+	unit_army_defense_add = 5
+}
+
+true_caliph_of_islam_world = {#崇高之国
+	icon = gfx/interface/icons/joi_icons/ottoman_conquest.png
+	country_authority_mult = 0.33
+    country_acceptance_state_religion_add = 10
+	country_loyalism_increases_full_acceptance_mult = 0.1
+    country_influence_mult = 0.1
+    country_prestige_mult = 0.2
+    country_radicals_from_conquest_mult = -0.25
+}
+
+prince_governor_state_modifier = {#皇子总督
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	state_construction_mult = 0.1
+	state_tax_capacity_mult = 0.25
+}
+
+prince_governor_character_modifier = {#外放委任
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	character_popularity_add = 25
+}
+
+no_prince_governor_character_modifier = {#拒绝委任
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	character_popularity_add = -10
+	character_health_add = 0.15
+}
+
+support_from_valide_modifier = {#苏丹皇太后的支持
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	character_popularity_add = 25
+}
+
+no_support_from_valide_modifier = {#叛乱的嫌疑
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	character_popularity_add = -50
+}
+
+prince_governer_full_trust = {#充分信任皇子总督
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	state_construction_mult = 0.1
+	state_loyalists_from_political_movements_mult = 0.15
+}
+
+good_osman_prince_1_rule = {#促进发展的皇子总督
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	building_group_bg_heavy_industry_construction_efficiency_add = 0.1
+	building_group_bg_infrastructure_construction_efficiency_add = 0.1
+	state_decree_cost_mult = -0.25
+}
+
+good_osman_prince_2_rule = {#锐意改革的皇子总督
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	state_turmoil_effects_mult = -0.33
+	state_radicals_and_loyalists_from_sol_change_mult = 0.25
+	state_standard_of_living_add = 1
+}
+
+great_osman_prince_commander_modifier = {#战功赫赫
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	character_popularity_add = 10
+	character_command_limit_mult = 0.25
+}
+
+recovery_from_osman_disease = {#康复疗程
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	character_health_add = -0.25
+	character_popularity_add = -10
+}
+
+call_for_jihad_1_modifier = {#吉哈德
+	icon = gfx/interface/icons/law_icons/state_religion.dds
+	building_mobilization_cost_mult = -0.1
+	state_conscription_rate_add = 0.01
+	interest_group_ig_devout_approval_add = 3
+	interest_group_ig_devout_pol_str_mult = 0.5
+}
+
+call_for_jihad_2_modifier = {#吉哈德
+	icon = gfx/interface/icons/law_icons/state_religion.dds
+	building_mobilization_cost_mult = -0.1
+	state_conscription_rate_add = 0.02
+	unit_morale_loss_mult = -0.05
+	interest_group_ig_devout_approval_add = 3
+	interest_group_ig_devout_pol_str_mult = 0.5
+}
+
+sublime_count_cash_rewards = {#封赏支出
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_expenses_add = 2
+}
+
+sublime_count_prestige_rewards = {#封赏支出
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_negative.dds
+	country_prestige_mult = -0.1
+	country_legitimacy_base_add = -10
+}
+
+loyalists_sublime_1_count = {#双重赏赐
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	political_movement_radicalism_add = -0.1
+	country_loyalists_from_legitimacy_mult = 0.15
+	interest_group_in_government_approval_add = 5
+}
+
+loyalists_sublime_2_count = {#黄金赏赐
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_loyalists_from_legitimacy_mult = 0.15
+	interest_group_in_government_approval_add = 3
+}
+
+loyalists_sublime_3_count = {#头衔赏赐
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_loyalists_from_legitimacy_mult = 0.15
+	interest_group_in_government_approval_add = 1
+}
+
+sublime_porte_economy_focus = {#经济拨款
+	icon = gfx/interface/icons/joi_icons/tur_sublime_porte.png
+	building_group_bg_light_industry_construction_efficiency_add = 0.1
+	building_group_bg_extraction_construction_efficiency_add = 0.1
+	country_construction_goods_cost_mult = 0.025
+}
+
+sublime_porte_navy_focus = {#海军拨款
+	icon = gfx/interface/icons/joi_icons/tur_sublime_porte.png
+	building_group_bg_military_construction_efficiency_add = 0.1
+	building_group_bg_heavy_industry_construction_efficiency_add = 0.1
+	country_construction_goods_cost_mult = 0.025
+}
+
+sublime_porte_army_focus = {#陆军拨款
+	icon = gfx/interface/icons/joi_icons/tur_sublime_porte.png
+	building_group_bg_military_construction_efficiency_add = 0.15
+	unit_army_defense_mult = 0.1
+	country_construction_goods_cost_mult = 0.025
+}
+
+sublime_porte_civil_focus = {#镇压拨款
+	icon = gfx/interface/icons/joi_icons/tur_sublime_porte.png
+	country_suppression_attraction_factor = -0.25
+	state_radicals_from_political_movements_mult = -0.1
+}
+
+sublime_porte_pop_focus = {#社会拨款
+	icon = gfx/interface/icons/joi_icons/tur_sublime_porte.png
+	state_mortality_mult = -0.1
+	state_pollution_reduction_health_mult = -0.15
+	country_construction_goods_cost_mult = 0.025
+}
+
+sublime_porte_focus_cost = {#高门治理
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_bureaucracy_mult = -0.1
+}
+
+osman_vilayet_state_modifier = {#直辖维拉耶特
+	icon = gfx/interface/icons/joi_icons/ottoman_conquest.png
+	state_tax_capacity_mult = 0.25
+	state_bureaucracy_population_base_cost_factor_mult = -0.15
+}
+
+ottoman_puppet_vilayet_modifier = {#奥斯曼行省
+	icon = gfx/interface/icons/joi_icons/tur_sublime_porte.png
+	country_overlord_income_transfer_mult = 0.5
+	country_liberty_desire_add = -1
+	state_working_adult_ratio_add = 0.025
+}
+
+ottoman_troops_vilayet_modifier = {#奥斯曼军官团
+	icon = gfx/interface/icons/joi_icons/ottoman_conquest.png
+	unit_army_defense_mult = 0.1
+	unit_army_offense_mult = 0.1
+	state_conscription_rate_add = 0.03
+	building_training_rate_mult = 0.5
+}
+
+tur_sublime_porte_je_modifier = {#高门统治
+	icon = gfx/interface/icons/joi_icons/tur_sublime_porte.png
+	state_bureaucracy_population_base_cost_factor_mult = 0.1
+	country_bureaucrats_pol_str_mult = 0.15
+	country_clergymen_pol_str_mult = 0.25
+	country_authority_mult = 0.25
+}
+
+british_empire_power_bloc_modifier = {#大英帝国
+	icon = gfx/interface/icons/event_icons/waving_flag.dds
+	power_bloc_cohesion_mult = 1
+	state_trade_capacity_mult = 0.25
+	state_trade_advantage_mult = 0.15
+}
+
+russia_empire_power_bloc_modifier = {#俄罗斯帝国
+	icon = gfx/interface/icons/event_icons/waving_flag.dds
+	power_bloc_cohesion_mult = 1
+	building_group_bg_mining_throughput_add = 0.1
+	state_conversion_mult = 0.25
+}
+
+ottoman_empire_power_bloc_modifier = {#奥斯曼崇高国
+	icon = gfx/interface/icons/event_icons/waving_flag.dds
+	power_bloc_cohesion_mult = 1
+	state_birth_rate_mult = 0.1
+	state_import_advantage_mult = 0.25
+	power_bloc_leverage_generation_mult = -0.5
+}
+
+german_empire_power_bloc_modifier = {#德意志关税同盟
+	icon = gfx/interface/icons/event_icons/waving_flag.dds
+	power_bloc_cohesion_mult = 0.5
+	state_export_advantage_mult = 0.15
+	building_group_bg_infrastructure_construction_efficiency_add = 0.1
+}
+
+qing_empire_power_bloc_modifier = {#朝贡体系
+	icon = gfx/interface/icons/event_icons/waving_flag.dds
+	power_bloc_cohesion_mult = 0.5
+	country_subject_income_transfer_mult = 0.15
+	state_loyalism_increases_full_acceptance_mult = 0.1
+}
+
+austria_empire_power_bloc_modifier = {#奥地利帝国
+	icon = gfx/interface/icons/event_icons/waving_flag.dds
+	power_bloc_cohesion_mult = 1
+	state_trade_advantage_mult = 0.15
+	building_group_bg_agriculture_throughput_add = 0.1
+}
+
+united_states_power_bloc_modifier = {#门罗主义
+	icon = gfx/interface/icons/event_icons/waving_flag.dds
+	power_bloc_cohesion_mult = 1
+	state_trade_advantage_mult = 0.15
+	state_migration_pull_mult = 0.25
+	country_infamy_generation_mult = 0.5
+}
+
+spain_empire_power_bloc_modifier = {#西班牙殖民体系
+	icon = gfx/interface/icons/event_icons/waving_flag.dds
+	power_bloc_cohesion_mult = 0.5
+	state_colony_growth_speed_mult = 0.15
+	state_conversion_mult = 0.5
+}
+
+french_empire_power_bloc_modifier = {#法兰西殖民帝国
+	icon = gfx/interface/icons/event_icons/waving_flag.dds
+	power_bloc_cohesion_mult = 1
+	state_trade_advantage_mult = 0.25
+	country_infamy_generation_against_unrecognized_mult = -0.15
+}
+
+liberalism_constitution_ottoman_modifier = {#米德哈特宪法
+	icon = gfx/interface/icons/joi_icons/ottoman_constitutional_era.png
+	country_legitimacy_headofstate_add = 5
+	country_legitimacy_govt_total_votes_add = 10
+	country_legitimacy_ideological_incoherence_mult = -0.1
+	country_loyalists_from_legitimacy_mult = 0.15
+}
+
+authoritarianism_constitution_ottoman_modifier = {#绝对专制
+	icon = gfx/interface/icons/joi_icons/ottoman_constitutional_era.png
+	country_authority_mult = 0.25
+	state_decree_cost_mult = -0.15
+	country_legitimacy_headofstate_add = 10
+	country_free_charters_add = 2
+}
+
+three_pashas_rule_modifier = {#军事专政委员会
+	icon = gfx/interface/icons/joi_icons/ottoman_constitutional_era.png
+	country_legitimacy_govt_size_add = 1
+	country_legitimacy_ideological_incoherence_mult = 0.2
+	country_legitimacy_headofstate_add = 10
+	country_authority_mult = 0.25
+}
+
+raid_on_sublime_porte_modifier = {#军事政变
+	icon = gfx/interface/icons/joi_icons/ottoman_constitutional_era.png
+	interest_group_pol_str_mult = 2.5
+}
+
+law_pan_islamism_modifier = {#泛伊斯兰主义
+	icon = gfx/interface/icons/law_icons/ethnostate.dds
+	country_standard_of_living_violent_hostility_add = -10
+	country_standard_of_living_cultural_erasure_add = -10
+	country_standard_of_living_open_prejudice_add = -10
+
+	country_radicalism_increases_violent_hostility_mult = 0.5
+	country_radicalism_increases_cultural_erasure_mult = 0.5
+	country_radicalism_increases_open_prejudice_mult = 0.5
+	country_loyalism_increases_full_acceptance_mult = 0.2
+	country_radicalism_increases_full_acceptance_mult = -0.2
+
+	country_allow_voting_violent_hostility_bool = no
+	country_allow_voting_cultural_erasure_bool = no
+	country_allow_voting_open_prejudice_bool = no
+	country_allow_voting_second_rate_citizen_bool = no
+	country_allow_voting_full_acceptance_bool = yes
+
+	country_allow_assimilation_cultural_erasure_bool = yes
+	country_allow_assimilation_open_prejudice_bool = yes
+	country_allow_assimilation_second_rate_citizen_bool = yes
+	country_allow_assimilation_full_acceptance_bool = yes
+
+	country_political_strength_violent_hostility_mult = -3
+	country_political_strength_cultural_erasure_mult = -2
+	country_political_strength_open_prejudice_mult = -1
+	country_political_strength_second_rate_citizen_mult = -0.5
+	country_political_strength_full_acceptance_mult = 1
+
+	country_wage_violent_hostility_mult = -0.5
+	country_wage_cultural_erasure_mult = -0.5
+	country_wage_open_prejudice_mult = -0.3
+	country_wage_second_rate_citizen_mult = -0.2
+	country_wage_full_acceptance_mult = 0.2
+
+	country_qualification_growth_violent_hostility_mult = 1
+	country_qualification_growth_cultural_erasure_mult = 1
+	country_qualification_growth_open_prejudice_mult = 1
+	country_qualification_growth_second_rate_citizen_mult = 1
+	country_qualification_growth_full_acceptance_mult = 1
+
+	country_disallow_government_work_violent_hostility_bool = yes
+	country_disallow_government_work_cultural_erasure_bool = yes
+	country_disallow_government_work_open_prejudice_bool = yes
+	country_disallow_government_work_second_rate_citizen_bool = no
+	country_disallow_government_work_full_acceptance_bool = no
+}
+
+young_turks_revolution_success_modifier = {#青年土耳其党政变
+	icon = gfx/interface/icons/joi_icons/ottoman_constitutional_era.png
+	interest_group_pol_str_mult = 2
+	interest_group_approval_add = 3
+}
+
+young_turks_revolution_fail_modifier = {#政变失败
+	icon = gfx/interface/icons/joi_icons/ottoman_constitutional_era.png
+	interest_group_pol_str_mult = -1
+	interest_group_approval_add = -3
+}
+
+stop_the_constitution_modifier = {#暂停宪法
+	icon = gfx/interface/icons/joi_icons/ottoman_constitutional_era.png
+	interest_group_pol_str_mult = -0.5
+	interest_group_approval_add = -5
+}
+
+turkish_armenian_genocide = {#亚美尼亚种族灭绝
+	icon = gfx/interface/icons/event_icons/event_skull.dds
+	state_assimilation_mult = 0.5
+	state_birth_rate_mult = 1
+	state_armenian_standard_of_living_add = -10
+	state_turmoil_effects_mult = 0.33
+}
+
+sasun_rebellion_1_modifier = {#失去控制
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_negative.dds
+	state_turmoil_effects_mult = 0.25
+	state_radicals_from_political_movements_mult = 0.5
+}
+
+sasun_rebellion_2_modifier = {#血腥镇压
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_negative.dds
+	state_mortality_turmoil_mult = 0.05
+	state_turmoil_effects_mult = -0.25
+}
+
+rude_turkish_ruler = {#鲁莽的帕迪沙
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	character_popularity_add = -50
+}
+
+increased_country_armenian_cultural_acceptance = {#亚美尼亚法令
+	icon = gfx/interface/icons/generic_icons/accepted_icon.dds
+	country_armenian_cultural_acceptance_add = 20
+	state_armenian_standard_of_living_add = 1
+}
+
+turkish_bulgarian_genocide = {#保加利亚种族灭绝
+	icon = gfx/interface/icons/event_icons/event_skull.dds
+	state_assimilation_mult = 0.5
+	state_birth_rate_mult = 1
+	state_bulgarian_standard_of_living_add = -10
+	state_turmoil_effects_mult = 0.33
+}
+
+turkish_serb_genocide = {#塞尔维亚种族灭绝
+	icon = gfx/interface/icons/event_icons/event_skull.dds
+	state_assimilation_mult = 0.5
+	state_birth_rate_mult = 1
+	state_serb_standard_of_living_add = -10
+	state_turmoil_effects_mult = 0.33
+}
+
+turkish_assyrian_genocide = {#亚述种族灭绝
+	icon = gfx/interface/icons/event_icons/event_skull.dds
+	state_assimilation_mult = 0.5
+	state_birth_rate_mult = 1
+	state_assyrian_standard_of_living_add = -10
+	state_turmoil_effects_mult = 0.33
+}
+
+turkish_greek_genocide = {#希腊种族灭绝
+	icon = gfx/interface/icons/event_icons/event_skull.dds
+	state_assimilation_mult = 0.5
+	state_birth_rate_mult = 1
+	state_greek_standard_of_living_add = -10
+	state_turmoil_effects_mult = 0.33
+}
+
+against_great_ottomanism_modifier = {#反对大奥斯曼运动
+	icon = gfx/interface/icons/invention_icons/nationalism.dds
+	state_pop_support_movement_religious_majority_mult = 0.25
+	state_pop_support_movement_religious_minority_mult = 0.25
+	country_suppression_attraction_factor = 0.5
+	country_legitimacy_headofstate_add = 20
+	country_legitimacy_ideological_incoherence_mult = 0.25
+	country_loyalism_increases_full_acceptance_mult = 0.1
+}
+
+support_great_ottomanism_modifier = {#支持大奥斯曼主义
+	icon = gfx/interface/icons/invention_icons/nationalism.dds
+	state_pop_support_movement_cultural_minority_mult = 0.25
+	state_pop_support_movement_cultural_majority_mult = 0.25
+	country_bolster_attraction_factor = 0.5
+	country_legitimacy_headofstate_add = -10
+	country_legitimacy_ideological_incoherence_mult = -0.25
+	country_loyalism_increases_second_rate_citizen_mult = 0.1
+	country_loyalism_increases_open_prejudice_mult = 0.1
+}
+
+legacy_of_great_ottomanism_1_modifier = {#奥斯曼主义的遗产
+	icon = gfx/interface/icons/joi_icons/great_ottomanism.png
+	country_acceptance_state_religion_add = 10
+	country_acceptance_shared_religious_trait_add = 10
+	country_acceptance_no_shared_religious_trait_add = -20
+	country_radicalism_increases_cultural_erasure_mult = 0.05
+	country_radicalism_increases_violent_hostility_mult = 0.05
+	country_legitimacy_headofstate_add = 5
+}
+
+legacy_of_great_ottomanism_2_modifier = {#奥斯曼主义的遗产
+	icon = gfx/interface/icons/joi_icons/great_ottomanism.png
+	country_acceptance_no_shared_heritage_trait_add = 5
+	country_acceptance_no_shared_language_trait_add = 5
+	country_acceptance_state_religion_add = -10
+	country_legitimacy_ideological_incoherence_mult = -0.1
+	country_loyalism_increases_second_rate_citizen_mult = 0.05
+	country_loyalism_increases_open_prejudice_mult = 0.05
+}
+
+turkish_homerule_state_modifier = {#民族自治团
+	icon = gfx/interface/icons/joi_icons/great_ottomanism.png
+	state_assimilation_mult = -1
+	state_conversion_mult = -1
+	state_working_adult_ratio_add = 0.025
+	state_conscription_rate_add = 0.03
+	building_economy_of_scale_level_cap_add = 10
+	state_building_conscription_center_max_level_add = 10
+}
+
+all_belongs_to_ottomans_modifier = {#奥斯曼人之国
+	icon = gfx/interface/icons/joi_icons/great_ottomanism.png
+	state_migration_pull_mult = 0.2
+	country_acceptance_shared_tradition_trait_add = 20
+	country_acceptance_no_shared_language_trait_add = 10
+	country_acceptance_no_shared_heritage_trait_add = 10
+	state_pop_qualifications_mult = 0.5
+}
+
+against_salafi_movement = {#反对萨拉菲运动
+	icon = gfx/interface/icons/religion_icons/sunni.dds
+	interest_group_ig_industrialists_pol_str_mult = 1
+	interest_group_ig_intelligentsia_pol_str_mult = 2
+	interest_group_ig_intelligentsia_approval_add = 5
+	interest_group_ig_industrialists_approval_add = 2
+	interest_group_ig_devout_approval_add = -3
+	interest_group_ig_devout_pol_str_mult = 1
+}
+
+support_salafi_movement = {#支持萨拉菲运动
+	icon = gfx/interface/icons/religion_icons/sunni.dds
+	interest_group_ig_devout_pol_str_mult = 2
+	interest_group_ig_rural_folk_pol_str_mult = 1
+	interest_group_ig_rural_folk_approval_add = 3
+	interest_group_ig_devout_approval_add = 5
+	interest_group_ig_intelligentsia_pol_str_mult = -1
+	interest_group_ig_intelligentsia_approval_add = -5
+}
+
+leader_of_islam_world = {#伊斯兰领袖
+	icon = gfx/interface/icons/religion_icons/sunni.dds
+	country_prestige_mult = 0.1
+	country_influence_mult = 0.2
+	state_loyalism_increases_full_acceptance_mult = 0.05
+	state_loyalism_increases_second_rate_citizen_mult = 0.05
+	state_migration_pull_mult = 0.1
+	country_liberty_desire_of_subjects_add = -0.1
+}
+
+remove_imperial_arsenal_modifier = {#拆除帝国兵工厂
+	icon = gfx/interface/icons/company_icons/historical_company_icons/imperial_arsenal.dds
+	interest_group_ig_armed_forces_approval_add = -10
+	country_military_goods_cost_mult = 0.15
+	building_shipyard_throughput_add = -0.25
+	building_artillery_foundry_throughput_add = -0.25
+	building_arms_industry_throughput_add = -0.25
+}
+
+ottoman_slavery_modifier = {#制度化奴隶贸易
+	icon = gfx/interface/icons/law_icons/slave_trade.dds
+	state_slave_import_mult = 1
+	state_working_adult_ratio_add = 0.025
+	country_infamy_generation_mult = 0.25
+	state_radicalism_increases_open_prejudice_mult = 0.1
+	state_radicalism_increases_cultural_erasure_mult = 0.1
+	state_radicalism_increases_violent_hostility_mult = 0.1
+}
+
+rebuild_janissary_je_modifier = {#正在重建耶尼切里
+	icon = gfx/interface/icons/law_icons/peasant_levies.dds
+	interest_group_ig_landowners_approval_add = 3
+	interest_group_ig_landowners_pol_str_mult = 1
+}
+
+unruly_arabs_influence = {#阿拉伯动荡
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	state_turmoil_effects_mult = 0.1
+	country_authority_mult = -0.15
+	country_influence_mult = -0.15
+	country_fervor_target_bedouin_add = 25
+	country_fervor_target_mashriqi_add = 25
+}
+
+arabic_nations_wakeup_modifier = {#阿拉伯民族主义
+	icon = gfx/interface/icons/invention_icons/nationalism.dds
+	political_movement_radicalism_add = 0.1
+	state_pop_support_movement_cultural_majority_mult = 0.25
+	state_pop_support_movement_cultural_minority_mult = 0.25
+}
+
+arabic_nations_wakeup_subject_modifier = {#阿拉伯民族运动
+	icon = gfx/interface/icons/invention_icons/nationalism.dds
+	country_liberty_desire_add = 0.5
+	country_fervor_target_bedouin_add = 25
+	country_fervor_target_mashriqi_add = 25
+}
+
+pacifying_the_arab_modifier = {#阿拉伯之王
+	icon = gfx/interface/icons/law_icons/monarchy.dds
+	country_authority_mult = 0.25
+	state_trade_advantage_mult = 0.1
+	country_fervor_target_bedouin_add = -50
+	country_fervor_target_mashriqi_add = -50
+}
+
+the_arab_khedive_modifier = {#阿拉伯赫迪夫
+	icon = gfx/interface/icons/law_icons/monarchy.dds
+	country_authority_mult = 0.05
+	country_legitimacy_headofstate_add = 10
+	country_influence_mult = 0.05
+	country_fervor_target_bedouin_add = -25
+	country_fervor_target_mashriqi_add = -25
+}
+
+ara_new_reb_modifier = {#阿拉伯大起义
+	icon = gfx/interface/icons/invention_icons/nationalism.dds
+	state_conscription_rate_add = 0.25
+	country_legitimacy_base_add = 50
+	political_movement_radicalism_add = -0.75
+	interest_group_ig_armed_forces_approval_add = 10
+	interest_group_ig_armed_forces_pol_str_mult = 3
+	interest_group_ig_devout_approval_add = 10
+	interest_group_ig_devout_pol_str_mult = 2
+	interest_group_ig_intelligentsia_approval_add = 10
+	interest_group_ig_intelligentsia_pol_str_mult = 1
+	country_fervor_target_bedouin_add = 75
+	country_fervor_target_mashriqi_add = 75
+}
+
+ara_local_arms_modifier = {#游击战
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	unit_army_offense_add = 20
+	unit_army_defense_add = 30
+	building_mobilization_cost_mult = -0.95
+	country_tax_income_add = 50000
+	building_training_rate_mult = 5
+	country_bureaucracy_add = 1000
+	military_formation_organization_gain_add = 5
+}
+
+ara_desert_bettle_modifier = {#沙漠战争
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
+	character_advancement_speed_mult = -0.95
+	battle_total_combat_width_mult = -0.75
+	unit_occupation_mult = -0.9
+}
+
+lawrence_of_arabia_modifier = {#阿拉伯的劳伦斯
+	icon = gfx/interface/icons/event_icons/event_carlist_beret.dds
+	unit_army_offense_mult = 0.1
+	unit_army_defense_mult = 0.1
+	character_popularity_add = 50
+}
+
+tur_foreign_military_aid_modifier = {#外国军事援助
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	country_military_tech_spread_mult = 0.25
+	unit_experience_gain_mult = 0.5
+	character_advancement_speed_mult = 0.1
+}
+
+ara_foreign_military_aid_modifier = {#外国军事援助
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	country_military_tech_spread_mult = 0.25
+	unit_experience_gain_mult = 0.5
+	unit_provinces_lost_mult = -0.1
+}
+
+the_unruly_arabs_1_button_modifier = {#拔擢阿拉伯贵族
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	interest_group_ig_intelligentsia_approval_add = -3
+	interest_group_ig_petty_bourgeoisie_approval_add = -3
+	country_legitimacy_ideological_incoherence_mult = 0.1
+	country_authority_add = 50
+}
+
+the_unruly_arabs_2_button_modifier = {#阿拉伯集权措施
+	icon = gfx/interface/icons/topbar/bureaucracy_icon.dds
+	country_bureaucracy_mult = -0.1
+	country_liberty_desire_of_subjects_add = -0.1
+	country_expenses_add = 10000
+	country_influence_mult = -0.15
+}
+
+the_unruly_arabs_3_button_modifier = {#取缔阿拉伯社团
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_positive.dds
+	country_infamy_generation_mult = 0.15
+	country_infamy_decay_mult = -0.15
+	country_fervor_target_bedouin_add = -10
+	country_fervor_target_mashriqi_add = -10
+}
+
+retreat_from_unruly_arabs_region_modifier = {#政府撤离阿拉伯
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_negative.dds
+	country_prestige_mult = -0.1
+	country_authority_mult = -0.1
+	state_turmoil_effects_mult = 0.15
+	country_infamy_decay_mult = 0.1
+}
+
+the_unruly_arabs_4_button_modifier = {#军事管制
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_positive.dds
+	state_mortality_turmoil_mult = 0.05
+	state_turmoil_effects_mult = -0.5
+	state_radicals_from_political_movements_mult = 0.25
+	state_loyalists_from_political_movements_mult = -0.25
+}
+
+the_unruly_arabs_4_button_1_modifier = {#宣布戒严
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_negative.dds
+	country_legitimacy_base_add = -10
+	interest_group_ig_armed_forces_pol_str_mult = 0.5
+	interest_group_ig_intelligentsia_approval_add = -1
+	interest_group_ig_trade_unions_approval_add = -1
+	interest_group_ig_industrialists_approval_add = -1
+}
+
+the_unruly_arabs_5_button_modifier = {#鼓励阿拉伯语文学
+	icon = gfx/interface/icons/invention_icons/nationalism.dds
+	country_fervor_target_bedouin_add = 20
+	country_fervor_target_mashriqi_add = 20
+	interest_group_ig_intelligentsia_approval_add = 3
+	interest_group_ig_intelligentsia_pol_str_mult = 0.5
+	country_authority_mult = -0.05
+}
+
+under_ara_raiding_modifier = {#阿拉伯袭掠
+	icon = gfx/interface/icons/event_icons/event_raiding.dds
+	building_throughput_add = -0.1
+	state_migration_pull_mult = -0.15
+	state_turmoil_effects_mult = 0.25
+}
+
+provide_support_for_ara_7_modifier = {#向阿拉伯人提供帮助
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
+	country_expenses_add = 5000
+	country_weekly_innovation_add = -25
+	country_influence_add = -50
+}
+
+get_support_of_ara_7_modifier = {#境外列强的支持
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	country_liberty_desire_add = 0.5
+	country_influence_mult = 0.25
+	country_weekly_innovation_add = 100
+	country_fervor_target_bedouin_add = 20
+	country_fervor_target_mashriqi_add = 20
+	unit_experience_gain_mult = 0.5
+}
+
+the_unruly_arabs_9_button_support_modifier = {#外国军事顾问团
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	unit_army_defense_add = 10
+	unit_army_offense_add = 10
+	unit_experience_gain_mult = 0.5
+	country_military_tech_spread_mult = 1
+	country_prestige_add = 25
+}
+
+the_unruly_arabs_9_button_provider_modifier = {#驻阿拉伯军事观察团
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	unit_experience_gain_mult = 0.25
+	country_expenses_add = 1000
+	country_influence_add = -25
+}
+
+ara_nation_promise_modifier = {#阿拉伯国家承诺
+	icon = gfx/interface/icons/invention_icons/nationalism.dds
+	country_prestige_add = 50
+	country_legitimacy_base_add = 10
+	country_fervor_target_bedouin_add = 25
+	country_fervor_target_mashriqi_add = 25
+	country_liberty_desire_add = 1
+}
+
+the_unruly_arabs_11_button_modifier = {#来自阿拉伯同胞的援助
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	country_prestige_add = 10
+	country_liberty_desire_add = 0.25
+	country_tax_income_add = 500
+	country_fervor_target_bedouin_add = 10
+	country_fervor_target_mashriqi_add = 10
+}
+
+tur_foreign_military_support_modifier = {#外国军事援助
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	country_authority_add = 100
+	battle_offense_owned_province_mult = 0.05
+	country_military_tech_spread_mult = 0.15
+}
+
+tur_german_military_support_modifier = {#德国军事顾问团
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	country_authority_add = 100
+	unit_army_offense_mult = 0.05
+	unit_army_defense_mult = 0.05
+	country_military_tech_spread_mult = 0.25
+}
+
+tur_sovereignty_is_supported = {#阿拉伯主权得到支持
+	icon = gfx/interface/icons/event_icons/waving_flag.dds
+	country_prestige_add = 100
+	country_influence_add = 100
+	country_legitimacy_base_add = 5
+	country_liberty_desire_of_subjects_add = -0.05
+}
+
+support_tur_sovereignty_modifier = {#支持奥斯曼主权
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	country_influence_add = -100
+	country_prestige_add = -50
+}
+
+the_unruly_arabs_14_button_modifier = {#镇压阿拉伯主义
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_positive.dds
+	country_authority_mult = -0.15
+	country_fervor_target_bedouin_add = -10
+	country_fervor_target_mashriqi_add = -10
+}
+
+great_arab_revolt_je_modifier = {#阿拉伯危机
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_influence_mult = 0.1
+	country_infamy_generation_against_unrecognized_mult = -0.1
+}
+
+tur_lose_arab_modifier = {#丧失阿拉伯
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_prestige_mult = -0.33
+	country_influence_mult = -0.33
+	country_legitimacy_base_add = -20
+	political_movement_radicalism_add = 0.25
+}
+
+ara_win_arab_modifier = {#阿拉伯收复者
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_prestige_mult = 0.25
+	country_influence_mult = 0.25
+	country_legitimacy_base_add = 20
+	political_movement_radicalism_add = -0.1
+	country_fervor_target_bedouin_add = 50
+	country_fervor_target_mashriqi_add = 50
+}
+
+ara_win_arab_2_modifier = {#阿拉伯主义情绪
+	icon = gfx/interface/icons/invention_icons/nationalism.dds
+	country_legitimacy_base_add = 10
+	country_fervor_target_bedouin_add = 30
+	country_fervor_target_mashriqi_add = 30
+}
+
+seeking_arab_indepedence_modifier = {#遭受背叛
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_liberty_desire_add = 0.1
+	country_fervor_target_bedouin_add = 20
+	country_fervor_target_mashriqi_add = 20
+}
+
+arab_diplomatic_triumph = {#阿拉伯的外交胜利
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_influence_mult = 0.05
+	country_prestige_mult = 0.05
+	country_legitimacy_base_add = 10
+}
+
+prepare_for_arab_war_modifier = {#战争准备
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	country_diplomatic_play_maneuvers_add = 20
+	country_infamy_generation_against_unrecognized_mult = -0.25
+}
+
+arab_empire_claim_modifier = {#追寻荣耀
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	country_leverage_generation_mult = 0.25
+	state_contiguous_incorporation_speed_mult = 0.15
+	unit_army_offense_mult = 0.1
+	unit_army_defense_mult = 0.1
+}
+
+arab_empire_stab_modifier = {#阿拉伯家乡
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	state_loyalism_increases_full_acceptance_mult = 0.15
+	country_radicalism_increases_full_acceptance_mult = -0.15
+	state_migration_pull_mult = 0.25
+	country_legitimacy_base_add = 20
+}
+
+ottoman_corsairs_modifier = {#新世纪的老海盗
+	icon = gfx/interface/icons/joi_icons/ottoman_corsairs.png
+	state_slave_import_mult = 0.5
+	country_infamy_decay_mult = -0.15
+	country_infamy_generation_mult = 0.15
+	building_naval_administration_hiring_rate_mult = 0.1
+}
+
+ottoman_corsairs_fail_modifier = {#被禁止的海盗行动
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	country_prestige_mult = -0.1
+	country_legitimacy_base_add = -10
+	interest_group_in_government_approval_add = -3
+}
+
+ottoman_corsairs_complete_modifier = {#赢得海盗战争
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_prestige_mult = 0.1
+	country_influence_mult = 0.1
+	state_export_advantage_mult = 0.25
+}
+
+recent_ottoman_corsairs_action_modifier = {#海盗劫掠收益
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	country_tax_income_add = 1
+}
+
+recent_ottoman_corsairs_attack_modifier = {#最近的海盗袭击
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	building_throughput_add = -0.1
+	state_infrastructure_mult = -0.2
+	state_migration_pull_mult = -0.25
+}
+
+merchant_ships_looted_unlcky_modifier = {#商船遭到劫掠
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	building_port_throughput_add = -0.05
+	state_trade_advantage_mult = -0.1
+	interest_group_ig_industrialists_approval_add = -1
+}
+
+merchant_ships_looted_tur_modifier = {#劫掠外国商船
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	country_tax_income_add = 1
+}
+
+send_naval_patrols_modifier = {#地中海海军巡逻
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	ship_movement_speed_mult = 0.1
+	interest_group_ig_industrialists_approval_add = 1
+	country_influence_add = -300
+}
+
+tur_tobacco_industry_modifier = {#烟草垄断
+	icon = gfx/interface/icons/company_icons/historical_company_icons/ottoman_tobacco_regie.dds
+	country_max_companies_add = 1
+	goods_output_tobacco_mult = 0.1
+	country_non_state_religion_wages_mult = -0.05
+	country_authority_add = -100
+}
+
+tur_declare_bankrupt = {#主权违约
+	icon = gfx/interface/icons/invention_icons/banking.dds
+	building_throughput_add = -0.5
+	country_loan_interest_rate_mult = 0.5
+	country_prestige_mult = -0.5
+	country_influence_mult = -0.5
+	state_construction_mult = -0.5
+	state_capitalists_investment_pool_efficiency_mult = -0.25
+	state_shopkeepers_investment_pool_efficiency_mult = -0.25
+	country_diplomatic_reputation_add = -1000
+}
+
+tur_declare_bankrupt_else = {#血本无归
+	icon = gfx/interface/icons/invention_icons/banking.dds
+	country_loan_interest_rate_mult = 0.33
+	building_throughput_add = -0.1
+	state_construction_mult = -0.1
+	state_capitalists_investment_pool_efficiency_mult = -0.25
+	state_shopkeepers_investment_pool_efficiency_mult = -0.25
+}
+
+tur_payoff_debt = {#清偿债务
+	icon = gfx/interface/icons/invention_icons/banking.dds
+	state_capitalists_investment_pool_efficiency_mult = 0.2
+	state_shopkeepers_investment_pool_efficiency_mult = 0.2
+	country_max_weekly_construction_progress_add = 5
+}
+
+tur_payoff_debt_else = {#获益颇丰
+	icon = gfx/interface/icons/invention_icons/banking.dds
+	state_capitalists_investment_pool_efficiency_mult = 0.1
+	state_shopkeepers_investment_pool_efficiency_mult = 0.1
+}
+
+ottoman_public_debt_2_button_1_modifier = {#偿还外债支出
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_expenses_add = 1
+}
+
+ottoman_public_debt_2_button_2_modifier = {#奥斯曼偿还债务
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	country_tax_income_add = 1
+}
+
+ottoman_public_debt_interest_modifier = {#公共债券利息
+	icon = gfx/interface/icons/invention_icons/banking.dds
+	country_expenses_add = 1
+}
+
+ottoman_public_credit_interest_modifier = {#公共债权利息
+	icon = gfx/interface/icons/invention_icons/banking.dds
+	country_tax_income_add = 1
+}
+
+ottoman_public_debt_administration = {#奥斯曼公共债务管理局
+	icon = gfx/interface/icons/invention_icons/banking.dds
+	country_gold_reserve_limit_mult = -0.75
+	country_loan_interest_rate_mult = -0.1
+	state_tax_capacity_mult = -0.1
+	country_consumption_tax_cost_mult = 0.25
+	country_diplomatic_reputation_add = 10
+}
+
+merchant_ships_seized_gp_modifier = {#扣押奥斯曼商船
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	building_port_throughput_add = 0.15
+	state_trade_advantage_mult = 0.25
+	country_influence_mult = 0.1
+}
+
+merchant_ships_seized_tur_modifier = {#商船遭到扣押
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	building_port_throughput_add = -0.1
+	state_trade_advantage_mult = -0.15
+	country_influence_mult = -0.1
+}
+
+liberalism_of_turkey_modifier = {#自由主义风潮
+	icon = gfx/interface/icons/ideology_icons/liberal.dds
+	state_pop_support_movement_liberal_mult = 0.25
+	state_pop_support_movement_labor_mult = 0.25
+	state_pop_support_movement_cultural_minority_mult = 0.1
+	country_academics_pol_str_mult = 0.25
+	country_legitimacy_govt_total_votes_add = 5
+}
+
+liberalism_of_turkey_complete_modifier = {#阿塔图尔克的遗产
+	icon = gfx/interface/icons/ideology_icons/liberal.dds
+	country_tech_research_speed_mult = 0.1
+	country_legitimacy_base_add = 30
+	country_loyalists_from_legitimacy_mult = 0.25
+	state_construction_mult = 0.2
+	political_movement_radicalism_add = -0.5
+}

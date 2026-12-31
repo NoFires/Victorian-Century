@@ -10,7 +10,17 @@ def script(path):
     return re.sub(r"#.*", "", path.read_text(encoding="utf-8-sig"))
 
 
+def definition(text, key):
+    # shortcut: VC blocks here close at the left margin, use brace matching for nested definitions.
+    match = re.search(rf"(?ms)^{re.escape(key)}\s*=\s*\{{(.*?)^\}}", text)
+    if not match:
+        raise ValueError(f"Missing definition: {key}")
+    return match[1]
+
+
 def check_script(text):
+    if "\ufeff" in text:
+        raise ValueError("Unexpected BOM inside script")
     braces = []
     for number, line in enumerate(text.splitlines(), 1):
         for token in re.finditer(r'"(?:\\.|[^"\\])*"|#.*|[{}"]', line):
@@ -30,32 +40,37 @@ def check_script(text):
 def check_localization(data, language):
     if not data.startswith(codecs.BOM_UTF8):
         raise ValueError("Missing UTF-8 BOM")
+    if data.count(codecs.BOM_UTF8) != 1:
+        raise ValueError("Unexpected BOM inside localization")
     lines = [(n, s.strip()) for n, s in enumerate(data.decode("utf-8-sig").splitlines(), 1)
              if s.strip() and not s.lstrip().startswith("#")]
     if not lines or lines[0][1].partition("#")[0].strip() != f"l_{language}:":
         raise ValueError(f"Expected l_{language}:")
-    keys = set()
+    keys = {}
     for number, line in lines[1:]:
-        match = re.fullmatch(r'([^\s:]+)\s*:\s*\d*\s*"(?:\\.|[^"\\])*"\s*(?:#.*)?', line)
+        match = re.fullmatch(r'([^\s:#]+)\s*:\s*\d*\s*"((?:\\.|[^"\\])*)"\s*(?:#.*)?', line)
         if not match:
             raise ValueError(f"line {number}: malformed localization")
         key = match[1]
         if key in keys:
             raise ValueError(f"line {number}: duplicate {key}")
-        keys.add(key)
+        keys[key] = match[2]
+    return keys
 
 
 class ModTests(unittest.TestCase):
     def test_scripts(self):
         check_script('a = { text = "} # \\"quote\\"" # }\n}')
-        for bad in ('{', '}{', 'a = "oops'):
+        for bad in ('{', '}{', 'a = "oops', 'a = {}\n\ufeffa = {}'):
             with self.assertRaises(ValueError):
                 check_script(bad)
 
     def test_localization(self):
         valid = 'l_simp_chinese:\n key:0 "文本 #bold 字#!" # ok\n'
         check_localization(valid.encode("utf-8-sig"), "simp_chinese")
-        for bad in (valid.encode(), valid.replace("simp_chinese", "english").encode("utf-8-sig"),
+        for bad in (valid.encode(), valid.encode("utf-8-sig") * 2,
+                    valid.replace("key:", "k#ey:").encode("utf-8-sig"),
+                    valid.replace("simp_chinese", "english").encode("utf-8-sig"),
                     (valid + ' key: "重复"').encode("utf-8-sig"),
                     (valid + ' bad: "未闭合').encode("utf-8-sig")):
             with self.assertRaises(ValueError):

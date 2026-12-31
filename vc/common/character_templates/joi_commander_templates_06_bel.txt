@@ -1,0 +1,249 @@
+﻿#比利时
+REPLACE_OR_CREATE:bel_general_brialmont = {
+    first_name = Henri
+    last_name = Brialmont
+    historical = yes
+    culture = cu:wallonian
+    religion = rel:catholic
+    female = no
+    birth_date = 1821.5.25
+    traits = {
+		expert_defensive_strategist
+		meticulous
+		honorable
+		experienced_artillery_commander
+	}
+    commander_usage = {
+        country_trigger = {
+            exists = c:BEL
+            this = c:BEL
+        }
+        role = general
+        earliest_usage_date = 1850.1.1
+        latest_usage_date = 1910.1.1
+        #guaranteed to spawn if possible
+    }
+}
+REPLACE_OR_CREATE:bel_general_chazal = {
+    first_name = Pierre
+    last_name = Chazal
+    historical = yes
+    culture = cu:wallonian
+    religion = rel:catholic
+    female = no
+    birth_date = 1808.12.16
+    traits = {
+		basic_offensive_planner
+		imperious
+		tactful
+		basic_artillery_commander
+	}
+    commander_usage = {
+        country_trigger = {
+            exists = c:BEL
+            this = c:BEL
+        }
+        role = general
+        earliest_usage_date = 1838.1.1
+        latest_usage_date = 1875.1.1
+        #guaranteed to spawn if possible
+    }
+}
+REPLACE_OR_CREATE:bel_general_favereau = {
+    first_name = Gerard
+    last_name = Favereau
+    historical = yes
+    culture = cu:flemish
+    religion = rel:catholic
+    female = no
+    birth_date = 1849.3.10
+    traits = {
+		experienced_defensive_strategist
+		reserved
+		stalwart_defender
+		basic_artillery_commander
+	}
+    commander_usage = {
+        country_trigger = {
+            exists = c:BEL
+            this = c:BEL
+        }
+        role = general
+        earliest_usage_date = 1876.1.1
+        latest_usage_date = 1910.1.1
+        #guaranteed to spawn if possible
+    }
+}
+REPLACE_OR_CREATE:bel_general_vanderheijden = {
+    first_name = Auguste
+    last_name = Vanderheijden
+    historical = yes
+    culture = cu:flemish
+    religion = rel:catholic
+    female = no
+    birth_date = 1835.7.8
+    traits = {
+		experienced_offensive_planner
+		brave
+		charismatic
+		basic_artillery_commander
+	}
+    commander_usage = {
+        country_trigger = {
+            exists = c:BEL
+            this = c:BEL
+        }
+        role = general
+        earliest_usage_date = 1863.1.1
+        latest_usage_date = 1900.1.1
+        #guaranteed to spawn if possible
+    }
+}
+REPLACE_OR_CREATE:bel_general_dossin = {
+    first_name = Albert
+    last_name = Dossin
+    historical = yes
+    culture = cu:wallonian
+    religion = rel:catholic
+    female = no
+    birth_date = 1854.6.17
+    traits = {
+		expert_offensive_planner
+		brave
+		experienced_artillery_commander
+	}
+    commander_usage = {
+        country_trigger = {
+            exists = c:BEL
+            this = c:BEL
+        }
+        role = general
+        earliest_usage_date = 1882.1.1
+        latest_usage_date = 1910.1.1
+        #guaranteed to spawn if possible
+    }
+}
+REPLACE_OR_CREATE:bel_general_van_bilsen = {
+    first_name = Oscar
+    last_name = Van_Bilsen
+    historical = yes
+    culture = cu:flemish
+    religion = rel:catholic
+    female = no
+    birth_date = 1839.2.3
+    traits = {
+		basic_defensive_strategist
+		cautious
+		pious
+		basic_artillery_commander
+	}
+    commander_usage = {
+        country_trigger = {
+            exists = c:BEL
+            this = c:BEL
+        }
+        role = general
+        earliest_usage_date = 1865.1.1
+        latest_usage_date = 1900.1.1
+        #guaranteed to spawn if possible
+    }
+}
+REPLACE_OR_CREATE:bel_general_leon_de_witte = {
+    first_name = Leon
+    last_name = De_Witte
+    historical = yes
+    culture = cu:wallonian
+    religion = rel:catholic
+    female = no
+    birth_date = 1857.9.12
+    traits = {
+		experienced_defensive_strategist
+		honorable
+		tactful
+		experienced_artillery_commander
+	}
+    commander_usage = {
+        country_trigger = {
+            exists = c:BEL
+            this = c:BEL
+        }
+        role = general
+        earliest_usage_date = 1885.1.1
+        latest_usage_date = 1910.1.1
+        #guaranteed to spawn if possible
+    }
+}
+REPLACE_OR_CREATE:bel_admiral_bruyn = {
+    first_name = Victor
+    last_name = Bruyn
+    historical = yes
+    culture = cu:wallonian
+    religion = rel:catholic
+    female = no
+    birth_date = 1832.4.11
+    traits = {
+		basic_naval_commander
+		meticulous
+		dockyard_master
+	}
+    commander_usage = {
+        country_trigger = {
+            exists = c:BEL
+            this = c:BEL
+        }
+        role = admiral
+        earliest_usage_date = 1860.1.1
+        latest_usage_date = 1895.1.1
+        #guaranteed to spawn if possible
+    }
+}
+REPLACE_OR_CREATE:bel_admiral_lejeune = {
+    first_name = Emile
+    last_name = Lejeune
+    historical = yes
+    culture = cu:flemish
+    religion = rel:catholic
+    female = no
+    birth_date = 1850.9.7
+    traits = {
+		experienced_naval_commander
+		brave
+		charismatic
+		convoy_raider_commander
+	}
+    commander_usage = {
+        country_trigger = {
+            exists = c:BEL
+            this = c:BEL
+        }
+        role = admiral
+        earliest_usage_date = 1875.1.1
+        latest_usage_date = 1910.1.1
+        #guaranteed to spawn if possible
+    }
+}
+REPLACE_OR_CREATE:bel_admiral_dumonceau = {
+    first_name = Ernest
+    last_name = Dumonceau
+    historical = yes
+    culture = cu:wallonian
+    religion = rel:catholic
+    female = no
+    birth_date = 1844.6.2
+    traits = {
+		expert_naval_commander
+		imperious
+		imposing
+		traditionalist_commander
+	}
+    commander_usage = {
+        country_trigger = {
+            exists = c:BEL
+            this = c:BEL
+        }
+        role = admiral
+        earliest_usage_date = 1870.1.1
+        latest_usage_date = 1910.1.1
+        #guaranteed to spawn if possible
+    }
+}

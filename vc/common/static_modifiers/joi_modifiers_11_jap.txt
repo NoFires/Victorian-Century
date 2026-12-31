@@ -1,0 +1,1045 @@
+﻿###日本修正####################################################################
+edo_period_modifier = {#幕藩体制
+	icon = gfx/interface/icons/law_icons/chiefdom.dds
+	interest_group_ig_landowners_pol_str_mult = 0.75
+	interest_group_ig_landowners_approval_add = 2
+	interest_group_ig_armed_forces_pol_str_mult = 0.5
+	interest_group_ig_armed_forces_approval_add = 1
+	country_legitimacy_headofstate_add = 10
+	country_legitimacy_govt_total_clout_add = 5
+	country_diplomatic_play_maneuvers_add = -50
+}
+
+edo_sakoku_modifier = {#锁国政策
+	icon = gfx/interface/icons/law_icons/isolationism.dds
+	country_tech_spread_mult = -0.5
+	state_trade_advantage_mult = -0.25
+	state_trade_capacity_mult = -0.25
+	state_tariff_export_add = 0.25
+	state_tariff_import_add = 0.15
+}
+
+ikokusen_muninen_uchiharairei = {#异国船无二念打払令
+	icon = gfx/interface/icons/law_icons/closed_borders.dds
+	country_authority_mult = 0.25
+	country_tech_spread_mult = -0.1
+	state_trade_advantage_mult = -0.3
+	country_diplomatic_reputation_add = -10
+}
+
+ikokusen_muninen_uchiharairei_ended = {#接受外国船只
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_authority_mult = -0.1
+	country_tech_spread_mult = 0.1
+	country_leverage_resistance_mult = -0.25
+}
+
+meiji_control_all_power = {#维新功臣
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	interest_group_pol_str_mult = 2
+	interest_group_pop_attraction_mult = 0.5
+}
+
+meiji_control_some_power = {#维新功臣
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	interest_group_pol_str_mult = 1
+	interest_group_pop_attraction_mult = 0.25
+}
+
+meiji_take_all_power = {#王政复古
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	interest_group_pol_str_mult = -1
+	interest_group_pop_attraction_mult = -0.5
+}
+
+meiji_take_some_power = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	interest_group_pol_str_mult = -0.5
+	interest_group_pop_attraction_mult = -0.25
+}
+
+edo_rangaku_modifier = {#兰学社
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_positive.dds
+	country_military_tech_research_speed_mult = 0.1
+	country_tech_spread_mult = 0.15
+	state_radicals_from_political_movements_mult = 0.2
+	interest_group_ig_intelligentsia_pol_str_mult = 0.33
+}
+
+encourage_rangaku = {#鼓励兰学社
+	icon = gfx/interface/icons/invention_icons/romanticism.dds
+	country_society_tech_spread_mult = 0.1
+	interest_group_ig_intelligentsia_approval_add = 2
+	interest_group_ig_landowners_approval_add = -2
+	country_authority_add = -50
+	country_leverage_resistance_mult = -0.25
+}
+
+suppress_rangaku = {#镇压兰学社
+	icon = gfx/interface/icons/invention_icons/romanticism.dds
+	country_authority_mult = 0.1
+	country_tech_spread_mult = -0.25
+	interest_group_ig_intelligentsia_approval_add = -1
+	interest_group_ig_landowners_approval_add = 3
+}
+
+nagasaki_naval_training_center = {#长崎海军训导所
+	icon = gfx/interface/icons/invention_icons/admiralty.dds
+	state_blockade_resistance_add = 250
+	building_naval_administration_hiring_rate_mult = 0.5
+	building_group_bg_ship_construction_employee_mult = -0.1
+}
+
+meiji_restoration_is_progressing_modifier = {#御一新
+	icon = gfx/interface/icons/event_icons/event_scales.dds
+	country_law_enactment_speed_mult = 0.5
+	state_construction_mult = 0.15
+	country_legitimacy_headofstate_add = 10
+	interest_group_ig_intelligentsia_pol_str_mult = 1
+}
+
+tenpo_famine_state_modifier = {#天保大饥荒
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fire_negative.dds
+	state_food_security_add = -0.1
+	state_mortality_mult = -0.25
+}
+
+tenpo_famine_relief_modifier = {#从饥荒中恢复
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	state_construction_mult = 0.1
+	state_birth_rate_mult = 0.05
+}
+
+tenpo_reform_success_modifier = {#相体清偿法
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_minting_mult = 0.25
+	country_loan_interest_rate_add = -0.1
+	country_free_charters_add = 1
+}
+
+tenpo_reform_fail_modifier = {#天保改革：失败
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	state_food_security_add = -0.05
+	country_opposition_ig_approval_add = -1
+}
+
+jap_total_westernlize = {#全面西化
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_positive.dds
+	country_max_weekly_construction_progress_add = 10
+	country_tech_spread_mult = 0.25
+	country_max_companies_add = 1
+}
+
+jap_hold_tradition = {#维护传统
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	state_aristocrats_investment_pool_contribution_add = 0.1
+	country_authority_mult = 0.25
+	country_aristocrats_pol_str_mult = 0.5
+}
+
+anti_sonno_joi_modifier = {#天皇授权
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_legitimacy_headofstate_add = 10
+	country_legitimacy_govt_total_clout_add = -5
+	country_legitimacy_ideological_incoherence_mult = 0.1
+}
+
+sonno_joi_modifier = {#尊王攘夷
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_legitimacy_govt_total_clout_add = 10
+	country_legitimacy_headofstate_add = -5
+	country_legitimacy_ideological_incoherence_mult = 0.1
+}
+
+jap_traditional_minister_saved_modifier = {#处决水户浪人
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_positive.dds
+	country_authority_add = 25
+	interest_group_ig_landowners_approval_add = 1
+}
+
+ansei_purge_1_modifier = {#尊王众议
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	political_movement_radicalism_add = 0.1
+	country_bureaucrats_pol_str_mult = 0.5
+	interest_group_in_opposition_approval_add = 3
+}
+
+ansei_purge_2_modifier = {#安政大狱
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	political_movement_radicalism_add = -0.1
+	interest_group_in_government_approval_add = 1
+	country_legitimacy_ideological_incoherence_mult = 0.05
+}
+
+jap_open_cot_broders = {#放开通商港口
+	icon = gfx/interface/icons/goods_icons/merchant_marine.dds
+	country_prestige_mult = -0.1
+	country_tech_spread_mult = 0.1
+	state_trade_capacity_mult = 0.15
+	country_leverage_resistance_mult = -0.25
+}
+
+new_dutch_learning_report = {#荷兰报告
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_authority_add = 100
+}
+
+new_open_dutch_learning_report = {#荷兰报告
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_tech_spread_mult = 0.05
+	country_weekly_innovation_add = 100
+}
+
+dutch_learning_ideas_1_modifier = {#禁止兰学
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_negative.dds
+	country_production_tech_research_speed_mult = -0.1
+	country_legitimacy_headofstate_add = 5
+}
+
+dutch_learning_ideas_2_modifier = {#官方兰学册
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_positive.dds
+	country_production_tech_research_speed_mult = 0.1
+	state_education_access_wealth_add = 0.003
+}
+
+meiji_zaitanu_umetaro_ideas = {#维新志士
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	interest_group_pol_str_mult = 0.5
+	interest_group_pop_attraction_mult = 0.1
+	interest_group_approval_add = 1
+}
+
+against_meiji_zaitanu_umetaro_ideas = {#不得志
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	interest_group_pol_str_mult = -0.5
+	interest_group_approval_add = -3
+}
+
+the_charter_oath_ruler = {#宪章誓词
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	character_popularity_add = 100
+}
+
+the_charter_oath_modifier = {#宪章誓词
+	icon = gfx/interface/icons/event_icons/event_scales.dds
+	country_law_enactment_success_add = 0.1
+	state_loyalists_from_political_movements_mult = 0.25
+	country_weekly_innovation_max_add = 10
+}
+
+jap_interdict_army_modifier = {#禁断令
+	icon = gfx/interface/icons/law_icons/professional_army.dds
+	interest_group_pol_str_mult = -0.25
+	interest_group_approval_add = -3
+}
+
+jap_interdict_modifier = {#禁断令
+	icon = gfx/interface/icons/law_icons/professional_army.dds
+	state_conscription_rate_add = 0.01
+	state_building_conscription_center_max_level_add = 50
+	state_building_barrack_max_level_add = 25
+}
+
+jap_refuse_interdict_army_modifier = {#尊重武士传统
+	icon = gfx/interface/icons/law_icons/professional_army.dds
+	interest_group_pol_str_mult = 1
+	interest_group_ig_armed_forces_approval_add = 3
+}
+
+jap_interdict_army_tradition = {#武士传统
+	icon = gfx/interface/icons/law_icons/professional_army.dds
+	military_formation_organization_gain_mult = 0.5
+	battle_offense_owned_province_mult = 0.1
+	battle_defense_owned_province_mult = 0.1
+}
+
+jap_blood_tax_riots = {#调解血税暴动
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fire_positive.dds
+	country_law_enactment_success_add = -0.1
+	country_law_enactment_speed_mult = -0.25
+	state_loyalists_from_political_movements_mult = 0.25
+	political_movement_radicalism_add = -0.25
+}
+
+jap_2_blood_tax_riots = {#血税暴动
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fire_negative.dds
+	political_movement_radicalism_add = 0.2
+	state_loyalists_from_political_movements_mult = -0.15
+	state_radicals_from_political_movements_mult = 0.15
+}
+
+jap_national_army = {#文官治军
+	icon = gfx/interface/icons/joi_icons/bushido_ideas.png
+	country_bureaucrats_pol_str_mult = 0.5
+	country_infamy_generation_mult = -0.15
+	character_battle_condition_logistics_secured_mult = 0.33
+}
+
+jap_bushido_ideas = {#武士道
+	icon = gfx/interface/icons/joi_icons/bushido_ideas.png
+	country_officers_pol_str_mult = 0.5
+	unit_morale_damage_mult = 0.15
+	character_battle_condition_surprise_maneuver_mult = 0.33
+}
+
+kazoku_lose_power = {#华族令
+	icon = gfx/interface/icons/law_icons/oligarchy.dds
+	interest_group_ig_landowners_pol_str_mult = -0.5
+	interest_group_ig_landowners_approval_add = -1
+}
+
+kazoku_congress_system = {#华族令
+	icon = gfx/interface/icons/law_icons/landed_voting.dds
+	interest_group_ig_landowners_pol_str_mult = 0.5
+	interest_group_ig_landowners_approval_add = 3
+}
+
+dictatorship_meiji_constitution = {#日本帝国宪法
+	icon = gfx/interface/icons/law_icons/autocracy.dds
+	country_authority_mult = 0.2
+	country_legitimacy_govt_total_clout_add = 5
+	country_legitimacy_headofstate_add = 10
+}
+
+middle_meiji_constitution = {
+	icon = gfx/interface/icons/law_icons/landed_voting.dds
+	country_loyalists_from_legitimacy_mult = 0.25
+	country_legitimacy_headofstate_add = 10
+	country_legitimacy_govt_total_votes_add = 5
+}
+
+liberal_meiji_constitution = {
+	icon = gfx/interface/icons/law_icons/census_voting.dds
+	state_decree_cost_mult = -0.2
+	country_legitimacy_headofstate_add = 5
+	country_legitimacy_govt_total_votes_add = 10
+}
+
+winner_of_boshin_war = {#幕府复辟
+	icon = gfx/interface/icons/law_icons/autocracy.dds
+	interest_group_pol_str_mult = 3
+	interest_group_approval_add = 5
+}
+
+shinsengumi_exists_modifier = {#支持新选组
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_positive.dds
+	interest_group_ig_armed_forces_approval_add = 1
+	interest_group_ig_armed_forces_pol_str_mult = 0.25
+	interest_group_ig_landowners_pol_str_mult = 0.5
+	state_radicals_from_political_movements_mult = -0.15
+	political_movement_radicalism_add = -0.1
+}
+
+shinsengumi_disappear_modifier = {#镇压新选组
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_positive.dds
+	political_movement_radicalism_add = 0.1
+	state_loyalists_from_political_movements_mult = 0.1
+	interest_group_ig_armed_forces_pol_str_mult = -0.25
+	interest_group_ig_landowners_pol_str_mult = -0.25
+	interest_group_ig_armed_forces_approval_add = -1
+}
+
+shinsengumi_modifier = {#新选组
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_positive.dds
+	interest_group_pol_str_mult = 0.5
+	interest_group_ig_armed_forces_approval_add = 1
+	political_movement_radicalism_add = -0.05
+}
+
+occupy_tokyo_civil_war = {#收复江户
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_prestige_add = 100
+	country_legitimacy_base_add = 25
+}
+
+west_japan_language = {#关西标准语
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	interest_group_pop_attraction_mult = 0.25
+	interest_group_approval_add = 1
+}
+
+east_japan_language = {#关东标准语
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	interest_group_pop_attraction_mult = 0.25
+	interest_group_approval_add = 1
+}
+
+civil_war_advance_costs = {#筹措军费
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_expenses_add = 100000
+}
+
+rokumeikan_aisa = {#鹿鸣馆
+	icon = gfx/interface/icons/joi_icons/bansei_ikkei.png
+	country_prestige_mult = 0.1
+	country_subject_income_transfer_mult = 0.25
+	country_pact_leverage_generation_mult = 0.5
+}
+
+rokumeikan_europe = {
+	icon = gfx/interface/icons/joi_icons/bansei_ikkei.png
+	country_initiator_war_goal_maneuver_cost_mult = -0.15
+	state_migration_pull_mult = 0.25
+	country_military_tech_research_speed_mult = 0.1
+}
+
+rokumeikan_kazuo = {
+	icon = gfx/interface/icons/joi_icons/bansei_ikkei.png
+	interest_group_ig_landowners_approval_add = 5
+	country_authority_per_subject_add = 25
+	interest_group_ig_landowners_pop_attraction_mult = 0.33
+}
+
+edo_local_daimyo = {#地方大名
+	icon = gfx/interface/icons/law_icons/hereditary_bureaucrats.dds
+	state_tax_capacity_mult = -0.1
+	state_conscription_rate_mult = 0.5
+	state_bureaucracy_population_base_cost_factor_mult = -0.25
+	state_market_access_price_impact = -0.05
+}
+
+meiji_new_adm_system = {#直辖县
+	icon = gfx/interface/icons/law_icons/appointed_bureaucrats.dds
+	state_working_adult_ratio_add = 0.05
+	state_migration_pull_add = 10
+	state_tax_capacity_mult = 0.25
+	state_market_access_price_impact = 0.025
+}
+
+meiji_local_adm_system = {#藩县
+	icon = gfx/interface/icons/law_icons/chiefdom.dds
+	state_working_adult_ratio_add = 0.05
+	state_building_conscription_center_max_level_add = 25
+	state_bureaucracy_population_base_cost_factor_mult = -0.1
+	state_market_access_price_impact = 0.025
+}
+
+sanbo_honbu_army_modifier = {#倾斜陆军
+	icon = gfx/interface/icons/invention_icons/military_drill.dds
+	interest_group_ig_industrialists_approval_add = -1
+	interest_group_ig_armed_forces_approval_add = 1
+	unit_army_defense_mult = 0.05
+	unit_supply_consumption_mult = -0.25
+}
+
+sanbo_honbu_navy_modifier = {#倾斜海军
+	icon = gfx/interface/icons/invention_icons/admiralty.dds
+	interest_group_ig_armed_forces_approval_add = -1
+	interest_group_ig_industrialists_approval_add = 1
+	country_ship_construction_progress_max_add = 5
+	unit_supply_consumption_mult = -0.25
+}
+
+sanbo_honbu_angryended_modifier = {#维持均衡
+	icon = gfx/interface/icons/invention_icons/logistics_tech.dds
+	ship_supply_efficiency_add = 0.1
+	unit_supply_consumption_mult = -0.1
+	interest_group_in_government_approval_add = 3
+}
+
+japanese_sanbo_honbu_strong_1_navy = {#轻度海军重心
+	icon = gfx/interface/icons/joi_icons/japanese_sanbo_honbu.png
+	ship_hull_damage_mult = 0.05
+	ship_readiness_gain_mult = 0.1
+}
+
+japanese_sanbo_honbu_strong_2_navy = {#中度海军重心
+	icon = gfx/interface/icons/joi_icons/japanese_sanbo_honbu.png
+	interest_group_ig_armed_forces_approval_add = -1
+	interest_group_ig_industrialists_approval_add = 1
+	ship_hull_damage_mult = 0.1
+	ship_readiness_gain_mult = 0.15
+}
+
+japanese_sanbo_honbu_strong_3_navy = {#重度海军重心
+	icon = gfx/interface/icons/joi_icons/japanese_sanbo_honbu.png
+	interest_group_ig_armed_forces_approval_add = -2
+	interest_group_ig_industrialists_approval_add = 1
+	ship_hull_damage_mult = 0.15
+	ship_readiness_gain_mult = 0.25
+}
+
+japanese_sanbo_honbu_strong_1_army = {#轻度陆军重心
+	icon = gfx/interface/icons/joi_icons/japanese_sanbo_honbu.png
+	unit_army_offense_mult = 0.05
+	ship_naval_invasion_efficiency_mult = 0.1
+}
+
+japanese_sanbo_honbu_strong_2_army = {#中度陆军重心
+	icon = gfx/interface/icons/joi_icons/japanese_sanbo_honbu.png
+	interest_group_ig_armed_forces_approval_add = 1
+	interest_group_ig_industrialists_approval_add = -1
+	unit_army_offense_mult = 0.1
+	ship_naval_invasion_efficiency_mult = 0.15
+}
+
+japanese_sanbo_honbu_strong_3_army = {#重度陆军重心
+	icon = gfx/interface/icons/joi_icons/japanese_sanbo_honbu.png
+	interest_group_ig_armed_forces_approval_add = 1
+	interest_group_ig_industrialists_approval_add = -2
+	unit_army_offense_mult = 0.15
+	ship_naval_invasion_efficiency_mult = 0.25
+}
+
+disposal_of_stipends_no = {#秩禄白条
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	country_opposition_ig_approval_add = -3
+	state_birth_rate_mult = 0.1
+	country_construction_goods_cost_mult = -0.25
+	state_radicals_and_loyalists_from_sol_change_mult = 0.2
+	country_prestige_mult = -0.1
+}
+
+disposal_of_stipends_debts = {#秩禄国债
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	country_opposition_ig_approval_add = 3
+	state_birth_rate_mult = 0.1
+	country_government_wages_mult = 0.2
+	state_radicals_and_loyalists_from_sol_change_mult = 0.1
+	country_authority_mult = 0.25
+}
+
+japanese_sanbo_honbu_strong_balance = {#海陆军均衡
+	icon = gfx/interface/icons/joi_icons/japanese_sanbo_honbu.png
+	unit_army_defense_mult = 0.05
+	ship_hull_damage_mult = 0.05
+	country_military_goods_cost_mult = -0.1
+}
+
+shogunate_restoration_complete_1_modifier = {#幕府现代化
+	icon = gfx/interface/icons/joi_icons/meiji_restoration.png
+	country_legitimacy_headofstate_add = 20
+	country_legitimacy_govt_size_add = 1
+	state_trade_advantage_mult = 0.25
+}
+
+shogunate_restoration_complete_2_modifier = {
+	icon = gfx/interface/icons/joi_icons/meiji_restoration.png
+	country_legitimacy_govt_total_clout_add = 20
+	country_legitimacy_govt_size_add = 1
+	country_weekly_innovation_max_add = 10
+}
+
+shogunate_restoration_fail_modifier = {#破裂的新政
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_prestige_mult = -0.1
+	country_legitimacy_headofstate_add = -20
+	state_loyalists_from_political_movements_mult = -0.25
+	state_radicals_from_political_movements_mult = 0.25
+}
+
+powerful_shogunate_restoration_ruler = {#新政缔造者
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	character_popularity_add = 100
+}
+
+new_shogunate_army = {#武士陆军
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	unit_army_offense_mult = 0.1
+	unit_army_defense_mult = 0.1
+	building_training_rate_mult = 0.25
+}
+
+new_shogunate_system = {#版籍革令
+	icon = gfx/interface/icons/law_icons/freeholders.dds
+	country_society_tech_research_speed_mult = 0.1
+	country_bureaucracy_mult = 0.15
+	country_authority_add = 300
+}
+
+powerful_shogunate_gov = {#将军制令
+	icon = gfx/interface/icons/law_icons/autocracy.dds
+	state_decree_cost_mult = -0.15
+	interest_group_approval_add = 3
+	political_movement_radicalism_add = -0.1
+}
+
+taisho_roman_1_modifier = {#打压浪漫主义
+	icon = gfx/interface/icons/invention_icons/academia.dds
+	country_suppression_attraction_factor = -0.25
+	interest_group_ig_intelligentsia_pol_str_mult = -0.5
+	country_academics_pol_str_mult = -0.33
+	country_machinists_pol_str_mult = -0.25
+	political_movement_radicalism_add = -0.1
+	state_birth_rate_mult = 0.05
+}
+
+taisho_roman_2_modifier = {#浪漫主义风潮
+	icon = gfx/interface/icons/invention_icons/academia.dds
+	country_suppression_attraction_factor = -0.1
+	interest_group_ig_intelligentsia_pol_str_mult = 0.5
+	country_academics_pol_str_mult = 0.25
+	building_art_academy_throughput_add = 0.1
+	political_movement_radicalism_add = 0.05
+	state_birth_rate_mult = 0.1
+}
+
+taisho_roman_3_modifier = {#浪漫主义风潮
+	icon = gfx/interface/icons/invention_icons/academia.dds
+	interest_group_ig_intelligentsia_pol_str_mult = 1
+	country_academics_pol_str_mult = 0.33
+	country_machinists_pol_str_mult = 0.25
+	building_art_academy_throughput_add = 0.2
+	political_movement_radicalism_add = 0.1
+	state_birth_rate_mult = 0.1
+}
+
+tokyo_imperial_theatre = {#帝国剧场
+	icon = gfx/interface/icons/invention_icons/film.dds
+	goods_output_services_mult = 0.15
+	goods_output_paper_mult = 0.1
+	country_prestige_add = 100
+	state_standard_of_living_add = 1
+}
+
+tokyo_mangakai = {#东京漫画协会
+	icon = gfx/interface/icons/invention_icons/mass_communication.dds
+	building_art_academy_throughput_add = 0.1
+	state_migration_pull_mult = 0.5
+	goods_output_fine_art_mult = 0.25
+	goods_output_paper_mult = 0.25
+}
+
+ban_tokyo_mangakai = {#查禁漫画协会
+	icon = gfx/interface/icons/invention_icons/mass_communication.dds
+	goods_output_fine_art_mult = -0.1
+	building_art_academy_throughput_add = -0.1
+	interest_group_ig_intelligentsia_approval_add = -2
+	interest_group_ig_devout_approval_add = 2
+	interest_group_ig_landowners_approval_add = 2
+}
+
+ban_taisho_maihime = {#查禁舞女小说
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_negative.dds
+	interest_group_ig_intelligentsia_approval_add = -1
+	country_suppression_attraction_factor = -0.1
+	country_authority_add = 25
+}
+
+taisho_maihime = {#“舞女”
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_positive.dds
+	country_law_enactment_speed_mult = 0.1
+	interest_group_ig_intelligentsia_approval_add = 1
+}
+
+ban_ginza_culture = {#打压浮夸
+	icon = gfx/interface/icons/joi_icons/ginza_city.png
+	country_authority_add = 50
+	building_urban_center_throughput_add = -0.25
+	interest_group_ig_devout_approval_add = 3
+	interest_group_ig_armed_forces_approval_add = 3
+}
+
+ginza_culture = {#银座文化
+	icon = gfx/interface/icons/joi_icons/ginza_city.png
+	building_paper_mill_throughput_add = 0.1
+	building_urban_center_throughput_add = 0.1
+	interest_group_ig_devout_approval_add = -3
+	state_migration_pull_mult = 0.25
+}
+
+ningen_shikkaku_agree_modifier = {#人间失格
+	icon = gfx/interface/icons/invention_icons/mass_communication.dds
+	country_society_tech_research_speed_mult = 0.05
+	state_birth_rate_mult = -0.05
+	state_mortality_mult = 0.025
+	state_radicals_from_political_movements_mult = 0.1
+	interest_group_ig_petty_bourgeoisie_approval_add = -1
+}
+
+ningen_shikkaku_refuse_modifier = {#封禁颓废文学
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_negative.dds
+	country_authority_mult = 0.1
+	state_birth_rate_mult = 0.05
+	interest_group_ig_intelligentsia_approval_add = -2
+	interest_group_ig_devout_approval_add = 2
+}
+
+shirakabaha_agree_modifier = {#白桦派文学
+	icon = gfx/interface/icons/invention_icons/realism.dds
+	interest_group_ig_landowners_approval_add = -3
+	interest_group_ig_armed_forces_approval_add = -3
+	interest_group_ig_intelligentsia_approval_add = 1
+	country_academics_pol_str_mult = 0.15
+	building_university_throughput_add = 0.1
+}
+
+shirakabaha_refuse_modifier = {#不受欢迎的白桦派
+	icon = gfx/interface/icons/invention_icons/realism.dds
+	country_authority_add = 25
+	interest_group_ig_intelligentsia_approval_add = -1
+	state_capitalists_investment_pool_efficiency_mult = 0.1
+	building_university_throughput_add = -0.05
+	interest_group_ig_devout_approval_add = 1
+	interest_group_ig_landowners_approval_add = 1
+}
+
+shirakabaha_ban_modifier = {#查禁白桦派杂志
+	icon = gfx/interface/icons/invention_icons/realism.dds
+	country_authority_add = 50
+	interest_group_ig_intelligentsia_approval_add = -3
+	building_university_throughput_add = -0.15
+	country_suppression_attraction_factor = -0.1
+	interest_group_ig_devout_approval_add = 3
+	interest_group_ig_landowners_approval_add = 3
+}
+
+haru_to_shura_agree_modifier = {#春与阿修罗
+	icon = gfx/interface/icons/invention_icons/romanticism.dds
+	interest_group_ig_devout_approval_add = -1
+	interest_group_ig_rural_folk_approval_add = 1
+	interest_group_ig_rural_folk_pop_attraction_mult = 0.25
+}
+
+kenseiyougoundo_movement_je_1_modifier = {
+	icon = gfx/interface/icons/law_icons/guaranteed_liberties.dds
+	political_movement_radicalism_add = 0.2
+	interest_group_ig_armed_forces_approval_add = -5
+	interest_group_ig_landowners_approval_add = -3
+	interest_group_ig_intelligentsia_pol_str_mult = 0.75
+	interest_group_ig_trade_unions_pol_str_mult = 0.75
+	interest_group_ig_petty_bourgeoisie_pol_str_mult = 0.5
+	country_legitimacy_govt_total_clout_add = -20
+	country_legitimacy_govt_total_votes_add = 20
+}
+
+kenseiyougoundo_movement_je_2_modifier = {
+	icon = gfx/interface/icons/law_icons/national_guard.dds
+	political_movement_radicalism_add = 0.15
+	country_suppression_attraction_factor = -0.1
+	interest_group_ig_armed_forces_approval_add = -3
+	interest_group_ig_landowners_approval_add = -3
+	interest_group_ig_intelligentsia_pol_str_mult = 0.5
+	interest_group_ig_trade_unions_pol_str_mult = 0.5
+	interest_group_ig_petty_bourgeoisie_pol_str_mult = 0.25
+	country_legitimacy_govt_total_clout_add = -15
+	country_legitimacy_govt_total_votes_add = 15
+}
+
+kenseiyougoundo_movement_je_3_modifier = {#护宪运动
+	icon = gfx/interface/icons/law_icons/secret_police.dds
+	political_movement_radicalism_add = 0.1
+	country_suppression_attraction_factor = -0.25
+	interest_group_ig_intelligentsia_pol_str_mult = 0.25
+	interest_group_ig_trade_unions_pol_str_mult = 0.25
+	interest_group_ig_intelligentsia_approval_add = -3
+	interest_group_ig_trade_unions_approval_add = -3
+	country_legitimacy_govt_total_clout_add = -10
+	country_legitimacy_govt_total_votes_add = 10
+}
+
+kenseiyougoundo_movement_success_modifier = {#宪政的胜利
+	icon = gfx/interface/icons/law_icons/protected_speech.dds
+	country_legitimacy_govt_total_votes_add = 10
+	country_legitimacy_ideological_incoherence_mult = -0.1
+	interest_group_ig_trade_unions_pol_str_mult = 1
+	interest_group_ig_intelligentsia_pol_str_mult = 1
+	interest_group_ig_petty_bourgeoisie_pol_str_mult = 1
+}
+
+kenseiyougoundo_movement_fail_modifier = {#军部执政
+	icon = gfx/interface/icons/law_icons/outlawed_dissent.dds
+	country_legitimacy_base_add = -25
+	country_legitimacy_govt_total_clout_add = 30
+	unit_morale_loss_mult = -0.1
+	interest_group_ig_armed_forces_pol_str_mult = 1
+	interest_group_ig_armed_forces_approval_add = 5
+	state_building_conscription_center_max_level_add = 25
+}
+
+taisho_roman_constitution_modifier = {#日本国宪法
+	icon = gfx/interface/icons/law_icons/universal_suffrage.dds
+	country_legitimacy_govt_total_votes_add = 10
+	country_legitimacy_headofstate_add = 5
+	country_legitimacy_ideological_incoherence_mult = -0.1
+	country_legitimacy_govt_size_add = 1
+	state_decree_cost_mult = -0.25
+	country_academics_pol_str_mult = 0.5
+	country_machinists_pol_str_mult = 0.33
+}
+
+taisho_roman_military_1_modifier = {#军部独走
+	icon = gfx/interface/icons/law_icons/single_party_state.dds
+	country_legitimacy_base_add = -20
+	country_legitimacy_headofstate_add = 30
+	interest_group_ig_armed_forces_pol_str_mult = 3
+	country_officers_pol_str_mult = 1.5
+	country_aristocrats_pol_str_mult = 1
+	country_academics_pol_str_mult = -0.75
+	country_machinists_pol_str_mult = -0.85
+	unit_provinces_captured_mult = 0.25
+	unit_morale_damage_mult = 0.1
+	unit_kill_rate_add = 0.1
+	building_mobilization_cost_mult = -0.25
+}
+
+taisho_roman_military_2_modifier = {#天皇御旨
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	interest_group_pol_str_mult = 1
+	interest_group_pop_attraction_mult = 0.25
+}
+
+taisho_roman_monarchy_1_modifier = {#神化天皇
+	icon = gfx/interface/icons/law_icons/autocracy.dds
+	country_authority_mult = 0.5
+	country_legitimacy_headofstate_add = 25
+	country_bureaucrats_pol_str_mult = 0.33
+	country_officers_pol_str_mult = 0.33
+	country_capitalists_pol_str_mult = 0.25
+	country_aristocrats_pol_str_mult = 1
+	country_academics_pol_str_mult = -0.75
+	country_machinists_pol_str_mult = -0.75
+	unit_morale_loss_mult = -0.25
+}
+
+taisho_roman_monarchy_2_modifier = {#维新宪法
+	icon = gfx/interface/icons/law_icons/technocracy.dds
+	country_authority_mult = 0.33
+	country_legitimacy_headofstate_add = 10
+	country_legitimacy_govt_total_clout_add = 10
+	country_free_charters_add = 1
+	country_capitalists_pol_str_mult = 0.33
+	country_officers_pol_str_mult = 0.25
+	country_aristocrats_pol_str_mult = 0.25
+	country_academics_pol_str_mult = -0.5
+	country_machinists_pol_str_mult = -0.5
+}
+
+weak_jap_socialists_modifier = {#社会党遭打压
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	interest_group_pol_str_mult = -0.5
+	interest_group_pop_attraction_mult = -0.25
+}
+
+powerful_jap_socialists_modifier = {#受欢迎的社会党
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	interest_group_pol_str_mult = 0.5
+	interest_group_pop_attraction_mult = 0.25
+}
+
+anglo_japanese_alliance_modifier = {#英日同盟
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_influence_add = 400
+	power_bloc_target_sway_cost_mult = -0.25
+	country_military_tech_spread_mult = 0.1
+}
+
+pardon_an_jung_geun = {#赦免刺杀者
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fire_negative.dds
+	country_authority_add = -50
+	interest_group_ig_landowners_approval_add = -5
+	interest_group_ig_armed_forces_approval_add = -5
+	interest_group_ig_petty_bourgeoisie_approval_add = -5
+}
+
+execute_an_jung_geun = {#处决刺杀者
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fire_negative.dds
+	country_authority_add = 50
+	country_prestige_add = -100
+	country_influence_add = -200
+	country_infamy_decay_mult = -0.25
+}
+
+unstable_korea_modifier = {#动荡的日本统治
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fire_negative.dds
+	state_turmoil_effects_mult = 0.5
+	state_tax_waste_add = 0.25
+	state_radicals_and_loyalists_from_sol_change_mult = 0.33
+	state_radicals_from_political_movements_mult = 0.25
+}
+
+japanese_korea_colonize_modifier = {#日本总督府
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	building_group_bg_plantations_throughput_add = 0.15
+	building_group_bg_mining_throughput_add = 0.15
+	state_working_adult_ratio_add = 0.05
+	state_turmoil_effects_mult = -0.5
+	building_group_bg_plantations_employee_mult = -0.1
+	state_market_access_price_impact = 0.025
+}
+
+japanese_korea_rule_modifier = {#内鲜一体
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	building_group_bg_manufacturing_throughput_add = 0.1
+	building_group_bg_service_throughput_add = 0.1
+	state_working_adult_ratio_add = 0.05
+	state_turmoil_effects_mult = -0.25
+	state_birth_rate_mult = 0.1
+	state_market_access_price_impact = 0.025
+}
+
+rent_japanese_port_modifier = {#租借日本军港
+	icon = gfx/interface/icons/invention_icons/floating_harbor.dds
+	ship_max_distance_to_port_mult = 0.25
+	ship_power_projection_mult = 0.1
+	country_expenses_add = 20000
+}
+
+rent_british_port_modifier = {#租借英国军港
+	icon = gfx/interface/icons/invention_icons/floating_harbor.dds
+	ship_max_distance_to_port_mult = 0.25
+	ship_supply_efficiency_add = 0.1
+	country_expenses_add = 20000
+}
+
+rent_our_military_port = {#军港出租
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_tax_income_add = 20000
+}
+
+seikanron_success_modifier = {#朝鲜宗主权
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_prestige_mult = 0.1
+	country_influence_mult = 0.1
+	state_trade_advantage_mult = 0.15
+	country_max_companies_add = 1
+}
+
+japanese_manchuria_modifier = {#开拓满洲
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	state_migration_pull_mult = 0.5
+	state_turmoil_effects_mult = -0.25
+	building_group_bg_agriculture_throughput_add = 0.15
+	building_group_bg_mining_throughput_add = 0.15
+	state_market_access_price_impact = 0.025
+}
+
+japanese_taiwan_rule_modifier = {#治理台湾
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	state_migration_pull_mult = 0.5
+	state_turmoil_effects_mult = -0.25
+	building_group_bg_plantations_throughput_add = 0.15
+	building_group_bg_mining_throughput_add = 0.15
+	state_market_access_price_impact = 0.025
+}
+
+treaty_of_shimonoseki = {#马关国耻
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_legitimacy_headofstate_add = -33
+	state_radicals_from_political_movements_mult = 0.15
+	state_loyalists_from_political_movements_mult = -0.15
+	country_prestige_mult = -0.25
+	country_influence_mult = -0.25
+}
+
+treaty_of_shimonoseki_cash_jap_modifier = {#马关条约赔款
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	country_tax_income_add = 2692310
+}
+
+treaty_of_shimonoseki_cash_chi_modifier = {#马关条约赔款
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_expenses_add = 2692310
+}
+
+build_japan = {#新兴的日本工业
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	state_construction_mult = 0.1
+	state_migration_pull_mult = 0.25
+	state_market_access_price_impact = 0.025
+}
+
+city_of_tokyo = {#东京都市圈
+	icon = gfx/interface/icons/joi_icons/great_city_icon.png
+	state_migration_pull_mult = 0.33
+	state_pop_pol_str_mult = 0.5
+	building_throughput_add = 0.15
+	building_group_bg_manufacturing_employee_mult = -0.05
+	building_group_bg_infrastructure_employee_mult = -0.1
+	state_market_access_price_impact = 0.025
+}
+
+industrialized_japan = {#环日本工业带
+	icon = gfx/interface/icons/invention_icons/mechanized_workshops.dds
+	building_throughput_add = 0.1
+	state_migration_pull_mult = 0.25
+	building_group_bg_manufacturing_employee_mult = -0.05
+	state_market_access_price_impact = 0.025
+}
+
+japanese_industrialized_company_modifier = {#日本工业
+	icon = gfx/interface/icons/company_icons/historical_company_icons/japanese_mitsui.dds
+	country_max_companies_add = 1
+	state_building_construction_sector_max_level_add = 10
+}
+
+industrialized_manchuria = {#满洲工业区
+	icon = gfx/interface/icons/invention_icons/mechanized_workshops.dds
+	building_throughput_add = 0.1
+	state_migration_pull_mult = 0.25
+	building_group_bg_manufacturing_employee_mult = -0.05
+	state_market_access_price_impact = 0.025
+}
+
+build_manchuria = {#满洲工业化
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	state_construction_mult = 0.1
+	building_railway_throughput_add = 0.1
+	state_migration_pull_mult = 0.25
+	state_market_access_price_impact = 0.025
+}
+
+manchuria_railway_bureau_modifier = {#满洲铁路局
+	icon = gfx/interface/icons/invention_icons/central_archives.dds
+	country_max_companies_add = 1
+	country_bureaucrats_pol_str_mult = 0.15
+}
+
+tohoku_arms_industy = {#东北军工基地
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	building_artillery_foundry_throughput_add = 0.15
+	building_arms_industry_throughput_add = 0.15
+	building_munition_plant_throughput_add = 0.15
+	state_migration_pull_mult = 0.25
+	building_group_bg_ship_construction_employee_mult = -0.1
+	state_market_access_price_impact = 0.025
+}
+
+build_tohoku = {#开发东北
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	state_construction_mult = 0.1
+	state_migration_pull_mult = 0.25
+	building_railway_throughput_add = 0.1
+	state_market_access_price_impact = 0.025
+}
+
+combined_fleet_port = {#联合舰队军港
+	icon = gfx/interface/icons/invention_icons/monitor_tech.dds
+	state_fortification_bombardment_resistance_add = 500
+	state_blockade_resistance_add = 250
+	building_naval_administration_hiring_rate_mult = 0.15
+}
+
+combined_fleet_je_modifier = {#八八舰队计划
+	icon = gfx/interface/icons/invention_icons/monitor_tech.dds
+	country_ship_group_capital_ships_construction_efficiency_add = 0.1
+	country_ship_construction_progress_max_add = 5
+	ship_naval_invasion_efficiency_mult = 0.1
+}
+
+japanese_combined_fleet_modifier = {#联合舰队
+	icon = gfx/interface/icons/invention_icons/monitor_tech.dds
+	country_officers_pol_str_mult = 0.33
+	ship_detection_mult = 0.25
+	ship_crew_damage_mult = 0.1
+	ship_naval_invasion_efficiency_mult = 0.15
+}
+
+manchuria_railway_gov_modifier = {#国有化铁道局
+	icon = gfx/interface/icons/invention_icons/railways.dds
+	building_nationalization_cost_mult = -0.33
+	military_formation_army_movement_speed_mult = 0.1
+}
+
+manchuria_railway_market_modifier = {#私有化铁道局
+	icon = gfx/interface/icons/invention_icons/railways.dds
+	state_capitalists_investment_pool_efficiency_mult = 0.1
+	building_railway_throughput_add = 0.1
+}
+
+meiji_restoration_birth_rate = {#日本人口增长
+	icon = gfx/interface/icons/pops_icons/peasants.dds
+	state_birth_rate_mult = 0.15
+	state_working_adult_ratio_add = 0.025
+	state_expected_sol_from_literacy = -3
+}

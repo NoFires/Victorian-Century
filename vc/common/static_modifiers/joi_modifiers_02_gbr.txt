@@ -1,0 +1,2708 @@
+﻿#大不列颠#####################################################################################
+rule_britannia = {#不列颠治世
+	icon = gfx/interface/icons/joi_icons/flag_united_kingdom.png
+	country_authority_mult = 0.25
+	country_influence_mult = 0.25
+	state_migration_pull_mult = 0.1
+	country_prestige_mult = 0.1
+	country_liberty_desire_of_subjects_add = -0.33
+}
+
+catholic_emancipation_act = {#天主教解放法案
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	interest_group_ig_landowners_pol_str_mult = -0.75
+	interest_group_ig_landowners_approval_add = -2
+	interest_group_ig_intelligentsia_pol_str_mult = 1.25
+	interest_group_ig_intelligentsia_approval_add = 3
+}
+
+british_empire_relationship = {#帝国关系
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_improve_relations_speed_mult = 0.25
+	country_influence_add = 500
+	country_diplomatic_reputation_add = 10
+}
+
+act_of_ettlement = {#《权利法案》
+	icon = gfx/interface/icons/joi_icons/act_of_ettlement.png
+	country_legitimacy_headofstate_add = 5
+	country_legitimacy_govt_total_votes_add = 10
+	country_legitimacy_ideological_incoherence_mult = -0.1
+	country_loyalists_from_legitimacy_mult = 0.15
+}
+
+build_england = {#英格兰工业化
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	state_construction_mult = 0.1
+	state_migration_pull_mult = 0.25
+	state_market_access_price_impact = 0.025
+}
+
+industrialized_england = {#英格兰工业区
+	icon = gfx/interface/icons/invention_icons/mechanized_workshops.dds
+	building_throughput_add = 0.1
+	state_migration_pull_mult = 0.25
+	building_group_bg_manufacturing_employee_mult = -0.05
+	state_market_access_price_impact = 0.025
+}
+
+industrialized_scotland = {#苏格兰工业区
+	icon = gfx/interface/icons/invention_icons/mechanized_workshops.dds
+	building_throughput_add = 0.1
+	state_migration_pull_mult = 0.25
+	building_group_bg_manufacturing_employee_mult = -0.05
+	state_market_access_price_impact = 0.025
+}
+
+build_scotland = {#苏格兰工业化
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	state_construction_mult = 0.1
+	state_migration_pull_mult = 0.25
+	state_market_access_price_impact = 0.025
+}
+
+scotland_shipyards = {#克莱德河造船业
+	icon = gfx/interface/icons/invention_icons/hydraulic_cranes.dds
+	building_group_bg_ship_construction_employee_mult = -0.15
+	goods_output_clippers_mult = 0.05
+	goods_output_steamers_mult = 0.05
+}
+
+deepening_the_upper_clyde_modifier = {#正在疏通克莱德河
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_expenses_add = 1
+}
+
+gbr_empire_commonwealth_council = {#帝国联邦联合法案
+	icon = gfx/interface/icons/joi_icons/gbr_imperial_meeting.png
+	state_decree_cost_mult = -0.25
+	state_assimilation_mult = 0.5
+	country_acceptance_no_shared_language_trait_add = 10
+	country_bureaucracy_investment_cost_factor_mult = 0.15
+}
+
+gbr_achievement_of_the_empire = {#帝国的成就
+	icon = gfx/interface/icons/joi_icons/rule_britannia.png
+	country_fervor_target_australian_add = 25
+	country_fervor_target_british_add = 25
+	country_fervor_target_anglo_canadian_add = 25
+	country_fervor_target_scottish_add = 25
+	building_training_rate_mult = 0.15
+	state_assimilation_mult = 0.5
+}
+
+imp_achievement_of_the_empire = {#帝国的传承
+	icon = gfx/interface/icons/joi_icons/rule_britannia.png
+	country_fervor_target_australian_add = 50
+	country_fervor_target_british_add = 50
+	country_fervor_target_anglo_canadian_add = 50
+	country_fervor_target_irish_add = 50
+	country_fervor_target_boer_add = 50
+	country_fervor_target_franco_canadian_add = 50
+	country_fervor_target_scottish_add = 50
+	building_training_rate_mult = 0.15
+	state_assimilation_mult = 1
+	country_war_support_casualties_mult = -0.25
+}
+
+wsm_achievement_of_the_empire = {#帝国的记忆
+	icon = gfx/interface/icons/joi_icons/rule_britannia.png
+	country_fervor_target_australian_add = 50
+	country_fervor_target_british_add = 50
+	country_fervor_target_anglo_canadian_add = 50
+	country_fervor_target_irish_add = 50
+	country_fervor_target_boer_add = 50
+	country_fervor_target_franco_canadian_add = 50
+	country_fervor_target_scottish_add = 50
+	unit_morale_loss_mult = -0.25
+	battle_defense_owned_province_mult = 0.1
+	state_assimilation_mult = 1
+}
+
+origin_of_modernity = {#现代的摇篮
+	icon = gfx/interface/icons/invention_icons/manufacturies.dds
+	country_weekly_innovation_max_add = 10
+	country_engineers_pol_str_mult = 0.1
+	country_capitalists_pol_str_mult = 0.1
+	country_academics_pol_str_mult = 0.1
+}
+
+candle_of_modernity = {#现代的摇篮
+	icon = gfx/interface/icons/invention_icons/rationalism.dds
+	country_weekly_innovation_max_add = 8
+	country_laborers_pol_str_mult = 0.1
+	country_farmers_pol_str_mult = 0.1
+	country_academics_pol_str_mult = 0.1
+}
+
+rise_of_british_empire = {#不列颠治下的和平
+	icon = gfx/interface/icons/joi_icons/flag_united_kingdom.png
+	country_authority_mult = 0.33
+	state_dependent_wage_mult = 0.5
+	country_loyalism_increases_full_acceptance_mult = 0.1
+	country_influence_mult = 0.33
+	state_migration_pull_mult = 0.25
+	country_prestige_mult = 0.25
+	country_liberty_desire_of_subjects_add = -0.5
+}
+
+empire_dominion = {#自治领
+	icon = gfx/interface/icons/invention_icons/civilizing_mission.dds
+	country_bureaucracy_mult = 0.1
+	country_law_enactment_speed_mult = 0.15
+	building_mobilization_cost_mult = -0.25
+	country_liberty_desire_of_subjects_add = -1
+}
+
+ireland_food_problem_modifier = {#马铃薯病毒肆虐
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fire_negative.dds
+	state_food_security_add = -0.1
+	building_group_bg_agriculture_throughput_add = -0.2
+}
+
+india_adm = {#印度公务员
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	state_tax_capacity_mult = 0.25
+	country_bureaucrats_pol_str_mult = 0.5
+}
+
+master_of_india = {#印度总督
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_authority_mult = 0.33
+	state_decree_cost_mult = -0.25
+	country_legitimacy_headofstate_add = 10
+	state_tax_capacity_mult = 0.5
+}
+
+can_explore = {#探索
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_positive.dds
+	country_resource_discovery_chance_mult = 0.33
+	country_mass_migration_attraction_mult = 0.1
+}
+
+can_explore_1 = {#开发加拿大
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_positive.dds
+	state_migration_pull_mult = 0.25
+	building_group_bg_agriculture_throughput_add = 0.1
+	building_group_bg_plantations_throughput_add = 0.1
+}
+
+autonomous_region = {#自治地区
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	state_construction_mult = -0.2
+	building_group_bg_manufacturing_throughput_add = -0.1
+}
+
+ast_explore = {#探索澳洲
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_positive.dds
+	country_resource_discovery_chance_mult = 0.33
+	state_birth_rate_mult = 0.1
+}
+
+ast_explore_1 = {#开发澳洲
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_positive.dds
+	state_migration_pull_mult = 0.25
+	building_group_bg_mining_throughput_add = 0.1
+	building_group_bg_plantations_throughput_add = 0.1
+}
+
+city_of_london = {#大伦敦区
+	icon = gfx/interface/icons/joi_icons/great_city_icon.png
+	state_migration_pull_mult = 0.33
+	state_pop_pol_str_mult = 0.5
+	building_throughput_add = 0.15
+	building_group_bg_manufacturing_employee_mult = -0.05
+	building_group_bg_infrastructure_employee_mult = -0.1
+	state_market_access_price_impact = 0.025
+}
+
+westminster_system = {#威斯敏斯特体系
+	icon = gfx/interface/icons/law_icons/wealth_voting.dds
+	country_max_companies_add = 1
+	country_government_dividends_efficiency_add = 0.1
+	country_loan_interest_rate_add = -0.15
+}
+
+war_of_buer = {#布尔战争
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	building_mobilization_cost_mult = 0.33
+	unit_recovery_rate_add = -0.1
+	country_war_support_casualties_mult = 0.1
+}
+
+criticize_imperialism = {#批判帝国主义
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	country_infamy_decay_mult = -0.2
+	country_prestige_mult = -0.2
+	country_legitimacy_base_add = -10
+}
+
+ire_uk = {#同化爱尔兰
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	state_assimilation_mult = 0.5
+	state_incorporation_speed_mult = 1
+	state_education_access_add = 0.1
+}
+
+ire_united = {#联合王国治下的爱尔兰
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	state_birth_rate_mult = 0.05
+	state_education_access_add = 0.1
+}
+
+eng_ire = {#供养爱尔兰
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	building_group_bg_agriculture_throughput_add = -0.2
+	building_group_bg_ranching_throughput_add = -0.2
+}
+
+ire_famine = {#爱尔兰大饥荒
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fire_negative.dds
+	state_food_security_add = -0.5
+	building_group_bg_agriculture_throughput_add = -0.25
+	state_peasants_consumption_multiplier_add = 0.15
+}
+
+civil_service_system = {#文官制度
+	icon = gfx/interface/icons/law_icons/appointed_bureaucrats.dds
+	country_bureaucracy_mult = 0.1
+	country_bureaucrats_pol_str_mult = 0.5
+	state_decree_cost_mult = -0.25
+	building_nationalization_cost_mult = -0.33
+}
+
+civil_service_system_1 = {#公务员体系
+	icon = gfx/interface/icons/law_icons/appointed_bureaucrats.dds
+	state_decree_cost_mult = -0.3
+	country_bureaucracy_mult = 0.1
+	country_bureaucrats_pol_str_mult = 1
+	building_nationalization_cost_mult = -0.5
+}
+
+bic_civil_service = {#印度事务部
+	icon = gfx/interface/icons/invention_icons/central_planning.dds
+	state_pollution_reduction_health_mult = -0.15
+	state_tax_capacity_mult = 0.25
+	state_pop_pol_str_mult = -0.75
+}
+
+princely_state_privilege_modifier = {#土邦特权
+	icon = gfx/interface/icons/law_icons/crownland_diets.dds
+	state_tax_collection_mult = -0.1
+	state_conscription_rate_mult = -0.15
+	building_minimum_wage_mult = 0.1
+}
+
+wealth_of_india = {#印度的财富
+	icon = gfx/interface/icons/joi_icons/act_of_india.png
+	state_capitalists_investment_pool_efficiency_mult = 0.1
+	state_bureaucrats_investment_pool_efficiency_mult = 0.1
+	country_free_charters_add = 3
+	state_working_adult_ratio_add = 0.025
+	state_decree_cost_mult = -0.1
+}
+
+indian_office_modifier = {#印度事务法案
+	icon = gfx/interface/icons/joi_icons/british_act.png
+	country_free_charters_add = 3
+	country_bureaucracy_investment_cost_factor_mult = -0.15
+	state_decree_cost_mult = -0.1
+}
+
+chemical_synthesis_center_state_modifier = {#化学工业中心
+	icon = gfx/interface/icons/invention_icons/aniline.dds
+	goods_output_dye_mult = 0.5
+	goods_output_silk_mult = 0.25
+}
+
+chemical_synthesis_center_state_ger_modifier = {#巴登苯胺与纯碱工厂
+	icon = gfx/interface/icons/invention_icons/mechanized_workshops.dds
+	building_synthetics_plant_throughput_add = 0.1
+	state_migration_pull_mult = 0.25
+	building_group_bg_manufacturing_employee_mult = -0.05
+	state_market_access_price_impact = 0.025
+}
+
+focus_on_main_land_gbr = {#专注本土
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_migration_pull_add = 10
+	state_building_construction_sector_max_level_add = 10
+	state_migration_pull_mult = 0.25
+}
+
+indian_loss = {#印度之败
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_influence_mult = -0.1
+	country_prestige_add = -100
+	unit_morale_loss_mult = 0.25
+}
+
+autonomous_region_1 = {#印度自治
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	state_construction_mult = -0.1
+	building_group_bg_manufacturing_throughput_add = -0.1
+}
+
+ire_famine_left = {#爱尔兰饥荒遗留
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fire_negative.dds
+	state_construction_mult = -0.1
+	state_migration_pull_mult = -0.5
+	building_group_bg_agriculture_throughput_add = -0.2
+}
+
+ire_famine_relief = {#爱尔兰饥荒救济
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	state_construction_mult = 0.1
+	state_welfare_payments_add = 0.25
+}
+
+angry_irish = {#爱尔兰之怒
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fire_negative.dds
+	state_radicals_from_political_movements_mult = 0.25
+	state_radicals_and_loyalists_from_sol_change_mult = 0.33
+	state_turmoil_effects_mult = 0.5
+}
+
+burma_adm = {#开发缅甸
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	building_group_bg_logging_throughput_add = 0.25
+	state_construction_mult = 0.1
+}
+
+egy_adm = {#埃及
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	building_group_bg_infrastructure_employee_mult = -0.15
+	state_trade_capacity_mult = 0.1
+	state_trade_advantage_mult = 0.1
+}
+
+egy_adm_1 = {#埃及
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	state_construction_mult = 0.1
+	state_market_access_price_impact = 0.1
+	state_working_adult_ratio_add = 0.025
+	building_group_bg_plantations_throughput_add = 0.15
+}
+
+egy_mil = {#埃及
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_positive.dds
+	unit_supply_consumption_mult = -0.15
+	ship_movement_speed_mult = 0.1
+	ship_supply_efficiency_add = 0.1
+}
+
+egy_mil_1 = {#埃及
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_positive.dds
+	state_pop_qualifications_mult = 1
+	state_market_access_price_impact = 0.1
+	state_working_adult_ratio_add = 0.025
+	battle_defense_owned_province_mult = 0.15
+}
+
+british_raj_populaion_growth_modifier = {#印度人口增长
+	icon = gfx/interface/icons/pops_icons/peasants.dds
+	state_birth_rate_mult = 0.1
+	state_working_adult_ratio_add = 0.025
+	state_expected_sol_from_literacy = -5
+}
+
+east_indies_populaion_growth_modifier = {#东印度人口增长
+	icon = gfx/interface/icons/pops_icons/peasants.dds
+	state_birth_rate_mult = 0.1
+	state_working_adult_ratio_add = 0.025
+	state_expected_sol_from_literacy = -5
+}
+
+emp_gbr_aferica = {#从开罗到开普敦
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_prestige_mult = 0.1
+	goods_output_merchant_marine_mult = 0.15
+	building_unincorporated_throughput_add = 0.1
+}
+
+indian_railway = {#大印度半岛铁路
+	icon = gfx/interface/icons/invention_icons/steel_railway_cars.dds
+	state_infrastructure_mult = 0.1
+	state_market_access_price_impact = 0.025
+}
+
+anglo_investment_gbr_1 = {#增加在美投资
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	state_capitalists_investment_pool_efficiency_mult = -0.2
+	state_shopkeepers_investment_pool_efficiency_mult = -0.1
+}
+
+anglo_investment_usa_1 = {#英国投资
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_capitalists_investment_pool_efficiency_mult = 0.1
+	state_shopkeepers_investment_pool_efficiency_mult = 0.05
+}
+
+anglo_investment_gbr_2 = {#强化本地
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_capitalists_investment_pool_efficiency_mult = 0.1
+	interest_group_ig_industrialists_approval_add = 1
+}
+
+usa_help_adm = {#美国工业援助
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	state_construction_mult = 0.1
+	building_construction_sector_throughput_add = 0.15
+}
+
+usa_help_mil = {#美国军备援助
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	unit_morale_recovery_mult = 0.15
+	building_mobilization_cost_mult = -0.1
+	military_formation_attrition_risk_mult = -0.25
+}
+
+lend_lease_act = {#租借法案
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fire_positive.dds
+	country_military_goods_cost_mult = -0.1
+	unit_defense_mult = 0.1
+	unit_offense_mult = 0.05
+}
+
+lend_lease_act_left = {#欠下的美国债务
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_negative.dds
+	country_influence_mult = -0.25
+	building_throughput_add = -0.1
+	country_loan_interest_rate_add = 0.15
+	state_construction_mult = -0.1
+	country_diplomatic_play_maneuvers_add = -75
+}
+
+lend_lease_act_usa = {#英国战争债务
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_construction_mult = 0.1
+	building_throughput_add = 0.1
+	country_minting_mult = 0.5
+	country_influence_mult = 0.25
+	country_prestige_mult = 0.1
+}
+
+royal_navy_department = {#海军事务委员会
+	icon = gfx/interface/icons/invention_icons/admiralty.dds
+	interest_group_ig_industrialists_pol_str_mult = 1
+	ship_crew_experience_gain_mult = 0.15
+	country_ship_construction_progress_max_add = 10
+	ship_supply_efficiency_add = 0.25
+}
+
+oak_1 = {#远海演习
+	icon = gfx/interface/icons/invention_icons/dreadnought.dds
+	ship_accuracy_mult = 0.25
+	ship_movement_speed_mult = 0.15
+	ship_crew_experience_gain_add = 1
+	country_expenses_add = 10000
+}
+
+oak_2 = {#出海决战
+	icon = gfx/interface/icons/invention_icons/dreadnought.dds
+	ship_detection_mult = 0.25
+	ship_readiness_gain_mult = 0.33
+	ship_critical_hit_multiplier_mult = 0.15
+}
+
+oak_3 = {#海军更新
+	icon = gfx/interface/icons/invention_icons/dreadnought.dds
+	ship_hull_damage_mult = 0.1
+	ship_naval_invasion_efficiency_mult = 0.15
+	country_navy_goods_cost_mult = 0.05
+}
+
+oak_4 = {#两强标准
+	icon = gfx/interface/icons/invention_icons/dreadnought.dds
+	country_ship_construction_efficiency_add = 0.1
+	ship_critical_hit_chance_mult = 0.15
+	country_navy_goods_cost_mult = 0.05
+}
+
+usa_cash = {#美国贷款
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	country_tax_income_add = 2500000
+}
+
+gbr_cash = {#借贷英国
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_expenses_add = 2500000
+}
+
+indian_officer = {#增派印度公务员
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_bureaucracy_mult = -0.1
+}
+
+indian_military_officer = {#英印军团征募
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	building_training_rate_mult = 0.1
+	unit_army_offense_mult = 0.05
+	unit_army_defense_mult = 0.05
+}
+
+kill_indian = {#镇压异见分子
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_positive.dds
+	state_turmoil_effects_mult = -0.5
+	state_expected_sol_mult = -0.25
+	state_migration_quota_mult = 1
+}
+
+indian_land_tax = {#印度地税
+	icon = gfx/interface/icons/law_icons/land_based_taxation.dds
+	tax_income_add = 0.25
+	tax_dividends_add = 0.1
+	tax_land_add = 0.25
+}
+
+indian_salt_tax = {#印度盐税
+	icon = gfx/interface/icons/law_icons/consumption_based_taxation.dds
+	tax_consumption_add = 0.25
+	tax_dividends_add = 0.1
+	tax_per_capita_add = 0.25
+}
+
+indian_local_labour_force = {#本地劳动力
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	state_birth_rate_mult = 0.1
+	state_education_access_add = 0.1
+	building_minimum_wage_mult = 0.25
+}
+
+great_indian_adm = {#良好治理
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	state_construction_mult = 0.05
+	state_birth_rate_mult = 0.1
+	state_tax_capacity_add = 50
+}
+
+get_better_adm = {#杰出的公务员
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	state_construction_mult = 0.05
+	state_education_access_add = 0.1
+}
+
+need_corn_help = {#粮食短缺
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fire_negative.dds
+	state_mortality_mult = 0.25
+}
+
+corn_help = {#粮食援助
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fire_positive.dds
+	state_mortality_mult = -0.25
+}
+
+help_for_corn = {#粮食援助
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_expenses_add = 10000
+}
+
+indian_tax = {#本地包税
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_tax_capacity_mult = 0.33
+	state_tax_capacity_add = 250
+}
+
+british_punjab_rule = {#印度边疆
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	state_turmoil_effects_mult = -0.33
+	state_incorporation_speed_mult = 0.1
+}
+
+conqueror_baluchistan_win = {#阿富汗边界条约
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	country_infamy_generation_mult = -0.1
+	interest_group_ig_armed_forces_approval_add = 3
+	country_prestige_add = 100
+}
+
+unify_of_canada_1 = {#从大海到大海
+	icon = gfx/interface/icons/joi_icons/can_domination.png
+	state_conscription_rate_add = 0.01
+	state_capitalists_investment_pool_efficiency_mult = 0.2
+	state_aristocrats_investment_pool_efficiency_mult = 0.2
+	country_prestige_mult = 0.15
+}
+
+unify_of_canada_2 = {#加拿大自治领
+	icon = gfx/interface/icons/joi_icons/can_domination.png
+	state_shopkeepers_investment_pool_efficiency_mult = 0.1
+	building_port_throughput_add = 0.1
+	country_acceptance_no_shared_language_trait_add = 10
+}
+
+unify_of_australia_1 = {#前进，美丽的澳大利亚
+	icon = gfx/interface/icons/joi_icons/ast_domination.png
+	state_conscription_rate_add = 0.01
+	state_capitalists_investment_pool_efficiency_mult = 0.2
+	state_aristocrats_investment_pool_efficiency_mult = 0.2
+	country_prestige_mult = 0.15
+}
+
+unify_of_australia_2 = {#澳大利亚自治领
+	icon = gfx/interface/icons/joi_icons/ast_domination.png
+	state_capitalists_investment_pool_efficiency_mult = 0.1
+	country_military_goods_cost_mult = -0.1
+	country_acceptance_no_shared_language_trait_add = 10
+}
+
+unify_of_southaferica_1 = {#力量源于团结
+	icon = gfx/interface/icons/joi_icons/saf_domination.png
+	state_conscription_rate_add = 0.01
+	state_capitalists_investment_pool_efficiency_mult = 0.2
+	state_aristocrats_investment_pool_efficiency_mult = 0.2
+	country_prestige_mult = 0.15
+}
+
+unify_of_southaferica_2 = {#南非自治领
+	icon = gfx/interface/icons/joi_icons/saf_domination.png
+	state_aristocrats_investment_pool_efficiency_mult = 0.1
+	building_group_bg_manufacturing_throughput_add = 0.1
+	country_acceptance_no_shared_language_trait_add = 10
+}
+
+unify_of_britishindia_1 = {#印度统一
+	icon = gfx/interface/icons/joi_icons/raj_domination.png
+	state_conscription_rate_add = 0.01
+	state_capitalists_investment_pool_efficiency_mult = 0.2
+	state_aristocrats_investment_pool_efficiency_mult = 0.2
+	country_prestige_mult = 0.15
+}
+
+act_of_indian = {#印度事务法
+	icon = gfx/interface/icons/joi_icons/act_of_india.png
+	state_working_adult_ratio_add = 0.025
+	state_aristocrats_investment_pool_efficiency_mult = 0.1
+	state_capitalists_investment_pool_efficiency_mult = 0.1
+}
+
+unify_of_britishindia_2 = {#英属印度
+	icon = gfx/interface/icons/joi_icons/raj_domination.png
+	state_farmers_investment_pool_efficiency_mult = 0.15
+	state_migration_pull_mult = 0.15
+	building_port_throughput_add = 0.1
+}
+
+irish_troops = {#爱尔兰共和军
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	state_conscription_rate_mult = 0.2
+	battle_defense_owned_province_mult = 0.05
+	unit_morale_loss_mult = -0.1
+}
+
+irish_war_of_indepedence = {#为独立而斗争
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	building_mobilization_cost_mult = -1
+	country_war_support_casualties_mult = -0.5
+	state_conscription_rate_add = 0.1
+	country_military_goods_cost_mult = -0.75
+	battle_defense_owned_province_mult = 0.2
+	battle_offense_owned_province_mult = 0.2
+	building_training_rate_mult = 3
+}
+
+commonwealth_council_trade_policy = {#帝国贸易
+	icon = gfx/interface/icons/joi_icons/british_money.png
+	state_migration_pull_mult = 0.00075
+	state_construction_mult = 0.0005
+}
+
+commonwealth_council_health_policy = {#帝国公共
+	icon = gfx/interface/icons/joi_icons/british_money.png
+	state_birth_rate_mult = 0.00025
+	state_mortality_mult = -0.0005
+}
+
+commonwealth_council_migrate_policy = {#帝国治安
+	icon = gfx/interface/icons/joi_icons/british_money.png
+	state_turmoil_effects_mult = -0.00125
+	state_tax_capacity_mult = 0.00075
+}
+
+commonwealth_council_army_policy = {#帝国征兵
+	icon = gfx/interface/icons/joi_icons/empire_fedration_gov.png
+	state_conscription_rate_add = 0.03
+	building_training_rate_mult = 0.25
+	unit_army_defense_add = 5
+}
+
+irish_free_state = {#爱尔兰自由邦
+	icon = gfx/interface/icons/law_icons/elected_bureaucrats.dds
+	building_group_bg_manufacturing_employee_mult = -0.05
+	building_throughput_add = 0.1
+	state_market_access_price_impact = 0.025
+}
+
+step_to_indian_indepedence = {#独立渴望
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	country_liberty_desire_add = 0.5
+}
+
+ruler_abolish_the_german_title = {#国家的君王
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	political_movement_radicalism_add = -0.1
+	state_pop_support_movement_radical_mult = -0.25
+	state_pop_support_movement_fascist_mult = -0.25
+	state_pop_support_movement_communist_mult = -0.25
+}
+
+abolish_the_german_title_king = {#温莎国王
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	character_popularity_add = 50
+}
+
+kings_birthday_modifier = {#庆祝君主生日
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	interest_group_approval_add = 1
+}
+
+kings_birthday_2_modifier = {#生日授勋
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	interest_group_approval_add = 3
+}
+
+celebrate_kings_birthday_ruler = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	character_popularity_add = 25
+}
+
+new_westminster_palace_modifier = {#威斯敏斯特宫
+	icon = gfx/interface/icons/building_icons/big_ben.dds
+	state_building_construction_sector_max_level_add = 10
+	state_tax_capacity_mult = 0.25
+	state_pop_pol_str_mult = 0.5
+	building_group_bg_infrastructure_employee_mult = -0.5
+}
+
+need_rebuild_westminster_modifier = {#议会建筑被焚毁
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_law_enactment_speed_mult = -0.25
+}
+
+is_rebuilding_westminster_modifier = {#正在重建议会宫
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_expenses_add = 4615
+	country_construction_goods_cost_mult = 0.015
+}
+
+add_stonemason_wages = {#增加石匠工资
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_expenses_add = 2500
+}
+
+caretaker_government_modifier = {#看守政府时期
+	icon = gfx/interface/icons/generic_icons/in_government_icon.dds
+	country_law_enactment_speed_mult = -3
+	country_legitimacy_min_add = 50
+}
+
+reform_act_1832 = {#1832改革法案
+	icon = gfx/interface/icons/joi_icons/british_act.png
+	country_authority_add = 100
+	country_capitalists_pol_str_mult = 0.25
+	country_aristocrats_pol_str_mult = 0.1
+	country_machinists_pol_str_mult = -0.25
+	country_laborers_pol_str_mult = -0.33
+	country_voting_power_from_literacy_add = 25
+	country_voting_power_wealth_threshold_add = -2
+}
+
+reform_act_1867 = {#第二次改革法案
+	icon = gfx/interface/icons/joi_icons/british_act.png
+	country_authority_add = 100
+	country_capitalists_pol_str_mult = 0.2
+	country_engineers_pol_str_mult = 0.1
+	country_officers_pol_str_mult = 0.1
+	country_voting_power_from_literacy_add = 20
+	country_voting_power_wealth_threshold_add = 5
+}
+
+representation_of_the_people_act_1918 = {#人民代表法案
+	icon = gfx/interface/icons/joi_icons/british_act.png
+	country_authority_add = 75
+	country_capitalists_pol_str_mult = 0.1
+	country_officers_pol_str_mult = 0.1
+	country_legitimacy_govt_total_votes_add = 5
+	country_voting_power_from_literacy_add = 10
+	country_voting_power_base_add = 5
+}
+
+representation_of_the_people_act_1924 = {#第二次人民代表法案
+	icon = gfx/interface/icons/joi_icons/british_act.png
+	country_authority_add = 50
+	interest_group_in_government_attraction_mult = 0.15
+	country_legitimacy_govt_total_votes_add = 10
+	country_voting_power_base_add = 10
+}
+
+british_woman_sufferage = {#妇女选举权法案
+	icon = gfx/interface/icons/invention_icons/feminism.dds
+	country_legitimacy_govt_total_votes_add = 10
+	state_birth_rate_mult = 0.05
+	state_dependent_political_participation_add = 0.15
+}
+
+sufferage_british_leader = {#提倡妇女选举权
+	icon = gfx/interface/icons/invention_icons/feminism.dds
+	character_popularity_add = 50
+}
+
+reform_act_1867_king = {#改革推动者
+	icon = gfx/interface/icons/joi_icons/british_act.png
+	character_popularity_add = 25
+}
+
+uk_industy_construction_budget = {#工业预算案
+	icon = gfx/interface/icons/joi_icons/british_act.png
+	building_group_bg_heavy_industry_construction_efficiency_add = 0.1
+	building_group_bg_light_industry_construction_efficiency_add = 0.1
+	country_construction_goods_cost_mult = 0.025
+	country_bureaucracy_mult = -0.05
+}
+
+uk_agriculture_construction_budget = {#农业预算案
+	icon = gfx/interface/icons/joi_icons/british_act.png
+	building_group_bg_agriculture_construction_efficiency_add = 0.1
+	building_group_bg_plantations_construction_efficiency_add = 0.1
+	country_construction_goods_cost_mult = 0.025
+	country_bureaucracy_mult = -0.05
+}
+
+uk_infrastructure_construction_budget = {#基建预算案
+	icon = gfx/interface/icons/joi_icons/british_act.png
+	building_group_bg_infrastructure_construction_efficiency_add = 0.1
+	building_group_bg_extraction_construction_efficiency_add = 0.1
+	country_construction_goods_cost_mult = 0.025
+	country_bureaucracy_mult = -0.05
+}
+
+uk_social_welfare_budget = {#福利预算案
+	icon = gfx/interface/icons/joi_icons/british_act.png
+	state_mortality_mult = -0.1
+	state_education_access_add = 0.1
+	state_welfare_payments_add = 0.25
+	country_construction_goods_cost_mult = 0.025
+}
+
+uk_military_budget = {#军费预算案
+	icon = gfx/interface/icons/joi_icons/british_act.png
+	unit_army_defense_mult = 0.1
+	unit_morale_loss_mult = -0.1
+	country_construction_goods_cost_mult = 0.025
+	country_bureaucracy_mult = -0.05
+}
+
+force_to_act_uk_budget = {#强制推动预算
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	country_legitimacy_ideological_incoherence_mult = 0.2
+	state_radicals_from_political_movements_mult = 0.1
+	state_loyalists_from_political_movements_mult = -0.1
+}
+
+uk_not_yet_budget = {#预算案未颁布
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_legitimacy_base_add = -20
+	country_law_enactment_speed_mult = -1
+	country_radicals_from_legitimacy_mult = 0.25
+}
+
+gbr_emergency_mobilization_act = {#紧急动员法案
+	icon = gfx/interface/icons/joi_icons/act_of_ettlement.png
+	building_training_rate_mult = 0.25
+	country_officers_pol_str_mult = 0.5
+	unit_supply_consumption_mult = -0.15
+	country_legitimacy_base_add = -10
+}
+
+gbr_seditious_meetings_act = {#煽动叛乱法
+	icon = gfx/interface/icons/joi_icons/act_of_ettlement.png
+	political_movement_radicalism_add = -0.1
+	state_turmoil_effects_mult = -0.15
+	state_radicals_from_political_movements_mult = 0.1
+	country_legitimacy_base_add = -10
+}
+
+gbr_select_committee = {#特别委员会
+	icon = gfx/interface/icons/joi_icons/act_of_ettlement.png
+	country_law_enactment_speed_mult = 0.15
+	country_law_enactment_success_add = 0.05
+	country_bureaucracy_mult = -0.03
+}
+
+gbr_supplementary_estimates = {#补充预算
+	icon = gfx/interface/icons/joi_icons/act_of_ettlement.png
+	country_minting_mult = 0.25
+	country_loan_interest_rate_mult = -0.1
+	building_group_bg_government_construction_efficiency_add = -0.1
+	building_group_bg_military_construction_efficiency_add = -0.1
+	country_bureaucracy_mult = -0.03
+}
+
+gbr_confidence_motions_passed = {#通过不信任动议
+	icon = gfx/interface/icons/joi_icons/act_of_ettlement.png
+	country_legitimacy_min_add = 25
+	country_legitimacy_ideological_incoherence_mult = -0.1
+}
+
+gbr_confidence_motions_passed_party = {#合法的执政党
+	icon = gfx/interface/icons/joi_icons/act_of_ettlement.png
+	interest_group_pol_str_mult = 0.75
+	interest_group_in_government_attraction_mult = 0.1
+}
+
+gbr_confidence_motions_lost = {#成功的不信任案
+	icon = gfx/interface/icons/joi_icons/act_of_ettlement.png
+	country_authority_add = -100
+	country_legitimacy_min_add = 25
+	country_legitimacy_ideological_incoherence_mult = 0.25
+}
+
+gbr_confidence_motions_lost_party = {#不信任案下台
+	icon = gfx/interface/icons/joi_icons/act_of_ettlement.png
+	interest_group_pol_str_mult = -0.75
+	interest_group_pop_attraction_mult = -0.1
+	interest_group_approval_add = -1
+}
+
+gbr_charter_of_colony_government = {#殖民特许状
+	icon = gfx/interface/icons/joi_icons/british_act.png
+	state_colony_growth_speed_mult = 0.25
+	state_incorporation_speed_mult = 0.1
+}
+
+gbr_colonial_education_acts = {#殖民地教育法案
+	icon = gfx/interface/icons/joi_icons/british_act.png
+	state_education_access_add = 0.1
+	state_assimilation_mult = 0.25
+	interest_group_ig_landowners_approval_add = -3
+}
+
+gbr_defence_contribution_ordinances = {#帝国防务贡献条例
+	icon = gfx/interface/icons/joi_icons/british_act.png
+	country_military_goods_cost_mult = -0.1
+	country_subject_income_transfer_mult = 0.25
+}
+
+gbr_guide_the_colonies = {#引导自治
+	icon = gfx/interface/icons/joi_icons/british_act.png
+	country_law_enactment_speed_mult = 0.25
+	country_legitimacy_base_add = 20
+	country_liberty_desire_add = 0.1
+}
+
+gbr_decolonization_acts = {#推动自主立法
+	icon = gfx/interface/icons/joi_icons/british_act.png
+	country_law_enactment_success_add = 0.1
+	country_legitimacy_govt_total_votes_add = 25
+	country_liberty_desire_add = 0.2
+}
+
+gbr_home_defense = {#本土防卫
+	icon = gfx/interface/icons/joi_icons/gbr_home_defense.png
+	battle_defense_owned_province_mult = 0.15
+	country_military_goods_cost_mult = -0.1
+	unit_recovery_rate_add = 0.1
+}
+
+pay_for_home_defense = {#专注本土防卫
+	icon = gfx/interface/icons/joi_icons/gbr_home_defense.png
+	battle_defense_owned_province_mult = 0.25
+	country_military_goods_cost_mult = -0.1
+	country_liberty_desire_add = 0.1
+}
+
+gbr_global_defense = {#扩张全球防卫
+	icon = gfx/interface/icons/joi_icons/gbr_global_defense.png
+	unit_supply_consumption_mult = -0.15
+	unit_army_offense_mult = 0.1
+	country_liberty_desire_add = -0.1
+}
+
+pay_for_global_defense = {#全球防卫
+	icon = gfx/interface/icons/joi_icons/gbr_global_defense.png
+	ship_naval_invasion_efficiency_mult = 0.25
+	unit_army_defense_mult = 0.1
+	unit_recovery_rate_add = 0.1
+}
+
+gbr_the_war_cabinet = {#战时内阁
+	icon = gfx/interface/icons/joi_icons/gbr_global_defense.png
+	country_legitimacy_min_add = 25
+	country_war_support_battles_decrease_mult = -0.5
+	interest_group_ig_armed_forces_pol_str_mult = 3
+}
+
+against_the_british_dictatorship = {#宪政派暴乱
+	icon = gfx/interface/icons/event_icons/event_protest.dds
+	state_turmoil_effects_mult = 0.5
+	political_movement_radicalism_add = 0.25
+	state_pop_support_movement_radical_mult = 0.33
+}
+
+against_the_british_dictatorship_movement_modifier = {#宪政主义武装动员
+	icon = gfx/interface/icons/event_icons/event_protest.dds
+	political_movement_radicalism_add = 1
+	political_movement_pop_attraction_mult = 5
+}
+
+against_the_british_republic_movement_modifier = {#保王主义武装动员
+	icon = gfx/interface/icons/event_icons/event_protest.dds
+	political_movement_radicalism_add = 1
+	political_movement_pop_attraction_mult = 5
+}
+
+2nd_new_model_army = {#第二支新模范军
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	state_conscription_rate_mult = 0.25
+	building_training_rate_mult = 0.1
+	country_military_goods_cost_mult = -0.1
+}
+
+gbr_loyalists_riots = {#保王党动乱
+	icon = gfx/interface/icons/event_icons/event_protest.dds
+	state_turmoil_effects_mult = 0.5
+	country_legitimacy_ideological_incoherence_mult = 0.33
+	political_movement_radicalism_add = 0.25
+}
+
+second_british_civil_war_modifier = {#军队中的保皇主义倾向
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
+	unit_offense_mult = -0.1
+	unit_defense_mult = -0.1
+	unit_morale_loss_mult = 0.25
+	military_formation_mobilization_speed_mult = -0.5
+}
+
+second_parliament_civil_war_modifier = {#军队中的议会派影响
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
+	unit_offense_mult = -0.1
+	unit_defense_mult = -0.1
+	unit_morale_loss_mult = 0.25
+	military_formation_mobilization_speed_mult = -0.5
+}
+
+british_absolutists_modifier = {#武力解散议会
+	icon = gfx/interface/icons/law_icons/autocracy.dds
+	country_authority_mult = 0.1
+	interest_group_ig_landowners_pol_str_mult = 0.5
+	country_legitimacy_ideological_incoherence_mult = 0.25
+}
+
+gbr_reconstruction_after_civil_war = {#重建国家
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	state_birth_rate_mult = 0.1
+	country_construction_goods_cost_mult = -0.05
+	state_turmoil_effects_mult = -0.25
+}
+
+declare_british_authority = {#宣示权威
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_positive.dds
+	country_authority_mult = 0.5
+	interest_group_in_government_approval_add = 3
+	country_law_enactment_speed_mult = 0.25
+	political_movement_radicalism_add = -0.1
+}
+
+british_universial_sufferage = {#普遍选举权法案
+	icon = gfx/interface/icons/law_icons/universal_suffrage.dds
+	state_radicals_and_loyalists_from_sol_change_mult = 0.25
+	interest_group_in_opposition_approval_add = 2
+	interest_group_in_government_approval_add = 3
+}
+
+westminster_mps_effect_modifier = {#选区议员
+	icon = gfx/interface/icons/joi_icons/british_act.png
+	state_education_access_add = 0.00015
+	state_infrastructure_mult = 0.00022
+	state_pop_pol_str_mult = 0.00072
+}
+
+anti_cornlaw_league = {#反谷物法联盟
+	icon = gfx/interface/icons/goods_icons/grain.dds
+	country_laborers_pol_str_mult = 0.15
+	country_capitalists_pol_str_mult = 0.2
+	state_trade_capacity_mult = 0.1
+	country_bureaucrats_pol_str_mult = 0.2
+}
+
+new_westminster_palace_prestige_modifier = {#威斯敏斯特宫落成
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_prestige_add = 100
+	interest_group_ig_landowners_approval_add = 1
+}
+
+victorian_architecture_modifier = {#维多利亚式建筑
+	icon = gfx/interface/icons/goods_icons/prestige_goods/english_upholstery_prestige.dds
+	goods_output_furniture_mult = 0.25
+	goods_output_luxury_furniture_mult = 0.15
+	country_prestige_add = 100
+}
+
+anti_cornlaw_league_law_modifier = {#反谷物法运动
+	icon = gfx/interface/icons/goods_icons/grain.dds
+	country_law_enactment_success_add = 0.1
+	country_law_enactment_speed_mult = 0.25
+}
+
+central_agricultural_protection_society_free_modifier = {#中央农业保护协会
+	icon = gfx/interface/icons/goods_icons/grain.dds
+	country_law_enactment_speed_mult = -0.33
+}
+
+central_agricultural_protection_society_prot_modifier = {#中央农业保护协会
+	icon = gfx/interface/icons/goods_icons/grain.dds
+	country_law_enactment_success_add = 0.1
+}
+
+central_agricultural_protection_society = {#中央农业保护协会
+	icon = gfx/interface/icons/pops_icons/aristocrats.dds
+	country_aristocrats_pol_str_mult = 0.3
+	country_peasants_pol_str_mult = 0.3
+	state_radicals_from_political_movements_mult = 0.2
+}
+
+repeal_of_the_corn_laws = {#谷物法废除法案
+	icon = gfx/interface/icons/joi_icons/british_act.png
+	state_tariff_import_add = 0.25
+	state_trade_capacity_mult = 0.5
+	state_trade_advantage_mult = 0.5
+}
+
+navigation_acts = {#航海法案
+	icon = gfx/interface/icons/joi_icons/british_act.png
+	state_tariff_import_add = 0.15
+	state_export_advantage_mult = 0.1
+	state_import_advantage_mult = -0.1
+}
+
+import_duties_act = {#进口关税法案
+	icon = gfx/interface/icons/joi_icons/british_act.png
+	state_trade_capacity_mult = 0.25
+	state_trade_advantage_mult = 0.1
+	state_max_trade_advantage_from_capacity_add = 0.1
+}
+
+navigation_acts_colony = {#航海法案
+	icon = gfx/interface/icons/joi_icons/british_act.png
+	state_export_advantage_mult = 0.1
+	state_import_advantage_mult = -0.1
+	building_minimum_wage_mult = -0.25
+	country_liberty_desire_of_subjects_add = 0.05
+}
+
+gbr_global_routes_modifier = {#全球航线
+	icon = gfx/interface/icons/invention_icons/battlefleet_tactics.dds
+	country_prestige_from_navy_power_projection_mult = 0.25
+	ship_supply_efficiency_add = 0.15
+	ship_critical_hit_chance_mult = 0.1
+}
+
+gbr_global_fleet_modifier = {#海上权威
+	icon = gfx/interface/icons/invention_icons/battleship_tech.dds
+	country_prestige_from_navy_power_projection_mult = 0.25
+	ship_naval_invasion_efficiency_mult = 0.15
+	ship_critical_hit_chance_mult = 0.1
+}
+
+two_power_standard_port = {#皇家海军军港
+	icon = gfx/interface/icons/invention_icons/battleship_tech.dds
+	state_fortification_bombardment_resistance_add = 500
+	state_blockade_resistance_add = 250
+	building_naval_administration_hiring_rate_mult = 0.1
+}
+
+majestys_royal_indian_navy = {#印度皇家海军
+	icon = gfx/interface/icons/invention_icons/battleship_tech.dds
+	ship_hull_damage_mult = 0.1
+	country_navy_goods_cost_mult = -0.1
+	ship_accuracy_mult = 0.25
+	ship_hit_points_max_mult = 0.15
+}
+
+majestys_royal_canada_navy = {#加拿大皇家海军
+	icon = gfx/interface/icons/invention_icons/battleship_tech.dds
+	ship_hull_damage_mult = 0.1
+	country_navy_goods_cost_mult = -0.1
+	ship_accuracy_mult = 0.25
+	ship_detection_mult = 0.15
+}
+
+majestys_royal_australia_navy = {#澳大利亚皇家海军
+	icon = gfx/interface/icons/invention_icons/battleship_tech.dds
+	ship_hull_damage_mult = 0.1
+	country_navy_goods_cost_mult = -0.1
+	ship_accuracy_mult = 0.25
+	ship_critical_hit_chance_mult = 0.15
+}
+
+majestys_royal_newzealand_navy = {#新西兰皇家海军
+	icon = gfx/interface/icons/invention_icons/battleship_tech.dds
+	ship_hull_damage_mult = 0.1
+	country_navy_goods_cost_mult = -0.1
+	ship_accuracy_mult = 0.25
+	ship_supply_efficiency_add = 0.15
+}
+
+elementary_education_1870_act_je_modifier = {#教育法运动
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	country_laborers_pol_str_mult = 0.1
+	country_academics_pol_str_mult = 0.2
+}
+
+gbr_corn_law_je_modifier = {#分裂的议会
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	country_legitimacy_ideological_incoherence_mult = 0.25
+	state_loyalists_from_political_movements_mult = -0.1
+}
+
+poor_law_act_je_modifier = {#1834年济贫法修正案
+	icon = gfx/interface/icons/joi_icons/westminster_journal.png
+	state_food_security_add = 0.05
+	state_radicals_from_political_movements_mult = 0.1
+	building_working_conditions_mult = 0.15
+	state_mortality_mult = -0.025
+	building_minimum_wage_mult = -0.1
+}
+
+british_labor_friendly_society = {#失业援助委员会
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_law_enactment_speed_mult = 0.1
+	country_law_enactment_success_add = 0.2
+	interest_group_ig_industrialists_approval_add = -3
+}
+
+check_the_poor_law_act_modifier = {#济贫院调查委员会
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_bureaucracy_add = -500
+	interest_group_ig_industrialists_approval_add = -1
+}
+
+labor_law_movement_modifier = {#为劳动法而斗争！
+	icon = gfx/interface/icons/invention_icons/labor_movement.dds
+	building_group_bg_manufacturing_throughput_add = -0.1
+	political_movement_radicalism_add = 0.15
+	interest_group_ig_trade_unions_pol_str_mult = 0.33
+	country_laborers_pol_str_mult = 0.1
+	country_machinists_pol_str_mult = 0.2
+}
+
+repression_labor_movement = {#镇压劳工
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_positive.dds
+	country_bureaucracy_mult = -0.03
+	country_laborers_pol_str_mult = -0.25
+	country_machinists_pol_str_mult = -0.25
+	building_minimum_wage_mult = -0.1
+	interest_group_ig_trade_unions_approval_add = -3
+	state_mortality_turmoil_mult = 0.002
+}
+
+iron_fist_strike = {#铁拳出击！
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_negative.dds
+	political_movement_radicalism_add = -0.1
+	political_movement_pop_attraction_mult = -0.5
+}
+
+encourage_labor_movement = {#鼓舞劳工
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_positive.dds
+	country_bureaucracy_mult = -0.03
+	country_laborers_pol_str_mult = 0.25
+	country_machinists_pol_str_mult = 0.33
+	building_minimum_wage_mult = 0.1
+	interest_group_ig_trade_unions_approval_add = 1
+}
+
+labor_get_inspired = {#运动得到支持
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_positive.dds
+	political_movement_pop_attraction_mult = 0.5
+	political_movement_radicalism_add = 0.1
+}
+
+elementary_education_1870_act_1_modifier = {#初等教育法
+	icon = gfx/interface/icons/joi_icons/british_act.png
+	state_education_access_wealth_add = 0.003
+	state_bureaucracy_population_base_cost_factor_mult = -0.05
+}
+
+elementary_education_1870_act_2_modifier = {#初等教育法
+	icon = gfx/interface/icons/joi_icons/british_act.png
+	state_education_access_add = 0.1
+	building_minimum_wage_mult = 0.15
+	country_institution_cost_institution_schools_mult = 0.1
+}
+
+abolition_of_the_poor_law = {#废除济贫法
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	state_birth_rate_mult = 0.05
+	state_radicals_and_loyalists_from_sol_change_mult = 0.25
+	interest_group_ig_trade_unions_approval_add = 3
+}
+
+national_insurance_act = {#国家援助法
+	icon = gfx/interface/icons/joi_icons/british_act.png
+	state_mortality_mult = -0.1
+	state_pollution_reduction_health_mult = -0.25
+	state_food_security_add = 0.05
+}
+
+abolition_2_of_the_poor_law = {#人道主义原则
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	state_shopkeepers_investment_pool_efficiency_mult = 0.15
+	country_legitimacy_base_add = 10
+	interest_group_ig_trade_unions_approval_add = 3
+}
+
+great_human_union_leader = {#人道主义改革家
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	character_popularity_add = 100
+}
+
+workmen_compensation_1_act = {#雇佣合同法
+	icon = gfx/interface/icons/law_icons/worker_protections.dds
+	state_migration_pull_mult = 0.1
+	building_working_conditions_mult = -0.15
+	state_dependent_wage_mult = 0.25
+}
+
+workmen_compensation_2_act = {#雇佣合同法
+	icon = gfx/interface/icons/law_icons/worker_protections.dds
+	state_migration_pull_mult = 0.2
+	building_working_conditions_mult = -0.25
+	state_dependent_wage_mult = 0.5
+	state_capitalists_investment_pool_efficiency_mult = -0.1
+}
+
+labor_law_1_act = {#劳动者保护法
+	icon = gfx/interface/icons/law_icons/worker_protections.dds
+	state_migration_pull_mult = 0.1
+	building_working_conditions_mult = -0.15
+	state_dependent_wage_mult = 0.25
+}
+
+labor_law_2_act = {#劳动者保护法
+	icon = gfx/interface/icons/law_icons/worker_protections.dds
+	state_migration_pull_mult = 0.2
+	building_working_conditions_mult = -0.25
+	state_dependent_wage_mult = 0.5
+	state_capitalists_investment_pool_efficiency_mult = -0.1
+}
+
+matchgirls_strike_modifier = {#火柴女工罢工
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_negative.dds
+	state_turmoil_effects_mult = 0.25
+	building_urban_center_throughput_add = -0.33
+}
+
+allow_strike_workers_modifier = {#安抚罢工者
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_negative.dds
+	building_minimum_wage_mult = 0.1
+	state_radicals_from_political_movements_mult = -0.15
+}
+
+arrest_strike_workers_modifier = {#逮捕罢工者
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_positive.dds
+	state_turmoil_effects_mult = -0.25
+	state_mortality_turmoil_mult = 0.003
+	state_loyalists_from_political_movements_mult = -0.15
+}
+
+londondock_strike_modifier = {#港口工人罢工
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_negative.dds
+	state_turmoil_effects_mult = 0.3
+	building_port_throughput_add = -0.5
+}
+
+arresting_union_leaders = {#逮捕左翼分子
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_positive.dds
+	country_authority_add = 50
+	political_movement_radicalism_add = -0.2
+	state_turmoil_effects_mult = -0.1
+	interest_group_ig_trade_unions_approval_add = -5
+	interest_group_ig_intelligentsia_approval_add = -3
+}
+
+illegal_sitdown_strike = {#非法化占厂罢工
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_positive.dds
+	country_authority_add = 30
+	political_movement_radicalism_add = -0.1
+	interest_group_ig_trade_unions_approval_add = -3
+	interest_group_ig_industrialists_approval_add = 1
+}
+
+sitdown_strike_modifier = {#占厂罢工
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_negative.dds
+	building_group_bg_manufacturing_throughput_add = -0.5
+	state_turmoil_effects_mult = 0.3
+	state_radicals_from_political_movements_mult = 0.2
+}
+
+sitdown_strike_hot = {#占厂罢工潮
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_positive.dds
+	interest_group_ig_trade_unions_pop_attraction_mult = 0.25
+	country_laborers_pol_str_mult = 0.15
+	country_machinists_pol_str_mult = 0.15
+	building_minimum_wage_mult = 0.1
+}
+
+fire_the_strike_workers = {#血腥星期日
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_negative.dds
+	country_legitimacy_headofstate_add = -20
+	political_movement_radicalism_add = -0.1
+	state_radicals_from_political_movements_mult = 0.5
+	country_authority_mult = 0.25
+	state_pop_support_movement_communist_mult = 0.25
+	state_pop_support_movement_anarchist_mult = 0.25
+}
+
+bloody_sunday_fire_modifier = {#血腥星期日
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_negative.dds
+	state_mortality_turmoil_mult = 0.05
+	state_turmoil_effects_mult = -0.5
+	building_throughput_add = -0.1
+}
+
+leave_the_strike_workers = {#逃离首都
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_negative.dds
+	country_legitimacy_headofstate_add = -10
+	political_movement_radicalism_add = 0.1
+	country_prestige_mult = -0.15
+	country_authority_mult = -0.1
+	state_pop_support_movement_communist_mult = 0.1
+	state_pop_support_movement_socialist_mult = 0.1
+}
+
+bloody_sunday_leave_modifier = {#失控的首都
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_negative.dds
+	state_turmoil_effects_mult = 0.5
+	building_throughput_add = -0.3
+}
+
+allow_the_strike_workers = {#接受工人请愿书
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	state_turmoil_effects_mult = -0.1
+	country_authority_mult = -0.25
+	country_law_enactment_speed_mult = 0.5
+	country_machinists_pol_str_mult = 0.33
+	country_laborers_pol_str_mult = 0.33
+}
+
+bloody_sunday_talk_modifier = {#工人获得承认
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_positive.dds
+	state_turmoil_effects_mult = 0.15
+	building_throughput_add = -0.1
+}
+
+bloody_sunday_law_modifier = {#工人请愿书
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_law_enactment_speed_mult = 0.5
+	country_law_enactment_success_add = 0.1
+}
+
+strike_riot_workers = {#八小时运动
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_negative.dds
+	state_turmoil_effects_mult = 0.25
+	political_movement_radicalism_add = 0.1
+	country_machinists_pol_str_mult = 0.33
+	country_laborers_pol_str_mult = 0.33
+	country_law_enactment_speed_mult = 0.25
+}
+
+strike_riot_workers_modifier = {#八小时大罢工
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_negative.dds
+	building_throughput_add = -0.25
+	state_turmoil_effects_mult = 0.25
+}
+
+shooting_riot_workers = {#干草市场屠杀
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_positive.dds
+	state_pop_support_movement_communist_mult = -0.1
+	state_pop_support_movement_anarchist_mult = -0.1
+	state_pop_support_movement_socialist_mult = -0.1
+	country_legitimacy_base_add = -10
+	state_radicals_from_political_movements_mult = 0.25
+}
+
+shooting_riot_workers_modifier = {#开火镇压罢工
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_negative.dds
+	state_turmoil_effects_mult = -0.25
+	state_mortality_turmoil_mult = 0.03
+}
+
+great_railroad_strike_1_modifier = {#瘫痪的铁路
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_negative.dds
+	building_railway_throughput_add = -0.5
+	state_turmoil_effects_mult = 0.25
+	political_movement_radicalism_add = 0.1
+	interest_group_ig_industrialists_approval_add = -3
+}
+
+great_railroad_strike_2_modifier = {#镇压铁路罢工
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_negative.dds
+	building_railway_throughput_add = -0.25
+	state_radicals_from_political_movements_mult = 0.2
+	country_legitimacy_base_add = -10
+	interest_group_ig_industrialists_approval_add = 3
+	interest_group_ig_trade_unions_approval_add = -3
+}
+
+reform_after_railroad_strike = {#改善劳工环境
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	state_radicals_and_loyalists_from_sol_change_mult = 0.15
+	building_group_bg_mining_laborers_mortality_mult = -0.1
+	building_group_bg_manufacturing_laborers_mortality_mult = -0.1
+	interest_group_ig_trade_unions_approval_add = 3
+}
+
+angry_railroad_labors = {#不平的铁路
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_negative.dds
+	building_railway_throughput_add = -0.1
+	state_turmoil_effects_mult = 0.15
+	interest_group_ig_trade_unions_approval_add = -1
+}
+
+report_on_workhouse_modifier = {#令人震惊的济贫院状况报告
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_law_enactment_success_add = 0.25
+	country_law_enactment_speed_mult = 0.5
+	interest_group_ig_trade_unions_approval_add = 1
+}
+
+fake_report_on_workhouse_modifier = {#糊弄人的报告
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_prestige_add = -100
+	interest_group_ig_trade_unions_approval_add = -1
+}
+
+chartism_movement_fail_modifier = {#血腥镇压
+	icon = gfx/interface/icons/event_icons/event_protest.dds
+	political_movement_radicalism_add = 0.3
+	political_movement_pop_attraction_mult = -0.15
+}
+
+gbr_peoples_charter = {#人民宪章
+	icon = gfx/interface/icons/event_icons/waving_flag.dds
+	political_movement_radicalism_add = 0.1
+	country_legitimacy_ideological_incoherence_mult = 0.1
+	state_turmoil_effects_mult = 0.25
+	state_pop_support_movement_radical_mult = 0.33
+}
+
+chartism_movement_event_modifier = {#宪章运动
+	icon = gfx/interface/icons/event_icons/waving_flag.dds
+	political_movement_radicalism_add = 0.2
+	political_movement_pop_attraction_mult = 0.1
+}
+
+deny_charter_petition = {#否决宪章请愿
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_authority_add = 50
+	political_movement_radicalism_add = 0.05
+	country_legitimacy_ideological_incoherence_mult = 0.1
+}
+
+consider_charter_petition = {#接受宪章请愿
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_authority_mult = -0.15
+	country_law_enactment_speed_mult = 0.1
+	state_loyalists_from_political_movements_mult = 0.1
+}
+
+shoot_charter_petition = {#镇压宪章集会
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_legitimacy_base_add = -10
+	political_movement_radicalism_add = -0.1
+	country_suppression_attraction_factor = -0.15
+	state_radicals_from_political_movements_mult = 0.25
+	state_loyalists_from_political_movements_mult = -0.25
+}
+
+goldstandard_reduced_papermoney_issuance_modifier = {#金本位紧缩
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_minting_mult = -0.25
+	building_minimum_wage_mult = -0.1
+}
+
+aftermath_of_1825_financial_crisis = {#1825年金融危机的余波
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_loan_interest_rate_mult = 0.05
+	state_capitalists_investment_pool_efficiency_mult = -0.1
+	state_shopkeepers_investment_pool_efficiency_mult = -0.1
+}
+
+bull_ring_riots_1_modifier = {#斗牛场暴动
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fire_negative.dds
+	state_radicals_from_political_movements_mult = 0.5
+	state_loyalists_from_political_movements_mult = -0.5
+	state_turmoil_effects_mult = 0.3
+	building_throughput_add = -0.2
+}
+
+bull_ring_riots_2_modifier = {#镇压斗牛场暴动
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fire_negative.dds
+	state_radicals_from_political_movements_mult = 0.1
+	state_loyalists_from_political_movements_mult = -0.1
+	interest_group_ig_trade_unions_approval_add = -5
+}
+
+loss_control_wales = {#失去对威尔士的控制
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fire_negative.dds
+	country_prestige_add = -100
+	country_authority_mult = -0.25
+}
+
+newport_rising_1_modifier = {#弗罗斯特暴乱
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fire_negative.dds
+	state_radicals_from_political_movements_mult = 0.3
+	state_loyalists_from_political_movements_mult = -0.3
+	state_turmoil_effects_mult = 0.5
+	building_throughput_add = -0.2
+}
+
+gbr_trial_of_rebels = {#审判弗罗斯特
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_positive.dds
+	country_authority_add = 100
+	country_legitimacy_base_add = 10
+	state_turmoil_effects_mult = -0.1
+}
+
+gbr_2_trial_of_rebels = {#弗罗斯特被捕
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fire_negative.dds
+	political_movement_radicalism_add = 0.1
+	political_movement_pop_attraction_mult = 0.25
+}
+
+1842_general_strike = {#宪章总罢工
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_negative.dds
+	building_throughput_add = -0.2
+	country_laborers_pol_str_mult = 0.3
+	country_machinists_pol_str_mult = 0.3
+}
+
+kennington_common_charter = {#肯宁顿宪章
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_law_enactment_speed_mult = 0.25
+	country_law_enactment_success_add = 0.1
+}
+
+kennington_common_speech = {#奥康纳的演讲
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	country_legitimacy_ideological_incoherence_mult = 0.1
+	country_laborers_pol_str_mult = 0.1
+	building_minimum_wage_mult = 0.05
+}
+
+refuse_kennington_common_speech = {#沮丧的宪章派
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	political_movement_radicalism_add = -0.05
+	state_pop_support_movement_radical_mult = -0.15
+}
+
+charter_victory_modifier = {#宪章法案
+	icon = gfx/interface/icons/event_icons/waving_flag.dds
+	country_voting_power_base_add = 10
+	country_loyalism_increases_full_acceptance_mult = 0.15
+	country_loyalism_increases_second_rate_citizen_mult = 0.15
+	interest_group_in_opposition_approval_add = 3
+}
+
+chartism_movement_1_timeout = {#度过风暴
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	interest_group_ig_trade_unions_pol_str_mult = -0.5
+	interest_group_ig_trade_unions_approval_add = -1
+	country_legitimacy_headofstate_add = 5
+}
+
+chartism_movement_2_timeout = {#宪章党的遗产
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	interest_group_ig_trade_unions_pol_str_mult = -0.5
+	interest_group_ig_trade_unions_pop_attraction_mult = 0.15
+	country_law_enactment_speed_mult = 0.1
+}
+
+chartism_movement_timeout_modifier = {#北极星报停刊
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	political_movement_pop_attraction_mult = -0.25
+}
+
+chartism_movement_1_button_modifier = {#镇压宪章运动
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_positive.dds
+	political_movement_radicalism_add = -0.05
+	state_turmoil_effects_mult = -0.15
+	country_laborers_pol_str_mult = -0.2
+	country_machinists_pol_str_mult = -0.1
+	interest_group_ig_trade_unions_approval_add = -3
+}
+
+chartism_movement_2_button_modifier = {#鼓励温和派
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_positive.dds
+	political_movement_radicalism_add = -0.1
+	country_laborers_pol_str_mult = 0.1
+	country_machinists_pol_str_mult = 0.1
+	interest_group_ig_industrialists_approval_add = -3
+}
+
+railway_mania_modifier = {#铁路热潮
+	icon = gfx/interface/icons/invention_icons/mutual_funds.dds
+	building_group_bg_infrastructure_construction_efficiency_add = 0.2
+	state_capitalists_investment_pool_efficiency_mult = 0.1
+	state_shopkeepers_investment_pool_efficiency_mult = 0.1
+}
+
+railway_mania_others_modifier = {#从英国传播来的铁路热
+	icon = gfx/interface/icons/invention_icons/mutual_funds.dds
+	state_capitalists_investment_pool_efficiency_mult = 0.05
+	state_shopkeepers_investment_pool_efficiency_mult = 0.05
+	building_group_bg_infrastructure_construction_efficiency_add = 0.1
+}
+
+mania_railway_boom = {#铁路带来繁荣
+	icon = gfx/interface/icons/invention_icons/mutual_funds.dds
+	state_capitalists_investment_pool_efficiency_mult = 0.15
+	state_shopkeepers_investment_pool_efficiency_mult = 0.15
+	country_max_weekly_construction_progress_add = 5
+}
+
+post_crisis_reconstruction = {#从衰退中恢复
+	icon = gfx/interface/icons/joi_icons/black_monday.png
+	state_capitalists_investment_pool_efficiency_mult = 0.1
+	state_shopkeepers_investment_pool_efficiency_mult = 0.1
+	country_mass_migration_attraction_mult = 0.15
+}
+
+post_crisis_2_reconstruction = {#从衰退中恢复
+	icon = gfx/interface/icons/joi_icons/black_monday.png
+	building_construction_sector_throughput_add = -0.1
+	country_loan_interest_rate_mult = -0.15
+	building_minimum_wage_mult = -0.1
+}
+
+end_of_railway_mania_modifier = {#铁路恐慌
+	icon = gfx/interface/icons/invention_icons/mutual_funds.dds
+	country_loan_interest_rate_mult = 0.1
+	building_group_bg_infrastructure_construction_efficiency_add = -0.2
+}
+
+economic_crisis_modifier = {#经济萧条
+	icon = gfx/interface/icons/invention_icons/mutual_funds.dds
+	building_group_bg_manufacturing_throughput_add = -0.8
+	building_group_bg_extraction_throughput_add = -0.8
+	building_group_bg_plantations_throughput_add = -0.8
+	building_group_bg_agriculture_throughput_add = -0.8
+	building_minimum_wage_mult = -0.5
+}
+
+financial_crisis_modifier = {#金融危机
+	icon = gfx/interface/icons/goods_icons/gold.dds
+	country_loan_interest_rate_mult = 0.5
+	state_capitalists_investment_pool_efficiency_mult = -0.8
+	state_shopkeepers_investment_pool_efficiency_mult = -0.8
+	state_aristocrats_investment_pool_efficiency_mult = -0.8
+}
+
+global_market_crisis = {#外贸市场崩溃
+	icon = gfx/interface/icons/goods_icons/merchant_marine.dds
+	state_trade_capacity_mult = -0.5
+	state_trade_advantage_mult = -0.75
+}
+
+where_the_crisis_begin_modifier = {#危机始源地
+	icon = gfx/interface/icons/goods_icons/gold.dds
+	state_construction_mult = -0.1
+	country_minting_mult = -0.25
+}
+
+declare_bankruptcy_during_economic_cirsis = {#在经济危机期间宣布破产
+	icon = gfx/interface/icons/goods_icons/gold.dds
+	country_loan_interest_rate_mult = -0.75
+	country_gold_reserve_limit_mult = -0.50
+}
+
+free_trade_market_crisis = {#自由贸易原则
+	icon = gfx/interface/icons/goods_icons/merchant_marine.dds
+	state_trade_capacity_mult = -0.1
+	state_import_advantage_mult = 0.1
+	state_export_advantage_mult = 0.1
+	state_lower_strata_standard_of_living_add = -1
+	state_food_security_add = -0.1
+}
+
+protectionism_market_crisis = {#保护主义原则
+	icon = gfx/interface/icons/goods_icons/merchant_marine.dds
+	state_trade_capacity_mult = -0.2
+	state_import_advantage_mult = -0.33
+	state_export_advantage_mult = -0.15
+	state_tariff_import_add = 0.2
+	state_tariff_export_add = 0.5
+}
+
+mercantilism_market_crisis = {#干涉关税
+	icon = gfx/interface/icons/goods_icons/merchant_marine.dds
+	state_trade_capacity_mult = -0.2
+	state_import_advantage_mult = -0.1
+	state_export_advantage_mult = -0.15
+	state_tariff_import_add = 0.1
+	state_tariff_export_add = 0.2
+}
+
+crisis_severe_inflation = {#恶性通货膨胀
+	icon = gfx/interface/icons/generic_icons/money.dds
+	country_minting_mult = -0.75
+	state_peasants_consumption_multiplier_add = 0.2
+	state_market_access_price_impact = -0.05
+}
+
+crisis_middle_inflation = {#中度通货膨胀
+	icon = gfx/interface/icons/generic_icons/money.dds
+	country_minting_mult = -0.5
+	state_peasants_consumption_multiplier_add = 0.15
+}
+
+guaranteed_exchange_rate = {#汇率担保
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_expenses_add = 1
+}
+
+asset_restructuring = {#重组不良资产
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_company_construction_efficiency_bonus_add = -0.25
+	interest_group_ig_industrialists_approval_add = -1
+}
+
+crisis_low_inflation = {#轻度通货膨胀
+	icon = gfx/interface/icons/generic_icons/money.dds
+	country_minting_mult = -0.25
+	state_peasants_consumption_multiplier_add = 0.1
+}
+
+forcible_seizure_gold = {#强行扣押黄金
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_prestige_mult = -0.1
+	country_infamy_decay_mult = -0.25
+}
+
+financial_severe_crisis_modifier = {#挤兑破产潮
+	icon = gfx/interface/icons/goods_icons/gold.dds
+	country_loan_interest_rate_mult = 0.30
+	state_capitalists_investment_pool_efficiency_mult = -0.45
+	state_shopkeepers_investment_pool_efficiency_mult = -0.45
+	state_aristocrats_investment_pool_efficiency_mult = -0.45
+}
+
+reconstruction_finance_corporation = {#提供紧急贷款
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_expenses_add = 1
+}
+
+financial_small_crisis_modifier = {#挽救金融信誉
+	icon = gfx/interface/icons/goods_icons/gold.dds
+	country_loan_interest_rate_mult = 0.15
+	state_capitalists_investment_pool_efficiency_mult = -0.2
+	state_shopkeepers_investment_pool_efficiency_mult = -0.2
+	state_aristocrats_investment_pool_efficiency_mult = -0.2
+}
+
+nationalization_measures = {#国有化银行
+	icon = gfx/interface/icons/invention_icons/central_banking.dds
+	building_nationalization_cost_mult = -0.25
+	building_nationalization_radicals_mult = -0.5
+	state_capitalists_investment_pool_efficiency_mult = -0.15
+	state_aristocrats_investment_pool_efficiency_mult = -0.15
+	country_government_dividends_efficiency_add = -0.15
+}
+
+expansionary_fiscal_policy_modifier = {#扩张性财政政策
+	icon = gfx/interface/icons/law_icons/consumption_based_taxation.dds
+	tax_income_add = 0.1
+	tax_dividends_add = 0.1
+	building_construction_sector_throughput_add = 0.15
+	state_capitalists_investment_pool_efficiency_mult = 0.1
+	state_shopkeepers_investment_pool_efficiency_mult = 0.1
+}
+
+expanding_government_deficits = {#扩充政府赤字
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_expenses_add = 1
+}
+
+contractionary_fiscal_policy_modifier = {#紧缩性财政政策
+	icon = gfx/interface/icons/law_icons/consumption_based_taxation.dds
+	tax_consumption_add = 0.15
+	tax_income_add = 0.1
+	tax_dividends_add = 0.1
+	country_legitimacy_base_add = -10
+	building_construction_sector_throughput_add = -0.25
+}
+
+expanding_crisis_army_modifier = {#鼓吹战争
+	icon = gfx/interface/icons/law_icons/mass_conscription.dds
+	interest_group_in_opposition_approval_add = -3
+	country_infamy_decay_mult = -0.5
+	country_diplomatic_play_maneuvers_add = 25
+	building_group_bg_manufacturing_throughput_add = 0.1
+	building_group_bg_mining_throughput_add = 0.1
+	building_group_bg_military_construction_efficiency_add = 0.33
+	tax_consumption_add = 0.25
+}
+
+give_up_farmers_modifier = {#放弃贫困者
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_legitimacy_base_add = -20
+	state_dependent_wage_mult = -0.5
+	political_movement_radicalism_add = 0.1
+	state_radicals_and_loyalists_from_sol_change_mult = -0.15
+}
+
+emergency_unemployment_benefits = {#紧急救济
+	icon = gfx/interface/icons/law_icons/old_age_pension.dds
+	state_welfare_payments_add = 0.25
+	state_food_security_add = 0.1
+}
+
+emergency_unemployment_spend = {#救济金支出
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_expenses_add = 1
+}
+
+expend_infrastructure_projects_modifier = {#扩张基建项目
+	icon = gfx/interface/icons/law_icons/freeholders.dds
+	building_group_bg_infrastructure_construction_efficiency_add = 0.25
+	interest_group_in_opposition_approval_add = 3
+	state_capitalists_investment_pool_efficiency_mult = 0.1
+	state_shopkeepers_investment_pool_efficiency_mult = 0.1
+}
+
+crisis_emergency_act = {#危机紧急法案
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_law_enactment_speed_mult = 0.25
+	country_law_enactment_success_add = 0.1
+}
+
+fascist_crisis_1_popular = {#法西斯主义流行
+	icon = gfx/interface/icons/invention_icons/political_agitation.dds
+	interest_group_pol_str_mult = 0.33
+}
+
+remove_fascist_crisis = {#镇压法西斯主义
+	icon = gfx/interface/icons/invention_icons/political_agitation.dds
+	country_authority_add = 100
+	country_suppression_attraction_factor = -0.25
+	political_movement_radicalism_add = 0.1
+}
+
+fascist_crisis_2_popular = {#法西斯主义流行
+	icon = gfx/interface/icons/invention_icons/political_agitation.dds
+	interest_group_pol_str_mult = 0.5
+}
+
+crazy_railway_mania_investment_modifier = {#疯狂的铁路投资
+	icon = gfx/interface/icons/invention_icons/investment_banks.dds
+	building_group_bg_infrastructure_construction_efficiency_add = 0.2
+	state_capitalists_investment_pool_efficiency_mult = 0.1
+	state_shopkeepers_investment_pool_efficiency_mult = 0.1
+}
+
+stop_railway_mania_investment_modifier = {#阻止铁路抵押股票
+	icon = gfx/interface/icons/invention_icons/investment_banks.dds
+	building_group_bg_infrastructure_construction_efficiency_add = -0.1
+	state_radicals_from_political_movements_mult = -0.15
+}
+
+stop_railway_mania_hot = {#拒绝铁路股票法案
+	icon = gfx/interface/icons/invention_icons/investment_banks.dds
+	country_minting_mult = 0.1
+	country_authority_add = 25
+}
+
+king_back_to_britain_modifier = {#君王归还
+	icon = gfx/interface/icons/joi_icons/her_majestys_government.png
+	country_legitimacy_headofstate_add = 10
+	country_authority_mult = 0.5
+	state_turmoil_effects_mult = -0.25
+	country_prestige_add = 100
+}
+
+british_exiles_modifier = {#英国流亡者抵达
+	icon = gfx/interface/icons/joi_icons/her_majestys_government.png
+	state_conscription_rate_mult = 0.25
+	state_migration_pull_mult = 0.5
+	country_weekly_innovation_max_add = 10
+}
+
+shame_loser_from_britain = {#本土沦陷
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	state_radicals_from_political_movements_mult = 0.15
+	state_loyalists_from_political_movements_mult = -0.15
+	country_legitimacy_headofstate_add = -10
+	country_prestige_mult = -0.33
+	country_influence_mult = -0.33
+}
+
+long_way_to_home_war_modifier = {#计划归乡
+	icon = gfx/interface/icons/event_icons/event_military.dds
+	country_diplomatic_play_maneuvers_add = 100
+	country_infamy_generation_mult = -0.9
+}
+
+long_way_to_home_battle_modifier = {#登陆准备
+	icon = gfx/interface/icons/event_icons/event_military.dds
+	ship_naval_invasion_efficiency_mult = 2.5
+	ship_carrying_capacity_mult = 1
+}
+
+victorian_morality_modifier = {#维多利亚道德观
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	interest_group_ig_devout_pop_attraction_mult = 0.25
+	interest_group_ig_intelligentsia_pop_attraction_mult = 0.15
+	building_group_bg_service_throughput_add = 0.1
+}
+
+british_niger_modifier = {#英属尼日利亚
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	state_working_adult_ratio_add = 0.025
+	state_market_access_price_impact = 0.05
+	building_group_bg_plantations_throughput_add = 0.2
+}
+
+british_ghana_modifier = {#英属加纳
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	state_working_adult_ratio_add = 0.025
+	state_market_access_price_impact = 0.05
+	building_group_bg_mining_throughput_add = 0.2
+}
+
+british_malaya_modifier = {#海峡殖民地
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	state_migration_pull_mult = 0.25
+	state_market_access_price_impact = 0.025
+	building_group_bg_plantations_throughput_add = 0.1
+}
+
+buy_net_ghana = {#购买埃尔米纳城堡
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_expenses_add = 5000
+}
+
+sell_net_ghana = {#出售埃尔米纳城堡
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	country_tax_income_add = 5000
+}
+
+british_shipbuilding_industry_character_modifier = {#海事传统
+	icon = gfx/interface/icons/company_icons/historical_company_icons/gb_jb_co.dds
+	country_max_companies_add = 1
+	goods_output_merchant_marine_mult = 0.15
+	building_electrics_industry_throughput_add = -0.1
+	building_automotive_industry_throughput_add = -0.1
+}
+
+ypm_event_1_1_modifier = {#老油条
+	icon = gfx/interface/icons/topbar/bureaucracy_icon.dds
+	character_popularity_add = -25
+}
+
+ypm_event_1_2_modifier = {#信息自由委员会
+	icon = gfx/interface/icons/topbar/bureaucracy_icon.dds
+	country_tech_spread_mult = 0.05
+	country_bureaucrats_pol_str_mult = 0.1
+}
+
+ypm_event_2_1_modifier = {#“伟大的裁员”
+	icon = gfx/interface/icons/topbar/bureaucracy_icon.dds
+	country_government_wages_mult = -0.05
+	country_authority_add = 25
+}
+
+ypm_event_2_2_modifier = {#可靠的新闻稿
+	icon = gfx/interface/icons/topbar/bureaucracy_icon.dds
+	character_popularity_add = 50
+}
+
+ypm_event_3_1_modifier = {#油嘴滑舌
+	icon = gfx/interface/icons/topbar/bureaucracy_icon.dds
+	character_popularity_add = -10
+}
+
+ypm_event_3_1_b_modifier = {#“真实”的失业率数据
+	icon = gfx/interface/icons/topbar/bureaucracy_icon.dds
+	country_authority_add = 25
+}
+
+ypm_event_3_2_modifier = {#始料未及的真诚
+	icon = gfx/interface/icons/topbar/bureaucracy_icon.dds
+	character_popularity_add = 10
+}
+
+ypm_event_3_2_a_modifier = {#调查教育系统
+	icon = gfx/interface/icons/topbar/bureaucracy_icon.dds
+	state_education_access_add = 0.05
+}
+
+ypm_event_4_1_modifier = {#幕后首相
+	icon = gfx/interface/icons/topbar/bureaucracy_icon.dds
+	character_popularity_add = 25
+	interest_group_pop_attraction_mult = 0.1
+}
+
+ypm_event_4_1_a_modifier = {#“无私”的公务员
+	icon = gfx/interface/icons/topbar/bureaucracy_icon.dds
+	state_decree_cost_mult = -0.1
+	state_tax_waste_add = 0.03
+}
+
+ypm_event_4_2_modifier = {#“肩负重任”
+	icon = gfx/interface/icons/topbar/bureaucracy_icon.dds
+	character_popularity_add = 30
+}
+
+ypm_event_4_2_a_modifier = {#首相的宏伟设计
+	icon = gfx/interface/icons/topbar/bureaucracy_icon.dds
+	country_bureaucracy_mult = -0.03
+	building_training_rate_mult = 0.25
+	military_formation_organization_gain_mult = 0.5
+}
+
+ypm_event_5_1_modifier = {#鸡贼的媒体砖家
+	icon = gfx/interface/icons/topbar/bureaucracy_icon.dds
+	character_popularity_add = 25
+}
+
+ypm_event_5_2_modifier = {#大大咧咧的笨蛋
+	icon = gfx/interface/icons/topbar/bureaucracy_icon.dds
+	character_popularity_add = -10
+}
+
+ypm_event_6_1_modifier = {#四处讨好
+	icon = gfx/interface/icons/topbar/bureaucracy_icon.dds
+	country_infamy_decay_mult = 0.05
+	country_improve_relations_speed_mult = 0.1
+}
+
+ypm_event_6_2_modifier = {#官僚外交部
+	icon = gfx/interface/icons/topbar/bureaucracy_icon.dds
+	country_authority_add = -10
+	country_bureaucrats_pol_str_mult = 0.15
+}
+
+ypm_event_6_2_a_modifier = {#礼仪型角色
+	icon = gfx/interface/icons/topbar/bureaucracy_icon.dds
+	character_popularity_add = -10
+}
+
+ypm_event_6_3_modifier = {#首相的外交小巧思
+	icon = gfx/interface/icons/topbar/bureaucracy_icon.dds
+	country_bureaucrats_pol_str_mult = -0.1
+	country_infamy_decay_mult = -0.05
+	country_influence_add = 100
+}
+
+ypm_event_7_1_modifier = {#四阶段治国
+	icon = gfx/interface/icons/topbar/bureaucracy_icon.dds
+	country_authority_add = 25
+	country_bureaucrats_pol_str_mult = 0.1
+}
+
+ypm_event_7_2_modifier = {#首相治国
+	icon = gfx/interface/icons/topbar/bureaucracy_icon.dds
+	country_authority_add = -10
+	state_tax_capacity_mult = 0.1
+}
+
+ypm_event_8_2_modifier = {#很好的计划，但不是现在
+	icon = gfx/interface/icons/topbar/bureaucracy_icon.dds
+	country_law_enactment_speed_mult = -0.15
+	country_law_enactment_success_add = 0.05
+}
+
+ypm_event_8_1_modifier = {#立马执行首相的计划
+	icon = gfx/interface/icons/topbar/bureaucracy_icon.dds
+	country_law_enactment_speed_mult = 0.15
+	country_law_enactment_success_add = -0.05
+}
+
+ypm_event_9_1_a_modifier = {#禁止成瘾品宣传
+	icon = gfx/interface/icons/topbar/bureaucracy_icon.dds
+	state_radicals_from_political_movements_mult = 0.1
+	political_movement_radicalism_add = 0.05
+}
+
+ypm_event_9_1_b_modifier = {#道德政策
+	icon = gfx/interface/icons/topbar/bureaucracy_icon.dds
+	country_legitimacy_base_add = 10
+	state_mortality_mult = -0.025
+}
+
+ypm_event_9_2_a_modifier = {#成瘾者税
+	icon = gfx/interface/icons/topbar/bureaucracy_icon.dds
+	tax_consumption_add = 0.1
+	state_mortality_mult = 0.025
+	interest_group_ig_industrialists_approval_add = 1
+}
+
+ypm_event_9_2_b_modifier = {#成功的说客
+	icon = gfx/interface/icons/topbar/bureaucracy_icon.dds
+	character_popularity_add = 25
+}
+
+ypm_event_19_1_modifier = {#间谍嫌疑
+	icon = gfx/interface/icons/topbar/bureaucracy_icon.dds
+	character_popularity_add = -50
+	interest_group_pop_attraction_mult = -0.1
+}
+
+ypm_event_19_2_modifier = {#洗脱嫌疑
+	icon = gfx/interface/icons/topbar/bureaucracy_icon.dds
+	character_popularity_add = 10
+	unit_morale_recovery_mult = 0.15
+}
+
+ypm_event_19_2_a_modifier = {#情报大师
+	icon = gfx/interface/icons/topbar/bureaucracy_icon.dds
+	country_influence_mult = 0.05
+	country_tech_spread_mult = 0.1
+}
+
+persuasive_british_public = {#公众参与
+	icon = gfx/interface/icons/invention_icons/central_planning.dds
+	interest_group_pol_str_mult = 0.5
+	interest_group_pop_attraction_mult = 0.15
+}
+
+persuasive_british_capital = {#重整体制
+	icon = gfx/interface/icons/invention_icons/central_planning.dds
+	interest_group_pol_str_mult = 0.5
+	interest_group_pop_attraction_mult = 0.15
+}
+
+victorian_morality_leader_modifier = {#道德领袖
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	interest_group_pol_str_mult = 0.33
+	interest_group_pop_attraction_mult = 0.1
+}
+
+victorian_morality_starter_modifier = {#道德先锋
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	interest_group_pol_str_mult = 0.25
+	interest_group_pop_attraction_mult = 0.1
+}
+
+sst_inhumane_slavery = {#可耻的奴隶制
+	icon = gfx/interface/icons/law_icons/slave_trade.dds
+	country_prestige_mult = -0.1
+	country_influence_mult = -0.1
+}
+
+gbr_anti_slavery = {#国际废奴主义先锋
+	icon = gfx/interface/icons/law_icons/slavery_banned.dds
+	country_prestige_add = 100
+	country_diplomatic_reputation_add = 25
+	ship_detection_mult = 0.15
+}
+
+gbr_not_anti_slavery = {#对奴隶贸易束手旁观
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	country_prestige_add = -100
+}
+
+gbr_anti_slavery_interest = {#支持国际废奴主义
+	icon = gfx/interface/icons/law_icons/slavery_banned.dds
+	interest_group_approval_add = 3
+	interest_group_pop_attraction_mult = 0.1
+}
+
+rn_inhumane_slavery = {#被皇家海军袭击
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
+	state_trade_capacity_mult = -0.25
+	state_trade_advantage_mult = -0.25
+	state_slave_import_mult = -0.5
+}
+
+british_slavery_banned_actions = {#英国勒令废奴
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	country_law_enactment_speed_mult = 0.25
+	country_law_enactment_success_add = 0.1
+	country_diplomatic_reputation_add = -10
+}
+
+prohibited_animal_cruelty_modifier = {#禁止动物虐待
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_authority_add = 100
+	country_bureaucracy_mult = -0.03
+}
+
+gbr_traditional_values_modifier = {#传统道德价值观
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_authority_add = 50
+	interest_group_ig_devout_approval_add = 3
+	building_group_bg_service_throughput_add = -0.1
+}
+
+gbr_new_values_modifier = {#混乱的道德观
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	interest_group_ig_devout_approval_add = -3
+	building_group_bg_service_throughput_add = 0.1
+}
+
+gbr_ban_prostitution_modifier = {#查禁妓女
+	icon = gfx/interface/icons/law_icons/women_own_property.dds
+	country_authority_add = 100
+	country_bureaucracy_mult = -0.05
+	interest_group_ig_devout_approval_add = 3
+}
+
+prostitution_ban_state_modifier = {#执行传染病法
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	building_group_bg_service_throughput_add = -0.2
+	state_mortality_mult = -0.05
+}
+
+gbr_allow_prostitution_modifier = {#帮助妓女
+	icon = gfx/interface/icons/law_icons/women_own_property.dds
+	state_welfare_payments_add = 0.1
+	interest_group_ig_devout_approval_add = -2
+	interest_group_ig_intelligentsia_approval_add = 1
+}
+
+prostitution_state_modifier = {#对卖淫视而不见
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	building_group_bg_service_throughput_add = 0.1
+	state_mortality_mult = 0.05
+}
+
+british_gentleman_1_modifer = {#维多利亚式绅士
+	icon = gfx/interface/icons/invention_icons/corporate_management.dds
+	interest_group_pol_str_mult = 0.5
+	interest_group_pop_attraction_mult = 0.25
+	interest_group_approval_add = 1
+}
+
+british_gentleman_2_modifer = {#维多利亚道德
+	icon = gfx/interface/icons/invention_icons/rationalism.dds
+	country_birth_rate_full_acceptance_mult = 0.1
+	state_conversion_mult = 0.5
+}
+
+english_afternoon_tea_produce_modifier = {#英式下午茶
+	icon = gfx/interface/icons/prestige_goods/english_afternoon_tea.png
+	goods_output_tea_mult = 0.1
+	country_prestige_add = 100
+	country_free_charters_add = 1
+}
+
+english_afternoon_tea_modifier = {#下午茶文化
+	icon = gfx/interface/icons/prestige_goods/english_afternoon_tea.png
+	country_prestige_add = 100
+	goods_output_tea_mult = 0.1
+	country_max_companies_add = 1
+}
+
+english_afternoon_tea_2_modifier = {#下午茶文化
+	icon = gfx/interface/icons/prestige_goods/english_afternoon_tea.png
+	goods_output_tea_mult = 0.1
+	country_prestige_add = 100
+	country_max_companies_add = 1
+}
+
+english_afternoon_tea_3_modifier = {#下午茶文化
+	icon = gfx/interface/icons/prestige_goods/english_afternoon_tea.png
+	country_prestige_add = 100
+	country_max_companies_add = 1
+	state_trade_capacity_mult = 0.15
+}
+
+gbr_child_labor_1_modifier = {#放任童工现象
+	icon = gfx/interface/icons/law_icons/child_labor_allowed.dds
+	building_group_bg_mining_throughput_add = 0.1
+	state_laborers_mortality_mult = 0.03
+}
+
+gbr_child_labor_2_modifier = {#限制童工使用
+	icon = gfx/interface/icons/law_icons/restricted_child_labor.dds
+	building_group_bg_mining_throughput_add = -0.1
+	state_laborers_mortality_mult = -0.03
+}
+
+supportor_of_child_labor_modifier = {#支持童工
+	icon = gfx/interface/icons/law_icons/child_labor_allowed.dds
+	interest_group_approval_add = 1
+}
+
+opponents_of_child_labor_modifier = {#反对童工
+	icon = gfx/interface/icons/law_icons/child_labor_allowed.dds
+	interest_group_pol_str_mult = 0.25
+	interest_group_approval_add = 1
+}
+
+opponents_of_child_labor_law_modifier = {#禁止童工运动
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_law_enactment_success_add = 0.1
+}
+
+westminster_1_1_events_modifier = {#打盹的议员
+	icon = gfx/interface/icons/joi_icons/british_act.png
+	country_law_enactment_speed_mult = -0.15
+	political_movement_radicalism_add = 0.05
+}
+
+westminster_1_2_events_modifier = {#认真开会
+	icon = gfx/interface/icons/joi_icons/british_act.png
+	country_law_enactment_speed_mult = 0.15
+}
+
+vacant_seats_modifier = {#议席空缺
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	state_education_access_add = -0.05
+	state_loyalists_from_political_movements_mult = -0.1
+	state_radicals_from_political_movements_mult = 0.1
+}
+
+westminster_2_1_events_modifier = {#简化形式
+	icon = gfx/interface/icons/joi_icons/british_act.png
+	country_law_enactment_speed_mult = 0.15
+	country_law_enactment_success_add = -0.05
+	country_bureaucracy_mult = -0.03
+}
+
+westminster_2_2_events_modifier = {#繁琐的议会程序
+	icon = gfx/interface/icons/joi_icons/british_act.png
+	country_law_enactment_speed_mult = -0.15
+	country_law_enactment_success_add = 0.05
+}
+
+westminster_3_events_modifier = {#投机丑闻
+	icon = gfx/interface/icons/joi_icons/british_act.png
+	country_law_enactment_speed_mult = -0.15
+	country_law_enactment_success_add = -0.1
+}
+
+westminister_speculation_scandal_modifier = {#投机丑闻被曝光
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	interest_group_pol_str_mult = -0.25
+	interest_group_pop_attraction_mult = -0.1
+}
+
+westminster_4_events_modifier = {#无限制口水战
+	icon = gfx/interface/icons/joi_icons/british_act.png
+	country_law_enactment_speed_mult = -0.25
+}
+
+shameful_obstruction = {#无理的阻挠
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	interest_group_pol_str_mult = -0.25
+	interest_group_approval_add = -3
+}
+
+success_obstruction = {#奸计得逞
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	interest_group_pol_str_mult = 0.25
+}
+
+westminster_5_1_events_modifier = {#缺席表决
+	icon = gfx/interface/icons/joi_icons/british_act.png
+	country_legitimacy_ideological_incoherence_mult = 0.05
+	country_law_enactment_success_add = -0.1
+	state_radicals_from_political_movements_mult = 0.25
+	political_movement_radicalism_add = 0.1
+}
+
+westminster_5_2_events_modifier = {#恶意缺席损伤了名誉
+	icon = gfx/interface/icons/joi_icons/british_act.png
+	country_law_enactment_speed_mult = 0.1
+	country_law_enactment_success_add = 0.05
+	state_loyalists_from_political_movements_mult = 0.15
+}
+
+westminster_6_1_events_modifier = {#令人震惊的上院否决
+	icon = gfx/interface/icons/joi_icons/british_act.png
+	political_movement_radicalism_add = 0.15
+	state_radicals_from_political_movements_mult = 0.1
+	state_loyalists_from_political_movements_mult = -0.1
+}
+
+house_of_lords_under_fire = {#上议院受指责
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	interest_group_pol_str_mult = -0.25
+	interest_group_pop_attraction_mult = -0.1
+	interest_group_approval_add = -1
+}
+
+westminster_6_2_events_modifier = {#胆怯的上议院
+	icon = gfx/interface/icons/joi_icons/british_act.png
+	country_law_enactment_success_add = 0.05
+	state_radicals_from_political_movements_mult = 0.15
+	political_movement_radicalism_add = 0.1
+}
+
+west_act_constrained = {#肃静约束
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	interest_group_approval_add = -1
+}
+
+westminster_7_1_events_modifier = {#肃静！
+	icon = gfx/interface/icons/joi_icons/british_act.png
+	country_law_enactment_speed_mult = 0.1
+	country_authority_add = -25
+}
+
+west_act_recklessly = {#肆意妄为
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	interest_group_pop_attraction_mult = 0.1
+	interest_group_approval_add = 1
+}
+
+westminster_7_2_events_modifier = {#吵闹的下议院
+	icon = gfx/interface/icons/joi_icons/british_act.png
+	country_law_enactment_speed_mult = -0.15
+	political_movement_radicalism_add = -0.1
+}
+
+royal_navy_come_back_modifier = {#重整流亡皇家海军
+	icon = gfx/interface/icons/joi_icons/royal_navy.png
+	building_naval_administration_hiring_rate_mult = 5
+}
+
+powerful_british_revolutionary_hotness = {#革命热情
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_positive.dds
+	building_training_rate_mult = 1
+	state_conscription_rate_add = 0.05
+	battle_defense_owned_province_mult = 0.25
+	battle_offense_owned_province_mult = 0.25
+	country_legitimacy_base_add = 50
+}
+
+british_red_army = {#不列颠红军
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	building_training_rate_mult = 0.25
+	state_conscription_rate_add = 0.03
+	battle_defense_owned_province_mult = 0.1
+	battle_offense_owned_province_mult = 0.1
+}
+
+straits_settlements_modifier = {#尊重苏丹国自治权
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	state_tax_capacity_mult = -0.5
+	state_conscription_rate_mult = -0.5
+	state_market_access_price_impact = 0.1
+	state_migration_pull_unincorporated_mult = 0.25
+	state_working_adult_ratio_add = 0.025
+	state_incorporation_speed_mult = -5
+}
+
+imperial_preference_can_button_1_modifier = {#补偿加拿大
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_expenses_add = 1
+}
+
+imperial_preference_saf_button_1_modifier = {#补偿南非
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_expenses_add = 1
+}
+
+imperial_preference_ast_button_1_modifier = {#补偿澳大利亚
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_expenses_add = 1
+}
+
+imperial_preference_raj_button_1_modifier = {#补偿印度
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_expenses_add = 1
+}
+
+imperial_preference_subject_benifits_modifier = {#英国贸易补偿金
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	country_tax_income_add = 2
+}
+
+permanent_imperial_conference_modifier = {#帝国会议成员
+	icon = gfx/interface/icons/joi_icons/imperial_preference.png
+	country_liberty_desire_add = -0.1
+	country_legitimacy_headofstate_add = 10
+	country_bureaucracy_investment_cost_factor_mult = -0.05
+	building_training_rate_mult = 0.25
+}
+
+pacification_of_empire_modifier = {#英国公民权
+	icon = gfx/interface/icons/joi_icons/flag_united_kingdom.png
+	state_turmoil_effects_mult = -0.1
+	state_working_adult_ratio_add = 0.025
+}
+
+build_imperial_fortress_modifier = {#建立帝国要塞
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	state_construction_mult = 0.2
+	state_market_access_price_impact = 0.1
+	battle_defense_owned_province_mult = 0.15
+}
+
+imperial_fortress_modifier = {#帝国要塞
+	icon = gfx/interface/icons/invention_icons/sea_lane_strategies.dds
+	state_market_access_price_impact = 0.1
+	state_migration_pull_add = 10
+	battle_defense_owned_province_mult = 0.2
+}
+
+canal_zone_base_modifier = {#运河区基地
+	icon = gfx/interface/icons/invention_icons/sea_lane_strategies.dds
+	state_market_access_price_impact = 0.05
+	state_migration_pull_add = 10
+	battle_defense_owned_province_mult = 0.25
+	building_group_bg_agriculture_employee_mult = 80
+}
+
+prince_albert_pop_modifier = {#阿尔伯特亲王
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	character_popularity_add = 50
+}
+
+victoria_public_marriage_modifier = {#女王的世纪婚礼
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	state_loyalists_from_political_movements_mult = 0.05
+	country_influence_mult = 0.1
+}
+
+alexander_ii_wedding_queen_modifier = {#世纪婚礼
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	character_popularity_add = 75
+}
+
+alexander_ii_wedding_modifier = {#令人震惊的英俄连姻
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_influence_mult = 0.25
+}
+
+gbr_british_crown_dependencies = {#王室领地
+	icon = gfx/interface/icons/joi_icons/her_majestys_government.png
+	state_migration_pull_mult = 0.25
+	state_migration_pull_add = 10
+	state_building_construction_sector_max_level_add = 10
+}
+
+balfour_declaration_leader_modifier = {#发布贝尔福宣言
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	character_popularity_add = 50
+}
+
+support_the_balfour_declaration = {#贝尔福宣言
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	state_capitalists_investment_pool_efficiency_mult = 0.1
+	country_loan_interest_rate_add = -0.15
+}
+
+joi_burn_the_summer_palace_chi_modifier = {#火烧圆明园
+	icon = gfx/interface/icons/event_icons/event_fire.dds
+	country_prestige_mult = -0.25
+	country_legitimacy_headofstate_add = -10
+	unit_morale_loss_mult = 0.15
+}
+
+joi_burn_the_summer_palace_gbr_modifier = {#火烧圆明园
+	icon = gfx/interface/icons/event_icons/event_fire.dds
+	country_prestige_add = 50
+	interest_group_ig_intelligentsia_approval_add = -1
+	interest_group_ig_trade_unions_approval_add = -1
+}
+
+joi_webster_ashburton_treaty_modifier = {#北纬49度的胜利
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_influence_mult = 0.1
+	country_prestige_add = 50
+	country_legitimacy_base_add = 5
+}
