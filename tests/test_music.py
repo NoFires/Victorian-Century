@@ -2,6 +2,7 @@ import re
 import unittest
 from pathlib import Path
 
+from tools.music_catalog import CATALOG, render
 from test_mod import check_localization, check_script
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -9,6 +10,15 @@ PACK = ROOT / "music-pack"
 
 
 class MusicPackTests(unittest.TestCase):
+    def test_catalog(self):
+        expected = render()
+        self.assertEqual(CATALOG.read_text(encoding="utf-8"), expected,
+                         "Regenerate with python tools/music_catalog.py")
+        categories = (PACK / "music/music_player_categories/joi_categories.txt").read_text(
+            encoding="utf-8-sig")
+        self.assertEqual(re.findall(r'"(\w+_mood_tr_\d+)"', categories),
+                         re.findall(r"`(\w+_mood_tr_\d+)`", expected.split("## 未列入")[0]))
+
     def test_music_pack(self):
         tracks, names, audio = [], set(), set()
         for path in (PACK / "music").glob("*.txt"):
