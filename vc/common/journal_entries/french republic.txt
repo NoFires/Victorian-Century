@@ -516,6 +516,12 @@ franch_national_assembly = {#国民议会
 
 	dlc = dlc_vc
 
+	widget = {
+		gui = "gui/journal_entry_widgets/joi_assemblies.gui"
+		name = "widget_joi_franch_national_assembly"
+		container = "custom_widget_container_je_icon"
+	}
+
 	activation_description = {
 		always = yes
 	}

@@ -91,6 +91,12 @@ austrian_crown = {#奥地利皇冠
 
 	dlc = dlc_vc
 
+	widget = {
+		gui = "gui/journal_entry_widgets/joi_crowns.gui"
+		name = "widget_joi_crowns"
+		container = "custom_widget_container_je_icon"
+	}
+
 	activation_description = {
 		always = yes
 	}
@@ -245,6 +251,18 @@ hungarian_crown = {#匈牙利王冠
 	group = je_group_aus_empire
 
 	dlc = dlc_vc
+
+	widget = {
+		gui = "gui/journal_entry_widgets/joi_crowns.gui"
+		name = "widget_joi_crown_detail"
+		container = "custom_widget_container_je_icon"
+	}
+
+	widget = {
+		gui = "gui/journal_entry_widgets/joi_crowns.gui"
+		name = "widget_joi_hungarian_prerequisites"
+		container = "custom_widget_container_1"
+	}
 
 	activation_description = {
 		always = yes
@@ -527,6 +545,12 @@ bohemian_crown = {#波西米亚王冠
 
 	dlc = dlc_vc
 
+	widget = {
+		gui = "gui/journal_entry_widgets/joi_crowns.gui"
+		name = "widget_joi_crown_detail"
+		container = "custom_widget_container_je_icon"
+	}
+
 	activation_description = {
 		always = yes
 	}
@@ -629,6 +653,12 @@ galician_crown = {#加利西亚王冠
 
 	dlc = dlc_vc
 
+	widget = {
+		gui = "gui/journal_entry_widgets/joi_crowns.gui"
+		name = "widget_joi_crown_detail"
+		container = "custom_widget_container_je_icon"
+	}
+
 	activation_description = {
 		always = yes
 	}
@@ -730,6 +760,12 @@ illyrian_crown = {#伊利里亚王冠
 
 	dlc = dlc_vc
 
+	widget = {
+		gui = "gui/journal_entry_widgets/joi_crowns.gui"
+		name = "widget_joi_crown_detail"
+		container = "custom_widget_container_je_icon"
+	}
+
 	activation_description = {
 		always = yes
 	}
@@ -830,6 +866,12 @@ lombardy_crown = {#伦巴底王冠
 	group = je_group_aus_empire
 
 	dlc = dlc_vc
+
+	widget = {
+		gui = "gui/journal_entry_widgets/joi_crowns.gui"
+		name = "widget_joi_crown_detail"
+		container = "custom_widget_container_je_icon"
+	}
 
 	activation_description = {
 		always = yes
@@ -934,6 +976,12 @@ veneto_crown = {#威尼托王冠
 	group = je_group_aus_empire
 
 	dlc = dlc_vc
+
+	widget = {
+		gui = "gui/journal_entry_widgets/joi_crowns.gui"
+		name = "widget_joi_crown_detail"
+		container = "custom_widget_container_je_icon"
+	}
 
 	activation_description = {
 		always = yes
@@ -1703,6 +1751,12 @@ imperial_diet = {#联邦议会
 	group = je_group_aus_empire
 
 	dlc = dlc_vc
+
+	widget = {
+		gui = "gui/journal_entry_widgets/joi_assemblies.gui"
+		name = "widget_joi_imperial_diet"
+		container = "custom_widget_container_je_icon"
+	}
 
 	activation_description = {
 		always = yes

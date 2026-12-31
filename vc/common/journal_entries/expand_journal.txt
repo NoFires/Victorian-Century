@@ -1276,6 +1276,18 @@ deutsch_frankfurter_nationalversammlung = {#法兰克福国民议会
         set_global_variable = { name = great_power_refuse_all_crown_var value = 0 }
 	}
 
+	widget = {
+		gui = "gui/journal_entry_widgets/joi_frankfurt.gui"
+		name = "widget_joi_frankfurt_support"
+		container = "custom_widget_container_je_icon"
+	}
+
+	widget = {
+		gui = "gui/journal_entry_widgets/joi_frankfurt.gui"
+		name = "widget_joi_frankfurt_actions"
+		container = "custom_widget_container_buttons"
+	}
+
 	scripted_button = deutsch_frankfurter_nationalversammlung_1_button
 	scripted_button = deutsch_frankfurter_nationalversammlung_2_button
 

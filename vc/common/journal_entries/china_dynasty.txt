@@ -6,6 +6,12 @@
 	dlc = dlc_vc
 
 	widget = {
+		gui = "gui/journal_entry_widgets/joi_reforms.gui"
+		name = "widget_joi_western_affairs_movement_progress"
+		container = "custom_widget_container_je_icon"
+	}
+
+	widget = {
 		gui = "gui/journal_entry_widgets/tsarpoints_widgets.gui"
 		name = "widget_joi_western_affairs_movement_agendas"
 		container = "custom_widget_container_3"
@@ -798,6 +804,12 @@ hundred_days_reform = {#变法运动
 	dlc = dlc_vc
 
 	widget = {
+		gui = "gui/journal_entry_widgets/joi_reforms.gui"
+		name = "widget_joi_hundred_days_reform_progress"
+		container = "custom_widget_container_je_icon"
+	}
+
+	widget = {
 		gui = "gui/journal_entry_widgets/tsarpoints_widgets.gui"
 		name = "widget_joi_hundred_days_reform_agendas"
 		container = "custom_widget_container_3"
@@ -1437,6 +1449,12 @@ chinsese_royal_court = {#北京朝廷
 	group = je_group_qing
 
 	dlc = dlc_vc
+
+	widget = {
+		gui = "gui/journal_entry_widgets/joi_qing_court.gui"
+		name = "widget_joi_qing_court"
+		container = "custom_widget_container_je_icon"
+	}
 
 	activation_description = {
 		always = yes

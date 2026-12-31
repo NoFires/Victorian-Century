@@ -146,6 +146,12 @@
 		container = "custom_widget_container_je_icon"
 	}
 
+	widget = {
+		gui = "gui/journal_entry_widgets/tsarpoints_widgets.gui"
+		name = "widget_joi_amendments"
+		container = "custom_widget_container_buttons"
+	}
+
 	outcome = {
 		header = supreme_court_failure_header
 		effect_header = je_standard_on_failure_header
@@ -181,6 +187,12 @@ united_states_congress = {#国会山
 	group = je_group_political_institutions
 
 	dlc = dlc_vc
+
+	widget = {
+		gui = "gui/journal_entry_widgets/joi_assemblies.gui"
+		name = "widget_joi_united_states_congress"
+		container = "custom_widget_container_je_icon"
+	}
 
 	activation_description = {
 		always = yes
