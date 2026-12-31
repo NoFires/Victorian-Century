@@ -6,6 +6,10 @@ from pathlib import Path
 MOD = Path(__file__).resolve().parents[1] / "mod"
 
 
+def script(path):
+    return re.sub(r"#.*", "", path.read_text(encoding="utf-8-sig"))
+
+
 def check_script(text):
     braces = []
     for number, line in enumerate(text.splitlines(), 1):
@@ -63,6 +67,8 @@ class ModTests(unittest.TestCase):
     def test_real_resources(self):
         root = MOD.parent / "real-resources"
         self.check_sources(root)
+        self.assertNotRegex(script(root / "common/defines/joi_defines.txt"),
+                            r"\b(?:BOMBARDMENT_BUILDING_DAMAGE_BASE_CHANCE|BLOCKADE_\w+_IMPACT_SCALING)\s*=")
         states = []
         for path in (root / "map_data/state_regions").glob("*.txt"):
             states.extend(re.findall(r"(?m)^\s*(STATE_\w+)\s*=\s*\{",

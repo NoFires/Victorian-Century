@@ -45,12 +45,3 @@ NPops = {
 
     MARKET_MIGRATION_MIN_DIFFERENCE_IN_MIGRATION_ATTRACTION_TO_MOVE = 5			
 } 
-
-NMilitary = {
-    BOMBARDMENT_BUILDING_DAMAGE_BASE_CHANCE = 0.5                # Base daily chance to reduce the level of a random coastal building, scales with effective bombardment level    
-    BLOCKADE_WORLD_MARKET_ACCESS_IMPACT_SCALING = 0.95            # Reduction of world market access for blockaded world market hubs, scales against blockade level
-    BLOCKADE_SHIPPING_LANE_IMPACT_SCALING = 0.95                # Reduction of efficiency for blockaded shipping lanes, scales against blockade level of either start or end point, whichever is most blockaded
-}
-
-
-
