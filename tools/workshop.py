@@ -1,6 +1,7 @@
 """Stage VC, standalone resources, or music pack locally. Only --upload contacts Steam."""
 import argparse
 import ctypes as ct
+import filecmp
 import hashlib
 import json
 import os
@@ -13,13 +14,7 @@ import time
 from pathlib import Path
 
 
-def stage(root, version, output, *, resources=False, commit="HEAD", description=False):
-    if any(output.resolve().is_relative_to((root / folder).resolve())
-           for folder in ("vc", "real-resources", "music-pack")):
-        raise ValueError("Preview must be outside all mod folders")
-    if resources and description:
-        raise ValueError("The VC description cannot be applied to standalone resources")
-
+def export_commit(root, commit, paths, dest):
     def git(*args):
         result = subprocess.run(["git", "-c", "core.autocrlf=false", *args], cwd=root,
                                 env={**os.environ, "GIT_LFS_SKIP_SMUDGE": "1"}, capture_output=True)
@@ -28,17 +23,29 @@ def stage(root, version, output, *, resources=False, commit="HEAD", description=
         return result.stdout.decode().strip()
 
     sha = git("rev-parse", "--verify", "--end-of-options", f"{commit}^{{commit}}")
+    archive = dest / "candidate.tar"
+    git("archive", "--format=tar", f"--output={archive}", sha, "--", *paths)
+    with tarfile.open(archive) as tree:
+        if any(not (item.isfile() or item.isdir()) for item in tree):
+            raise ValueError("Only regular files and directories may be released")
+        tree.extractall(dest, filter="data")
+    archive.unlink()
+    return sha
+
+
+def stage(root, version, output, *, resources=False, commit="HEAD", description=False):
+    if any(output.resolve().is_relative_to((root / folder).resolve())
+           for folder in ("vc", "real-resources", "music-pack")):
+        raise ValueError("Preview must be outside all mod folders")
+    if resources and description:
+        raise ValueError("The VC description cannot be applied to standalone resources")
+
     paths = ["real-resources", "workshop/real-resources.md"] if resources else ["vc", "CHANGELOG.md"]
     if description:
         paths.append("workshop/description_zh_CN.bbcode")
     with tempfile.TemporaryDirectory() as temp:
         source = Path(temp)
-        archive = source / "candidate.tar"
-        git("archive", "--format=tar", f"--output={archive}", sha, "--", "LICENSE", *paths)
-        with tarfile.open(archive) as tree:
-            if any(not (item.isfile() or item.isdir()) for item in tree):
-                raise ValueError("Only regular files and directories may be released")
-            tree.extractall(source, filter="data")
+        sha = export_commit(root, commit, ["LICENSE", *paths], source)
         text = None
         if description:
             text = (source / "workshop/description_zh_CN.bbcode").read_text(encoding="utf-8-sig").strip()
@@ -187,52 +194,181 @@ def collect_preview_images(preview_dir):
     return images
 
 
+def _validate_soundtrack_rel(rel, source_label):
+    if not rel or "\0" in rel or "\\" in rel:
+        raise ValueError(f"Invalid soundtrack path in {source_label}: {rel!r}")
+    parts = rel.split("/")
+    if parts[0] != "soundtrack" or len(parts) < 2 or any(part in ("", ".", "..") for part in parts):
+        raise ValueError(f"Soundtrack path must stay inside soundtrack/ in {source_label}: {rel}")
+    return rel
+
+
+def collect_music_track_audio(music_dir):
+    music_dir = Path(music_dir)
+    if not music_dir.is_dir():
+        raise ValueError("Missing music/ directory in candidate music-pack/")
+    txt_files = sorted(p for p in music_dir.glob("*.txt") if p.is_file())
+    if not txt_files:
+        raise ValueError("No music/*.txt definitions found in candidate music-pack/")
+    audio = set()
+    for path in txt_files:
+        text = path.read_text(encoding="utf-8-sig")
+        cleaned = re.sub(r"#[^\n]*", "", text)
+        for rel in re.findall(r'\bmusic\s*=\s*"file:/([^"]+)"', cleaned):
+            audio.add(_validate_soundtrack_rel(rel, path.name))
+    if not audio:
+        raise ValueError("No track audio definitions found in candidate music/*.txt")
+    return audio
+
+
+def parse_soundtrack_manifest(manifest_path):
+    manifest_path = Path(manifest_path)
+    if not manifest_path.is_file():
+        raise ValueError(f"Missing soundtrack manifest: {manifest_path}")
+    expected = {}
+    for lineno, raw_line in enumerate(manifest_path.read_text(encoding="utf-8-sig").splitlines(), 1):
+        if not raw_line.strip():
+            continue
+        if "  " not in raw_line:
+            raise ValueError(f"Invalid soundtrack.sha256 entry on line {lineno}")
+        digest, rel = raw_line.split("  ", 1)
+        if not re.fullmatch(r"[0-9a-f]{64}", digest):
+            raise ValueError(f"Invalid SHA-256 digest on line {lineno} of soundtrack.sha256")
+        _validate_soundtrack_rel(rel, f"soundtrack.sha256:{lineno}")
+        if rel in expected:
+            raise ValueError(f"Duplicate path in soundtrack.sha256: {rel}")
+        expected[rel] = digest
+    if not expected:
+        raise ValueError("Soundtrack manifest is empty")
+    return expected
+
+
+def collect_music_pack_candidate(repo_music):
+    repo_music = Path(repo_music)
+    if repo_music.is_symlink() or repo_music.is_junction() or not repo_music.is_dir():
+        raise ValueError(f"Missing candidate music-pack/ directory: {repo_music}")
+    if any(p.is_symlink() or p.is_junction() for p in repo_music.rglob("*")):
+        raise ValueError("Links are not allowed in candidate music-pack/")
+    if (repo_music / "gui").exists():
+        raise ValueError("Candidate music-pack/ must not contain gui/")
+
+    expected_non_audio = {}
+    for path in sorted(repo_music.rglob("*")):
+        if not path.is_file():
+            continue
+        rel = path.relative_to(repo_music).as_posix()
+        if rel.startswith("soundtrack/"):
+            if path.name != ".gitkeep":
+                raise ValueError(f"Candidate music-pack/ must not contain soundtrack file: {rel}")
+            continue
+        if path.name in {".gitkeep", ".DS_Store", "Thumbs.db"}:
+            continue
+        with path.open("rb") as source:
+            prefix = source.read(43)
+        if prefix.startswith(b"version https://git-lfs.github.com/spec/"):
+            raise ValueError(f"Unresolved Git LFS file in candidate music-pack/: {rel}")
+        expected_non_audio[rel] = path
+
+    meta_path = expected_non_audio.get(".metadata/metadata.json")
+    if meta_path is None:
+        raise ValueError("Missing .metadata/metadata.json in candidate music-pack/")
+    meta = json.loads(meta_path.read_text(encoding="utf-8-sig"))
+    if not isinstance(meta, dict) or any(
+            not isinstance(meta.get(field), str) or not meta[field].strip()
+            for field in ("name", "id", "version")):
+        raise ValueError("Invalid metadata.json in candidate music-pack/ (require non-empty name, id, version)")
+    return expected_non_audio
+
+
 def verify_music_pack_content(root, content_dir):
+    root = Path(root)
     content = Path(content_dir)
-    if content.is_symlink() or not content.is_dir():
+    if content.is_symlink() or content.is_junction() or not content.is_dir():
         raise ValueError(f"Invalid music pack content directory: {content}")
-    if any(p.is_symlink() or p.is_junction() for p in (content, *content.rglob("*"))):
+    if any(p.is_symlink() or p.is_junction() for p in content.rglob("*")):
         raise ValueError("Links are not allowed in music pack content directory")
     if (content / "gui").exists():
         raise ValueError("Music pack must not contain gui/ (conflicts with VC frontend DLC UI)")
     repo_music = (root / "music-pack").resolve()
-    if content.resolve() == repo_music:
+    if content.resolve().is_relative_to(repo_music):
         raise ValueError("Music pack content must point to a local build folder containing audio, not repo music-pack/")
-    meta_path = content / ".metadata/metadata.json"
-    if not meta_path.is_file():
-        raise ValueError("Missing .metadata/metadata.json in music pack content directory")
-    meta = json.loads(meta_path.read_text(encoding="utf-8-sig"))
-    if not isinstance(meta, dict) or not meta.get("name"):
-        raise ValueError("Invalid metadata.json in music pack content directory")
-    if not any((content / "music").glob("*.txt")):
-        raise ValueError("No music/*.txt definitions found in music pack content directory")
-    manifest_path = root / "workshop/soundtrack.sha256"
-    if not manifest_path.is_file():
-        raise ValueError(f"Missing soundtrack manifest: {manifest_path}")
-    expected = {}
-    for line in manifest_path.read_text(encoding="utf-8").splitlines():
-        if not line.strip():
-            continue
-        digest, rel = line.split("  ", 1)
-        expected[rel] = digest
+
+    expected_non_audio = collect_music_pack_candidate(repo_music)
+    defined_audio = collect_music_track_audio(repo_music / "music")
+    expected_audio = parse_soundtrack_manifest(root / "workshop/soundtrack.sha256")
+
+    missing_in_manifest = sorted(defined_audio - set(expected_audio))
+    extra_in_manifest = sorted(set(expected_audio) - defined_audio)
+    if missing_in_manifest:
+        raise ValueError(
+            f"Soundtrack manifest missing {len(missing_in_manifest)} track(s) defined in music/*.txt "
+            f"(e.g. {missing_in_manifest[0]})"
+        )
+    if extra_in_manifest:
+        raise ValueError(
+            f"Soundtrack manifest has {len(extra_in_manifest)} unreferenced track(s) not in music/*.txt "
+            f"(e.g. {extra_in_manifest[0]})"
+        )
+
+    actual_non_audio = set()
+    actual_audio = set()
+    actual_dirs = set()
+    for path in content.rglob("*"):
+        rel = path.relative_to(content).as_posix()
+        if path.is_dir():
+            actual_dirs.add(rel)
+        elif path.is_file():
+            if rel.startswith("soundtrack/"):
+                actual_audio.add(rel)
+            else:
+                actual_non_audio.add(rel)
+        else:
+            raise ValueError(f"Unsupported non-regular entry in music pack content directory: {rel}")
+
+    missing_non_audio = sorted(set(expected_non_audio) - actual_non_audio)
+    extra_non_audio = sorted(actual_non_audio - set(expected_non_audio))
+    if missing_non_audio:
+        raise ValueError(
+            f"Missing {len(missing_non_audio)} non-audio release file(s) vs candidate music-pack/ "
+            f"(e.g. {missing_non_audio[0]})"
+        )
+    if extra_non_audio:
+        raise ValueError(
+            f"Unexpected {len(extra_non_audio)} unapproved file(s) in music pack content directory "
+            f"(e.g. {extra_non_audio[0]})"
+        )
+
+    expected_dirs = set()
+    for rel in (*expected_non_audio, *expected_audio):
+        parent = Path(rel).parent
+        while parent != Path("."):
+            expected_dirs.add(parent.as_posix())
+            parent = parent.parent
+    extra_dirs = sorted(actual_dirs - expected_dirs)
+    if extra_dirs:
+        raise ValueError(f"Unexpected directory in music pack content directory: {extra_dirs[0]}")
+
+    for rel, expected_path in expected_non_audio.items():
+        if not filecmp.cmp(expected_path, content / rel, shallow=False):
+            raise ValueError(f"Content mismatch vs candidate music-pack/: {rel}")
+
     soundtrack_dir = content / "soundtrack"
     if not soundtrack_dir.is_dir():
         raise ValueError("Missing soundtrack/ directory in music pack content directory")
-    actual_files = {p.relative_to(content).as_posix() for p in soundtrack_dir.rglob("*") if p.is_file()}
-    missing = sorted(set(expected) - actual_files)
-    extra = sorted(actual_files - set(expected))
-    if missing:
-        raise ValueError(f"Missing {len(missing)} audio files vs soundtrack.sha256 (e.g. {missing[0]})")
-    if extra:
-        raise ValueError(f"Unexpected {len(extra)} extra audio files vs soundtrack.sha256 (e.g. {extra[0]})")
-    for rel, expected_sha in expected.items():
+    missing_audio = sorted(set(expected_audio) - actual_audio)
+    extra_audio = sorted(actual_audio - set(expected_audio))
+    if missing_audio:
+        raise ValueError(f"Missing {len(missing_audio)} audio files vs soundtrack.sha256 (e.g. {missing_audio[0]})")
+    if extra_audio:
+        raise ValueError(f"Unexpected {len(extra_audio)} extra audio files vs soundtrack.sha256 (e.g. {extra_audio[0]})")
+    for rel, expected_sha in expected_audio.items():
         h = hashlib.sha256()
         with (content / rel).open("rb") as fh:
             for chunk in iter(lambda: fh.read(1024 * 1024), b""):
                 h.update(chunk)
         if h.hexdigest() != expected_sha:
             raise ValueError(f"SHA-256 mismatch for {rel}")
-    return content.resolve(), len(expected)
+    return content.resolve(), len(expected_audio)
 
 
 class SubmitResult(ct.Structure):
@@ -377,7 +513,7 @@ def main(root, argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("version", nargs="?", help="e.g. v1.2.3 (no Git tag required)")
     parser.add_argument("output", nargs="?", type=Path, help="New folder for a local preview")
-    parser.add_argument("--commit", default=None, help="Git commit to stage for VC/resources (default: HEAD)")
+    parser.add_argument("--commit", default=None, help="Git commit to stage or verify against (default: HEAD)")
     parser.add_argument("--upload", action="store_true")
     parser.add_argument("--description", action="store_true", help="Replace Chinese description (main VC mod)")
     parser.add_argument("--game", type=Path, help="Victoria 3/game directory")
@@ -397,21 +533,46 @@ def main(root, argv=None):
             parser.error("Use --locales with --music-pack instead of --description")
         if args.output:
             parser.error("--music-pack does not stage into output; use --content for local audio folder")
-        if args.commit is not None:
-            parser.error("--commit cannot be combined with --music-pack")
+        if not any((args.content is not None, args.preview is not None, args.add_previews is not None, args.locales)):
+            parser.error("--music-pack requires at least one of --content, --locales, --preview, or --add-previews")
+        if args.commit is not None and not (args.content is not None or args.locales):
+            parser.error("--commit with --music-pack requires --content or --locales")
+        if args.content is not None and any(
+                args.content.resolve().is_relative_to((root / folder).resolve())
+                for folder in ("vc", "real-resources", "music-pack")):
+            raise ValueError("Music pack content must point to a local build folder containing audio, not a repo mod folder")
+
+        commit = "HEAD" if args.commit is None else args.commit
+        export_paths = []
+        if args.content is not None:
+            export_paths.extend(("music-pack", "workshop/soundtrack.sha256"))
+        if args.locales:
+            export_paths.append("workshop/music-pack")
+
         content_dir = None
         audio_count = 0
-        if args.content is not None:
-            content_dir, audio_count = verify_music_pack_content(root, args.content)
+        locales = []
+        candidate_sha = None
+        if export_paths:
+            with tempfile.TemporaryDirectory() as temp:
+                source = Path(temp)
+                candidate_sha = export_commit(root, commit, export_paths, source)
+                if args.content is not None:
+                    content_dir, audio_count = verify_music_pack_content(source, args.content)
+                if args.locales:
+                    locales = load_locales(source / "workshop/music-pack/locales.json")
+
         preview_file = (validate_preview_image(args.preview, max_bytes=MAX_THUMBNAIL_IMAGE_BYTES)
                         if args.preview is not None else None)
         add_previews = collect_preview_images(args.add_previews) if args.add_previews is not None else []
-        locales = load_locales(root / "workshop/music-pack/locales.json") if args.locales else []
-        if not any((content_dir, preview_file, add_previews, locales)):
-            parser.error("--music-pack requires at least one of --content, --locales, --preview, or --add-previews")
         changenote = args.changenote or (args.version or "")
+        if "\0" in changenote:
+            raise ValueError("Invalid changenote")
+        if candidate_sha:
+            print(f"Commit: {candidate_sha}")
         print(f"Workshop {MUSIC_PACK_ID} (Music Pack) summary:")
-        print(f"  content     : {content_dir} ({audio_count} verified audio files)" if content_dir else "  content     : keep")
+        print(f"  content     : {content_dir} ({audio_count} verified audio files, candidate non-audio matched)"
+              if content_dir else "  content     : keep")
         print(f"  preview     : {preview_file}" if preview_file else "  preview     : keep")
         print(f"  add_previews: {len(add_previews)} images" if add_previews else "  add_previews: none")
         print(f"  locales     : {len(locales)} languages" if locales else "  locales     : keep")

@@ -67,8 +67,8 @@ python tools/workshop.py --music-pack --locales
 # 2. 仅同步全部 12 语标题与描述（不重传 1.7 GB 音频本体；按提示输入 3786340653 确认）
 python tools/workshop.py --music-pack --locales --upload
 
-# 3. 同步本地完整音乐包目录 + 经典封面 + 多语言（自动校验 620 个 OGG 与 soundtrack.sha256 一致）
+# 3. 同步本地完整音乐包目录 + 经典封面 + 多语言（按已审候选提交原地比对非音频清单/内容，并校验 620 个 OGG 与曲目定义及 soundtrack.sha256 一致；支持 --commit <提交号>）
 python tools/workshop.py --music-pack --content "$env:USERPROFILE\Documents\Paradox Interactive\Victoria 3\mod\vc_music_pack_merged" --preview music-pack/thumbnail.png --locales --changenote "v2.0.0: ..." --upload
 ```
 
-多语言清单位于 [workshop/music-pack/locales.json](../workshop/music-pack/locales.json)，支持同时更新主缩略图（`--preview`）或追加预览画廊图片（`--add-previews <目录>`）。讨论区置顶帖由工坊网页维护，不在 Steamworks UGC API 范围内。
+多语言清单位于 [workshop/music-pack/locales.json](../workshop/music-pack/locales.json)，`--content` 与 `--locales` 默认按 `HEAD`（或 `--commit` 指定提交）校验，工作区未提交修改不会混入候选基准。缺失必要资源、内容错版、混入未批准文件、空清单或重复/未对齐清单路径均会在连接 Steam 前拒绝；支持同时更新主缩略图（`--preview`）或追加预览画廊图片（`--add-previews <目录>`）。讨论区置顶帖由工坊网页维护，不在 Steamworks UGC API 范围内。
