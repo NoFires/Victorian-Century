@@ -113,7 +113,6 @@ joi_flavor_tur.39 = {#委任归来
 		any_scope_state = {
 			has_modifier = prince_governor_state_modifier
 		}
-		exists = heir
 	}
 
 	immediate = {

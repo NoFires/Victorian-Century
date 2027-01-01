@@ -765,54 +765,57 @@ joi_flavor_ger.13 = {#签署德奥同盟
 		name = joi_flavor_ger.13.b
 		default_option = yes
 
-		change_relations = {
-			country = c:GER 
-			value = 20
-		}
-		custom_tooltip = {
-		text = sign_alliance_treaty_tt
-		}
-		create_treaty = {
-			name = treaty_name_zweibund
-			first_country = c:GER
-			second_country = c:AUS
-
-			is_draft = no
-			binding_period = { years = 99 }
-
-			articles_to_create = {
-				{ # 德奥同盟
-					article = alliance
-				}
-				{ # British Portuguese Trade Agreement
-					article = trade_privilege
-					source_country = c:GER
-					target_country = c:AUS
-				}
-				{ 
-					article = trade_privilege
-					source_country = c:AUS
-					target_country = c:GER
-				}
-				}
+		if = {
+			limit = { exists = c:GER }
+			change_relations = {
+				country = c:GER 
+				value = 20
 			}
-		create_political_lobby = {  
-			type = lobby_pro_country  
-			target = c:GER
-			add_interest_group = ig:ig_devout
-			add_interest_group = ig:ig_industrialists
-			add_interest_group = ig:ig_petty_bourgeoisie
-		}
-		random_political_lobby = {
-			limit = {
-				is_political_lobby_type = lobby_pro_country
+			custom_tooltip = {
+			text = sign_alliance_treaty_tt
+			}
+			create_treaty = {
+				name = treaty_name_zweibund
+				first_country = c:GER
+				second_country = root
+
+				is_draft = no
+				binding_period = { years = 99 }
+
+				articles_to_create = {
+					{ # 德奥同盟
+						article = alliance
+					}
+					{ # British Portuguese Trade Agreement
+						article = trade_privilege
+						source_country = c:GER
+						target_country = root
+					}
+					{ 
+						article = trade_privilege
+						source_country = root
+						target_country = c:GER
+					}
+					}
+				}
+			create_political_lobby = {  
+				type = lobby_pro_country  
 				target = c:GER
+				add_interest_group = ig:ig_devout
+				add_interest_group = ig:ig_industrialists
+				add_interest_group = ig:ig_petty_bourgeoisie
 			}
-			add_lobby_member = scope:allies_number_1
-			add_lobby_member = scope:allies_number_2
-			add_lobby_member = scope:allies_number_3
+			random_political_lobby = {
+				limit = {
+					is_political_lobby_type = lobby_pro_country
+					target = c:GER
+				}
+				add_lobby_member = scope:allies_number_1
+				add_lobby_member = scope:allies_number_2
+				add_lobby_member = scope:allies_number_3
 			}
-		set_variable = aus_agree_zweibund
+			set_variable = aus_agree_zweibund
+		}
 	}
 }
 
@@ -3036,21 +3039,6 @@ joi_flavor_ger.32 = {#布鲁塞尔条约 多元一体
 			}
 			trigger_event = { id = joi_flavor_ger.32 }
 		}
-		if = {
-			limit = {
-				has_variable = eu_union_founding_participant
-				OR = {
-					has_law_or_variant = law_type:law_census_voting
-					has_law_or_variant = law_type:law_universal_suffrage
-				}
-			}
-			active_law:lawgroup_distribution_of_power ?= {
-				add_amendment = {
-					type = amendment_200_franc_suffrage
-					sponsor = PREV.ig:ig_industrialists
-				}
-			}
-		}
 	}
 
 	option = {
@@ -3095,21 +3083,6 @@ joi_flavor_ger.32 = {#布鲁塞尔条约 多元一体
 				}
 			}
 			trigger_event = { id = joi_flavor_ger.32 }
-		}
-		if = {
-			limit = {
-				has_variable = eu_union_founding_participant
-				OR = {
-					has_law_or_variant = law_type:law_census_voting
-					has_law_or_variant = law_type:law_universal_suffrage
-				}
-			}
-			active_law:lawgroup_distribution_of_power ?= {
-				add_amendment = {
-					type = amendment_200_franc_suffrage
-					sponsor = PREV.ig:ig_industrialists
-				}
-			}
 		}
 	}
 
@@ -3156,21 +3129,6 @@ joi_flavor_ger.32 = {#布鲁塞尔条约 多元一体
 			}
 			trigger_event = { id = joi_flavor_ger.32 }
 		}
-		if = {
-			limit = {
-				has_variable = eu_union_founding_participant
-				OR = {
-					has_law_or_variant = law_type:law_census_voting
-					has_law_or_variant = law_type:law_universal_suffrage
-				}
-			}
-			active_law:lawgroup_distribution_of_power ?= {
-				add_amendment = {
-					type = amendment_200_franc_suffrage
-					sponsor = PREV.ig:ig_industrialists
-				}
-			}
-		}
 	}
 
 	option = {
@@ -3193,21 +3151,6 @@ joi_flavor_ger.32 = {#布鲁塞尔条约 多元一体
 				NOT = { is_in_same_power_bloc = scope:eu_union_leader_scope }
 			}
 			join_power_bloc = scope:eu_union_leader_scope
-		}
-		if = {
-			limit = {
-				has_variable = eu_union_founding_participant
-				OR = {
-					has_law_or_variant = law_type:law_census_voting
-					has_law_or_variant = law_type:law_universal_suffrage
-				}
-			}
-			active_law:lawgroup_distribution_of_power ?= {
-				add_amendment = {
-					type = amendment_200_franc_suffrage
-					sponsor = PREV.ig:ig_industrialists
-				}
-			}
 		}
 	}
 }

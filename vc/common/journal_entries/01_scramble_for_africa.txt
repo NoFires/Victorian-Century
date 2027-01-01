@@ -42,10 +42,6 @@
 						exists = c:SPA
 						THIS = c:SPA
 					}
-					AND = {
-						exists = c:GER
-						THIS = c:GER
-					}
 				}
 	}
 

@@ -24,6 +24,9 @@ joi_flavor_jap.1 = {#大政奉还
 	}
 
 	immediate = {
+		hidden_effect = {
+			country_clear_daimyo = yes
+		}
 		set_variable = {
 			name = meiji_var
 			value = 0

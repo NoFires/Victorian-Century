@@ -88,6 +88,17 @@ third_five_years_plan_goal:0 "$first_five_years_plan_goal$"
 #
 this_state_is_unincorporated_tt:0 "is [concept_unincorporated_state]"
 # Rules
+rule_invest_existing_buildings_only:0 "Private Investment Rules"
+setting_enable_invest_existing_buildings_only:0 "Invest in Existing Buildings Only"
+setting_enable_invest_existing_buildings_only_desc:0 "The [concept_investment_pool] will only be able to invest in existing [concept_building]s, meaning that if a state does not already have a given [concept_building], private investors will never build that [concept_building] there (infrastructure such as railways, power plants, and ports are unaffected)."
+setting_disable_invest_existing_buildings_only:0 "No Special Restrictions"
+setting_disable_invest_existing_buildings_only_desc:0 "The [concept_investment_pool] will operate according to vanilla rules."
+rule_flavor_functional_decisions_rules:0 "Functional Decisions"
+setting_enable_flavor_functional_decisions:0 "#tooltippable #tooltip:[GetPlayer.GetTooltipTag],setting_enable_flavor_functional_decisions_tooltip_tt #high Enable Functional Decisions#!#!#!"
+setting_enable_flavor_functional_decisions_tooltip_tt:0 "This enables several functional decisions, such as restricting private investment (#O Multiplayer#! games are recommended to disable this)."
+setting_enable_flavor_functional_decisions_desc:0 "Functional decisions such as disabling private investment will be available in-game. #O Multiplayer#! games are recommended to disable this rule."
+setting_disable_flavor_functional_decisions:0 "#tooltippable #tooltip:[GetPlayer.GetTooltipTag],setting_disable_flavor_functional_decisions_desc #high Disable Functional Decisions#!#!#!"
+setting_disable_flavor_functional_decisions_desc:0 "This disables several functional decisions, such as restricting private investment."
 # AI Enhancement Rules
 rule_victorian_century_ai_enhancement_rules:0 "AI Enhancement"
 
@@ -119,7 +130,7 @@ allow_enable_ottoman_public_debt:0 "Issue Public Debt"
 allow_enable_ottoman_public_debt_desc:0 "The Sublime Porte has been facing financial difficulties for some time. In order to resolve the Empire’s fiscal deficit, the Minister of Finance suggests that we might attempt to raise funds by issuing government bonds on the international market. However, should we accumulate excessive debt, this burden may in fact deepen our deficit..."
 
 allow_enable_ottoman_public_debt_tt:0 "We will issue government bonds on the international market, enabling the #V $ottoman_public_debt$#! [concept_journal_entry].\n@information!#lore This journal entry allows us to clear all domestic debt, convert it into foreign debt, and pay interest to other countries.#!"
-rule_economic_crisis_rules_rules: "Economic Crisis"
+rule_economic_crisis_rules: "Economic Crisis"
 setting_enable_economic_crisis: "Enable Economic Crisis"
 setting_enable_economic_crisis_desc: "Allows the #V Economic Crisis#! [concept_journal_entry] and its associated event chain to trigger."
 setting_disable_economic_crisis: "Disable Economic Crisis"

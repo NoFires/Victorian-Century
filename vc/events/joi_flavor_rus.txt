@@ -1016,7 +1016,7 @@ joi_flavor_rus.16 = {#沙皇格勒
 					state_region = s:STATE_SKOPIA
 					state_region = s:STATE_MACEDONIA
 					state_region = s:STATE_WESTERN_SERBIA
-					state_region = s:STATE_WESTERN_SERBIA
+					state_region = s:STATE_EASTERN_SERBIA
 					state_region = s:STATE_KOSOVO
 				}
 			}
@@ -1822,6 +1822,7 @@ joi_flavor_rus.29 = {#俄国内战！
 		set_variable = sov_civil_war_start
 		activate_law = law_type:law_council_republic
 		activate_law = law_type:law_single_party_state
+		activate_law = law_type:law_factory_councils
 		add_modifier = { name = rus_civil_war_red_army months = 60 }
 		ig:ig_armed_forces = {
 			custom_tooltip = red_army_tt

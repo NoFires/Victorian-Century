@@ -6,6 +6,7 @@ shipname_prefixes_clone_template = {
 		{
 			type = custom_text
 			key = "PREFIX"
+			is_prefix = yes
 			custom_text = "ship_prefix_hms"  # His/Her Majesty's Ship
 			quick_trigger_required_law = law_monarchy
 			quick_trigger_required_country = IMP
@@ -13,12 +14,14 @@ shipname_prefixes_clone_template = {
 		{
 			type = custom_text
 			key = "PREFIX"
+			is_prefix = yes
 			custom_text = "ship_prefix_ins" # Indian Navy Ship
 			quick_trigger_required_country = BHT
 		}
 		{
 			type = custom_text
 			key = "PREFIX"
+			is_prefix = yes
 			custom_text = "ship_prefix_hms"  # His/Her Majesty's Ship
 			quick_trigger_required_law = law_monarchy
 			quick_trigger_required_country = GBR
@@ -26,6 +29,7 @@ shipname_prefixes_clone_template = {
 		{
 			type = custom_text
 			key = "PREFIX"
+			is_prefix = yes
 			custom_text = "ship_prefix_hms"  # His/Her Majesty's Ship
 			quick_trigger_required_law = law_monarchy
 			quick_trigger_required_country = ENG
@@ -33,13 +37,24 @@ shipname_prefixes_clone_template = {
 		{
 			type = custom_text
 			key = "PREFIX"
+			is_prefix = yes
 			custom_text = "ship_prefix_hmcs_1" # His/Her Majesty's Colonial Ship
 			quick_trigger_required_law = law_colonial_administration
 			trigger = { # TODO PRCAL-43787 investigate quick trigger possibility
 				owner = {
-					is_subject = yes
-					c:GBR ?= {
-						has_law = law_type:law_monarchy
+					OR = {
+						AND = {
+							is_subject_of = c:GBR
+							c:GBR ?= {
+								has_law = law_type:law_monarchy
+							}
+						}
+						AND = {
+							is_subject_of = c:IMP
+							c:IMP ?= {
+								has_law = law_type:law_monarchy
+							}
+						}
 					}
 				}
 			}
@@ -47,13 +62,24 @@ shipname_prefixes_clone_template = {
 		{
 			type = custom_text
 			key = "PREFIX"
+			is_prefix = yes
 			custom_text = "ship_prefix_hmcs_2"  # His/Her Majesty's Canadian Ship
 			quick_trigger_required_country = CAN
 			trigger = { # TODO PRCAL-43787 investigate quick trigger possibility
 				owner = {
-					is_subject = yes
-					c:GBR ?= {
-						has_law = law_type:law_monarchy
+					OR = {
+						AND = {
+							is_subject_of = c:GBR
+							c:GBR ?= {
+								has_law = law_type:law_monarchy
+							}
+						}
+						AND = {
+							is_subject_of = c:IMP
+							c:IMP ?= {
+								has_law = law_type:law_monarchy
+							}
+						}
 					}
 				}
 			}
@@ -61,13 +87,24 @@ shipname_prefixes_clone_template = {
 		{
 			type = custom_text
 			key = "PREFIX"
+			is_prefix = yes
 			custom_text = "ship_prefix_hmsas" # His/Her Majesty's South African Ship 
 			quick_trigger_required_country = SAF
 			trigger = { # TODO PRCAL-43787 investigate quick trigger possibility
 				owner = {
-					is_subject = yes
-					c:GBR ?= {
-						has_law = law_type:law_monarchy
+					OR = {
+						AND = {
+							is_subject_of = c:GBR
+							c:GBR ?= {
+								has_law = law_type:law_monarchy
+							}
+						}
+						AND = {
+							is_subject_of = c:IMP
+							c:IMP ?= {
+								has_law = law_type:law_monarchy
+							}
+						}
 					}
 				}
 			}
@@ -75,13 +112,24 @@ shipname_prefixes_clone_template = {
 		{
 			type = custom_text
 			key = "PREFIX"
+			is_prefix = yes
 			custom_text = "ship_prefix_hmas" # His/Her Majesty's Australian Ship 
 			quick_trigger_required_country = AST
 			trigger = { # TODO PRCAL-43787 investigate quick trigger possibility
 				owner = {
-					is_subject = yes
-					c:GBR ?= {
-						has_law = law_type:law_monarchy
+					OR = {
+						AND = {
+							is_subject_of = c:GBR
+							c:GBR ?= {
+								has_law = law_type:law_monarchy
+							}
+						}
+						AND = {
+							is_subject_of = c:IMP
+							c:IMP ?= {
+								has_law = law_type:law_monarchy
+							}
+						}
 					}
 				}
 			}
@@ -89,13 +137,24 @@ shipname_prefixes_clone_template = {
 		{
 			type = custom_text
 			key = "PREFIX"
+			is_prefix = yes
 			custom_text = "ship_prefix_hmnzs" # His/Her Majesty's New Zealand Ship 
 			quick_trigger_required_country = NZL
 			trigger = { # TODO PRCAL-43787 investigate quick trigger possibility
 				owner = {
-					is_subject = yes
-					c:GBR ?= {
-						has_law = law_type:law_monarchy
+					OR = {
+						AND = {
+							is_subject_of = c:GBR
+							c:GBR ?= {
+								has_law = law_type:law_monarchy
+							}
+						}
+						AND = {
+							is_subject_of = c:IMP
+							c:IMP ?= {
+								has_law = law_type:law_monarchy
+							}
+						}
 					}
 				}
 			}
@@ -103,17 +162,23 @@ shipname_prefixes_clone_template = {
 		{
 			type = custom_text
 			key = "PREFIX"
+			is_prefix = yes
 			custom_text = "ship_prefix_rims" # Royal Indian Marine Ship
 			quick_trigger_required_country = BIC
 			trigger = { # TODO PRCAL-43787 investigate quick trigger possibility
 				owner = {
-					is_subject = yes
 					OR = {
-						c:GBR ?= {
-							has_law = law_type:law_monarchy
+						AND = {
+							is_subject_of = c:GBR
+							c:GBR ?= {
+								has_law = law_type:law_monarchy
+							}
 						}
-						c:IMP ?= {
-							has_law = law_type:law_monarchy
+						AND = {
+							is_subject_of = c:IMP
+							c:IMP ?= {
+								has_law = law_type:law_monarchy
+							}
 						}
 					}
 				}
@@ -122,17 +187,23 @@ shipname_prefixes_clone_template = {
 		{
 			type = custom_text
 			key = "PREFIX"
+			is_prefix = yes
 			custom_text = "ship_prefix_hmis" # His/Her Majesty's Indian Ship 
 			quick_trigger_required_country = BHT
 			trigger = { # TODO PRCAL-43787 investigate quick trigger possibility
 				owner = {
-					is_subject = yes
 					OR = {
-						c:GBR ?= {
-							has_law = law_type:law_monarchy
+						AND = {
+							is_subject_of = c:GBR
+							c:GBR ?= {
+								has_law = law_type:law_monarchy
+							}
 						}
-						c:IMP ?= {
-							has_law = law_type:law_monarchy
+						AND = {
+							is_subject_of = c:IMP
+							c:IMP ?= {
+								has_law = law_type:law_monarchy
+							}
 						}
 					}
 				}
@@ -141,6 +212,7 @@ shipname_prefixes_clone_template = {
 		{ # TODO PRCAL-43787 investigate quick trigger possibility for culture check here instead of multiple tags
 			type = custom_text
 			key = "PREFIX"
+			is_prefix = yes
 			custom_text = "ship_prefix_nms" # Nava Majestăţii Sale
 			quick_trigger_required_country = ROM
 			quick_trigger_required_law = law_monarchy
@@ -148,6 +220,7 @@ shipname_prefixes_clone_template = {
 		{
 			type = custom_text
 			key = "PREFIX"
+			is_prefix = yes
 			custom_text = "ship_prefix_nms" # Nava Majestăţii Sale
 			quick_trigger_required_country = WAL
 			quick_trigger_required_law = law_monarchy
@@ -155,6 +228,7 @@ shipname_prefixes_clone_template = {
 		{
 			type = custom_text
 			key = "PREFIX"
+			is_prefix = yes
 			custom_text = "ship_prefix_nms" # Nava Majestăţii Sale
 			quick_trigger_required_country = MOL
 			quick_trigger_required_law = law_monarchy
@@ -162,6 +236,7 @@ shipname_prefixes_clone_template = {
 		{
 			type = custom_text
 			key = "PREFIX"
+			is_prefix = yes
 			custom_text = "ship_prefix_kb" # Kraljevski brod
 			quick_trigger_required_country = SER
 			quick_trigger_required_law = law_monarchy
@@ -169,6 +244,7 @@ shipname_prefixes_clone_template = {
 		{
 			type = custom_text
 			key = "PREFIX"
+			is_prefix = yes
 			custom_text = "ship_prefix_kb" # Kraljevski brod
 			quick_trigger_required_country = YUG
 			quick_trigger_required_law = law_monarchy
@@ -176,6 +252,7 @@ shipname_prefixes_clone_template = {
 		{
 			type = custom_text
 			key = "PREFIX"
+			is_prefix = yes
 			custom_text = "ship_prefix_nrp" # Navio da República Portuguesa
 			quick_trigger_required_country = POR
 			quick_trigger_forbidden_law = law_monarchy
@@ -183,6 +260,7 @@ shipname_prefixes_clone_template = {
 		{
 			type = custom_text
 			key = "PREFIX"
+			is_prefix = yes
 			custom_text = "ship_prefix_sms" # Seiner Majestät Schiff
 			quick_trigger_required_country = PRU
 			quick_trigger_required_law = law_monarchy
@@ -191,6 +269,7 @@ shipname_prefixes_clone_template = {
 		{
 			type = custom_text
 			key = "PREFIX"
+			is_prefix = yes
 			custom_text = "ship_prefix_sms" # Seiner Majestät Schiff
 			quick_trigger_required_country = AUS
 			quick_trigger_required_law = law_monarchy
@@ -199,6 +278,7 @@ shipname_prefixes_clone_template = {
 		{
 			type = custom_text
 			key = "PREFIX"
+			is_prefix = yes
 			custom_text = "ship_prefix_sms" # Seiner Majestät Schiff
 			quick_trigger_required_country = GER
 			quick_trigger_required_law = law_monarchy
@@ -207,6 +287,7 @@ shipname_prefixes_clone_template = {
 		{
 			type = custom_text
 			key = "PREFIX"
+			is_prefix = yes
 			custom_text = "ship_prefix_ims" # Ihrer Majestät Schiff
 			quick_trigger_required_country = PRU
 			quick_trigger_required_law = law_monarchy
@@ -215,6 +296,7 @@ shipname_prefixes_clone_template = {
 		{
 			type = custom_text
 			key = "PREFIX"
+			is_prefix = yes
 			custom_text = "ship_prefix_ims" # Ihrer Majestät Schiff
 			quick_trigger_required_country = AUS
 			quick_trigger_required_law = law_monarchy
@@ -223,6 +305,7 @@ shipname_prefixes_clone_template = {
 		{
 			type = custom_text
 			key = "PREFIX"
+			is_prefix = yes
 			custom_text = "ship_prefix_ims" # Ihrer Majestät Schiff
 			quick_trigger_required_country = GER
 			quick_trigger_required_law = law_monarchy
@@ -231,6 +314,7 @@ shipname_prefixes_clone_template = {
 		{
 			type = custom_text
 			key = "PREFIX"
+			is_prefix = yes
 			custom_text = "ship_prefix_rn" # Regia Nave
 			quick_trigger_required_country = ITA
 			quick_trigger_required_law = law_monarchy
@@ -238,18 +322,21 @@ shipname_prefixes_clone_template = {
 		{
 			type = custom_text
 			key = "PREFIX"
+			is_prefix = yes
 			custom_text = "ship_prefix_uss" # United States Ship
 			quick_trigger_required_country = USA
 		}
 		{
 			type = custom_text
 			key = "PREFIX"
+			is_prefix = yes
 			custom_text = "ship_prefix_css" # Confederate States Ship
 			quick_trigger_required_country = CSA
 		}
 		{
 			type = custom_text
 			key = "PREFIX"
+			is_prefix = yes
 			custom_text = "ship_prefix_ara" # Armada de la República Argentina
 			quick_trigger_required_country = ARG
 			quick_trigger_forbidden_law = law_monarchy
@@ -257,6 +344,7 @@ shipname_prefixes_clone_template = {
 		{
 			type = custom_text
 			key = "PREFIX"
+			is_prefix = yes
 			custom_text = "ship_prefix_arm" # Armada de la República Mexicana
 			quick_trigger_required_country = MEX
 			quick_trigger_forbidden_law = law_monarchy
@@ -264,6 +352,7 @@ shipname_prefixes_clone_template = {
 		{
 			type = custom_text
 			key = "PREFIX"
+			is_prefix = yes
 			custom_text = "ship_prefix_vp" # Vassilikón Ploíon
 			quick_trigger_required_country = GRE
 			quick_trigger_required_law = law_monarchy
@@ -271,12 +360,14 @@ shipname_prefixes_clone_template = {
 		{
 			type = custom_text
 			key = "PREFIX"
+			is_prefix = yes
 			custom_text = "ship_prefix_le" # Long Éireannach
 			quick_trigger_required_country = IRE
 		}
 		{
 			type = custom_text
 			key = "PREFIX"
+			is_prefix = yes
 			custom_text = "ship_prefix_hrms" # Harer Majesteits
 			quick_trigger_required_country = NET
 			quick_trigger_required_law = law_monarchy
@@ -285,6 +376,7 @@ shipname_prefixes_clone_template = {
 		{
 			type = custom_text
 			key = "PREFIX"
+			is_prefix = yes
 			custom_text = "ship_prefix_zrms" # Zijner Majesteits
 			quick_trigger_required_country = NET
 			quick_trigger_required_law = law_monarchy
@@ -387,6 +479,7 @@ shipname_fallback_ordinal_troopship = {
 	fallback = yes
 
 	allowed_ship_types = {
+		ship_type_early_troop_ship
 		ship_type_troop_ship
 	}
 
@@ -548,6 +641,7 @@ shipname_fallback_cruisers_high = { # Cruisers derive their names from Hub names
 		ship_type_armored_cruiser
 		ship_type_seaplane_tender
 		ship_type_aircraft_carrier
+		ship_type_early_troop_ship
 		ship_type_troop_ship
 	}
 
@@ -620,6 +714,7 @@ shipname_fallback_cruisers_medium = { # If hub names are exhaused, will be named
 		ship_type_armored_cruiser
 		ship_type_seaplane_tender
 		ship_type_aircraft_carrier
+		ship_type_early_troop_ship
 		ship_type_troop_ship
 	}
 
@@ -692,6 +787,7 @@ shipname_fallback_cruisers_low = { # If hub names are exhaused and state names, 
 		ship_type_armored_cruiser
 		ship_type_seaplane_tender
 		ship_type_aircraft_carrier
+		ship_type_early_troop_ship
 		ship_type_troop_ship
 	}
 

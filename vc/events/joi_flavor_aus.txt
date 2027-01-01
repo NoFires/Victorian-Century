@@ -1348,7 +1348,6 @@ joi_flavor_aus.17 = {#帝国的毁灭
 				OR = {
 					state_region = s:STATE_BESSARABIA
 					state_region = s:STATE_BUKOVINA
-					state_region = s:STATE_BUKOVINA
 					}
 				}
 				set_state_owner = c:ROM
@@ -1360,7 +1359,6 @@ joi_flavor_aus.17 = {#帝国的毁灭
 			limit = {
 				OR = {
 					state_region = s:STATE_BESSARABIA
-					state_region = s:STATE_BUKOVINA
 					state_region = s:STATE_BUKOVINA
 					}
 				}
@@ -1379,7 +1377,6 @@ joi_flavor_aus.17 = {#帝国的毁灭
 			limit = {
 				OR = {
 					state_region = s:STATE_BESSARABIA
-					state_region = s:STATE_BUKOVINA
 					state_region = s:STATE_BUKOVINA
 					}
 				}

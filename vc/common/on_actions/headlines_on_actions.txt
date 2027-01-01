@@ -377,7 +377,7 @@ headlines_action = {
 			limit = {
 				exists = c:AUS
 				exists = c:GER
-				has_variable = dip_zweibund_news_global_var
+				has_global_variable = dip_zweibund_news_global_var
 				NOT = {
 					has_variable = headlines_dip_zweibund_trust_var
 				}
@@ -473,7 +473,7 @@ headlines_action = {
 			limit = {
 				exists = c:RUS
 				exists = c:FRA
-				has_variable = rus_alliance_news_global_var
+				has_global_variable = rus_alliance_news_global_var
 				NOT = {
 					has_variable = headlines_rus_fra_alliance_var
 				}

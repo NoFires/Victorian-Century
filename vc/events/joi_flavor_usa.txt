@@ -546,11 +546,17 @@ joi_flavor_usa.6 = {#南方宣布独立！
 							}
 						}
 					}
-					create_diplomatic_play = {
-						name = us_civil_war
-						target_state = s:STATE_VIRGINIA.region_state:CSA
-						type = dp_annex_war
-						war = yes
+					scope:joi_acw_opponent.capital ?= {
+						save_scope_as = joi_acw_target_state
+					}
+					if = {
+						limit = { exists = scope:joi_acw_target_state }
+						create_diplomatic_play = {
+							name = us_civil_war
+							target_state = scope:joi_acw_target_state
+							type = dp_annex_war
+							war = yes
+						}
 					}
 				}
 			}
@@ -2319,7 +2325,6 @@ joi_flavor_usa.36 = {#法兰西移民
 					owns_entire_state_region = STATE_LORRAINE
 					owns_entire_state_region = STATE_BURGUNDY
 					owns_entire_state_region = STATE_FRANCHE_COMTE
-					owns_entire_state_region = STATE_AUVERGNE_LIMOUSIN
 					owns_entire_state_region = STATE_RHONE
 					owns_entire_state_region = STATE_GUYENNE
 					owns_entire_state_region = STATE_AQUITAINE
@@ -2402,7 +2407,7 @@ joi_flavor_usa.37 = {#西班牙移民
 					owns_entire_state_region = STATE_OLD_CASTILE
 					owns_entire_state_region = STATE_NEW_CASTILE
 					owns_entire_state_region = STATE_MURCIA
-					owns_entire_state_region = STATE_VALENCIA
+					owns_entire_state_region = STATE_UPPER_ANDALUSIA
 					owns_entire_state_region = STATE_LOWER_ANDALUSIA
 					owns_entire_state_region = STATE_LEON
 					owns_entire_state_region = STATE_GALICIA

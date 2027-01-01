@@ -44,14 +44,14 @@ joi_flavor_raj.1 = {#公司股息赎回法
 				decrease_autonomy = yes
 			}
 		}
-		c:BIC = {
+		c:BIC ?= {
 			add_liberty_desire = -50
 			change_relations = {
 				country = root
 				value = 30
 			}
 		}
-		c:BIC = {
+		c:BIC ?= {
 			set_variable = doctrine_of_lapse_ended
 			activate_law = law_type:law_colonial_administration
 			active_law:lawgroup_governance_principles ?= { # 威斯敏斯特体系
@@ -72,13 +72,9 @@ joi_flavor_raj.1 = {#公司股息赎回法
 			}
 			if = {
 				limit = {
-					OR = {
-						NOT = {
-							has_law_or_variant = law_type:law_hindu_caste_enforced
-						}
-						NOT = {
-							has_law_or_variant = law_type:law_hindu_caste_codified
-						}
+					NOR = {
+						has_law_or_variant = law_type:law_hindu_caste_enforced
+						has_law_or_variant = law_type:law_hindu_caste_codified
 					}
 				}
 				activate_law = law_type:law_hindu_caste_codified
@@ -264,7 +260,7 @@ joi_flavor_raj.2 = {#1813宪章法案之修改案
                         state_region = s:STATE_MANDALAY
                         state_region = s:STATE_PEGU
                         state_region = s:STATE_ARAKAN
-                        state_region = s:STATE_KACHIN
+                        state_region = s:STATE_TENASSERIM
                         state_region = s:STATE_PASHTUNISTAN
                         state_region = s:STATE_QUETTA
 					}
@@ -843,9 +839,9 @@ joi_flavor_raj.10 = {#喀布尔条约
 					state_region = s:STATE_HERAT
 					state_region = s:STATE_BALKH
 				}
-				NOT = {
-					OWNER = c:PER
-					OWNER = c:RUS
+				NOR = {
+					owner = c:PER
+					owner = c:RUS
 				}
 			}
 			set_state_owner = c:AFG
@@ -887,9 +883,9 @@ joi_flavor_raj.10 = {#喀布尔条约
 					state_region = s:STATE_HERAT
 					state_region = s:STATE_BALKH
 				}
-				NOT = {
-					OWNER = c:PER
-					OWNER = c:RUS
+				NOR = {
+					owner = c:PER
+					owner = c:RUS
 				}
 			}
 			set_state_owner = c:AFG
@@ -1397,7 +1393,7 @@ joi_flavor_raj.17 = {#印度军队法案
 					state_region = s:STATE_MANDALAY
 					state_region = s:STATE_PEGU
 					state_region = s:STATE_ARAKAN
-					state_region = s:STATE_KACHIN
+					state_region = s:STATE_TENASSERIM
 					state_region = s:STATE_PASHTUNISTAN
 					state_region = s:STATE_QUETTA
 					state_region = s:STATE_BALUCHISTAN
@@ -1703,6 +1699,7 @@ joi_flavor_raj.19 = {#永恒的光荣
 		}
 
         add_modifier = modifier_india_crown_rule
+        set_variable = indian_home_rule_success_var
 		if = {
 				limit = {
 					game_date < 1862.1.1
@@ -2903,7 +2900,8 @@ joi_flavor_raj.26 = {#印度自治法案
 		name = joi_flavor_raj.26.a
 		default_option = yes
 
-		scope:GBR_scope = {
+		set_variable = indian_home_rule_success_var
+		scope:GBR_scope ?= {
 			create_diplomatic_pact = {
         	country = c:BIC
         	type = dominion
@@ -2981,7 +2979,8 @@ joi_flavor_raj.26 = {#印度自治法案
 
 		name = joi_flavor_raj.26.b
 
-		scope:GBR_scope = {
+		set_variable = indian_home_rule_success_var
+		scope:GBR_scope ?= {
 			create_diplomatic_pact = {
         	country = c:BIC
         	type = british_dominion

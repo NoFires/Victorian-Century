@@ -1039,6 +1039,8 @@ law_of_railway = {#铁路法
 
 	dlc = dlc_vc
 
+	can_deactivate = yes
+
 	activation_description = {
 		always = yes
 	}
@@ -1054,41 +1056,10 @@ law_of_railway = {#铁路法
 			has_law = law_type:law_gram_swaraj
 		}
 		custom_tooltip = {
-		text = law_of_railway_possible_tt
-		OR = {
-		has_variable = act_of_railway_1835
-		has_company = company_type:company_john_cockerill
-		has_company = company_type:company_gwr
-		has_company = company_type:company_egyptian_rail
-		has_company = company_type:company_csfa
-		has_company = company_type:company_orient_express
-		has_company = company_type:company_great_indian_railway
-		has_company = company_type:company_kaiping_mining
-		has_company = company_type:company_sao_paulo_railway
-		has_company = company_type:company_franco_belge
-		has_company = company_type:company_cfr
-		has_company = company_type:company_prussian_state_railways
-		has_company = company_type:company_mantetsu
-		has_company = company_type:company_standard_oil
-		has_company = company_type:company_skoda
-		has_company = company_type:company_iranian_state_railway 
-		has_company = company_type:company_tashkent_railroad
-		has_company = company_type:company_putilov_company
-		has_company = company_type:company_siemens_and_halske
-		has_company = company_type:company_imperial_ethiopian_railways
-		has_company = company_type:company_lee_wilson
-		has_company = company_type:company_john_hughes
-		has_company = company_type:company_ccci
-		has_company = company_type:company_cordoba_railway
-		has_company = company_type:company_united_fruit
-		has_company = company_type:company_schichau
-		has_company = company_type:company_imperial_arsenal
-		has_company = company_type:company_oesterreichisch_alpine_montangesellschaft
-		has_company = company_type:company_massey_harris
-		has_company = company_type:company_yasuda
-		has_company = company_type:company_tokyo_electric_light_company
-		has_company = company_type:company_siam_electrical_company_limited 
-		has_company = company_type:company_gran_azucarera
+			text = law_of_railway_possible_tt
+			OR = {
+				has_variable = act_of_railway_1835
+				joi_has_railway_company_trigger = yes
 			}
 		}
 	}
@@ -1098,62 +1069,6 @@ law_of_railway = {#铁路法
 
 	modifiers_while_active = {
 		act_of_railway
-	}
-
-    outcome = {
-		header = law_of_railway_failure_header
-		effect_header = je_standard_on_failure_header
-		color = "blue_negative"
-		conclusion_desc = je_standard_failure_conclusion_desc
-		trigger = {
-			OR = {
-			    	custom_tooltip = {
-					text = law_of_railway_fail_tt
-			    	NOT = {
-			    		OR = {  
-			    			has_variable = act_of_railway_1835
-							has_company = company_type:company_john_cockerill
-							has_company = company_type:company_gwr
-							has_company = company_type:company_egyptian_rail
-							has_company = company_type:company_csfa
-							has_company = company_type:company_orient_express
-							has_company = company_type:company_great_indian_railway
-							has_company = company_type:company_kaiping_mining
-							has_company = company_type:company_sao_paulo_railway
-							has_company = company_type:company_franco_belge
-							has_company = company_type:company_cfr
-							has_company = company_type:company_prussian_state_railways
-							has_company = company_type:company_mantetsu
-							has_company = company_type:company_standard_oil
-							has_company = company_type:company_skoda
-							has_company = company_type:company_iranian_state_railway 
-							has_company = company_type:company_tashkent_railroad
-							has_company = company_type:company_putilov_company
-							has_company = company_type:company_siemens_and_halske
-							has_company = company_type:company_imperial_ethiopian_railways
-							has_company = company_type:company_lee_wilson
-							has_company = company_type:company_john_hughes
-							has_company = company_type:company_ccci
-							has_company = company_type:company_cordoba_railway
-							has_company = company_type:company_united_fruit
-							has_company = company_type:company_schichau
-							has_company = company_type:company_imperial_arsenal
-							has_company = company_type:company_oesterreichisch_alpine_montangesellschaft
-							has_company = company_type:company_massey_harris
-							has_company = company_type:company_yasuda
-							has_company = company_type:company_tokyo_electric_light_company
-							has_company = company_type:company_siam_electrical_company_limited
-							has_company = company_type:company_gran_azucarera 
-							}
-						}
-					}
-					OR = {
-						has_law_or_variant = law_type:law_industry_banned
-						has_law_or_variant = law_type:law_traditionalism  
-						has_law_or_variant = law_type:law_extraction_economy
-						}
-			    	}
-		}
 	}
 
 	should_be_pinned_by_default_uninvolved_or_context = yes

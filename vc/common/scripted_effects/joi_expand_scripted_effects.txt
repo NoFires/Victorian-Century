@@ -442,7 +442,7 @@ joi_set_amendment_var_efffect = {#设定修正案变量
 	}
 	if = {
 		limit = {
-			active_law:lawgroup_economic_system ?= { #人权宣言
+			active_law:lawgroup_citizenship ?= { #人权宣言
 				has_amendment = amendment_type:amendment_declaration_of_the_rights_of_man
 			}
 		}
@@ -543,6 +543,30 @@ joi_set_amendment_var_efffect = {#设定修正案变量
 			}
 		}
 		set_variable = amendment_danka_system_var
+	}
+	if = {
+		limit = {
+			active_law:lawgroup_policing ?= { #第六修正案
+				has_amendment = amendment_type:amendment_american_sixth_amendment
+			}
+		}
+		set_variable = amendment_american_sixth_amendment_var
+	}
+	if = {
+		limit = {
+			active_law:lawgroup_economic_system ?= { #第七修正
+				has_amendment = amendment_type:amendment_american_seventh_amendment
+			}
+		}
+		set_variable = amendment_american_seventh_amendment_var
+	}
+	if = {
+		limit = {
+			active_law:lawgroup_internal_security ?= { #第十修正
+				has_amendment = amendment_type:amendment_american_tenth_amendment
+			}
+		}
+		set_variable = amendment_american_tenth_amendment_var
 	}
 }
 
@@ -1238,6 +1262,30 @@ joi_reset_amendment_efffect = {#新增修正案
 			}
 		}
 	}
+	if = {
+		limit = {
+			OR = {
+				has_variable = permanent_bachelor_tax_var
+				has_variable = timer_bachelor_tax_var
+			}
+			AND = {
+				NOT = {
+					currently_enacting_law = { has_amendment = amendment_type:amendment_fra_bachelor_tax }
+				}
+				OR = {
+					is_enacting_law = law_type:law_per_capita_based_taxation
+					is_enacting_law = law_type:law_proportional_taxation
+					is_enacting_law = law_type:law_graduated_taxation
+				}
+			}
+		}
+		currently_enacting_law = {
+			add_amendment = {
+				type = amendment_fra_bachelor_tax
+				sponsor = PREV.ig:ig_industrialists
+			}
+		}
+	}
 }
 
 joi_add_amendment_efffect = {#新增修正案
@@ -1391,7 +1439,7 @@ joi_add_amendment_efffect = {#新增修正案
 	if = {
 		limit = {
 			has_variable = amendment_declaration_of_the_rights_of_man_var
-			active_law:lawgroup_economic_system ?= { #人权宣言
+			active_law:lawgroup_citizenship ?= { #人权宣言
 				NOT = { has_amendment = amendment_type:amendment_declaration_of_the_rights_of_man }
 			}
 			OR = {
@@ -1628,7 +1676,34 @@ joi_add_amendment_efffect = {#新增修正案
 	}
 	if = {
 		limit = {
-			has_variable = amendment_american_third_amendment_var
+			NOT = { has_variable = amendment_american_sixth_amendment_var }
+			active_law:lawgroup_policing ?= {
+				has_amendment = amendment_type:amendment_american_sixth_amendment
+			}
+		}
+		set_variable = amendment_american_sixth_amendment_var
+	}
+	if = {
+		limit = {
+			NOT = { has_variable = amendment_american_seventh_amendment_var }
+			active_law:lawgroup_economic_system ?= {
+				has_amendment = amendment_type:amendment_american_seventh_amendment
+			}
+		}
+		set_variable = amendment_american_seventh_amendment_var
+	}
+	if = {
+		limit = {
+			NOT = { has_variable = amendment_american_tenth_amendment_var }
+			active_law:lawgroup_internal_security ?= {
+				has_amendment = amendment_type:amendment_american_tenth_amendment
+			}
+		}
+		set_variable = amendment_american_tenth_amendment_var
+	}
+	if = {
+		limit = {
+			has_variable = amendment_american_sixth_amendment_var
 			active_law:lawgroup_policing ?= { #第六修正案
 				NOT = { has_amendment = amendment_type:amendment_american_sixth_amendment }
 			}
@@ -1647,7 +1722,7 @@ joi_add_amendment_efffect = {#新增修正案
 	}
 	if = {
 		limit = {
-			has_variable = amendment_american_third_amendment_var
+			has_variable = amendment_american_seventh_amendment_var
 			active_law:lawgroup_economic_system ?= { #第七修正
 				NOT = { has_amendment = amendment_type:amendment_american_seventh_amendment }
 			}
@@ -1667,8 +1742,8 @@ joi_add_amendment_efffect = {#新增修正案
 	}
 	if = {
 		limit = {
-			has_variable = amendment_american_third_amendment_var
-			active_law:lawgroup_internal_security ?= { #第八修正
+			has_variable = amendment_american_tenth_amendment_var
+			active_law:lawgroup_internal_security ?= { #第十修正
 				NOT = { has_amendment = amendment_type:amendment_american_tenth_amendment }
 			}
 			OR = {
@@ -1734,24 +1809,6 @@ joi_add_amendment_efffect = {#新增修正案
 	}
 	if = {
 		limit = {
-			c:BIC ?= THIS
-			active_law:lawgroup_church_and_state ?= { #盐税
-				NOT = { has_amendment = amendment_type:amendment_danka_system }
-			}
-			OR = {
-				has_law_or_variant = law_type:law_state_religion
-				has_law_or_variant = law_type:law_freedom_of_conscience
-			}
-		}
-		active_law:lawgroup_church_and_state ?= {
-			add_amendment = {
-				type = amendment_danka_system
-				sponsor = PREV.ig:ig_devout
-			}
-		}
-	}
-	if = {
-		limit = {
 			has_variable = allow_council_of_europe_amendment
 			active_law:lawgroup_distribution_of_power ?= { #欧洲委员会
 				NOT = { has_amendment = amendment_type:amendment_council_of_europe_amendment }
@@ -1765,6 +1822,29 @@ joi_add_amendment_efffect = {#新增修正案
 			add_amendment = {
 				type = amendment_council_of_europe_amendment
 				sponsor = PREV.ig:ig_intelligentsia
+			}
+		}
+	}
+	if = {
+		limit = {
+			OR = {
+				has_variable = permanent_bachelor_tax_var
+				has_variable = timer_bachelor_tax_var
+			}
+			active_law:lawgroup_taxation ?= { #单身税
+				NOT = { has_amendment = amendment_type:amendment_fra_bachelor_tax }
+			}
+			OR = {
+				has_law_or_variant = law_type:law_per_capita_based_taxation
+				has_law_or_variant = law_type:law_proportional_taxation
+				has_law_or_variant = law_type:law_graduated_taxation
+			}
+		}
+		set_variable = law_bachelor_tax_var
+		active_law:lawgroup_taxation ?= {
+			add_amendment = {
+				type = amendment_fra_bachelor_tax
+				sponsor = PREV.ig:ig_industrialists
 			}
 		}
 	}

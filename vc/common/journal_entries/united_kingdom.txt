@@ -25,7 +25,7 @@
 							state_region = s:STATE_MANDALAY
 							state_region = s:STATE_PEGU
 							state_region = s:STATE_ARAKAN
-							state_region = s:STATE_KACHIN
+							state_region = s:STATE_TENASSERIM
 							state_region = s:STATE_PASHTUNISTAN
 							state_region = s:STATE_QUETTA
 						}
@@ -1790,7 +1790,10 @@ workmen_compensation_1897_act = {#1897工伤赔偿法 劳动法英国版
 		color = "gold_positive"
 		conclusion_desc = je_standard_completion_conclusion_desc
 		trigger = {
-			has_law_or_variant = law_type:law_right_to_associate
+			OR = {
+				has_law_or_variant = law_type:law_right_to_associate
+				has_law_or_variant = law_type:law_factory_councils
+			}
 			has_law_or_variant = law_type:law_worker_protections
 			institution_investment_level = {
 				institution = institution_workplace_safety
@@ -1890,7 +1893,10 @@ common_labor_laws = {#劳动法通用版
 		color = "gold_positive"
 		conclusion_desc = je_standard_completion_conclusion_desc
 		trigger = {
-			has_law_or_variant = law_type:law_right_to_associate
+			OR = {
+				has_law_or_variant = law_type:law_right_to_associate
+				has_law_or_variant = law_type:law_factory_councils
+			}
 			has_law_or_variant = law_type:law_worker_protections
 			institution_investment_level = {
 				institution = institution_workplace_safety

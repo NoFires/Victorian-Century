@@ -570,7 +570,6 @@ tenpo_famine = {#天保饥荒
 					state_region = s:STATE_KANTO
 					state_region = s:STATE_TOKAI
 					state_region = s:STATE_HOKUSHINETSU
-					state_region = s:STATE_TOKAI
 					state_region = s:STATE_KYOTO
 					state_region = s:STATE_KANSAI
 				}
@@ -922,6 +921,10 @@ REPLACE_OR_CREATE:je_meiji_restoration = {#御一新
 	}
 
 	immediate = {
+		if = {
+			limit = { NOT = { has_variable = restoration_timer_var } }
+			set_variable = { name = restoration_timer_var value = 0 }
+		}
 		je_meiji_restoration_update_japanese_emperor = yes
 		je_meiji_restoration_update_daimyos = yes
 		country_calculate_and_cache_daimyo_loyalties_per_state = yes
@@ -986,7 +989,8 @@ REPLACE_OR_CREATE:je_meiji_restoration = {#御一新
 					}
 					ig:ig_landowners ?= {
 						leader ?= {
-							NOT = {
+							NOR = {
+								var:dynasty_var ?= flag:house_tokugawa
 								has_variable = house_tokugawa
 							}
 						}
@@ -1040,7 +1044,8 @@ REPLACE_OR_CREATE:je_meiji_restoration = {#御一新
 				custom_tooltip = {
 					text = landowners_leader_is_not_tokugawa_tt
 					leader ?= {
-						NOT = {
+						NOR = {
+							var:dynasty_var ?= flag:house_tokugawa
 							has_variable = house_tokugawa
 						}
 					}
@@ -1054,6 +1059,7 @@ REPLACE_OR_CREATE:je_meiji_restoration = {#御一新
 			set_country_type = recognized
 			set_variable = japan_emperor_restored
 			set_variable = japan_restoration_complete
+			je_meiji_restoration_cleanup = yes
 		}
 		event_outcome_effect_desc = {
 			effect = {
@@ -1143,7 +1149,10 @@ REPLACE_OR_CREATE:je_meiji_restoration = {#御一新
 				custom_tooltip = {
 					text = kobu_gattai_trigger_conditions_tt
 					ruler ?= {
-						has_variable = house_tokugawa
+						OR = {
+							var:dynasty_var ?= flag:house_tokugawa
+							has_variable = house_tokugawa
+						}
 					}
 					has_variable = japan_renewed_bakufu
 					has_variable = japan_completed_imperial_marriage
@@ -1151,7 +1160,10 @@ REPLACE_OR_CREATE:je_meiji_restoration = {#御一新
 				custom_tooltip = {
 					text = ruler_is_japanese_shogun_tt
 					ruler ?= {
-						has_variable = house_tokugawa
+						OR = {
+							var:dynasty_var ?= flag:house_tokugawa
+							has_variable = house_tokugawa
+						}
 					}
 				}
 				custom_tooltip = {
@@ -1172,12 +1184,18 @@ REPLACE_OR_CREATE:je_meiji_restoration = {#御一新
 					ig:ig_landowners ?= {
 						is_in_government = yes
 						leader ?= {
-							has_variable = house_tokugawa
+							OR = {
+								var:dynasty_var ?= flag:house_tokugawa
+								has_variable = house_tokugawa
+							}
 						}
 					}
 					country_has_voting_franchise = yes
-					ruler = {
-						has_variable = house_yamato
+					ruler ?= {
+						OR = {
+							var:dynasty_var ?= flag:house_yamato
+							has_variable = house_yamato
+						}
 					}
 				}
 				country_has_voting_franchise = yes
@@ -1186,14 +1204,20 @@ REPLACE_OR_CREATE:je_meiji_restoration = {#御一新
 					custom_tooltip = {
 						text = landowners_leader_is_tokugawa_tt
 						leader ?= {
-							has_variable = house_tokugawa
+							OR = {
+								var:dynasty_var ?= flag:house_tokugawa
+								has_variable = house_tokugawa
+							}
 						}
 					}
 				}
 				custom_tooltip = {
 					text = shogun_restored_emperor_tt
-					ruler = {
-						has_variable = house_yamato
+					ruler ?= {
+						OR = {
+							var:dynasty_var ?= flag:house_yamato
+							has_variable = house_yamato
+						}
 					}
 				}
 			}
@@ -1240,6 +1264,7 @@ REPLACE_OR_CREATE:je_meiji_restoration = {#御一新
 				custom_tooltip = je_meiji_shogunate_results_unknown_tt
 			}
 			set_variable = japan_restoration_complete
+			je_meiji_restoration_cleanup = yes
 		}
 		event_outcome_effect_desc = {
 			effect = {
@@ -1315,7 +1340,10 @@ REPLACE_OR_CREATE:je_meiji_restoration = {#御一新
 							}
 							every_scope_character = {
 								limit = {
-									has_variable = house_tokugawa
+									OR = {
+										var:dynasty_var ?= flag:house_tokugawa
+										has_variable = house_tokugawa
+									}
 								}
 								add_modifier = {
 									name = modifier_taikun_monarchy_character
@@ -1343,6 +1371,7 @@ REPLACE_OR_CREATE:je_meiji_restoration = {#御一新
 				}
 				remove_variable = emperor_var
 			}
+			je_meiji_restoration_cleanup = yes
 		}
 	}
 
@@ -1839,7 +1868,15 @@ meiji_restoration_ray = {#维新：建立铁路
 			text = pulse_meiji_restoration_progress
 			change_variable = { name = meiji_var add = 1 }
 			}
-			trigger_event = { id = meiji.8 }
+			if = {
+				limit = {
+					any_scope_state = {
+						has_building = building_barrack
+						NOT = { has_building = building_railway }
+					}
+				}
+				trigger_event = { id = meiji.8 }
+			}
 		}
 	}
 

@@ -209,7 +209,7 @@
 							state_region = s:STATE_MANDALAY
 							state_region = s:STATE_PEGU
 							state_region = s:STATE_ARAKAN
-							state_region = s:STATE_KACHIN
+							state_region = s:STATE_TENASSERIM
 							state_region = s:STATE_PASHTUNISTAN
 							state_region = s:STATE_QUETTA
 						}
@@ -2514,109 +2514,291 @@ raj_indian_major_railway = {#跨次大陆铁路
 		conclusion_desc = je_standard_completion_conclusion_desc
 		trigger = {
 			has_company = company_type:company_great_indian_railway
-			any_scope_state = {	
-				state_region = s:STATE_KASHMIR
-				has_building = building_railway
+			s:STATE_KASHMIR = {
+				any_scope_state = {
+					owner = {
+						OR = {
+							this = ROOT
+							is_subject_of = ROOT
+						}
+					}
+					has_building = building_railway
+				}
 			}
-			any_scope_state = {	
-				state_region = s:STATE_QUETTA
-				has_building = building_railway
+			s:STATE_QUETTA = {
+				any_scope_state = {
+					owner = {
+						OR = {
+							this = ROOT
+							is_subject_of = ROOT
+						}
+					}
+					has_building = building_railway
+				}
 			}
-			any_scope_state = {	
-				state_region = s:STATE_PASHTUNISTAN
-				has_building = building_railway
+			s:STATE_PASHTUNISTAN = {
+				any_scope_state = {
+					owner = {
+						OR = {
+							this = ROOT
+							is_subject_of = ROOT
+						}
+					}
+					has_building = building_railway
+				}
 			}
-			any_scope_state = {	
-				state_region = s:STATE_PUNJAB
-				has_building = building_railway
+			s:STATE_PUNJAB = {
+				any_scope_state = {
+					owner = {
+						OR = {
+							this = ROOT
+							is_subject_of = ROOT
+						}
+					}
+					has_building = building_railway
+				}
 			}
-			any_scope_state = {	
-				state_region = s:STATE_HILL_PUNJAB
-				has_building = building_railway
+			s:STATE_HILL_PUNJAB = {
+				any_scope_state = {
+					owner = {
+						OR = {
+							this = ROOT
+							is_subject_of = ROOT
+						}
+					}
+					has_building = building_railway
+				}
 			}
-			any_scope_state = {	
-				state_region = s:STATE_DELHI
-				has_building = building_railway
+			s:STATE_DELHI = {
+				any_scope_state = {
+					owner = {
+						OR = {
+							this = ROOT
+							is_subject_of = ROOT
+						}
+					}
+					has_building = building_railway
+				}
 			}
-			any_scope_state = {	
-				state_region = s:STATE_AWADH
-				has_building = building_railway
+			s:STATE_AWADH = {
+				any_scope_state = {
+					owner = {
+						OR = {
+							this = ROOT
+							is_subject_of = ROOT
+						}
+					}
+					has_building = building_railway
+				}
 			}
-			any_scope_state = {	
-				state_region = s:STATE_BIHAR
-			    has_building = building_railway
+			s:STATE_BIHAR = {
+				any_scope_state = {
+					owner = {
+						OR = {
+							this = ROOT
+							is_subject_of = ROOT
+						}
+					}
+					has_building = building_railway
+				}
 			}
-			any_scope_state = {	
-				state_region = s:STATE_AGRA
-			    has_building = building_railway
+			s:STATE_AGRA = {
+				any_scope_state = {
+					owner = {
+						OR = {
+							this = ROOT
+							is_subject_of = ROOT
+						}
+					}
+					has_building = building_railway
+				}
 			}
-			any_scope_state = {	
-				state_region = s:STATE_WEST_BENGAL
-			    has_building = building_railway
+			s:STATE_WEST_BENGAL = {
+				any_scope_state = {
+					owner = {
+						OR = {
+							this = ROOT
+							is_subject_of = ROOT
+						}
+					}
+					has_building = building_railway
+				}
 			}
-			any_scope_state = {	
-				state_region = s:STATE_EAST_BENGAL
-			    has_building = building_railway
+			s:STATE_EAST_BENGAL = {
+				any_scope_state = {
+					owner = {
+						OR = {
+							this = ROOT
+							is_subject_of = ROOT
+						}
+					}
+					has_building = building_railway
+				}
 			}
-			any_scope_state = {	
-				state_region = s:STATE_ASSAM
-			    has_building = building_railway
+			s:STATE_ASSAM = {
+				any_scope_state = {
+					owner = {
+						OR = {
+							this = ROOT
+							is_subject_of = ROOT
+						}
+					}
+					has_building = building_railway
+				}
 			}
-			any_scope_state = {	
-				state_region = s:STATE_SINDH
-			    has_building = building_railway
+			s:STATE_SINDH = {
+				any_scope_state = {
+					owner = {
+						OR = {
+							this = ROOT
+							is_subject_of = ROOT
+						}
+					}
+					has_building = building_railway
+				}
 			}
-			any_scope_state = {	
-				state_region = s:STATE_RAJPUTANA
-			    has_building = building_railway
+			s:STATE_RAJPUTANA = {
+				any_scope_state = {
+					owner = {
+						OR = {
+							this = ROOT
+							is_subject_of = ROOT
+						}
+					}
+					has_building = building_railway
+				}
 			}
-			any_scope_state = {	
-				state_region = s:STATE_BUNDELKHAND
-			    has_building = building_railway
+			s:STATE_BUNDELKHAND = {
+				any_scope_state = {
+					owner = {
+						OR = {
+							this = ROOT
+							is_subject_of = ROOT
+						}
+					}
+					has_building = building_railway
+				}
 			}
-			any_scope_state = {	
-				state_region = s:STATE_MALWA
-			    has_building = building_railway
+			s:STATE_MALWA = {
+				any_scope_state = {
+					owner = {
+						OR = {
+							this = ROOT
+							is_subject_of = ROOT
+						}
+					}
+					has_building = building_railway
+				}
 			}
-			any_scope_state = {	
-				state_region = s:STATE_CENTRAL_PROVINCES
-			    has_building = building_railway
+			s:STATE_CENTRAL_PROVINCES = {
+				any_scope_state = {
+					owner = {
+						OR = {
+							this = ROOT
+							is_subject_of = ROOT
+						}
+					}
+					has_building = building_railway
+				}
 			}
-			any_scope_state = {	
-				state_region = s:STATE_ORISSA
-				has_building = building_railway
+			s:STATE_ORISSA = {
+				any_scope_state = {
+					owner = {
+						OR = {
+							this = ROOT
+							is_subject_of = ROOT
+						}
+					}
+					has_building = building_railway
+				}
 			}
-			any_scope_state = {	
-				state_region = s:STATE_BOMBAY
-				has_building = building_railway
+			s:STATE_BOMBAY = {
+				any_scope_state = {
+					owner = {
+						OR = {
+							this = ROOT
+							is_subject_of = ROOT
+						}
+					}
+					has_building = building_railway
+				}
 			}
-			any_scope_state = {	
-				state_region = s:STATE_GUJARAT
-				has_building = building_railway
+			s:STATE_GUJARAT = {
+				any_scope_state = {
+					owner = {
+						OR = {
+							this = ROOT
+							is_subject_of = ROOT
+						}
+					}
+					has_building = building_railway
+				}
 			}
-			any_scope_state = {	
-				state_region = s:STATE_HYDERABAD
-				has_building = building_railway
+			s:STATE_HYDERABAD = {
+				any_scope_state = {
+					owner = {
+						OR = {
+							this = ROOT
+							is_subject_of = ROOT
+						}
+					}
+					has_building = building_railway
+				}
 			}
-			any_scope_state = {	
-				state_region = s:STATE_CIRCARS
-				has_building = building_railway
+			s:STATE_CIRCARS = {
+				any_scope_state = {
+					owner = {
+						OR = {
+							this = ROOT
+							is_subject_of = ROOT
+						}
+					}
+					has_building = building_railway
+				}
 			}
-			any_scope_state = {	
-				state_region = s:STATE_MYSORE
-				has_building = building_railway
+			s:STATE_MYSORE = {
+				any_scope_state = {
+					owner = {
+						OR = {
+							this = ROOT
+							is_subject_of = ROOT
+						}
+					}
+					has_building = building_railway
+				}
 			}
-			any_scope_state = {	
-				state_region = s:STATE_KURNOOL
-				has_building = building_railway
+			s:STATE_KURNOOL = {
+				any_scope_state = {
+					owner = {
+						OR = {
+							this = ROOT
+							is_subject_of = ROOT
+						}
+					}
+					has_building = building_railway
+				}
 			}
-			any_scope_state = {	
-				state_region = s:STATE_BALUCHISTAN
-				has_building = building_railway
+			s:STATE_BALUCHISTAN = {
+				any_scope_state = {
+					owner = {
+						OR = {
+							this = ROOT
+							is_subject_of = ROOT
+						}
+					}
+					has_building = building_railway
+				}
 			}
-			any_scope_state = {	
-				state_region = s:STATE_TRAVANCORE
-				has_building = building_railway
+			s:STATE_TRAVANCORE = {
+				any_scope_state = {
+					owner = {
+						OR = {
+							this = ROOT
+							is_subject_of = ROOT
+						}
+					}
+					has_building = building_railway
+				}
 			}
 			NOT = { has_variable = raj_indian_major_railway_timer }
 		}
@@ -2892,7 +3074,10 @@ indian_home_rule_political_policy = {#自由政策
 				has_law_or_variant = law_type:law_elected_bureaucrats
 				has_law_or_variant = law_type:law_appointed_bureaucrats
 			}
-			has_law_or_variant = law_type:law_right_to_associate
+			OR = {
+				has_law_or_variant = law_type:law_right_to_associate
+				has_law_or_variant = law_type:law_factory_councils
+			}
 			institution_investment_level = {
 				institution = institution_home_affairs
 				value >= 3

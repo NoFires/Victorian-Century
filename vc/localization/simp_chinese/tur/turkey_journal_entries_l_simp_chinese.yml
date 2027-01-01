@@ -19,7 +19,7 @@
  tanzimat_main_status:0 "#U #B 完成[ROOT.GetCountry.GetName]的现代化与复兴#!#!"
  tanzimat_main_complete_tt:0 "完成了7项#V 坦齐马特#![concept_journal_entry]"
  tanzimat_main_1_button:0 "颁布帝国改革诏书"
- tanzimat_main_1_button_desc:0 "到目前的为止的改革措施并不足以应对帝国当前的需求。帕迪沙必须签署法令，根据[GetInterestGroupVariant('ig_intelligentsia',GetPlayer).GetLeader.GetFullName]的改革草案，进一步推动帝国的宗教平等以取信于基督教的强国们，并缓解我们国家内部的矛盾。"
+ tanzimat_main_1_button_desc:0 "到目前的为止的改革措施并不足以应对帝国当前的需求。帕迪沙必须签署法令，根据[GetInterestGroupVariant('ig_intelligentsia',GetPlayer).GetLeader.GetFullName]的改革草案，进一步推动帝国的宗教平等以取信于基督教的强国们，并缓解我们国家内部的矛盾。\n@warning!#lore 警告：强制颁布[GetLawType('law_total_separation').GetName]后，相比米勒特制将失去部分宗教接纳度加成。#!"
  tanzimat_main_1_button_possible_tt:0 "至少已经完成了3项#V 坦齐马特#![concept_journal_entry]"
  tanzimat_main_1_button_visible_tt:0 "尚未颁布过改革诏书"
  tanzimat_main_advance:0 "推进#V 坦齐马特#!进度条1"

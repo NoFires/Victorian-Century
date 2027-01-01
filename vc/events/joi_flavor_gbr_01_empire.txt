@@ -1635,7 +1635,7 @@ joi_flavor_gbr.12 = {#印度事务法
                     state_region = s:STATE_MANDALAY
                     state_region = s:STATE_PEGU
                     state_region = s:STATE_ARAKAN
-                    state_region = s:STATE_KACHIN
+                    state_region = s:STATE_TENASSERIM
                     state_region = s:STATE_PASHTUNISTAN
                     state_region = s:STATE_QUETTA
 				}
@@ -1930,6 +1930,9 @@ joi_flavor_gbr.15 = {#爱尔兰饥荒：不治理
 				name = angry_irish
 				months = -1
 			}
+		}
+		add_journal_entry = {
+			type = british_empire_ireland
 		}
 	}
 }
@@ -2276,7 +2279,7 @@ joi_flavor_gbr.19 = {#大印度半岛铁路
                     state_region = s:STATE_MANDALAY
                     state_region = s:STATE_PEGU
                     state_region = s:STATE_ARAKAN
-                    state_region = s:STATE_KACHIN
+                    state_region = s:STATE_TENASSERIM
                     state_region = s:STATE_PASHTUNISTAN
                     state_region = s:STATE_QUETTA
 				}
@@ -2913,7 +2916,7 @@ joi_flavor_gbr.26 = {#杰出官员
                     state_region = s:STATE_MANDALAY
                     state_region = s:STATE_PEGU
                     state_region = s:STATE_ARAKAN
-                    state_region = s:STATE_KACHIN
+                    state_region = s:STATE_TENASSERIM
                     state_region = s:STATE_PASHTUNISTAN
                     state_region = s:STATE_QUETTA
 				}
@@ -4063,8 +4066,9 @@ joi_flavor_gbr.36 = {#英属印度事务法
 		name = joi_flavor_gbr.36.a
 		default_option = yes
 
-		c:BIC = {
+		c:BIC ?= {
 			add_modifier = { name = unify_of_britishindia_1 months = -1 }
+			set_variable = indian_home_rule_success_var
 		}
 		create_diplomatic_pact = {
 			country = c:BIC

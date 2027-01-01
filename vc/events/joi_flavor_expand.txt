@@ -418,10 +418,14 @@ joi_flavor_expand.4 = {#保罗教堂宪法
         	}
         	every_country = {
 				limit = {
-					country_has_primary_culture = cu:south_german
+					OR = {
+						country_has_primary_culture = cu:north_german
+						country_has_primary_culture = cu:south_german
+					}
 					NOT = { THIS = ROOT }
 					NOT = { c:UBD ?= THIS }	
-					NOT = { c:TRS ?= THIS }			
+					NOT = { c:TRS ?= THIS }
+					NOT = { c:PRU ?= THIS }
 				}
 				root = { annex_with_incorporation = prev }
 			}
@@ -2784,7 +2788,7 @@ joi_flavor_expand.19 = {#贱民的皇冠（大德意志版）
 							cu:north_german = this
 						}
 					}
-					NOT = { c:UBD = THIS }
+					NOT = { c:UBD ?= THIS }
 					NOT = { ROOT = THIS }
 					country_rank >= rank_value:great_power
 				}
@@ -2841,15 +2845,17 @@ joi_flavor_expand.20 = {#全德意志人的皇帝？
 						}
 					}
 				}
-				every_treaty = {
-					limit = {
-						binds = c:PRU
-						any_scope_article = {
-							has_type = defensive_pact
+				c:AUS ?= {
+					every_scope_treaty = {
+						limit = {
+							binds = c:PRU
+							any_scope_article = {
+								has_type = defensive_pact
+							}
 						}
-					}
-					withdraw = {
-						country = c:AUS
+						withdraw = {
+							country = c:AUS
+						}
 					}
 				}
 				hidden_effect = {
@@ -2891,15 +2897,17 @@ joi_flavor_expand.20 = {#全德意志人的皇帝？
 						}
 					}
 				}
-				every_treaty = {
-					limit = {
-						binds = c:AUS
-						any_scope_article = {
-							has_type = defensive_pact
+				c:PRU ?= {
+					every_scope_treaty = {
+						limit = {
+							binds = c:AUS
+							any_scope_article = {
+								has_type = defensive_pact
+							}
 						}
-					}
-					withdraw = {
-						country = c:PRU
+						withdraw = {
+							country = c:PRU
+						}
 					}
 				}
 				hidden_effect = {
@@ -3184,7 +3192,7 @@ joi_flavor_expand.21 = {#贱民的皇冠（小德意志版）
 							cu:north_german = this
 						}
 					}
-					NOT = { c:UBD = THIS }
+					NOT = { c:UBD ?= THIS }
 					NOT = { ROOT = THIS }
 					country_rank >= rank_value:great_power
 				}

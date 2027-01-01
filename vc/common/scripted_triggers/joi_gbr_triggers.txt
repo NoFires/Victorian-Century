@@ -156,7 +156,6 @@ imperial_system_raj_trigger = {
 	country_or_subject_owns_entire_state_region = STATE_CIRCARS
 	country_or_subject_owns_entire_state_region = STATE_HYDERABAD
 	country_or_subject_owns_entire_state_region = STATE_CENTRAL_PROVINCES
-	country_or_subject_owns_entire_state_region = STATE_HYDERABAD
 }
 
 REPLACE:coa_def_british_ensign_trigger = {

@@ -1587,7 +1587,6 @@ control_the_yellow_flood_7_button = {#在黄河中游建立水库
 		owns_entire_state_region = STATE_HENAN
 		owns_entire_state_region = STATE_HINGGAN
 		owns_entire_state_region = STATE_XIAN
-		owns_entire_state_region = STATE_HENAN
 	}
 
 	possible = {

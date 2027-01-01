@@ -3443,6 +3443,7 @@ hanyeping_industrialize = {#汉冶萍工业化
 		g:iron = {
 			save_scope_as = iron_scope
 		}
+		set_variable = { name = hanyeping_industrialize_grace_var days = 30 }
 	}
 
 	outcome = {
@@ -3451,6 +3452,7 @@ hanyeping_industrialize = {#汉冶萍工业化
 		color = "gold_positive"
 		conclusion_desc = je_standard_completion_conclusion_desc
 		trigger = {
+			hidden_trigger = { NOT = { has_variable = hanyeping_industrialize_grace_var } }
 			any_scope_state = {	
 				state_region = s:STATE_JIANGXI
 				any_scope_building = {

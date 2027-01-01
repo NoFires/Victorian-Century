@@ -1196,6 +1196,7 @@ schlesien_industrialize = {#西里西亚工业化
 				months = -1
 			}
 		}
+		set_variable = { name = schlesien_industrialize_grace_var days = 30 }
 	}
 
 	outcome = {
@@ -1204,6 +1205,7 @@ schlesien_industrialize = {#西里西亚工业化
 		color = "gold_positive"
 		conclusion_desc = je_standard_completion_conclusion_desc
 		trigger = {
+			hidden_trigger = { NOT = { has_variable = schlesien_industrialize_grace_var } }
 			any_scope_state = {	
 				state_region = s:STATE_LOWER_SILESIA
 				any_scope_building = {
@@ -1789,6 +1791,7 @@ berlin_industrialize = {#霍布雷希特规划
 				months = -1
 			}
 		}
+		set_variable = { name = berlin_industrialize_grace_var days = 30 }
 	}
 
 	outcome = {
@@ -1797,6 +1800,7 @@ berlin_industrialize = {#霍布雷希特规划
 		color = "gold_positive"
 		conclusion_desc = je_standard_completion_conclusion_desc
 		trigger = {
+			hidden_trigger = { NOT = { has_variable = berlin_industrialize_grace_var } }
 			any_scope_state = {	
 				state_region = s:STATE_BRANDENBURG
 				any_scope_building = {

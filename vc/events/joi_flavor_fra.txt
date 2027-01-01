@@ -193,6 +193,31 @@ joi_flavor_fra.3 = {#阿尔及尔：托克维尔致意
 		add_journal_entry = {
 			type = fra_foreign_legion
 				}
+		if = {
+			limit = {
+				ig:ig_petty_bourgeoisie.leader ?= {
+					has_template = fra_napoleon_iii_character_template
+				}
+			}
+			create_character = {
+				first_name = Alexis
+				last_name = de_Tocqueville
+				historical = yes
+				culture = cu:french
+				religion = rel:catholic
+				female = no
+				interest_group = ig_petty_bourgeoisie
+				ideology = ideology_reformer
+				birth_date = 1805.7.29
+				dna = dna_alexis_de_tocqueville
+				traits = {
+					literary
+					honorable
+					basic_political_operator
+				}
+			}
+		}
+		else = {
 			create_character = {
 				first_name = Alexis
 				last_name = de_Tocqueville
@@ -209,6 +234,7 @@ joi_flavor_fra.3 = {#阿尔及尔：托克维尔致意
 					literary
 					honorable
 					basic_political_operator
+				}
 			}
 		}
 	}
@@ -2505,18 +2531,38 @@ joi_flavor_fra.36 = {#卢比孔行动
 	}
 
 	immediate = {
-		activate_law = law_type:law_monarchy
-		add_journal_entry = { type = second_napoleon_empire }
-		random_scope_character = {
-					limit = {
-						has_template = fra_napoleon_iii_character_template
-					}
-			save_scope_as = napoleon_iii_scope
-		}
 		set_variable = bonapartist_restoration_var
 		set_variable = one_true_french_dynasty
 		remove_variable = orleanist_restoration_var
 		remove_variable = legitimist_restoration_var
+		random_scope_character = {
+			limit = {
+				has_template = fra_napoleon_iii_character_template
+			}
+			save_scope_as = napoleon_iii_scope
+		}
+		if = {
+			limit = {
+				NOT = { exists = scope:napoleon_iii_scope }
+			}
+			random_character = {
+				limit = {
+					has_template = fra_napoleon_iii_character_template
+				}
+				save_scope_as = napoleon_iii_scope
+			}
+		}
+		activate_law = law_type:law_monarchy
+		add_journal_entry = { type = second_napoleon_empire }
+		scope:napoleon_iii_scope ?= {
+			if = {
+				limit = {
+					NOT = { owner ?= root }
+				}
+				transfer_character = root
+			}
+			set_character_as_ruler = yes
+		}
 	}
 
 	option = {
@@ -2524,11 +2570,19 @@ joi_flavor_fra.36 = {#卢比孔行动
 		name = joi_flavor_fra.36.a
 		default_option = yes
 
-		ruler = {
-			add_trait = special_character_restitutor_orbis
+		if = {
+			limit = { exists = scope:napoleon_iii_scope }
+			scope:napoleon_iii_scope = {
+				add_trait = special_character_restitutor_orbis
+				add_modifier = elected_french_emperor
+			}
+		}
+		else = {
+			ruler ?= {
+				add_trait = special_character_restitutor_orbis
+			}
 		}
 		add_loyalists = { value = 0.1 }
-		activate_law = law_type:law_monarchy
 		activate_law = law_type:law_autocracy
 		ig:ig_rural_folk = {
 			remove_ideology = ideology_agrarian
@@ -2538,10 +2592,6 @@ joi_flavor_fra.36 = {#卢比孔行动
 		text = operation_rubicon_happen_tt
 		set_variable = operation_rubicon_happen_var
 		change_variable = { name = second_napoleon_empire_fail_var add = 3 }
-		}
-		scope:napoleon_iii_scope = {
-			set_character_as_ruler = yes
-			add_modifier = elected_french_emperor
 		}
 		remove_modifier = legal_social_contract_election
 		add_modifier = { name = the_second_emperor_bonaparte years = 20 is_decaying = yes }
@@ -5211,11 +5261,7 @@ joi_flavor_fra.66 = {#第二次佛罗伦萨条约
 					state_region = s:STATE_EMILIA
 					state_region = s:STATE_VENETIA
 					state_region = s:STATE_LOMBARDY
-					state_region = s:STATE_CALABRIA
-					state_region = s:STATE_APULIA
-					state_region = s:STATE_ABRUZZO
-					state_region = s:STATE_SICILY
-					state_region = s:STATE_CALABRIA
+					state_region = s:STATE_CAMPANIA
 				}
 			}
 			set_state_owner = c:ITA

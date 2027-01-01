@@ -4,6 +4,7 @@
     historical = yes
     noble = yes
     culture = cu:japanese
+    religion = rel:mahayana
     birth_date = 1800.4.4
     dna = dna_nariaki_tokugawa
     ig_leader = yes
@@ -20,6 +21,7 @@
     }
     on_created = {
         set_variable = house_tokugawa
+        set_variable = { name = dynasty_var value = flag:house_tokugawa }
         if = {
             limit = {
                 NOT = {
@@ -223,6 +225,7 @@ REPLACE_OR_CREATE:JAP_ninko_yamato = {
     birth_date = 1800.1.1
     role = character_role_emperor_of_japan
     dna = dna_ninko
+    culture = cu:japanese
     religion = rel:shinto
     interest_group = ig_devout # Mostly interested in court rituals and education
     ideology = ideology_moderate
@@ -235,6 +238,7 @@ REPLACE_OR_CREATE:JAP_ninko_yamato = {
     }
     on_created = {
         set_variable = house_yamato
+        set_variable = { name = dynasty_var value = flag:house_yamato }
     }
 }
 
@@ -246,6 +250,7 @@ REPLACE_OR_CREATE:JAP_komei_yamato = {
     birth_date = 1831.1.1
     role = character_role_emperor_of_japan
     dna = dna_emperor_komei
+    culture = cu:japanese
     religion = rel:shinto
     interest_group = ig_petty_bourgeoisie
     ideology = ideology_shojoi
@@ -257,6 +262,7 @@ REPLACE_OR_CREATE:JAP_komei_yamato = {
     }
     on_created = {
         set_variable = house_yamato
+        set_variable = { name = dynasty_var value = flag:house_yamato }
         if = {
             limit = {
                 owner = {
@@ -264,10 +270,6 @@ REPLACE_OR_CREATE:JAP_komei_yamato = {
                 }
             }
             add_trait = special_character_japanese_emperor
-            add_career_length = {
-                years = 75
-                random_range = { 1.0 1.5 } # 75-100 years
-            }
         }
     }
 }
@@ -280,6 +282,7 @@ REPLACE_OR_CREATE:JAP_meiji_yamato = {
     birth_date = 1852.1.1
     role = character_role_emperor_of_japan
     dna = dna_emperor_meiji
+    culture = cu:japanese
     religion = rel:shinto
     interest_group = ig_industrialists
     ideology = ideology_modernizer_leader
@@ -292,6 +295,7 @@ REPLACE_OR_CREATE:JAP_meiji_yamato = {
     }
     on_created = {
         set_variable = house_yamato
+        set_variable = { name = dynasty_var value = flag:house_yamato }
         if = {
             limit = {
                 owner = {
@@ -299,10 +303,6 @@ REPLACE_OR_CREATE:JAP_meiji_yamato = {
                 }
             }
             add_trait = special_character_japanese_emperor
-            add_career_length = {
-                years = 75
-                random_range = { 1.0 1.5 } # 75-100 years
-            }
         }
     }
 }
@@ -315,6 +315,7 @@ REPLACE_OR_CREATE:JAP_taisho_yamato = {
     birth_date = 1879.1.1
     role = character_role_emperor_of_japan
     dna = dna_taisho_yamato
+    culture = cu:japanese
     religion = rel:shinto
     interest_group = ig_industrialists
     ideology = ideology_moderate
@@ -326,6 +327,7 @@ REPLACE_OR_CREATE:JAP_taisho_yamato = {
     }
     on_created = {
         set_variable = house_yamato
+        set_variable = { name = dynasty_var value = flag:house_yamato }
         if = {
             limit = {
                 owner = {
@@ -341,10 +343,6 @@ REPLACE_OR_CREATE:JAP_taisho_yamato = {
                 }
             }
             add_trait = special_character_japanese_emperor
-            add_career_length = {
-                years = 75
-                random_range = { 1.0 1.5 } # 75-100 years
-            }
         }
     }
 }
