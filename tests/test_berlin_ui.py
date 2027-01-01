@@ -20,10 +20,14 @@ class BerlinUiTests(unittest.TestCase):
         self.assertIn("JournalEntryGroup.GetActiveJournalEntryTypes(GetPlayer.Self)", gui)
         rounds = re.findall(r"(?m)^(berlin_conference_\w+) = \{", entries)
         self.assertCountEqual(re.findall(r"JournalEntry.GetType.GetKey, '(\w+)'", gui), rounds)
+        buttons = script(MOD / "common/scripted_buttons/joi_colony_buttons.txt")
+        proposals = re.findall(r"(?m)^(berlin_conference_proposal_\w+)\s*=\s*\{", buttons)
+        self.assertTrue(proposals)
         for key in rounds:
             child = definition(entries, key)
             self.assertIn(f"group = {group}", child)
-            self.assertIn("scripted_button = berlin_conference_proposal_", child)
+            self.assertCountEqual(re.findall(r"scripted_button\s*=\s*(berlin_conference_proposal_\w+)", child),
+                                  proposals, key)
 
         self.assertRegex(gui, r'flowcontainer = \{\s*datacontext = '
                          r'"\[AccessPlayer.GetJournalEntry\(JournalEntryType.Self\)\]"')

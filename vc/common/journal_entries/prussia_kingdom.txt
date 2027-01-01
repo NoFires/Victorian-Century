@@ -107,7 +107,7 @@
 
 
 general_staff = {#总参谋部
-	icon = "gfx/interface/icons/joi_icons/ger_general_stuff.dds"
+	icon = "gfx/interface/icons/joi_icons/ger_general_stuff.png"
 
 	group = je_group_military_institutions
 

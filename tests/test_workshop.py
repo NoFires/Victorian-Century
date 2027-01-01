@@ -14,6 +14,7 @@ from tools.workshop import (
     MUSIC_PACK_ID,
     collect_music_pack_candidate,
     collect_music_track_audio,
+    export_commit,
     main,
     parse_soundtrack_manifest,
     stage,
@@ -298,10 +299,15 @@ class WorkshopTests(unittest.TestCase):
 
     def test_music_pack_repository_candidate(self):
         root = Path(__file__).resolve().parents[1]
-        non_audio = collect_music_pack_candidate(root / "music-pack")
-        defined_audio = collect_music_track_audio(root / "music-pack/music")
-        manifest = parse_soundtrack_manifest(root / "workshop/soundtrack.sha256")
-        self.assertGreaterEqual(len(non_audio), 60)
+        sha = export_commit(root, "HEAD", ["music-pack", "workshop/soundtrack.sha256"], self.root)
+        non_audio = collect_music_pack_candidate(self.root / "music-pack")
+        defined_audio = collect_music_track_audio(self.root / "music-pack/music")
+        manifest = parse_soundtrack_manifest(self.root / "workshop/soundtrack.sha256")
+        self.assertIn("CREDITS.md", non_audio)
+        tracked = subprocess.check_output(
+            ["git", "ls-tree", "-rz", "--name-only", f"{sha}:music-pack"], cwd=root
+        ).decode("utf-8").split("\0")
+        self.assertEqual(set(non_audio), {p for p in tracked if p and not p.endswith("/.gitkeep")})
         self.assertEqual(defined_audio, set(manifest))
 
     @patch("tools.workshop.steam_api")
