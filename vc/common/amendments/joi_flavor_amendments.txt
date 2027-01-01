@@ -1414,7 +1414,15 @@ amendment_fra_bachelor_tax = {#单身税
 	}
 
 	on_deactivate = {
-		remove_variable = law_bachelor_tax_var
+		if = {
+			limit = {
+				NOR = {
+					has_variable = permanent_bachelor_tax_var
+					has_variable = timer_bachelor_tax_var
+				}
+			}
+			remove_variable = law_bachelor_tax_var
+		}
 	}
 
 	ai_will_revoke = {
@@ -1424,7 +1432,7 @@ amendment_fra_bachelor_tax = {#单身税
 	can_repeal = {
 		custom_tooltip = {
 		text = amendment_fra_bachelor_tax_repeal_tt
-			NOT = {
+			NOR = {
 				has_variable = timer_bachelor_tax_var
 				has_variable = permanent_bachelor_tax_var
 			}

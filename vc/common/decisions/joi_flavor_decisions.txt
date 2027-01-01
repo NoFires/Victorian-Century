@@ -927,7 +927,7 @@ joi_strat_ban_opium = {#开始禁止鸦片
 			name = opium_wars_completion_tracker
 			value = 0
 		}
-		every_market ?= {
+		every_market = {
 			limit = {
 				root.market = {
 					market_imports_reliance = { target = prev goods = opium value > 0.05 }
