@@ -19,7 +19,7 @@
  tanzimat_main_status:0 "#U #B Complete the modernisation and revival of [ROOT.GetCountry.GetName]#!#!"
  tanzimat_main_complete_tt:0 "Completed 7 #V Tanzimat#! [concept_journal_entry]s"
  tanzimat_main_1_button:0 "Promulgate the Imperial Reform Edict"
- tanzimat_main_1_button_desc:0 "The reforms undertaken thus far are no longer sufficient to meet the Empire’s present needs. The Padishah must sign a decree, based upon the reform draft of [GetInterestGroupVariant('ig_intelligentsia',GetPlayer).GetLeader.GetFullName], further advancing religious equality within the Empire so as to win the confidence of the Christian Great Powers and to ease the internal tensions of our state."
+ tanzimat_main_1_button_desc:0 "The reforms undertaken thus far are no longer sufficient to meet the Empire’s present needs. The Padishah must sign a decree, based upon the reform draft of [GetInterestGroupVariant('ig_intelligentsia',GetPlayer).GetLeader.GetFullName], further advancing religious equality within the Empire so as to win the confidence of the Christian Great Powers and to ease the internal tensions of our state.\n@warning!#lore Warning: Enacting [GetLawType('law_total_separation').GetName] directly will reduce religious acceptance bonuses compared to Millet System.#!"
  tanzimat_main_1_button_possible_tt:0 "At least 3 #V Tanzimat#! [concept_journal_entry]s have already been completed"
  tanzimat_main_1_button_visible_tt:0 "No reform edict has yet been promulgated"
  tanzimat_main_advance:0 "Advance #V Tanzimat#! progress bar by 1"
