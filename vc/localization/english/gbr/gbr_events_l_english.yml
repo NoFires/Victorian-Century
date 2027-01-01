@@ -43,7 +43,7 @@
 
     # South African Gold
     joi_flavor_gbr.8.t: "Westminster Conference"
-    joi_flavor_gbr.8.d: "Though intended to secure Cape航线, South African gold discoveries become [ROOT.GetCountry.GetName]'s windfall."
+    joi_flavor_gbr.8.d: "Though intended to secure the Cape route, South African gold discoveries become [ROOT.GetCountry.GetName]'s windfall."
     joi_flavor_gbr.8.f: "“Sir Peel never imagined this when establishing the gold standard in 1816.”\n\n“Now the world's gold sits in Threadneedle Street's vaults.”\n\n“Who foresaw it? Sterling becoming synoymous with gold! Francs, marks, dollars, rubles—all pegged to our pound! What power this brings!”\n\n“Perhaps a ‘Westminster System’ for finance... and limitless influence?”"
     joi_flavor_gbr.8.a: "Like the electoral system?"
 
@@ -141,7 +141,7 @@
 
     # Indian Affairs
     joi_flavor_gbr.24.t: "Sepoy Protest Over Cartridges"
-    joi_flavor_gbr.24.d: "The new Enfield rifle's grease配方—containing beef and pork fat—sparks religious outrage among Hindu troops."
+    joi_flavor_gbr.24.d: "The new Enfield rifle's grease formula—containing beef and pork fat—sparks religious outrage among Hindu troops."
     joi_flavor_gbr.24.f: "\"I tasted it when biting the cartridge. That the Company would defile our faith in battle's heat - this betrayal stings worse than any wound. Were the architects of this sacrilege before me now, my rifle would speak its mind.\""
     joi_flavor_gbr.24.a: "Who do they think they are? Execute the mutineers!"
     joi_flavor_gbr.24.b: "We must respect native religious sensibilities."
@@ -197,25 +197,25 @@
     # British North America Act
     joi_flavor_gbr.33.t: "British North America Act"
     joi_flavor_gbr.33.d: "With [ROOT.GetCountry.GetRuler.GetPrimaryRoleTitle]'s royal assent, the Canadian Confederation emerges as an equal [concept_dominion] within the Empire."
-    joi_flavor_gbr.33.f: "#bold Whereas the Provinces of New Brunswick, Quebec, Manitoba, Saskatchewan, Alberta, British Columbia, Nunavut, and Rupert's Land#! desire union under the Crown of [ROOT.GetCountry.GetName] as one [concept_dominion] with a constitution similar in principle to Britain's; and whereas such union would conduce to provincial welfare and imperial strength: Be it enacted that:#! \n\n1. [ROOT.GetCountry.GetRuler.GetPrimaryRoleTitle] may proclaim within six months that said provinces shall unite as the Dominion of Canada\n2. The Governor-General may exercise all necessary powers, subject to Parliament's constitutional oversight\n3. Senate and Commons privileges shall be defined by Canadian statute, though Westminster retains veto power\n\nThis Act #bold shall take effect upon Canada's first parliamentary [concept_election]#!."
+    joi_flavor_gbr.33.f: "#bold Whereas the Provinces of New Brunswick, Quebec, Manitoba, Saskatchewan, Alberta, British Columbia, Nunavut, and Rupert's Land#! desire union under the Crown of [ROOT.GetCountry.GetName] as one [concept_dominion] with a constitution similar in principle to Britain's; and whereas such union would conduce to provincial welfare and imperial strength: Be it enacted that: \n\n1. [ROOT.GetCountry.GetRuler.GetPrimaryRoleTitle] may proclaim within six months that said provinces shall unite as the Dominion of Canada\n2. The Governor-General may exercise all necessary powers, subject to Parliament's constitutional oversight\n3. Senate and Commons privileges shall be defined by Canadian statute, though Westminster retains veto power\n\nThis Act #bold shall take effect upon Canada's first parliamentary [concept_election]#!."
     joi_flavor_gbr.33.a: "God Save the [ROOT.GetCountry.GetRuler.GetPrimaryRoleTitle]!"
 
     # Commonwealth of Australia Act
     joi_flavor_gbr.34.t: "Commonwealth of Australia Act"
     joi_flavor_gbr.34.d: "[ROOT.GetCountry.GetRuler.GetPrimaryRoleTitle]'s signature establishes Australia as a self-governing [concept_dominion] within the Empire."
-    joi_flavor_gbr.34.f: "#bold Whereas New South Wales, Tasmania, Victoria, Western Australia, South Australia, Northern Territory, and New Zealand#! seek federal union under [ROOT.GetCountry.GetName]'s Crown: Be it enacted that:#! \n\n1. All male British subjects aged 21+ may vote in [concept_election]s after six months' residence\n2. A Legislative Council shall be established, with members appointed by [ROOT.GetCountry.GetRuler.GetPrimaryRoleTitle] after popular election\n3. Electoral districts shall be drawn to ensure #bold orderly and impartial elections#!\n\nThis Act #bold shall govern Australia upon the Legislative Council's first sitting#!."
+    joi_flavor_gbr.34.f: "#bold Whereas New South Wales, Tasmania, Victoria, Western Australia, South Australia, Northern Territory, and New Zealand#! seek federal union under [ROOT.GetCountry.GetName]'s Crown: Be it enacted that: \n\n1. All male British subjects aged 21+ may vote in [concept_election]s after six months' residence\n2. A Legislative Council shall be established, with members appointed by [ROOT.GetCountry.GetRuler.GetPrimaryRoleTitle] after popular election\n3. Electoral districts shall be drawn to ensure #bold orderly and impartial elections#!\n\nThis Act #bold shall govern Australia upon the Legislative Council's first sitting#!."
     joi_flavor_gbr.34.a: "God Save the [ROOT.GetCountry.GetRuler.GetPrimaryRoleTitle]!"
 
     # South Africa Act
     joi_flavor_gbr.35.t: "South Africa Act"
     joi_flavor_gbr.35.d: "The Union of South Africa is born as [ROOT.GetCountry.GetRuler.GetPrimaryRoleTitle] signs this [concept_dominion] into existence."
-    joi_flavor_gbr.35.f: "#bold Whereas the Cape Colony, Natal, Transvaal, and Orange River Colony#! desire legislative union: Be it enacted that:#! \n\n1. [ROOT.GetCountry.GetRuler.GetPrimaryRoleTitle] may proclaim their unification as the Union of South Africa within one year\n2. Executive power resides in the Governor-General as [ROOT.GetCountry.GetRuler.GetPrimaryRoleTitle]'s representative\n3. A Supreme Court shall demarcate electoral districts before the first parliamentary [concept_election]\n4. All laws remain subject to Westminster's review\n\nThis Act #bold shall take effect three months after passage#!."
+    joi_flavor_gbr.35.f: "#bold Whereas the Cape Colony, Natal, Transvaal, and Orange River Colony#! desire legislative union: Be it enacted that: \n\n1. [ROOT.GetCountry.GetRuler.GetPrimaryRoleTitle] may proclaim their unification as the Union of South Africa within one year\n2. Executive power resides in the Governor-General as [ROOT.GetCountry.GetRuler.GetPrimaryRoleTitle]'s representative\n3. A Supreme Court shall demarcate electoral districts before the first parliamentary [concept_election]\n4. All laws remain subject to Westminster's review\n\nThis Act #bold shall take effect three months after passage#!."
     joi_flavor_gbr.35.a: "God Save the [ROOT.GetCountry.GetRuler.GetPrimaryRoleTitle]!"
 
     # Government of India Act
     joi_flavor_gbr.36.t: "Government of India Act"
     joi_flavor_gbr.36.d: "This Act terminates East India Company rule, bringing India under direct Crown governance through a Viceroy."
-    joi_flavor_gbr.36.f: "#bold Whereas territories administered by the East India Company were held in trust for [ROOT.GetCountry.GetRuler.GetPrimaryRoleTitle]#!, be it enacted that:#! \n\n1. All Company [concept_colony] and governmental powers revert to the Crown\n2. A 15-member Council of India advises the Viceroy, with 7 seats reserved for former Company directors\n3. Parliament may appoint or dismiss Viceroys without Council approval\n4. The Company's [concept_army] and [concept_fleet] become royal forces\n\nThe Viceroy shall proclaim this Act throughout India immediately."
+    joi_flavor_gbr.36.f: "#bold Whereas territories administered by the East India Company were held in trust for [ROOT.GetCountry.GetRuler.GetPrimaryRoleTitle]#!, be it enacted that: \n\n1. All Company [concept_colony] and governmental powers revert to the Crown\n2. A 15-member Council of India advises the Viceroy, with 7 seats reserved for former Company directors\n3. Parliament may appoint or dismiss Viceroys without Council approval\n4. The Company's [concept_army] and [concept_fleet] become royal forces\n\nThe Viceroy shall proclaim this Act throughout India immediately."
     joi_flavor_gbr.36.a: "God Save the [ROOT.GetCountry.GetRuler.GetPrimaryRoleTitle]!"
     joi_flavor_gbr.36.b: "The Company falls, but the Empire endures!"
 
@@ -630,7 +630,7 @@
 
     joi_flavor_gbr.112.t: "Economy Drive"
     joi_flavor_gbr.112.d: "Our great Prime Minister, [SCOPE.sCharacter('ypm_scope').GetFullName], plans to slim down His [ROOT.GetCountry.GetRuler.GetPrimaryRoleTitle]’s Civil Service, but Sir [SCOPE.sCharacter('sir_humphrey_scope').GetFullName] would prefer him to begin by slimming down his own expenses, leaving the PM in two minds."
-    joi_flavor_gbr.112.f: "“How many people realise the Inland Revenue has more staff than the Royal Navy? A classic sign of Whitehall overmanning. Sit down, Sir [SCOPE.sCharacter('sir_humphrey_scope').GetFirstName’], we must prune the Service—at least one or two tea-ladies!”\n“Tea-ladies! I need specifics: who works where, what they do, which buildings, what’s done in them—then we’ll know where to cut costs, reduce staff, simplify procedure.”\n\n“Then, Prime Minister, we could set up an Anti-Bureaucracy Unit and hire 400 civil servants; they will in turn recruit 400 more; then we close the Unit and issue a press release saying the Right Honourable [SCOPE.sCharacter('ypm_scope').GetLastName] has cut 800 posts, saving the taxpayer money.”\n“But that’s hypocrisy—cheating—dishonest—pulling the wool over people’s eyes!”\n“Not at all, Prime Minister. That is precisely what government press releases are for.”"
+    joi_flavor_gbr.112.f: "“How many people realise the Inland Revenue has more staff than the Royal Navy? A classic sign of Whitehall overmanning. Sit down, Sir [SCOPE.sCharacter('sir_humphrey_scope').GetFirstName], we must prune the Service—at least one or two tea-ladies!”\n“Tea-ladies! I need specifics: who works where, what they do, which buildings, what’s done in them—then we’ll know where to cut costs, reduce staff, simplify procedure.”\n\n“Then, Prime Minister, we could set up an Anti-Bureaucracy Unit and hire 400 civil servants; they will in turn recruit 400 more; then we close the Unit and issue a press release saying the Right Honourable [SCOPE.sCharacter('ypm_scope').GetLastName] has cut 800 posts, saving the taxpayer money.”\n“But that’s hypocrisy—cheating—dishonest—pulling the wool over people’s eyes!”\n“Not at all, Prime Minister. That is precisely what government press releases are for.”"
     joi_flavor_gbr.112.a: "Excellent—we’ve now cut 800 civil servants. A tremendous success!"
     joi_flavor_gbr.112.b: "At least we secured a reliable press release."
 

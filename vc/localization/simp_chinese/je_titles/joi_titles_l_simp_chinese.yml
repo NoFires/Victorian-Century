@@ -12,7 +12,7 @@
  her_majestys_government_failure_header: "#title #B 君主制#!流亡海外：\n#!"
  her_majestys_government_on_failure_header: "#title #B 英王陛下政府#!逃离本土：\n#!$EFFECT$"
  her_majestys_government_failure_conclusion_desc: "英王陛下政府逃离本土"
- uk_parliament_westminster_completion_header: "#title #B 君主制被废除：\n#!"
+ uk_parliament_westminster_completion_header: "#title #B 君主制被废除：\n#!#!"
  uk_parliament_westminster_on_completion_header: "#title #B 君主制#!支持者开始暴乱：\n#!$EFFECT$"
  uk_parliament_westminster_failure_header: "#title #B 立宪制#!被废除：\n#!"
  uk_parliament_westminster_on_failure_header: "#title #B 立宪制#!支持者开始暴乱：\n#!$EFFECT$"

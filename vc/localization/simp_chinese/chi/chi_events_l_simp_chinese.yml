@@ -2,7 +2,7 @@
  #西学东渐
  joi_flavor_chi.1.t: "条陈自强大计折"
  joi_flavor_chi.1.d: "朝廷之中学习西方技术的呼声正在高涨，一名具有代表性的官员向[ROOT.GetCountry.GetRuler.GetFirstName][ROOT.GetCountry.GetRuler.GetPrimaryRoleTitle]提交了洋务派代表们撰写的改革主张奏折。"
- joi_flavor_chi.1.f: "“泰西诸邦，用举国之才智，以兴农商工艺之利，即借举国之商力，以养水陆之兵，保农工之业。\n\n盖国非兵不强，必有精兵然后可以应征调，则宜练兵； 兵非饷曷练，必兴商务然后可以扩利源，则宜理财；兵与财不得其人，虽日言练，日言理，而终无可用之兵，可恃之财，则宜育才。”\n\n“彼西人所擅长者，推算之理、格物之理、制器尚象之法，无不专精务实，泐有成书，经译者十才一二，必尽阅其未译之书， 方可探迹索隐，由粗显而入精微。\n\n我中华智巧聪明豈出西人之下，果有精熟西文者专相传习，一切轮船火器等巧技当可由渐通晓，于中国自强之道似有裨助。”"
+ joi_flavor_chi.1.f: "“泰西诸邦，用举国之才智，以兴农商工艺之利，即借举国之商力，以养水陆之兵，保农工之业。\n\n盖国非兵不强，必有精兵然后可以应征调，则宜练兵； 兵非饷曷练，必兴商务然后可以扩利源，则宜理财；兵与财不得其人，虽日言练，日言理，而终无可用之兵，可恃之财，则宜育才。”\n\n“彼西人所擅长者，推算之理、格物之理、制器尚象之法，无不专精务实，泐有成书，经译者十才一二，必尽阅其未译之书， 方可探迹索隐，由粗显而入精微。\n\n我中华智巧聪明岂出西人之下，果有精熟西文者专相传习，一切轮船火器等巧技当可由渐通晓，于中国自强之道似有裨助。”"
  joi_flavor_chi.1.a: "探源之策，在于自强；自强之术，必先练兵。"
  joi_flavor_chi.2.t: "中体西用？"
  joi_flavor_chi.2.d: "随着维新运动的火热发展，朝廷中对于“中学”和“西学”那永无止境的争论也逐渐传到了[ROOT.GetCountry.GetRuler.GetFirstName][ROOT.GetCountry.GetRuler.GetPrimaryRoleTitle]的耳中。"
@@ -59,7 +59,7 @@
  #辛亥革命
  joi_flavor_chi.12.t: "清帝退位"
  joi_flavor_chi.12.d: "[TimeKeeper.GetCurrentDate.Format('y年 m月 d日')]的早晨，一个值得纪念的日子，[ROOT.GetCountry.GetRuler.GetFirstName][ROOT.GetCountry.GetRuler.GetPrimaryRoleTitle]的宫廷再也无法承受共和派给予的压力，于[SCOPE.GetRootScope.GetCountry.GetCapital.GetCityHubName]发布了一道诏书宣布退位。"
- joi_flavor_chi.12.f: "“前因民军起事，各省响应，九夏沸腾，生灵涂炭。特命遣员与民军代表讨论大局，议开国会、公决政体。两月以来，尚无确当办法。南北暌隔，彼此相持。商辍于途，士露于野；徒以国体一日不决，故民生一日不安。\n\n今全国人民心理多倾向共和。南中各省，既倡议于前，北方诸将，亦主张于后。人心所向，天命可知。\n\n[SCOPE.GetRootScope.GetCountry.GetCapital.GetCityHubName]予亦何忍因一姓之尊荣，拂兆民之好恶。是用外观大势，内审舆情，特率[ROOT.GetCountry.GetRuler.GetPrimaryRoleTitle]将统治权公诸全国，定为共和立宪国体。近慰海内厌乱望治之心，远协古圣天下为公之义。”"
+ joi_flavor_chi.12.f: "“前因民军起事，各省响应，九夏沸腾，生灵涂炭。特命遣员与民军代表讨论大局，议开国会、公决政体。两月以来，尚无确当办法。南北暌隔，彼此相持。商辍于途，士露于野；徒以国体一日不决，故民生一日不安。\n\n今全国人民心理多倾向共和。南中各省，既倡议于前，北方诸将，亦主张于后。人心所向，天命可知。\n\n予亦何忍因一姓之尊荣，拂兆民之好恶。是用外观大势，内审舆情，特率[ROOT.GetCountry.GetRuler.GetPrimaryRoleTitle]将统治权公诸全国，定为共和立宪国体。近慰海内厌乱望治之心，远协古圣天下为公之义。”"
  joi_flavor_chi.12.a: "共和国的首要任务是建立议会。"
  joi_flavor_chi.12.b: "颁布临时约法，改制共和！"
  joi_flavor_chi.13.t: "拜谒明孝陵"

@@ -56,8 +56,8 @@
     joi_flavor_chi.9.a: "Only through institutional reform can we prosper."
 
     joi_flavor_chi.10.t: "Nine-Power Treaty Conference"
-    joi_flavor_chi.10.d: "Several [concept_great_power] controlling [ROOT.GetCountry.GetName]'s treaty ports convene in [SCOPE.sCountry('USA_scope').GetName]'s capital to sign a multilateral agreement affirming their collective neutrality regarding China."
-    joi_flavor_chi.10.f: "The Contracting Powers agree:\n\n1. To respect [ROOT.GetCountry.GetName]'s sovereignty, independence, and territorial integrity\n2. To provide full opportunity for China to develop stable government\n3. To maintain equal commercial/industrial opportunity for all nations\n4. To refrain from seeking special privileges impairing other nations' rights\n\n[ROOT.GetCountry.GetName] agrees:\n\n1. To enforce non-discriminatory railway rates regardless of passenger/cargo nationality\n2. That all signatories (except China) share equal obligations regarding railway concessions"
+    joi_flavor_chi.10.d: "Several [concept_great_power] controlling [SCOPE.sCountry('CHI_scope').GetName]'s treaty ports convene in [SCOPE.sCountry('USA_scope').GetName]'s capital to sign a multilateral agreement affirming their collective neutrality regarding China."
+    joi_flavor_chi.10.f: "The Contracting Powers agree:\n\n1. To respect [SCOPE.sCountry('CHI_scope').GetName]'s sovereignty, independence, and territorial integrity\n2. To provide full opportunity for China to develop stable government\n3. To maintain equal commercial/industrial opportunity for all nations\n4. To refrain from seeking special privileges impairing other nations' rights\n\n[SCOPE.sCountry('CHI_scope').GetName] agrees:\n\n1. To enforce non-discriminatory railway rates regardless of passenger/cargo nationality\n2. That all signatories (except China) share equal obligations regarding railway concessions"
     joi_flavor_chi.10.a: "At least this ensures some security."
     joi_flavor_chi.10.b: "Open Door Policy will benefits all of us."
 

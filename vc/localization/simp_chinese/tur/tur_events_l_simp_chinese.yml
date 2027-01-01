@@ -479,7 +479,7 @@
  joi_flavor_tur.86.b: "[SCOPE.sCharacter('general_scope').GetFullName]将军将为奥斯曼效力。"
  joi_flavor_tur.86.c: "[SCOPE.sCharacter('general_scope').GetFullName]将军将带领一支军事顾问团前去支援[SCOPE.sCulture('turkish_scope').GetName]人。"
  joi_flavor_tur.87.t: "阿拉伯戒严！"
- joi_flavor_tur.87.d: "鉴于最近[GetStrategicRegion('region_arabia').GetName]的严峻局势，[SCOPE.sCountry('turkish_scope').GetAdjectiveNoFormatting]高门决心采取暴力措施，宣布在帝国治下的[GetStrategicRegion('region_arabia').GetName]省份执行军事管制，并发布了戒严令。"
+ joi_flavor_tur.87.d: "鉴于最近[GetStrategicRegion('region_arabia').GetName]的严峻局势，[SCOPE.sCountry('TUR_scope').GetAdjectiveNoFormatting]高门决心采取暴力措施，宣布在帝国治下的[GetStrategicRegion('region_arabia').GetName]省份执行军事管制，并发布了戒严令。"
  joi_flavor_tur.87.f: "致伟大的[SCOPE.sCulture('turkish_scope').GetName]民族与全体[GetStrategicRegion('region_arabia').GetName]的帝国臣民：\n\n自[TimeKeeper.GetCurrentDate.Format('m月 d日')]凌晨3点起，[SCOPE.sCountry('TUR_scope').GetAdjectiveNoFormatting]武装部队已接管[GetStrategicRegion('region_arabia').GetName]的行政管理。此次行动得益于全体臣民和安全部队的密切合作，圆满成功，基本无人员伤亡。除武装部队成员外，阿拉伯范围内实行宵禁，直至另行通知。\n\n高门代表至高无上的帕迪沙与伊斯兰教的哈里发[SCOPE.sCharacter('tur_ruler').GetFullName]陛下要求：全体帝国臣民应该竭尽全力配合武装部队的行动，积极举报你周围的可疑分子，共同重建帝国人民所期盼的和平。\n\n[SCOPE.sCountry('TUR_scope').GetAdjectiveNoFormatting]高门，[TimeKeeper.GetCurrentDate.Format('y年 m月 d日')]，于托普卡帕宫。"
  joi_flavor_tur.87.a: "[SCOPE.sCulture('bedouin_scope').GetName]老鼠，你们无处藏身！"
  joi_flavor_tur.87.b: "真是令人惊讶的消息，不过似乎也并不出意料。"

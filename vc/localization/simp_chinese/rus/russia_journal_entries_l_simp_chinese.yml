@@ -180,7 +180,7 @@
  rus_civil_war_start_tt:0 "内战已经开始"
  #苏联专属日志
  first_five_years_plan:0 "第一个五年计划"
- first_five_years_plan_reason:0 "虽然我国农业技术水平仍是很低，但对整个[ROOT.GetCountry.GetName]的经济说来，#bold 农业还是占着头等地位#!。\n\n农业在[concept_country]经济中占据优势地位时期之长短，不仅取决于国内经济成就，而且也取决于国外发展进程。因此，在估计自己的每一步骤时，却不应当有一分钟忘记或忽视农业占据优势的事实。\n\n在我国总经济构成中，#bold [concept_country]工业之恢复，必须与农业发展紧密联系#！；在工业能够取得决定性的进展前，应当自农业中，由超过农村需要的剩余农产品中取得必需的周转资金；正因此，我们必须完成对农业的改革，#bold 将[ROOT.GetCountry.GetName]的农业实现彻底的社会主义。#!"
+ first_five_years_plan_reason:0 "虽然我国农业技术水平仍是很低，但对整个[ROOT.GetCountry.GetName]的经济说来，#bold 农业还是占着头等地位#!。\n\n农业在[concept_country]经济中占据优势地位时期之长短，不仅取决于国内经济成就，而且也取决于国外发展进程。因此，在估计自己的每一步骤时，却不应当有一分钟忘记或忽视农业占据优势的事实。\n\n在我国总经济构成中，#bold [concept_country]工业之恢复，必须与农业发展紧密联系#!；在工业能够取得决定性的进展前，应当自农业中，由超过农村需要的剩余农产品中取得必需的周转资金；正因此，我们必须完成对农业的改革，#bold 将[ROOT.GetCountry.GetName]的农业实现彻底的社会主义。#!"
  first_five_years_plan_gdp_tt:0 "将你的GDP提升25%"
  first_five_years_plan_tt:0 "#bold 同时是#![SCOPE.sGoods('fertilizer_scope').GetName]和[SCOPE.sGoods('grain_scope').GetName]的#bold 的首要生产国#!"
  first_five_years_status:0 "#bold 就苏维埃祖国的农业生产实施全面的改革#!"

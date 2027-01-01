@@ -180,7 +180,7 @@
     joi_flavor_usa.34.t: "Russian Immigrants Arrive in [ROOT.GetCountry.GetName]"
     joi_flavor_usa.34.d: "The Russian people's aspiration for our ideals of freedom has led them to immigrate to our country in search of a prosperous new life."
     joi_flavor_usa.34.f: "The bosom of America is open to receive not only the opulent and respected stranger but the oppressed and persecuted of all nations and religions; we welcome them to participate in all our rights and privileges...\n\nI have always hoped that this land might become a safe and pleasant asylum for the good and persecuted part of mankind, regardless of their nation."
-    joi_flavor_usa.34.a: "There are no tsars or babushkas here."
+    joi_flavor_usa.34.a: "There are no tsars or Bolsheviks here."
 
     joi_flavor_usa.35.t: "Italian Immigrants Arrive in [ROOT.GetCountry.GetName]"
     joi_flavor_usa.35.d: "The Italian people's aspiration for our ideals of freedom has led them to immigrate to our country in search of a prosperous new life."
@@ -200,7 +200,7 @@
     joi_flavor_usa.38.t: "Turkish Immigrants Arrive in [ROOT.GetCountry.GetName]"
     joi_flavor_usa.38.d: "The Turkish people's aspiration for our ideals of freedom has led them to immigrate to our country in search of a prosperous new life."
     joi_flavor_usa.38.f: "The bosom of America is open to receive not only the opulent and respected stranger but the oppressed and persecuted of all nations and religions; we welcome them to participate in all our rights and privileges...\n\nI have always hoped that this land might become a safe and pleasant asylum for the good and persecuted part of mankind, regardless of their nation."
-    joi_flavor_usa.38.a: "Allahu Akbar?"
+    joi_flavor_usa.38.a: "Care for a cup of Turkish coffee?"
 
     joi_flavor_usa.39.t: "Chinese Immigrants Arrive in [ROOT.GetCountry.GetName]"
     joi_flavor_usa.39.d: "The Chinese people's aspiration for our ideals of freedom has led them to immigrate to our country in search of a prosperous new life."

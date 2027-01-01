@@ -37,6 +37,16 @@ def check_script(text):
         raise ValueError(f"line {braces[-1]}: unclosed brace")
 
 
+LOCALIZATION_ENTRY = re.compile(
+    r'([^\s:#]+)\s*:\s*\d*\s*"((?:\\.|[^"\\])*)"\s*(?:#.*)?'
+)
+FORMAT_TAG = re.compile(r'#!|#[A-Za-z_][A-Za-z0-9_;:\.\-]*')
+BAD_NEWLINE = re.compile(r'\\N|/n/n|(?<![A-Za-z0-9])/n(?![A-Za-z0-9])')
+RADICAL_OR_COMPAT = re.compile(r'[\u2E80-\u2EFF\u2F00-\u2FDF\uF900-\uFAFF]')
+EN_CJK = re.compile(r'[\u3400-\u4DBF\u4E00-\u9FFF]')
+EN_RTL = re.compile(r'[\u0590-\u05FF\u0600-\u06FF]')
+
+
 def check_localization(data, language):
     if not data.startswith(codecs.BOM_UTF8):
         raise ValueError("Missing UTF-8 BOM")
@@ -48,13 +58,36 @@ def check_localization(data, language):
         raise ValueError(f"Expected l_{language}:")
     keys = {}
     for number, line in lines[1:]:
-        match = re.fullmatch(r'([^\s:#]+)\s*:\s*\d*\s*"((?:\\.|[^"\\])*)"\s*(?:#.*)?', line)
+        match = LOCALIZATION_ENTRY.fullmatch(line)
         if not match:
             raise ValueError(f"line {number}: malformed localization")
-        key = match[1]
+        key, value = match[1], match[2]
         if key in keys:
             raise ValueError(f"line {number}: duplicate {key}")
-        keys[key] = match[2]
+        if "§" in value:
+            raise ValueError(f"line {number}: legacy section sign in {key}")
+        if BAD_NEWLINE.search(value):
+            raise ValueError(f"line {number}: malformed newline in {key}")
+        if RADICAL_OR_COMPAT.search(value):
+            raise ValueError(f"line {number}: Kangxi radical or CJK compatibility char in {key}")
+        if language == "english":
+            if EN_CJK.search(value):
+                raise ValueError(f"line {number}: unexpected CJK character in {key}")
+            if EN_RTL.search(value):
+                raise ValueError(f"line {number}: unexpected RTL character in {key}")
+        if "#！" in value or "#'" in value:
+            raise ValueError(f"line {number}: malformed format closing tag in {key}")
+        depth = 0
+        for token in FORMAT_TAG.findall(value):
+            if token == "#!":
+                depth -= 1
+                if depth < 0:
+                    raise ValueError(f"line {number}: unmatched #! in {key}")
+            else:
+                depth += 1
+        if depth != 0:
+            raise ValueError(f"line {number}: unclosed format tag in {key}")
+        keys[key] = value
     return keys
 
 
@@ -67,14 +100,35 @@ class ModTests(unittest.TestCase):
 
     def test_localization(self):
         valid = 'l_simp_chinese:\n key:0 "文本 #bold 字#!" # ok\n'
-        check_localization(valid.encode("utf-8-sig"), "simp_chinese")
-        for bad in (valid.encode(), valid.encode("utf-8-sig") * 2,
-                    valid.replace("key:", "k#ey:").encode("utf-8-sig"),
-                    valid.replace("simp_chinese", "english").encode("utf-8-sig"),
-                    (valid + ' key: "重复"').encode("utf-8-sig"),
-                    (valid + ' bad: "未闭合').encode("utf-8-sig")):
+        self.assertEqual(check_localization(valid.encode("utf-8-sig"), "simp_chinese"),
+                         {"key": "文本 #bold 字#!"})
+        valid_en = 'l_english:\n # 中文注释允许\n key:0 "Text #V value#! and #indent_newline:3 item#!"\n'
+        self.assertEqual(check_localization(valid_en.encode("utf-8-sig"), "english"),
+                         {"key": "Text #V value#! and #indent_newline:3 item#!"})
+        for bad in (
+            valid.encode(),
+            valid.encode("utf-8-sig") * 2,
+            valid.replace("key:", "k#ey:").encode("utf-8-sig"),
+            valid.replace("simp_chinese", "english").encode("utf-8-sig"),
+            (valid + ' key: "重复"').encode("utf-8-sig"),
+            (valid + ' bad: "未闭合').encode("utf-8-sig"),
+            (valid + ' p#bad: "坏键"').encode("utf-8-sig"),
+            (valid + ' bad_sec: "§Y旧符号§!"').encode("utf-8-sig"),
+            (valid + ' bad_nl: "换行\\N错误"').encode("utf-8-sig"),
+            (valid + ' bad_nl2: "换行/n/n错误"').encode("utf-8-sig"),
+            (valid + ' bad_rad: "⼈⺠"').encode("utf-8-sig"),
+            (valid + ' bad_tag: "#bold 没闭合"').encode("utf-8-sig"),
+            (valid + ' bad_tag2: "#V a#!#! #V b"').encode("utf-8-sig"),
+            (valid + ' bad_fw: "#bold 全角#！"').encode("utf-8-sig"),
+        ):
             with self.assertRaises(ValueError):
                 check_localization(bad, "simp_chinese")
+        for bad_en in (
+            'l_english:\n k:0 "Great Powers of 欧洲"\n'.encode("utf-8-sig"),
+            'l_english:\n k:0 "Leader الشريف"\n'.encode("utf-8-sig"),
+        ):
+            with self.assertRaises(ValueError):
+                check_localization(bad_en, "english")
 
     def test_mod_sources(self):
         self.check_sources(MOD)
