@@ -85,7 +85,7 @@
 				remove_modifier = habsburg_territory_autonomy
 			}
 			if = {
-				limit = { var:illyrian_crown_var > 0 }
+				limit = { owner.var:illyrian_crown_var > 0 }
 				add_modifier = {
 				name = habsburg_territory_autonomy
 				multiplier = owner.var:illyrian_crown_var
@@ -336,7 +336,7 @@ aus_imperial_diet_progress = {#奥地利联邦文化人口
 	if = {#捷克
 		limit = {
 			culture_percent_country = {
-			target = cu:hungarian
+			target = cu:czech
 			value >= 0.1
 			}
 		}

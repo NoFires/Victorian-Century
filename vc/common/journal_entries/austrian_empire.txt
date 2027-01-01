@@ -1151,6 +1151,7 @@ bohemia_industrialize = {#波西米亚工业化
 		g:artillery = {
 			save_scope_as = artillery_scope
 		}
+		set_variable = { name = bohemia_industrialize_grace_var days = 30 }
 	}
 
 	outcome = {
@@ -1159,6 +1160,7 @@ bohemia_industrialize = {#波西米亚工业化
 		color = "gold_positive"
 		conclusion_desc = je_standard_completion_conclusion_desc
 		trigger = {
+			hidden_trigger = { NOT = { has_variable = bohemia_industrialize_grace_var } }
 			OR = {
 				has_company = company_type:company_skoda
 				has_company = company_type:company_benz_cie
@@ -1482,7 +1484,10 @@ aus_social_liberalism = {#改革：言论自由化
 			has_law_or_variant = law_type:law_right_of_assembly
 			has_law_or_variant = law_type:law_protected_speech
 			}
-			has_law_or_variant = law_type:law_right_to_associate
+			OR = {
+				has_law_or_variant = law_type:law_right_to_associate
+				has_law_or_variant = law_type:law_factory_councils
+			}
 		}
 		effect = {
 			change_variable = { name = wind_of_liberalism_var add = 1 }
@@ -2277,6 +2282,7 @@ wien_industrialize = {#维也纳建设规划
 				months = -1
 			}
 		}
+		set_variable = { name = wien_industrialize_grace_var days = 30 }
 	}
 
 	outcome = {
@@ -2285,6 +2291,7 @@ wien_industrialize = {#维也纳建设规划
 		color = "gold_positive"
 		conclusion_desc = je_standard_completion_conclusion_desc
 		trigger = {
+			hidden_trigger = { NOT = { has_variable = wien_industrialize_grace_var } }
 			any_scope_state = {	
 				state_region = s:STATE_AUSTRIA
 				any_scope_building = {
@@ -2435,6 +2442,7 @@ budapest_industrialize = {#重建布达佩斯
 	}
 
 	immediate = {
+		set_variable = { name = budapest_industrialize_grace_var days = 30 }
 	}
 
 	outcome = {
@@ -2443,6 +2451,7 @@ budapest_industrialize = {#重建布达佩斯
 		color = "gold_positive"
 		conclusion_desc = je_standard_completion_conclusion_desc
 		trigger = {
+			hidden_trigger = { NOT = { has_variable = budapest_industrialize_grace_var } }
 			OR = {
 				trigger_if = {
 					limit = {

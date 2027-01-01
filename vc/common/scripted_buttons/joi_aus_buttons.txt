@@ -836,7 +836,7 @@ illyrian_crown_2_button = {#推行教育改革
 				OR = {
 					state_region = s:STATE_CROATIA
 					state_region = s:STATE_DALMATIA
-					state_region = s:STATE_DALMATIA
+					state_region = s:STATE_SLAVONIA
 					state_region = s:STATE_MONTENEGRO
 				}
 			}
@@ -893,7 +893,7 @@ illyrian_crown_3_button = {#推行土地改革
 				OR = {
 					state_region = s:STATE_CROATIA
 					state_region = s:STATE_DALMATIA
-					state_region = s:STATE_DALMATIA
+					state_region = s:STATE_SLAVONIA
 					state_region = s:STATE_MONTENEGRO
 				}
 			}
