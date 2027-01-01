@@ -2510,7 +2510,15 @@ REPLACE:je_acw_reincorporate = {
 					}
 				}
 			}
-			custom_tooltip_no_bullet = "joi_acw_reincorporate_state_completed"
+			if = {
+				limit = {
+					owner = { has_variable = csa_will_spawn_var }
+				}
+				custom_tooltip_no_bullet = "joi_acw_reincorporate_state_completed"
+			}
+			else = {
+				custom_tooltip_no_bullet = "joi_acw_reincorporate_state_completed_yankee"
+			}
 		}
 		else_if = {
 			limit = {
@@ -2529,7 +2537,15 @@ REPLACE:je_acw_reincorporate = {
 					}
 				}
 			}
-			custom_tooltip_no_bullet = "joi_acw_reincorporate_state_partial"
+			if = {
+				limit = {
+					owner = { has_variable = csa_will_spawn_var }
+				}
+				custom_tooltip_no_bullet = "joi_acw_reincorporate_state_partial"
+			}
+			else = {
+				custom_tooltip_no_bullet = "joi_acw_reincorporate_state_partial_yankee"
+			}
 		}
 		else_if = {
 			limit = {
@@ -2548,7 +2564,15 @@ REPLACE:je_acw_reincorporate = {
 					}
 				}
 			}
-			custom_tooltip_no_bullet = "joi_acw_reincorporate_state_not_completed"
+			if = {
+				limit = {
+					owner = { has_variable = csa_will_spawn_var }
+				}
+				custom_tooltip_no_bullet = "joi_acw_reincorporate_state_not_completed"
+			}
+			else = {
+				custom_tooltip_no_bullet = "joi_acw_reincorporate_state_not_completed_yankee"
+			}
 		}
 	}
 

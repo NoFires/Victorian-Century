@@ -6,10 +6,22 @@
             limit = {
                 has_variable_list = acw_dixie_states
             }
-            every_in_list = {
-                variable = acw_dixie_states
+            if = {
+                limit = {
+                    has_variable = csa_will_spawn_var
+                }
+                every_in_list = {
+                    variable = acw_dixie_states
 
-                custom_tooltip = "JOI_ACW_DIXIE_STATES_LIST_ENTRY" # for each print a line
+                    custom_tooltip = "JOI_ACW_DIXIE_STATES_LIST_ENTRY" # for each print a line
+                }
+            }
+            else = {
+                every_in_list = {
+                    variable = acw_dixie_states
+
+                    custom_tooltip = "JOI_ACW_YANKEE_STATES_LIST_ENTRY" # for each print a line
+                }
             }
         }
         # no empty state here

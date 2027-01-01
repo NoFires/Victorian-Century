@@ -1,6 +1,6 @@
 import unittest
 
-from test_mod import MOD, definition, script
+from test_mod import MOD, check_localization, definition, script
 
 
 class JournalTests(unittest.TestCase):
@@ -47,3 +47,76 @@ class JournalTests(unittest.TestCase):
         chain = definition(effects, "REPLACE:character_russia_ruler_succession_chain_effect")
         self.assertTrue(" ".join(chain.split()).endswith(
             "else = { owner ?= { trigger_event = { id = russia_monarchy.12 popup = yes } } }"))
+
+    def test_reincorporation_tooltips_follow_civil_war_branch(self):
+        values = script(MOD / "common/script_values/joi_flavor_values.txt")
+        yankee_fraction = " ".join(definition(values, "joi_yankee_loyalist_fraction").split())
+        self.assertIn('add = "loyalist_fraction(cu:yankee)"', yankee_fraction)
+
+        sgui = " ".join(definition(
+            script(MOD / "common/scripted_guis/joi_acw_reincorporate_sgui.txt"),
+            "joi_acw_reincoprorate_states_sgui",
+        ).split())
+        self.assertIn(
+            'if = { limit = { has_variable = csa_will_spawn_var } '
+            'every_in_list = { variable = acw_dixie_states '
+            'custom_tooltip = "JOI_ACW_DIXIE_STATES_LIST_ENTRY" } } '
+            'else = { every_in_list = { variable = acw_dixie_states '
+            'custom_tooltip = "JOI_ACW_YANKEE_STATES_LIST_ENTRY" } }',
+            sgui,
+        )
+
+        entry = " ".join(definition(
+            script(MOD / "common/journal_entries/united_states.txt"),
+            "REPLACE:je_acw_reincorporate",
+        ).split())
+        for state_key in (
+            "joi_acw_reincorporate_state_completed",
+            "joi_acw_reincorporate_state_partial",
+            "joi_acw_reincorporate_state_not_completed",
+        ):
+            self.assertIn(
+                f'if = {{ limit = {{ owner = {{ has_variable = csa_will_spawn_var }} }} '
+                f'custom_tooltip_no_bullet = "{state_key}" }} '
+                f'else = {{ custom_tooltip_no_bullet = "{state_key}_yankee" }}',
+                entry,
+            )
+
+        for language, rel in (
+            ("english", "localization/english/usa/usa_journal_entries_l_english.yml"),
+            ("simp_chinese", "localization/simp_chinese/usa/usa_journal_entries_l_simp_chinese.yml"),
+        ):
+            keys = check_localization((MOD / rel).read_bytes(), language)
+            tt = keys["JOI_ACW_REINCORPORATE_TT"]
+            self.assertIn(
+                "SelectLocalization(ROOT.GetCountry.MakeScope.Var('csa_will_spawn_var').IsSet,"
+                "'JOI_ACW_DIXIE_STATES_HEADER','JOI_ACW_YANKEE_STATES_HEADER')",
+                tt,
+            )
+            self.assertIn("joi_acw_reincoprorate_states_sgui", tt)
+
+            # Southern (CSA) branch keeps original Dixie header, list entry, and map tooltips.
+            self.assertIn("GetCulture('dixie').GetName", keys["JOI_ACW_DIXIE_STATES_HEADER"])
+            dixie_entry = keys["JOI_ACW_DIXIE_STATES_LIST_ENTRY"]
+            self.assertIn("$dixie$", dixie_entry)
+            self.assertIn("THIS.ScriptValue('dixie_loyalist_fraction')", dixie_entry)
+            self.assertIn("THIS.ScriptValue('joi_acw_reincorporate_dixie_loyalist_min')", dixie_entry)
+            self.assertNotIn("joi_yankee_loyalist_fraction", dixie_entry)
+
+            # Northern (FSA) branch switches header, culture label, checkbox, and percentage to Yankee.
+            self.assertIn("GetCulture('yankee').GetName", keys["JOI_ACW_YANKEE_STATES_HEADER"])
+            self.assertNotIn("GetCulture('dixie')", keys["JOI_ACW_YANKEE_STATES_HEADER"])
+            yankee_entry = keys["JOI_ACW_YANKEE_STATES_LIST_ENTRY"]
+            self.assertIn("$yankee$", yankee_entry)
+            self.assertNotIn("$dixie$", yankee_entry)
+            self.assertEqual(yankee_entry.count("THIS.ScriptValue('joi_yankee_loyalist_fraction')"), 2)
+            self.assertIn("THIS.ScriptValue('joi_acw_reincorporate_dixie_loyalist_min')", yankee_entry)
+            self.assertNotIn("dixie_loyalist_fraction", yankee_entry)
+
+            for base_key in (
+                "joi_acw_reincorporate_state_completed",
+                "joi_acw_reincorporate_state_partial",
+                "joi_acw_reincorporate_state_not_completed",
+            ):
+                self.assertIn("$JOI_ACW_DIXIE_STATES_LIST_ENTRY$", keys[base_key])
+                self.assertIn("$JOI_ACW_YANKEE_STATES_LIST_ENTRY$", keys[base_key + "_yankee"])
