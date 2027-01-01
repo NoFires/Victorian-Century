@@ -55,3 +55,20 @@ python tools/workshop.py v1.2.3 --commit $candidate --upload --description
 ```
 
 上传会直接替换条目内容，额外的介绍取自同一提交的[中文 BBCode](../workshop/description_zh_CN.bbcode)。脚本不更改标题、图片、标签和可见性。若无法定位游戏，在 Steam 游戏属性中浏览已安装文件，将其中的 game 文件夹作为 `--game` 参数传入。超时或回执异常时先查线上改动记录，再决定是否重试。
+
+## 音乐包独立版脚本更新
+
+[维多利亚世纪官方音乐包](https://steamcommunity.com/sharedfiles/filedetails/?id=3786340653) 同样可通过 [发布脚本](../tools/workshop.py) 的 `--music-pack` 模式在本机调用桌面 Steam 直推，音频文件无需进入 GitHub 仓库。
+
+```powershell
+# 1. 离线校验 12 语标题与 BBCode 描述（不连 Steam）
+python tools/workshop.py --music-pack --locales
+
+# 2. 仅同步全部 12 语标题与描述（不重传 1.7 GB 音频本体；按提示输入 3786340653 确认）
+python tools/workshop.py --music-pack --locales --upload
+
+# 3. 同步本地完整音乐包目录 + 经典封面 + 多语言（按已审候选提交原地比对非音频清单/内容，并校验 620 个 OGG 与曲目定义及 soundtrack.sha256 一致；支持 --commit <提交号>）
+python tools/workshop.py --music-pack --content "$env:USERPROFILE\Documents\Paradox Interactive\Victoria 3\mod\vc_music_pack_merged" --preview music-pack/thumbnail.png --locales --changenote "v2.0.0: ..." --upload
+```
+
+多语言清单位于 [workshop/music-pack/locales.json](../workshop/music-pack/locales.json)，`--content` 与 `--locales` 默认按 `HEAD`（或 `--commit` 指定提交）校验，工作区未提交修改不会混入候选基准。缺失必要资源、内容错版、混入未批准文件、空清单或重复/未对齐清单路径均会在连接 Steam 前拒绝；支持同时更新主缩略图（`--preview`）或追加预览画廊图片（`--add-previews <目录>`）。讨论区置顶帖由工坊网页维护，不在 Steamworks UGC API 范围内。

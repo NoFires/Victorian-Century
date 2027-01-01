@@ -1,0 +1,80 @@
+[
+  {
+    "code": "en",
+    "steam_language": "english",
+    "title": "Victorian Century Music Pack",
+    "file": "description_en.bbcode"
+  },
+  {
+    "code": "zh-Hans",
+    "steam_language": "schinese",
+    "title": "维多利亚世纪官方音乐包",
+    "file": "description_zh_CN.bbcode"
+  },
+  {
+    "code": "zh-Hant",
+    "steam_language": "tchinese",
+    "title": "維多利亞世紀官方音樂包",
+    "file": "description_zh_TW.bbcode"
+  },
+  {
+    "code": "ja",
+    "steam_language": "japanese",
+    "title": "Victorian Century 音楽パック (Victorian Century Music Pack)",
+    "file": "description_ja.bbcode"
+  },
+  {
+    "code": "ko",
+    "steam_language": "koreana",
+    "title": "Victorian Century 공식 음악 팩 (Victorian Century Music Pack)",
+    "file": "description_ko.bbcode"
+  },
+  {
+    "code": "fr",
+    "steam_language": "french",
+    "title": "Victorian Century Music Pack",
+    "file": "description_fr.bbcode"
+  },
+  {
+    "code": "de",
+    "steam_language": "german",
+    "title": "Victorian Century Music Pack",
+    "file": "description_de.bbcode"
+  },
+  {
+    "code": "es",
+    "steam_language": "spanish",
+    "title": "Victorian Century Music Pack",
+    "file": "description_es.bbcode"
+  },
+  {
+    "code": "es-419",
+    "steam_language": "latam",
+    "title": "Victorian Century Music Pack",
+    "file": "description_es.bbcode"
+  },
+  {
+    "code": "ru",
+    "steam_language": "russian",
+    "title": "Victorian Century Music Pack",
+    "file": "description_ru.bbcode"
+  },
+  {
+    "code": "pl",
+    "steam_language": "polish",
+    "title": "Victorian Century Music Pack",
+    "file": "description_pl.bbcode"
+  },
+  {
+    "code": "pt-BR",
+    "steam_language": "brazilian",
+    "title": "Victorian Century Music Pack",
+    "file": "description_pt_BR.bbcode"
+  },
+  {
+    "code": "tr",
+    "steam_language": "turkish",
+    "title": "Victorian Century Music Pack",
+    "file": "description_tr.bbcode"
+  }
+]

@@ -1,0 +1,6 @@
+dlc_vc_music = {
+	name = "Victorian Century Music Pack"
+	steam_id = "3786340653"
+	type = minor
+	priority = -2
+}

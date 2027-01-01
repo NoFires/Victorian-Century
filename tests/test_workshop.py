@@ -1,5 +1,7 @@
 import filecmp
+import hashlib
 import json
+import shutil
 import subprocess
 import tempfile
 import unittest
@@ -7,7 +9,18 @@ from pathlib import Path
 
 from unittest.mock import Mock, patch
 
-from tools.workshop import ITEM_ID, main, stage, stage_content, stage_files
+from tools.workshop import (
+    ITEM_ID,
+    MUSIC_PACK_ID,
+    collect_music_pack_candidate,
+    collect_music_track_audio,
+    main,
+    parse_soundtrack_manifest,
+    stage,
+    stage_content,
+    stage_files,
+    verify_music_pack_content,
+)
 
 
 class WorkshopTests(unittest.TestCase):
@@ -234,3 +247,291 @@ class WorkshopTests(unittest.TestCase):
             if source.is_file() and source.name != ".gitkeep":
                 target = self.out / "content" / source.relative_to(mod)
                 self.assertTrue(filecmp.cmp(source, target, shallow=False), source)
+
+    def build_music_pack_fixture(self):
+        ws = self.root / "workshop/music-pack"
+        ws.mkdir(parents=True, exist_ok=True)
+        (ws / "description_en.bbcode").write_text("[b]English desc[/b]\n", encoding="utf-8")
+        (ws / "description_zh_CN.bbcode").write_text("[b]中文介绍[/b]\n", encoding="utf-8")
+        (ws / "locales.json").write_text(json.dumps([
+            {"steam_language": "english", "title": "VC Music", "file": "description_en.bbcode"},
+            {"steam_language": "schinese", "title": "维多利亚世纪音乐包", "file": "description_zh_CN.bbcode"},
+        ]), encoding="utf-8")
+
+        audio_bytes = b"OggS-mock-audio-01"
+        audio_sha = hashlib.sha256(audio_bytes).hexdigest()
+        rel_audio = "soundtrack/joi_gbr_music/joi_gbr_01.ogg"
+        (self.root / "workshop/soundtrack.sha256").write_text(
+            f"{audio_sha}  {rel_audio}\n", encoding="utf-8")
+
+        repo_pack = self.root / "music-pack"
+        if repo_pack.exists():
+            shutil.rmtree(repo_pack)
+        (repo_pack / ".metadata").mkdir(parents=True)
+        (repo_pack / ".metadata/metadata.json").write_text(json.dumps({
+            "name": "Victorian Century Music Pack",
+            "id": "vc_music_pack_merged",
+            "version": "2.0.0",
+        }), encoding="utf-8")
+        (repo_pack / "CREDITS.md").write_text("# Credits\n", encoding="utf-8")
+        (repo_pack / "dlc/dlc_vc_music").mkdir(parents=True)
+        (repo_pack / "dlc/dlc_vc_music/dlc_vc_music.dlc").write_text("name = dlc_vc_music\n", encoding="utf-8")
+        (repo_pack / "gfx/interface/icons/dlc_icons").mkdir(parents=True)
+        (repo_pack / "gfx/interface/icons/dlc_icons/dlc_vc_music.dds").write_bytes(b"DDS \x7c\x00\x00\x00")
+        (repo_pack / "localization/english/replace").mkdir(parents=True)
+        (repo_pack / "localization/english/replace/vc_music_pack_l_english.yml").write_text(
+            "\ufeffl_english:\n dlc_vc_music: \"VC Music\"\n", encoding="utf-8")
+        (repo_pack / "music").mkdir(parents=True)
+        (repo_pack / "music/joi_gbr_bgm.txt").write_text(
+            f'joi_gbr_mood_tr_01 = {{\n\tmusic = "file:/{rel_audio}"\n\tname = "joi_gbr_tr_01"\n}}\n',
+            encoding="utf-8",
+        )
+        (repo_pack / "thumbnail.png").write_bytes(b"\x89PNG\r\n\x1a\n1234")
+
+        local_pack = self.root / "local_music_build"
+        if local_pack.exists():
+            shutil.rmtree(local_pack)
+        shutil.copytree(repo_pack, local_pack)
+        (local_pack / "soundtrack/joi_gbr_music").mkdir(parents=True)
+        (local_pack / rel_audio).write_bytes(audio_bytes)
+        return repo_pack, local_pack, audio_bytes, audio_sha, rel_audio
+
+    def test_music_pack_repository_candidate(self):
+        root = Path(__file__).resolve().parents[1]
+        non_audio = collect_music_pack_candidate(root / "music-pack")
+        defined_audio = collect_music_track_audio(root / "music-pack/music")
+        manifest = parse_soundtrack_manifest(root / "workshop/soundtrack.sha256")
+        self.assertGreaterEqual(len(non_audio), 60)
+        self.assertEqual(defined_audio, set(manifest))
+
+    @patch("tools.workshop.steam_api")
+    def test_music_pack_locales_and_assets(self, connect):
+        repo_pack, local_pack, audio_bytes, _audio_sha, rel_audio = self.build_music_pack_fixture()
+        commit1 = self.commit()
+
+        thumb = self.root / "thumb.png"
+        thumb.write_bytes(b"\x89PNG\r\n\x1a\n1234")
+        previews = self.root / "previews"
+        previews.mkdir()
+        (previews / "01.jpg").write_bytes(b"\xff\xd8\xff\xd9")
+
+        # Offline dry-run must never contact Steam
+        main(self.root, ["--music-pack", "--locales", "--content", str(local_pack),
+                         "--preview", str(thumb), "--add-previews", str(previews)])
+        connect.assert_not_called()
+
+        # Uncommitted workspace edits must not affect HEAD candidate verification
+        (repo_pack / "CREDITS.md").write_text("# Dirty uncommitted edit\n", encoding="utf-8")
+        (self.root / "workshop/music-pack/description_en.bbcode").write_text("[b]Dirty[/b]\n", encoding="utf-8")
+        main(self.root, ["--music-pack", "--locales", "--content", str(local_pack)])
+        connect.assert_not_called()
+
+        # Committing a new candidate lets --commit target the previous approved commit
+        commit2 = self.commit()
+        with self.assertRaisesRegex(ValueError, "Content mismatch"):
+            main(self.root, ["--music-pack", "--content", str(local_pack)])
+        main(self.root, ["--music-pack", "--locales", "--content", str(local_pack), "--commit", commit1])
+        self.assertNotEqual(commit1, commit2)
+        connect.assert_not_called()
+
+        # --commit without --content or --locales is rejected
+        with self.assertRaises(SystemExit):
+            main(self.root, ["--music-pack", "--preview", str(thumb), "--commit", commit1])
+
+        # Repo music-pack/ directory itself must not be passed as --content
+        with self.assertRaisesRegex(ValueError, "local build folder"):
+            main(self.root, ["--music-pack", "--content", str(repo_pack), "--commit", commit1])
+
+        # Thumbnail > 1MB must be rejected
+        big_thumb = self.root / "big_thumb.png"
+        big_thumb.write_bytes(b"\x89PNG" + b"0" * (1024 * 1024 + 10))
+        with self.assertRaisesRegex(ValueError, "size out of range"):
+            main(self.root, ["--music-pack", "--preview", str(big_thumb)])
+
+        # Wrong confirmation aborts offline
+        with patch("builtins.input", return_value="no"), self.assertRaises(SystemExit):
+            main(self.root, ["--music-pack", "--locales", "--commit", commit1, "--upload"])
+        connect.assert_not_called()
+
+        # Upload executes 2 language submissions; content/preview attached only on the first
+        def complete(utils, call, ptr, size, event, failed):
+            ptr._obj.result = 1
+            ptr._obj.item = MUSIC_PACK_ID
+            return True
+
+        api = connect.return_value
+        api.SteamAPI_ISteamUtils_GetAPICallResult.side_effect = complete
+        with patch("builtins.input", return_value=str(MUSIC_PACK_ID)):
+            main(self.root, ["--music-pack", "--locales", "--content", str(local_pack),
+                             "--commit", commit1, "--preview", str(thumb), "--add-previews", str(previews),
+                             "--changenote", "v2.0.0 sync", "--upload"])
+        self.assertEqual(api.SteamAPI_ISteamUGC_StartItemUpdate.call_count, 2)
+        self.assertEqual(api.SteamAPI_ISteamUGC_SetItemContent.call_count, 1)
+        self.assertEqual(api.SteamAPI_ISteamUGC_SetItemPreview.call_count, 1)
+        self.assertEqual(api.SteamAPI_ISteamUGC_AddItemPreviewFile.call_count, 1)
+        langs = [c.args[-1] for c in api.SteamAPI_ISteamUGC_SetItemUpdateLanguage.call_args_list]
+        self.assertEqual(langs, [b"english", b"schinese"])
+        titles = [c.args[-1] for c in api.SteamAPI_ISteamUGC_SetItemTitle.call_args_list]
+        self.assertEqual(titles, [b"VC Music", "维多利亚世纪音乐包".encode("utf-8")])
+        notes = [c.args[-1] for c in api.SteamAPI_ISteamUGC_SubmitItemUpdate.call_args_list]
+        self.assertEqual(notes, [b"v2.0.0 sync", b""])
+        api.SteamAPI_Shutdown.assert_called_once()
+        self.assertEqual((local_pack / rel_audio).read_bytes(), audio_bytes)
+
+    @patch("tools.workshop.steam_api")
+    def test_music_pack_rejects_unapproved_missing_or_mismatched_files(self, connect):
+        _repo_pack, local_pack, audio_bytes, _audio_sha, rel_audio = self.build_music_pack_fixture()
+        self.commit()
+
+        # Combined review counterexample: matching audio + wrong mod id + empty music/demo.txt
+        # + extra logs/error.log + missing dlc/localization/CREDITS.md
+        bad_combo = self.root / "bad_combo_build"
+        (bad_combo / ".metadata").mkdir(parents=True)
+        (bad_combo / ".metadata/metadata.json").write_text(json.dumps({
+            "name": "Victorian Century Music Pack",
+            "id": "wrong_mod_id",
+            "version": "2.0.0",
+        }), encoding="utf-8")
+        (bad_combo / "music").mkdir()
+        (bad_combo / "music/demo.txt").write_text("", encoding="utf-8")
+        (bad_combo / "logs").mkdir()
+        (bad_combo / "logs/error.log").write_text("boom", encoding="utf-8")
+        (bad_combo / "soundtrack/joi_gbr_music").mkdir(parents=True)
+        (bad_combo / rel_audio).write_bytes(audio_bytes)
+        with self.assertRaisesRegex(ValueError, "non-audio release file"):
+            main(self.root, ["--music-pack", "--content", str(bad_combo), "--upload"])
+
+        # Wrong mod ID / mismatched metadata.json content
+        meta_file = local_pack / ".metadata/metadata.json"
+        orig_meta = meta_file.read_bytes()
+        meta_file.write_text(json.dumps({
+            "name": "Victorian Century Music Pack",
+            "id": "wrong_mod_id",
+            "version": "2.0.0",
+        }), encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "Content mismatch"):
+            main(self.root, ["--music-pack", "--content", str(local_pack), "--upload"])
+        meta_file.write_bytes(orig_meta)
+
+        # Emptied music/*.txt content
+        bgm_file = local_pack / "music/joi_gbr_bgm.txt"
+        orig_bgm = bgm_file.read_bytes()
+        bgm_file.write_text("", encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "Content mismatch"):
+            main(self.root, ["--music-pack", "--content", str(local_pack), "--upload"])
+        bgm_file.write_bytes(orig_bgm)
+
+        # Extra unapproved file (logs/error.log)
+        (local_pack / "logs").mkdir()
+        (local_pack / "logs/error.log").write_text("trace", encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "unapproved file"):
+            main(self.root, ["--music-pack", "--content", str(local_pack), "--upload"])
+        (local_pack / "logs/error.log").unlink()
+
+        # Extra empty unapproved directory (logs/)
+        with self.assertRaisesRegex(ValueError, "Unexpected directory"):
+            main(self.root, ["--music-pack", "--content", str(local_pack), "--upload"])
+        (local_pack / "logs").rmdir()
+
+        # Missing required non-audio assets (CREDITS.md, DLC badge, localization)
+        for rel_missing in (
+            "CREDITS.md",
+            "dlc/dlc_vc_music/dlc_vc_music.dlc",
+            "gfx/interface/icons/dlc_icons/dlc_vc_music.dds",
+            "localization/english/replace/vc_music_pack_l_english.yml",
+        ):
+            target = local_pack / rel_missing
+            backup = target.read_bytes()
+            target.unlink()
+            with self.assertRaisesRegex(ValueError, "Missing .* non-audio"):
+                main(self.root, ["--music-pack", "--content", str(local_pack), "--upload"])
+            target.write_bytes(backup)
+
+        # gui/ directory must be rejected
+        (local_pack / "gui").mkdir()
+        with self.assertRaisesRegex(ValueError, "gui/"):
+            main(self.root, ["--music-pack", "--content", str(local_pack), "--upload"])
+        (local_pack / "gui").rmdir()
+
+        # Audio SHA-256 mismatch and extra audio file must be rejected
+        (local_pack / rel_audio).write_bytes(b"corrupted")
+        with self.assertRaisesRegex(ValueError, "SHA-256 mismatch"):
+            main(self.root, ["--music-pack", "--content", str(local_pack), "--upload"])
+        (local_pack / rel_audio).write_bytes(audio_bytes)
+
+        extra_audio = local_pack / "soundtrack/joi_gbr_music/extra.ogg"
+        extra_audio.write_bytes(b"OggS-extra")
+        with self.assertRaisesRegex(ValueError, "extra audio"):
+            main(self.root, ["--music-pack", "--content", str(local_pack), "--upload"])
+        extra_audio.unlink()
+
+        # Clean directory still passes offline dry-run
+        main(self.root, ["--music-pack", "--content", str(local_pack)])
+        connect.assert_not_called()
+
+    @patch("tools.workshop.steam_api")
+    def test_music_pack_rejects_empty_duplicate_or_mismatched_manifest(self, connect):
+        repo_pack, local_pack, audio_bytes, audio_sha, rel_audio = self.build_music_pack_fixture()
+        manifest = self.root / "workshop/soundtrack.sha256"
+
+        # 1. Empty manifest paired with empty soundtrack/ must fail
+        manifest.write_text("", encoding="utf-8")
+        self.commit()
+        empty_audio_pack = self.root / "empty_audio_pack"
+        shutil.copytree(repo_pack, empty_audio_pack)
+        (empty_audio_pack / "soundtrack").mkdir()
+        with self.assertRaisesRegex(ValueError, "empty"):
+            main(self.root, ["--music-pack", "--content", str(empty_audio_pack), "--upload"])
+        with self.assertRaisesRegex(ValueError, "empty"):
+            verify_music_pack_content(self.root, empty_audio_pack)
+
+        # 2. Duplicate manifest entry must fail
+        manifest.write_text(f"{audio_sha}  {rel_audio}\n{audio_sha}  {rel_audio}\n", encoding="utf-8")
+        self.commit()
+        with self.assertRaisesRegex(ValueError, "Duplicate path"):
+            main(self.root, ["--music-pack", "--content", str(local_pack), "--upload"])
+
+        # 3. Invalid digest format must fail
+        manifest.write_text(f"not-a-sha256  {rel_audio}\n", encoding="utf-8")
+        self.commit()
+        with self.assertRaisesRegex(ValueError, "Invalid SHA-256"):
+            main(self.root, ["--music-pack", "--content", str(local_pack), "--upload"])
+
+        # 4. Track defined in music/*.txt missing from BOTH manifest and soundtrack/ must fail
+        rel_audio2 = "soundtrack/joi_gbr_music/joi_gbr_02.ogg"
+        bgm_two_tracks = (
+            f'joi_gbr_mood_tr_01 = {{\n\tmusic = "file:/{rel_audio}"\n\tname = "joi_gbr_tr_01"\n}}\n'
+            f'joi_gbr_mood_tr_02 = {{\n\tmusic = "file:/{rel_audio2}"\n\tname = "joi_gbr_tr_02"\n}}\n'
+        )
+        (repo_pack / "music/joi_gbr_bgm.txt").write_text(bgm_two_tracks, encoding="utf-8")
+        (local_pack / "music/joi_gbr_bgm.txt").write_text(bgm_two_tracks, encoding="utf-8")
+        manifest.write_text(f"{audio_sha}  {rel_audio}\n", encoding="utf-8")
+        self.commit()
+        with self.assertRaisesRegex(ValueError, "missing 1 track"):
+            main(self.root, ["--music-pack", "--content", str(local_pack), "--upload"])
+
+        # 5. Extra track present in BOTH manifest and soundtrack/ but unreferenced in music/*.txt must fail
+        bgm_one_track = (
+            f'joi_gbr_mood_tr_01 = {{\n\tmusic = "file:/{rel_audio}"\n\tname = "joi_gbr_tr_01"\n}}\n'
+        )
+        (repo_pack / "music/joi_gbr_bgm.txt").write_text(bgm_one_track, encoding="utf-8")
+        (local_pack / "music/joi_gbr_bgm.txt").write_text(bgm_one_track, encoding="utf-8")
+        audio2_bytes = b"OggS-mock-audio-02"
+        audio2_sha = hashlib.sha256(audio2_bytes).hexdigest()
+        (local_pack / rel_audio2).write_bytes(audio2_bytes)
+        manifest.write_text(
+            f"{audio_sha}  {rel_audio}\n{audio2_sha}  {rel_audio2}\n", encoding="utf-8")
+        self.commit()
+        with self.assertRaisesRegex(ValueError, "unreferenced track"):
+            main(self.root, ["--music-pack", "--content", str(local_pack), "--upload"])
+
+        # 6. Candidate music/*.txt with no track audio definitions must fail
+        (local_pack / rel_audio2).unlink()
+        (repo_pack / "music/joi_gbr_bgm.txt").write_text("# empty\n", encoding="utf-8")
+        (local_pack / "music/joi_gbr_bgm.txt").write_text("# empty\n", encoding="utf-8")
+        manifest.write_text(f"{audio_sha}  {rel_audio}\n", encoding="utf-8")
+        self.commit()
+        with self.assertRaisesRegex(ValueError, "No track audio definitions"):
+            main(self.root, ["--music-pack", "--content", str(local_pack), "--upload"])
+
+        connect.assert_not_called()
