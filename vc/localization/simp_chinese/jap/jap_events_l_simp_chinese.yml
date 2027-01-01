@@ -132,7 +132,7 @@
  #
  joi_flavor_jap.24.t: "江户开城"
  joi_flavor_jap.24.d: "战局对[GetInterestGroupVariant('ig_landowners',GetPlayer).GetName]的军队越发不利，江户城内的幕府官员已经开始对朝廷军队的进军感到恐惧，并面见[SCOPE.sCharacter('intelligentsia_ig_leader').GetLastName]，表示愿意献出江户并投降，"
- joi_flavor_jap.24.f: "前征夷大将军带着尊敬与羞愧向[SCOPE.GetRootScope.GetCountry.GetCapital.GetCityHubName]行礼，将自己的住所及权力宝座——雄伟的江户城堡——交给了重新掌权的[SCOPE.GetRootScope.GetCountry.GetCapital.GetCityHubName]。改造工作马上就要开始；一座辉煌的皇宫将取代这座老城堡；尽管外观将与京都的前皇居大同小异，但[SCOPE.GetRootScope.GetCountry.GetCapital.GetCityHubName]计划将日本丰富的装饰传统与陌生的西方时尚结合起来。或许这就是对[ROOT.GetCountry.GetName]未来的一种隐喻。"
+ joi_flavor_jap.24.f: "前征夷大将军带着尊敬与羞愧向[ROOT.GetCountry.GetRuler.GetPrimaryRoleTitle]行礼，将自己的住所及权力宝座——雄伟的江户城堡——交给了重新掌权的[ROOT.GetCountry.GetRuler.GetPrimaryRoleTitle]。改造工作马上就要开始；一座辉煌的皇宫将取代这座老城堡；尽管外观将与京都的前皇居大同小异，但[ROOT.GetCountry.GetRuler.GetPrimaryRoleTitle]计划将日本丰富的装饰传统与陌生的西方时尚结合起来。或许这就是对[ROOT.GetCountry.GetName]未来的一种隐喻。"
  joi_flavor_jap.24.a: "这明显是幕府的空城计。"
  joi_flavor_jap.24.b: "胜利属于[ROOT.GetCountry.GetRuler.GetPrimaryRoleTitle]陛下！"
  #

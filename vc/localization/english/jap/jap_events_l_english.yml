@@ -131,7 +131,7 @@
 
     joi_flavor_jap.24.t: "Surrender of Edo"
     joi_flavor_jap.24.d: "With [GetInterestGroupVariant('ig_landowners',GetPlayer).GetName] forces retreating, Edo's officials offer the city to imperial commander [SCOPE.sCharacter('intelligentsia_ig_leader').GetLastName]."
-    joi_flavor_jap.24.f: "The former shōgun bows before [SCOPE.GetRootScope.GetCountry.GetCapital.GetCityHubName], surrendering Edo Castle—soon to become an imperial palace blending Japanese tradition with Western motifs. Perhaps this hybrid design foretells [ROOT.GetCountry.GetName]'s future."
+    joi_flavor_jap.24.f: "The former shōgun bows before [ROOT.GetCountry.GetRuler.GetPrimaryRoleTitle], surrendering Edo Castle—soon to become an imperial palace blending Japanese tradition with Western motifs. Perhaps this hybrid design foretells [ROOT.GetCountry.GetName]'s future."
     joi_flavor_jap.24.a: "This is clearly a bakufu stratagem."
     joi_flavor_jap.24.b: "Victory belongs to the [ROOT.GetCountry.GetRuler.GetPrimaryRoleTitle]!"
 

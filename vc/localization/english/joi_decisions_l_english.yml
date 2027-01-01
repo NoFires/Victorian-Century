@@ -19,18 +19,18 @@
 
 
     # Naval Treaty
-    deutsch_abrogation_of_the_naval_treaty: "Revisiting the Anglo-German Naval Agreement"
-    deutsch_abrogation_of_the_naval_treaty_desc: "The 1935 Naval Agreement that limited our fleet to 35% of Britain's strength was always a temporary measure. Now, as the Kriegsmarine's new Bismarck-class battleships take shape in Wilhelmshaven's docks, we must negotiate from strength. A new maritime understanding could secure British neutrality while allowing our rightful naval expansion."
-    deutsch_abrogation_of_the_naval_treaty_tt: "London may accept revised ratios if we offer economic concessions in return."
-    deutsch_abrogation_of_the_naval_treaty_single: "Denounce the Naval Restrictions"
-    deutsch_abrogation_of_the_naval_treaty_single_desc: "The time for compromise has passed. As the Führer declared at the launch of Tirpitz: 'No power on earth can dictate what weapons Germany may possess!' We will build what we need to secure our Lebensraum, regardless of London's protests."
-    deutsch_abrogation_of_the_naval_treaty_single_tt: "This bold action will trigger international condemnation but free our naval construction."
+    deutsch_abrogation_of_the_naval_treaty: "Renegotiate the Naval Armament Treaty"
+    deutsch_abrogation_of_the_naval_treaty_desc: "As our national strength grows and our international standing rises, the naval agreement once signed to win London's trust is clearly no longer fitting. Let us proceed from a position of strength and pledge a lasting treaty of friendship in exchange for lifting the naval armament restrictions placed upon us."
+    deutsch_abrogation_of_the_naval_treaty_tt: "Great Britain will agree to abrogate the current naval treaty and replace it with a lasting treaty of friendship."
+    deutsch_abrogation_of_the_naval_treaty_single: "Unilaterally Abrogate the Naval Armament Treaty"
+    deutsch_abrogation_of_the_naval_treaty_single_desc: "Britain's standing is no longer sufficient to bind us to this naval treaty. Though doing so may invite international infamy, the interests of our nation demand that this treaty be declared void."
+    deutsch_abrogation_of_the_naval_treaty_single_tt: "Our nation will declare the unilateral abrogation of the naval armament treaty."
 
     # Territorial Expansion
-    expand_deutsche_reich_states_to_poland: "Incorporate the Polish Corridor"
-    expand_deutsche_reich_states_to_poland_desc: "Danzig and the Vistula lands have been German in culture and commerce for centuries, despite Warsaw's claims. By granting Reichsprotektorat status to West Prussia and Posen, we can begin the process of Heim ins Reich - bringing these lost territories back into the German fold through careful settlement policies and economic integration."
-    expand_deutsche_reich_states_to_aus: "Anschluss: Complete German Unification"
-    expand_deutsche_reich_states_to_aus_desc: "The Austrian Germans have waited twenty years to rejoin their fatherland. As the birthplace of our Führer and the cultural heart of Greater Germany, these Alpine provinces must be fully integrated as Reichsgaue, with their citizens granted full rights under the Nuremberg Laws."
+    expand_deutsche_reich_states_to_poland: "Extend Imperial State Status to Poland"
+    expand_deutsche_reich_states_to_poland_desc: "The Imperial government has long held a proposal to formally incorporate the Polish territories into the German Empire. Although the peoples there differ greatly from the Germans, given the Empire's increasingly enlightened policy toward nationalities, parliament will surely not refuse the request to grant the Polish provinces the status of Imperial States."
+    expand_deutsche_reich_states_to_aus: "Grant Statehood to German Territories"
+    expand_deutsche_reich_states_to_aus_desc: "New states that once belonged to the German Confederation have returned to the embrace of Germany. Under the Constitution, all provinces of the German Confederation rightfully belong as equal parts of the German nation as a whole. We have every legitimate ground to grant the Germans of these territories full and equal rights and to proclaim their status as Imperial States."
 
     # Private Investment
     joi_disable_private_investment: "Disable Private Investment"

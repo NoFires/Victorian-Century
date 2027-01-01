@@ -13,7 +13,7 @@
  her_majestys_government_failure_header: "#title #B Monarchy#! Forced into Exile:\n#!"
  her_majestys_government_on_failure_header: "#title #B His Majesty's Government#! Flees the Homeland:\n#!$EFFECT$"
  her_majestys_government_failure_conclusion_desc: "His Majesty's Government Has Fled the Homeland"
- uk_parliament_westminster_completion_header: "#title #B Monarchy Abolished:\n#!"
+ uk_parliament_westminster_completion_header: "#title #B Monarchy Abolished:\n#!#!"
  uk_parliament_westminster_on_completion_header: "#title Supporters of the #B Monarchy#! Begin Rioting:\n#!$EFFECT$"
  uk_parliament_westminster_failure_header: "#title #B Constitutional Government#! Abolished:\n#!"
  uk_parliament_westminster_on_failure_header: "#title Supporters of #B Constitutional Government#! Begin Rioting:\n#!$EFFECT$"

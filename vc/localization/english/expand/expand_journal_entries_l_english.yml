@@ -128,7 +128,7 @@
 
     # Railway Act
     law_of_railway:0 "Railway Act"
-    law_of_railway_reason:0 "#bold In 1814, [glossary_joi_george_stephenson]’s ‘Rocket’#! inaugurated the railway age—the crowning achievement of the Industrial Revolution. Nations now race to lay tracks, and [ROOT.GetName] must not lag behind.\n\nOur [GetInterestGroupVariant('ig_industrialists',GetPlayer).GetName] protest that private capital alone cannot blanket the nation with rails. The [concept_government] must pass this act to #bold subsidize and regulate#! this vital industry."
+    law_of_railway_reason:0 "#bold In 1814, [glossary_joi_george_stephenson]’s ‘Rocket’#! inaugurated the railway age—the crowning achievement of the Industrial Revolution. Nations now race to lay tracks, and [ROOT.GetCountry.GetName] must not lag behind.\n\nOur [GetInterestGroupVariant('ig_industrialists',GetPlayer).GetName] protest that private capital alone cannot blanket the nation with rails. The [concept_government] must pass this act to #bold subsidize and regulate#! this vital industry."
     law_of_railway_possible_tt:0 "Requires an existing #bold railway#! [concept_company] or prior enactment."
     law_of_railway_fail_tt:0 "No #bold railway#! [concept_building] companies exist."
 
@@ -221,7 +221,7 @@
     erfurter_union_success_tt:0 "Our nation shall unite the North German states under the Erfurt Union!"
     anglo_german_naval_treaty_event_tt:0 "If relations with Britain remain cordial, this treaty may later be renegotiated."
 
-    deutsch_frankfurter_nationalversammlung_journal_has_finish:0 "This country has experienced the #variable Frankfurt National Assembly#! [concept_journal_entry]。\nIt triggers if any German state:\n•[SCOPE.GetRootScope.GetCountry.GetCustom('joi_nationalism_tech_researched_checkbox')] Researched #v Nationalism#! [concept_technology]\n•[SCOPE.GetRootScope.GetCountry.GetCustom('joi_spring_time_of_people_checkbox')]Has experienced #v Springtime of the Peoples#! [concept_journal_entry]\n•[SCOPE.GetRootScope.GetCountry.GetCustom('joi_deutsch_bundestag_checkbox')]Has #v German Confederation#! [concept_journal_entry]"
+    deutsch_frankfurter_nationalversammlung_journal_has_finish:0 "This country has experienced the #variable Frankfurt National Assembly#! [concept_journal_entry].\nIt triggers if any German state:\n•[SCOPE.GetRootScope.GetCountry.GetCustom('joi_nationalism_tech_researched_checkbox')] Researched #v Nationalism#! [concept_technology]\n•[SCOPE.GetRootScope.GetCountry.GetCustom('joi_spring_time_of_people_checkbox')]Has experienced #v Springtime of the Peoples#! [concept_journal_entry]\n•[SCOPE.GetRootScope.GetCountry.GetCustom('joi_deutsch_bundestag_checkbox')]Has #v German Confederation#! [concept_journal_entry]"
     joi_this_unticked:0 "@simple_box!"
     joi_this_ticked:0 "@green_checkmark_box!"
     has_elfter_union_of_prussia:0 "Must have experienced the #variable Erfurt Union#!."
@@ -230,15 +230,15 @@
     # Holy Land Crisis (Crimean War flavor)
     defend_the_holy_city:0 "Defend the Holy City"
     defend_the_holy_city_reason:0 "The Tsar of [SCOPE.sCountry('RUS_scope').GetName], self-styled #B 'Protector of Orthodoxy'#!, has launched a full-scale invasion. His armies cross the Danube, his fleets enter the Bosphorus—all to seize #V Jerusalem, the holy city of Islam#!.\n\nSince #V Selim the Grim#! took Jerusalem from the Mamluks in 1517, its guardianship has been ours. Here, #V Prophet Muhammad#! received Allah's commandments; here, [ROOT.GetCountry.GetRuler.GetFirstName][ROOT.GetCountry.GetRuler.GetPrimaryRoleTitle] bears the title #B 'Custodian of the Holy Cities'#!. We #B cannot permit#! our ancient foe to defile this sanctity!"
-    defend_the_holy_city_status:0 "#B #O Defend our sovereignty over Jerusalem!#!"
+    defend_the_holy_city_status:0 "#B #O Defend our sovereignty over Jerusalem!#!#!"
 
     protect_the_holy_city:0 "Reclaim the Holy City"
     protect_the_holy_city_reason:0 "#B The hour of glory is at hand#!. After centuries of weakening [SCOPE.sCountry('TUR_scope').GetName], our southern foe lies prostrate. [ROOT.GetCountry.GetName] now claims guardianship of Jerusalem—and with it, dominance over the Mediterranean.\n\nBy decree of #B [ROOT.GetCountry.GetRuler.GetFirstName][ROOT.GetCountry.GetRuler.GetPrimaryRoleTitle], Autocrat of All Russia, Grand Duke of Finland, King of Poland, and Protector of Orthodoxy#!, our armies shall revive the #B spirit of the Crusades#! and #V restore the Promised Land to God's fold#!."
-    protect_the_holy_city_status:0 "#B #P Seize Jerusalem, the Promised Land!#!"
+    protect_the_holy_city_status:0 "#B #P Seize Jerusalem, the Promised Land!#!#!"
 
     holy_city_crisis:0 "Holy Land Crisis"
     holy_city_crisis_reason:0 "[SCOPE.sCountry('RUS_scope').GetName]'s claim to #v Jerusalem#! has ignited a European war. Since the #v Napoleonic Wars#!, the Tsar—that so-called #v 'Gendarme of Europe'#!—has meddled in our affairs while coveting the East.\n\nNow is the time to show #b who rules the Continent#!. We must aid [SCOPE.sCountry('TUR_scope').GetName] and #b teach the Russians their place#!—lest their power reach the Mediterranean unchallenged."
-    holy_city_crisis_status:0 "#B #P Curb Russian influence in the Near East!#!"
+    holy_city_crisis_status:0 "#B #P Curb Russian influence in the Near East!#!#!"
     claiming_the_right_of_holy_places_possible_tt:0 "Completed #V 'Peter the Great's Testament: Pacify the Steppe'#! [Concept('concept_journal_entry', '$concept_journal_entries|q$')]."
     claiming_the_right_of_holy_places_taken_tt:0 "We shall claim guardianship of Jerusalem from the Ottomans.\nWarning: This may provoke Great Power intervention!"
 

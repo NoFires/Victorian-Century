@@ -329,7 +329,7 @@
  status_gbr_landowners_pm:0 "#white #B 最高贵的#italic [GetInterestGroupVariant('ig_landowners',GetPlayer).GetLeader.GetFullName]勋爵#!是现任[Concept('concept_prime_minister', '$concept_prime_minister|q$')]#!#!"
  status_gbr_farmers_pm:0 "#green #B 尊敬的#italic [GetInterestGroupVariant('ig_rural_folk',GetPlayer).GetLeader.GetFullName]阁下#!是现任[Concept('concept_prime_minister', '$concept_prime_minister|q$')]#!#!"
  status_gbr_bourgeoisie_pm:0 "#blue #B 尊敬的#italic [GetInterestGroupVariant('ig_petty_bourgeoisie',GetPlayer).GetLeader.GetFullName]爵士#!是现任[Concept('concept_prime_minister', '$concept_prime_minister|q$')]#!#!"
- status_gbr_devout_pm:0 "#light_green 非常尊敬的#italic [GetInterestGroupVariant('ig_devout',GetPlayer).GetLeader.GetFullName]殿下#!是现任[Concept('concept_prime_minister', '$concept_prime_minister|q$')]#!#!"
+ status_gbr_devout_pm:0 "#light_green 非常尊敬的#italic [GetInterestGroupVariant('ig_devout',GetPlayer).GetLeader.GetFullName]殿下#!是现任[Concept('concept_prime_minister', '$concept_prime_minister|q$')]#!"
  status_gbr_industrialists_pm:0 "#gold #B 最尊敬的#italic [GetInterestGroupVariant('ig_industrialists',GetPlayer).GetLeader.GetFullName]爵士#!是现任[Concept('concept_prime_minister', '$concept_prime_minister|q$')]#!#!"
  status_gbr_armyforce_pm:0 "#darker_white #B 最尊贵的#italic [GetInterestGroupVariant('ig_armed_forces',GetPlayer).GetLeader.GetFullName]殿下#!是现任[Concept('concept_prime_minister', '$concept_prime_minister|q$')]#!#!"
  status_gbr_intelligentsia_pm:0 "#yellow #B 尊敬的#italic [GetInterestGroupVariant('ig_intelligentsia',GetPlayer).GetLeader.GetFullName]阁下#!是现任[Concept('concept_prime_minister', '$concept_prime_minister|q$')]#!#!"

@@ -3,7 +3,7 @@
  russia_monarchy.1.b: "愿他长久统治！"
  joi_flavor_rus.1.t: "彼得大帝的遗嘱"
  joi_flavor_rus.1.d: "一份来自于[ROOT.GetCountry.GetName]最伟大的皇帝，#variable 彼得一世#!的遗嘱的传承如今到了[ROOT.GetCountry.GetRuler.GetPrimaryRoleTitle][ROOT.GetCountry.GetRuler.GetFirstName]的手中..."
- joi_flavor_rus.1.f: "“使[ROOT.GetCountry.GetName]长期保持战争状态，使士兵常备不懈，使它不断为增强国家财政和改进陆军作出努力。挑选最有利的时机发动进攻，求得俄国的利益、扩张和日益繁荣...用一切可能手段，从欧洲最聪明的人中网罗名人，以便助益俄国人，损害别国而不自损。”\n\n“尽量多地占领[SCOPE.sCountry('SWE_scope').GetName]国土，并诱其进攻我们，以便我们有借口征服瑞典；为此我们必须把丹麦和瑞典隔离，并助长它们之间的争斗...优先与[SCOPE.sCountry('GBR_scope').GetName]结盟通商，并建立我们之间商品和海员的持续交流，这将有利于我们的航海和贸易...并沿波罗的海不断向北扩张，并沿黑海向南扩张。”\n\n“尽可能迫近君士坦丁堡和印度，谁统治那里，谁就将是世界真正的主宰；因此要挑起边疆的战争，不仅在土耳其，而且在波斯。”\n\n“而在#bold 肢解瑞典，灭亡波斯，粉碎波兰，征服土耳其后#!，我军业已会师，黑海和波罗的海由我们的舰只护卫之后，我们必须分别地并极为秘密地首先向凡尔塞宫，然后向维也纳朝廷提出建议，与它们分享全球帝国。”\n\n“我们要#bold 煽动它们互相争吵，使他们互相削弱，#!然后，[ROOT.GetCountry.GetName]必须抓住决定性的时机，在一侧入侵法国，在另一侧入侵日尔曼；这两个国家被征服后，欧洲其余部分就将不堪一击而加以制服。#!”"
+ joi_flavor_rus.1.f: "“使[ROOT.GetCountry.GetName]长期保持战争状态，使士兵常备不懈，使它不断为增强国家财政和改进陆军作出努力。挑选最有利的时机发动进攻，求得俄国的利益、扩张和日益繁荣...用一切可能手段，从欧洲最聪明的人中网罗名人，以便助益俄国人，损害别国而不自损。”\n\n“尽量多地占领[SCOPE.sCountry('SWE_scope').GetName]国土，并诱其进攻我们，以便我们有借口征服瑞典；为此我们必须把丹麦和瑞典隔离，并助长它们之间的争斗...优先与[SCOPE.sCountry('GBR_scope').GetName]结盟通商，并建立我们之间商品和海员的持续交流，这将有利于我们的航海和贸易...并沿波罗的海不断向北扩张，并沿黑海向南扩张。”\n\n“尽可能迫近君士坦丁堡和印度，谁统治那里，谁就将是世界真正的主宰；因此要挑起边疆的战争，不仅在土耳其，而且在波斯。”\n\n“而在#bold 肢解瑞典，灭亡波斯，粉碎波兰，征服土耳其后#!，我军业已会师，黑海和波罗的海由我们的舰只护卫之后，我们必须分别地并极为秘密地首先向凡尔塞宫，然后向维也纳朝廷提出建议，与它们分享全球帝国。”\n\n“我们要#bold 煽动它们互相争吵，使他们互相削弱，#!然后，[ROOT.GetCountry.GetName]必须抓住决定性的时机，在一侧入侵法国，在另一侧入侵日尔曼；这两个国家被征服后，欧洲其余部分就将不堪一击而加以制服。”"
  joi_flavor_rus.1.a: "遵奉先帝的遗志，我们将称霸世界！"
  #彼得成功
  joi_flavor_rus.2.t: "第三罗马"
@@ -18,7 +18,7 @@
  #中亚成功
  joi_flavor_rus.4.t: "[ROOT.GetCountry.GetName]的大草原"
  joi_flavor_rus.4.d: "随着对中亚各国的征服和与[SCOPE.sCountry('CHI_scope').GetName]的新边界条约的签署，标志着我国彻底消灭了这个数百年来的游牧敌人..."
- joi_flavor_rus.4.f: "我们在边境部署部队，向[SCOPE.sCountry('CHI_scope').GetName]清楚地表明，我们有能力随时用武装手段满足我们的要求。这次部署在任何情况下都可以被视为违反国际法或友好关系：所有部队都部署在作为[ROOT.GetCountry.GetName]臣民的吉尔吉斯人的土地上，并且....受到严格命令，随时准备跨越其纠察线。"
+ joi_flavor_rus.4.f: "我们在边境部署部队，向[SCOPE.sCountry('CHI_scope').GetName]清楚地表明，我们有能力随时用武装手段满足我们的要求。这次部署在任何情况下都不可被视为违反国际法或友好关系：所有部队都部署在作为[ROOT.GetCountry.GetName]臣民的吉尔吉斯人的土地上，并且....受到严格命令，随时准备跨越其纠察线。"
  joi_flavor_rus.4.a: "大草原将接受帝国的直接统治。"
  joi_flavor_rus.4.b: "或许委任一名可靠的总督来统治中亚会更好。"
  #中亚失败
@@ -39,7 +39,7 @@
  #波斯成功
  joi_flavor_rus.8.t: "在波斯的胜利"
  joi_flavor_rus.8.d: "随着[ROOT.GetCountry.GetRuler.GetPrimaryRoleTitle]对波斯发起的一次次战役，波斯也划入到了我们伟大[ROOT.GetCountry.GetName]祖国的疆土之下。"
- joi_flavor_rus.8.f: "自与波斯的战事开启以来，无数[ROOT.GetCountry.GetName]人在波斯这片肥沃的土地上抛头颅洒热血，是我们的鲜血浇灌了这片土地。接下来，我们要将我们勇敢的士兵派遣到马什里克，进一步确立我们在中东的影响力，更进一步地来说，征服波斯对东边的皇冠明珠——印度树立起了实实在在的威胁。\N待我们加强军备，进军印度，解放在[SCOPE.sCountry('GBR_scope').GetName]表里不一的下被奴役的印度人民。"
+ joi_flavor_rus.8.f: "自与波斯的战事开启以来，无数[ROOT.GetCountry.GetName]人在波斯这片肥沃的土地上抛头颅洒热血，是我们的鲜血浇灌了这片土地。接下来，我们要将我们勇敢的士兵派遣到马什里克，进一步确立我们在中东的影响力，更进一步地来说，征服波斯对东边的皇冠明珠——印度树立起了实实在在的威胁。\n待我们加强军备，进军印度，解放在[SCOPE.sCountry('GBR_scope').GetName]表里不一的下被奴役的印度人民。"
  joi_flavor_rus.8.a: "先登顶札格罗斯山脉者，封伯爵！"
  #波斯失败
  joi_flavor_rus.9.t: "波斯惨败"

@@ -61,7 +61,7 @@
  notification_headlines_suez_canal_desc:1 "[SCOPE.sCountry('suez_owner_scope').GetName]已经建成了一条连接地中海和红海的[SCOPE.sBuilding('suez_canal_scope').GetName]。#lore 多年的调查和建设开花结果，盛大的开幕式上设有宴会和烟花。第一艘通过运河的船……#!"
  notification_headlines_panama_canal_tooltip:0 ""
  notification_headlines_panama_canal_name:0 "#b 巴拿马运河开放 #!"
- notification_headlines_panama_canal_desc:1 "由[SCOPE.sBuilding('panama_canal_scope').GetName]建造的[SCOPE.sCountry('panama_owner_scope').GetName]连接了大西洋和太平洋。#lore 这个项目一直受到施工延误和工地问题的困扰。十字路口的通行证是……#!"
+ notification_headlines_panama_canal_desc:1 "由[SCOPE.sCountry('panama_owner_scope').GetName]建造的[SCOPE.sBuilding('panama_canal_scope').GetName]连接了大西洋和太平洋。#lore 这个项目一直受到施工延误和工地问题的困扰。十字路口的通行证是……#!"
  notification_headlines_gp_war_tooltip:0 ""
  notification_headlines_gp_war_name:0 "#b 列强开战#!"
  notification_headlines_gp_war_desc:1 "[SCOPE.sCountry('great_power_scope_1').GetName]和[SCOPE.sCountry('great_power_scope_2').GetName]之间已宣布正式进入战争状态。#lore 双方外交部发表声明谴责对方。已经可以发现大批惊慌失措的难民逃离前线，就像……#!"
