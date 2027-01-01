@@ -455,7 +455,7 @@ joi_flavor_tur.4 = {#欧洲死尸
 				c:TUR ?= this
 				has_dlc_feature = ip3_content
 				NOT = {
-					has_variable = eastern_crisis_happened
+					has_global_variable = eastern_crisis_happened
 				}
 			}
 			add_journal_entry = {

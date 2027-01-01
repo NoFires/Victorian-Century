@@ -753,7 +753,10 @@ empire_liberal_social = {#自由帝国：社会自由
 		color = "gold_positive"
 		conclusion_desc = je_standard_completion_conclusion_desc
 		trigger = {
-			has_law_or_variant = law_type:law_right_to_associate
+			OR = {
+				has_law_or_variant = law_type:law_right_to_associate
+				has_law_or_variant = law_type:law_factory_councils
+			}
 			OR = {
 				has_law_or_variant = law_type:law_regulatory_bodies
 				has_law_or_variant = law_type:law_worker_protections
@@ -2194,6 +2197,7 @@ rhone_industrialize = {#里昂建设规划
 				months = -1
 			}
 		}
+		set_variable = { name = rhone_industrialize_grace_var days = 30 }
 	}
 
 	outcome = {
@@ -2202,6 +2206,7 @@ rhone_industrialize = {#里昂建设规划
 		color = "gold_positive"
 		conclusion_desc = je_standard_completion_conclusion_desc
 		trigger = {
+			hidden_trigger = { NOT = { has_variable = rhone_industrialize_grace_var } }
 			any_scope_state = {	
 				state_region = s:STATE_RHONE
 				any_scope_building = {

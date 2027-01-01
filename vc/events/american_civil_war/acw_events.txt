@@ -129,7 +129,7 @@ acw_events.2 = {
 	trigger = {
 		# triggered by journal entry - je_acw_countdown [on_yearly_pulse]
 		NOT = { has_law_or_variant = law_type:law_slavery_banned }
-		NOT = { has_variable = american_civil_war }
+		NOT = { has_global_variable = american_civil_war }
 		any_interest_group = {
 			is_revolutionary = no
 			is_insurrectionary = no
@@ -287,7 +287,7 @@ acw_events.3 = {
 		exists = c:USA
 		c:USA = ROOT
 		NOT = { has_law_or_variant = law_type:law_slavery_banned }
-		NOT = { has_variable = american_civil_war }
+		NOT = { has_global_variable = american_civil_war }
 		NOT = { has_variable = USA_wilmot_proviso }
 		exists = c:MEX
 		any_state_in_northern_mexico = {

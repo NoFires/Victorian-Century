@@ -1517,23 +1517,32 @@ alexander_reform = {#亚二改革
 			value = 0
 			}
 		}
-		create_character = {
-			first_name = Konstantin
-    		last_name = Romanov
-    		historical = yes
-    		culture = cu:russian
-    		female = no
-    		religion = orthodox
-    		dna = dna_konstantin_romanov
-    		ideology = ideology_market_liberal
-    		interest_group = ig_landowners
-    		ig_leader = yes
-    		birth_date = 1827.9.21
-    		traits = {
-    		    wrathful
-    		    direct
-    		    experienced_political_operator
-    		}		
+		if = {
+			limit = {
+				NOT = {
+					ig:ig_landowners.leader ?= {
+						has_ideology = ideology:ideology_modernizer_leader
+					}
+				}
+			}
+			create_character = {
+				first_name = Konstantin
+				last_name = Romanov
+				historical = yes
+				culture = cu:russian
+				female = no
+				religion = orthodox
+				dna = dna_konstantin_romanov
+				ideology = ideology_market_liberal
+				interest_group = ig_landowners
+				ig_leader = yes
+				birth_date = 1827.9.21
+				traits = {
+					wrathful
+					direct
+					experienced_political_operator
+				}
+			}
 		}
 		add_journal_entry = { 
 			type = alexander_reform_army

@@ -1357,7 +1357,10 @@ progressive_era = {#进步主义时代
 			has_law_or_variant = law_type:law_compulsory_primary_school 
 			has_law_or_variant = law_type:law_womens_suffrage 
 			has_law_or_variant = law_type:law_universal_suffrage
-			has_law_or_variant = law_type:law_right_to_associate
+			OR = {
+				has_law_or_variant = law_type:law_right_to_associate
+				has_law_or_variant = law_type:law_factory_councils
+			}
 		}
 		effect = {
 			add_modifier = { name = progressive_era_modifier months = -1 }
@@ -1479,6 +1482,7 @@ greatlakes_industrialize = {#五大湖工业化
 				months = -1
 			}
 		}
+		set_variable = { name = greatlakes_industrialize_grace_var days = 30 }
 	}
 
 	outcome = {
@@ -1487,6 +1491,7 @@ greatlakes_industrialize = {#五大湖工业化
 		color = "gold_positive"
 		conclusion_desc = je_standard_completion_conclusion_desc
 		trigger = {
+			hidden_trigger = { NOT = { has_variable = greatlakes_industrialize_grace_var } }
 			has_company = company_type:company_us_steel
 				any_scope_state = {	
 				state_region = s:STATE_MICHIGAN
@@ -1619,6 +1624,7 @@ eastcoast_industrialize = {#东海岸工业化
 				months = -1
 			}
 		}
+		set_variable = { name = eastcoast_industrialize_grace_var days = 30 }
 	}
 
 	outcome = {
@@ -1627,6 +1633,7 @@ eastcoast_industrialize = {#东海岸工业化
 		color = "gold_positive"
 		conclusion_desc = je_standard_completion_conclusion_desc
 		trigger = {
+			hidden_trigger = { NOT = { has_variable = eastcoast_industrialize_grace_var } }
 			any_scope_state = {	
 				state_region = s:STATE_NEW_HAMPSHIRE
 				any_scope_building = {
@@ -1767,6 +1774,7 @@ westcoast_industrialize = {#西海岸工业化
 				months = -1
 			}
 		}
+		set_variable = { name = westcoast_industrialize_grace_var days = 30 }
 	}
 
 	outcome = {
@@ -1775,6 +1783,7 @@ westcoast_industrialize = {#西海岸工业化
 		color = "gold_positive"
 		conclusion_desc = je_standard_completion_conclusion_desc
 		trigger = {
+			hidden_trigger = { NOT = { has_variable = westcoast_industrialize_grace_var } }
 			any_scope_state = {	
 				state_region = s:STATE_CALIFORNIA
 				any_scope_building = {
@@ -2357,20 +2366,45 @@ REPLACE:je_acw_reincorporate = {
 	}
 
 	immediate = {
-		every_scope_state = {
+		if = {
 			limit = {
-				state_region = {
-					is_homeland = cu:dixie
+				has_variable = csa_will_spawn_var
+			}
+			every_scope_state = {
+				limit = {
+					state_region = {
+						is_homeland = cu:dixie
+					}
+					culture_percent_state = {
+						target = cu:dixie
+						value > 0
+					}
 				}
-				culture_percent_state = {
-					target = cu:dixie
-					value > 0
+				root = {
+					add_to_variable_list = {
+						name = acw_dixie_states
+						target = prev
+					}
 				}
 			}
-			root = {
-				add_to_variable_list = {
-					name = acw_dixie_states
-					target = prev
+		}
+		else = {
+			every_scope_state = {
+				limit = {
+					state_region = {
+						is_homeland = cu:yankee
+						NOT = { is_homeland = cu:dixie }
+					}
+					culture_percent_state = {
+						target = cu:yankee
+						value > 0
+					}
+				}
+				root = {
+					add_to_variable_list = {
+						name = acw_dixie_states
+						target = prev
+					}
 				}
 			}
 		}
@@ -2395,9 +2429,16 @@ REPLACE:je_acw_reincorporate = {
 				owner = {
 					is_target_in_variable_list = { name = acw_dixie_states target = root }
 				}
-				AND = {
-					is_incorporated = yes
-					"loyalist_fraction(cu:dixie)" >= joi_acw_reincorporate_dixie_loyalist_min
+				is_incorporated = yes
+				OR = {
+					AND = {
+						owner = { has_variable = csa_will_spawn_var }
+						"loyalist_fraction(cu:dixie)" >= joi_acw_reincorporate_dixie_loyalist_min
+					}
+					AND = {
+						owner = { NOT = { has_variable = csa_will_spawn_var } }
+						"loyalist_fraction(cu:yankee)" >= joi_acw_reincorporate_dixie_loyalist_min
+					}
 				}
 			}
 			value = "reconstruction_completed_green"
@@ -2409,7 +2450,14 @@ REPLACE:je_acw_reincorporate = {
 				}
 				OR = {
 					is_incorporated = yes
-					"loyalist_fraction(cu:dixie)" >= joi_acw_reincorporate_dixie_loyalist_min
+					AND = {
+						owner = { has_variable = csa_will_spawn_var }
+						"loyalist_fraction(cu:dixie)" >= joi_acw_reincorporate_dixie_loyalist_min
+					}
+					AND = {
+						owner = { NOT = { has_variable = csa_will_spawn_var } }
+						"loyalist_fraction(cu:yankee)" >= joi_acw_reincorporate_dixie_loyalist_min
+					}
 				}
 			}
 			value = "reconstruction_partial_yellow"
@@ -2421,7 +2469,14 @@ REPLACE:je_acw_reincorporate = {
 				}
 				NOR = {
 					is_incorporated = yes
-					"loyalist_fraction(cu:dixie)" >= joi_acw_reincorporate_dixie_loyalist_min
+					AND = {
+						owner = { has_variable = csa_will_spawn_var }
+						"loyalist_fraction(cu:dixie)" >= joi_acw_reincorporate_dixie_loyalist_min
+					}
+					AND = {
+						owner = { NOT = { has_variable = csa_will_spawn_var } }
+						"loyalist_fraction(cu:yankee)" >= joi_acw_reincorporate_dixie_loyalist_min
+					}
 				}
 			}
 			value = "reconstruction_not_completed_red"
@@ -2443,9 +2498,16 @@ REPLACE:je_acw_reincorporate = {
 				owner = {
 					is_target_in_variable_list = { name = acw_dixie_states target = root }
 				}
-				AND = {
-					is_incorporated = yes
-					"loyalist_fraction(cu:dixie)" >= joi_acw_reincorporate_dixie_loyalist_min
+				is_incorporated = yes
+				OR = {
+					AND = {
+						owner = { has_variable = csa_will_spawn_var }
+						"loyalist_fraction(cu:dixie)" >= joi_acw_reincorporate_dixie_loyalist_min
+					}
+					AND = {
+						owner = { NOT = { has_variable = csa_will_spawn_var } }
+						"loyalist_fraction(cu:yankee)" >= joi_acw_reincorporate_dixie_loyalist_min
+					}
 				}
 			}
 			custom_tooltip_no_bullet = "joi_acw_reincorporate_state_completed"
@@ -2457,7 +2519,14 @@ REPLACE:je_acw_reincorporate = {
 				}
 				OR = {
 					is_incorporated = yes
-					"loyalist_fraction(cu:dixie)" >= joi_acw_reincorporate_dixie_loyalist_min
+					AND = {
+						owner = { has_variable = csa_will_spawn_var }
+						"loyalist_fraction(cu:dixie)" >= joi_acw_reincorporate_dixie_loyalist_min
+					}
+					AND = {
+						owner = { NOT = { has_variable = csa_will_spawn_var } }
+						"loyalist_fraction(cu:yankee)" >= joi_acw_reincorporate_dixie_loyalist_min
+					}
 				}
 			}
 			custom_tooltip_no_bullet = "joi_acw_reincorporate_state_partial"
@@ -2469,7 +2538,14 @@ REPLACE:je_acw_reincorporate = {
 				}
 				NOR = {
 					is_incorporated = yes
-					"loyalist_fraction(cu:dixie)" >= joi_acw_reincorporate_dixie_loyalist_min
+					AND = {
+						owner = { has_variable = csa_will_spawn_var }
+						"loyalist_fraction(cu:dixie)" >= joi_acw_reincorporate_dixie_loyalist_min
+					}
+					AND = {
+						owner = { NOT = { has_variable = csa_will_spawn_var } }
+						"loyalist_fraction(cu:yankee)" >= joi_acw_reincorporate_dixie_loyalist_min
+					}
 				}
 			}
 			custom_tooltip_no_bullet = "joi_acw_reincorporate_state_not_completed"
@@ -2487,19 +2563,42 @@ REPLACE:je_acw_reincorporate = {
 			custom_tooltip = {
 				text = "JOI_ACW_REINCORPORATE_TT"
 
-				any_scope_state = {
-					filter = {
-						state_region = {
-							is_homeland = cu:dixie
-						}
-						culture_percent_state = {
-							target = cu:dixie
-							value > 0
+				OR = {
+					AND = {
+						has_variable = csa_will_spawn_var
+						any_scope_state = {
+							filter = {
+								state_region = {
+									is_homeland = cu:dixie
+								}
+								culture_percent_state = {
+									target = cu:dixie
+									value > 0
+								}
+							}
+							count = all
+							is_incorporated = yes
+							"loyalist_fraction(cu:dixie)" >= joi_acw_reincorporate_dixie_loyalist_min
 						}
 					}
-					count = all
-					is_incorporated = yes
-					"loyalist_fraction(cu:dixie)" >= joi_acw_reincorporate_dixie_loyalist_min
+					AND = {
+						NOT = { has_variable = csa_will_spawn_var }
+						any_scope_state = {
+							filter = {
+								state_region = {
+									is_homeland = cu:yankee
+									NOT = { is_homeland = cu:dixie }
+								}
+								culture_percent_state = {
+									target = cu:yankee
+									value > 0
+								}
+							}
+							count = all
+							is_incorporated = yes
+							"loyalist_fraction(cu:yankee)" >= joi_acw_reincorporate_dixie_loyalist_min
+						}
+					}
 				}
 			}
 		}
@@ -2521,17 +2620,31 @@ REPLACE:je_acw_reincorporate = {
 		conclusion_desc = je_standard_failure_conclusion_desc
 		trigger = {
 			OR = {
-				NOT = {
-					any_scope_state = {
-						state_region = {
-							is_homeland = cu:dixie
-						}
-					}
-				}
 				has_variable = joi_usa_reconstruction_finished
 				NOR = {
 					has_journal_entry = american_reconstraction
 					has_journal_entry = je_acw_reconstruction
+				}
+				AND = {
+					has_variable = csa_will_spawn_var
+					NOT = {
+						any_scope_state = {
+							state_region = {
+								is_homeland = cu:dixie
+							}
+						}
+					}
+				}
+				AND = {
+					NOT = { has_variable = csa_will_spawn_var }
+					NOT = {
+						any_scope_state = {
+							state_region = {
+								is_homeland = cu:yankee
+								NOT = { is_homeland = cu:dixie }
+							}
+						}
+					}
 				}
 			}
 		}
@@ -2566,6 +2679,7 @@ REPLACE:je_acw_reincorporate = {
 			clear_variable_list = acw_dixie_states
 			if = {
 				limit = {
+					has_variable = csa_will_spawn_var
 					any_scope_state = {
 						state_region = {
 							is_homeland = cu:dixie
@@ -2583,6 +2697,39 @@ REPLACE:je_acw_reincorporate = {
 						}
 						culture_percent_state = {
 							target = cu:dixie
+							value > 0
+						}
+					}
+					root = {
+						add_to_variable_list = {
+							name = acw_dixie_states
+							target = prev
+						}
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					NOT = { has_variable = csa_will_spawn_var }
+					any_scope_state = {
+						state_region = {
+							is_homeland = cu:yankee
+							NOT = { is_homeland = cu:dixie }
+						}
+						culture_percent_state = {
+							target = cu:yankee
+							value > 0
+						}
+					}
+				}
+				every_scope_state = {
+					limit = {
+						state_region = {
+							is_homeland = cu:yankee
+							NOT = { is_homeland = cu:dixie }
+						}
+						culture_percent_state = {
+							target = cu:yankee
 							value > 0
 						}
 					}

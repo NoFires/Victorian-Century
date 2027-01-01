@@ -259,8 +259,10 @@ liberalism_of_turkey_variable_effect = {
 	}
 	if = {
 		limit = {
-			has_law_or_variant = law_type:law_presidential_republic
-			has_law_or_variant = law_type:law_parliamentary_republic
+			OR = {
+				has_law_or_variant = law_type:law_presidential_republic
+				has_law_or_variant = law_type:law_parliamentary_republic
+			}
 		}
 		change_variable = { name = liberalism_of_turkey_var add = 1 }
 	}

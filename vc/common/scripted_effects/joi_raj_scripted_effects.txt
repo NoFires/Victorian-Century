@@ -176,6 +176,15 @@ joi_collapse_india_effect = {
 			limit = {
 				any_scope_state = {
 					state_region = s:STATE_PEGU
+					NOT = {
+						AND = {
+							OR = {
+								owner ?= c:GBR
+								owner ?= c:IMP
+							}
+							is_incorporated = yes
+						}
+					}
 				}
 				NOT = {
 					exists = c:BUR
@@ -200,6 +209,15 @@ joi_collapse_india_effect = {
 						state_region = s:STATE_ARAKAN
 						state_region = s:STATE_TENASSERIM
 					}
+					NOT = {
+						AND = {
+							OR = {
+								owner ?= c:GBR
+								owner ?= c:IMP
+							}
+							is_incorporated = yes
+						}
+					}
 				}
 				set_state_owner = c:BUR
 			}
@@ -215,6 +233,15 @@ joi_collapse_india_effect = {
 						state_region = s:STATE_SHAN_STATES
 						state_region = s:STATE_ARAKAN
 						state_region = s:STATE_TENASSERIM
+					}
+					NOT = {
+						AND = {
+							OR = {
+								owner ?= c:GBR
+								owner ?= c:IMP
+							}
+							is_incorporated = yes
+						}
 					}
 				}
 				set_state_owner = c:BUR

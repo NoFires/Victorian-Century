@@ -447,7 +447,7 @@ tanzimat_centralisation = {#中央集权
 					c:TUR ?= this
 					has_dlc_feature = ip3_content
 					NOT = {
-						has_variable = eastern_crisis_happened
+						has_global_variable = eastern_crisis_happened
 					}
 				}
 				add_journal_entry = {
@@ -688,7 +688,7 @@ tanzimat_economic_modernization = {#城镇化
 			}
 		}
 		effect = {
-			set_variable = completed_sick_man_education_je
+			set_variable = completed_sick_man_economic_je
 			custom_tooltip = tanzimat_main_advance
 			change_variable = {
 				name = tanzimat_main_var
@@ -760,7 +760,7 @@ tanzimat_build_railways = {#铺设铁路
 			}
 		}
 		effect = {
-			set_variable = completed_sick_man_education_je
+			set_variable = completed_sick_man_railways_je
 			custom_tooltip = tanzimat_main_advance
 			change_variable = {
 				name = tanzimat_main_var
@@ -1701,6 +1701,7 @@ anatolia_industrialize = {#安纳托利亚工业化
 				months = -1
 			}
 		}
+		set_variable = { name = anatolia_industrialize_grace_var days = 30 }
 	}
 
 	outcome = {
@@ -1709,6 +1710,7 @@ anatolia_industrialize = {#安纳托利亚工业化
 		color = "gold_positive"
 		conclusion_desc = je_standard_completion_conclusion_desc
 		trigger = {
+			hidden_trigger = { NOT = { has_variable = anatolia_industrialize_grace_var } }
 			any_scope_state = {	
 				state_region = s:STATE_HUDAVENDIGAR
 				any_scope_building = {
@@ -1850,6 +1852,7 @@ rumeli_industrialize = {#鲁米利亚城镇化
 				months = -1
 			}
 		}
+		set_variable = { name = rumeli_industrialize_grace_var days = 30 }
 	}
 
 	outcome = {
@@ -1858,6 +1861,7 @@ rumeli_industrialize = {#鲁米利亚城镇化
 		color = "gold_positive"
 		conclusion_desc = je_standard_completion_conclusion_desc
 		trigger = {
+			hidden_trigger = { NOT = { has_variable = rumeli_industrialize_grace_var } }
 			any_scope_state = {	
 				state_region = s:STATE_WESTERN_THRACE
 				any_scope_building = {
@@ -1995,6 +1999,7 @@ egypt_industrialize = {#埃及工业化
 				months = -1
 			}
 		}
+		set_variable = { name = egypt_industrialize_grace_var days = 30 }
 	}
 
 	outcome = {
@@ -2003,6 +2008,7 @@ egypt_industrialize = {#埃及工业化
 		color = "gold_positive"
 		conclusion_desc = je_standard_completion_conclusion_desc
 		trigger = {
+			hidden_trigger = { NOT = { has_variable = egypt_industrialize_grace_var } }
 			any_scope_state = {	
 				state_region = s:STATE_LOWER_EGYPT
 				any_scope_building = {
@@ -5177,8 +5183,10 @@ liberalism_of_turkey = {#土耳其的自由主义
 
 	is_shown_when_inactive = {
 		c:TUR ?= THIS
-		has_law_or_variant = law_type:law_census_voting
-		has_law_or_variant = law_type:law_universal_suffrage
+		OR = {
+			has_law_or_variant = law_type:law_census_voting
+			has_law_or_variant = law_type:law_universal_suffrage
+		}
 	}
 
 	possible = {
@@ -5221,9 +5229,14 @@ liberalism_of_turkey = {#土耳其的自由主义
 			text = liberalism_of_turkey_complete_2_tt
 			has_law_or_variant = law_type:law_universal_suffrage
 			has_law_or_variant = law_type:law_womens_suffrage
-			has_law_or_variant = law_type:law_presidential_republic
-			has_law_or_variant = law_type:law_parliamentary_republic
-			has_law_or_variant = law_type:law_right_to_associate
+			OR = {
+				has_law_or_variant = law_type:law_presidential_republic
+				has_law_or_variant = law_type:law_parliamentary_republic
+			}
+			OR = {
+				has_law_or_variant = law_type:law_right_to_associate
+				has_law_or_variant = law_type:law_factory_councils
+			}
 			has_law_or_variant = law_type:law_public_schools
 			has_law_or_variant = law_type:law_protected_speech
 			has_law_or_variant = law_type:law_interventionism

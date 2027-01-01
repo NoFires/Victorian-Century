@@ -2535,6 +2535,7 @@ french_birthrate_bachelor_tax_button = {#征收单身税
 
 	possible = {	
 		NOT = { has_law_or_variant = law_type:law_consumption_based_taxation }
+		NOT = { has_law_or_variant = law_type:law_land_based_taxation }
 		taking_loans = yes
 		OR = {
 			AND = {
