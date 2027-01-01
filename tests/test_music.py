@@ -3,6 +3,7 @@ import unittest
 from pathlib import Path
 
 from tools.music_catalog import CATALOG, render
+from tools.workshop import load_locales
 from test_mod import check_localization, check_script
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -48,6 +49,19 @@ class MusicPackTests(unittest.TestCase):
             names.add(category)
             self.assertTrue((PACK / "gfx/interface/illustrations/music_player" /
                              (category + ".dds")).is_file(), category)
+        self.assertFalse((PACK / "gui").exists(), "music-pack must not contain gui/")
+        if (PACK / "soundtrack").exists():
+            self.assertEqual([p for p in (PACK / "soundtrack").rglob("*") if p.is_file() and p.name != ".gitkeep"], [])
+        for rel in (
+            "dlc/dlc_vc_music/dlc_vc_music.dlc",
+            "dlc/dlc_vc_music/dlc_vc_music.dlc.json",
+            "dlc_metadata/vc_music_dlc_metadata.txt",
+            "gfx/interface/icons/dlc_icons/dlc_vc_music.dds",
+            "gfx/interface/icons/dlc_icons/dlc_vc_music.png",
+            "thumbnail.png",
+        ):
+            self.assertTrue((PACK / rel).is_file(), rel)
+        names.update({"dlc_vc_music", "dlc_vc_music_desc"})
         for language in ("english", "simp_chinese"):
             loc_files = sorted((PACK / "localization" / language).rglob("*.yml"))
             self.assertTrue(loc_files, f"Missing localization files for {language}")
@@ -56,3 +70,20 @@ class MusicPackTests(unittest.TestCase):
                 check_localization(path.read_bytes(), language)
                 keys.update(re.findall(r"(?m)^\s*([^\s:]+):", path.read_text(encoding="utf-8-sig")))
             self.assertFalse(names - keys, names - keys)
+
+    def test_workshop_locales(self):
+        locales = load_locales(ROOT / "workshop/music-pack/locales.json")
+        langs = {entry["steam_language"] for entry in locales}
+        self.assertTrue({
+            "english", "schinese", "tchinese", "japanese", "koreana",
+            "french", "german", "spanish", "latam", "russian", "polish", "brazilian", "turkish",
+        }.issubset(langs))
+        for entry in locales:
+            body = entry["description"]
+            for tag in ("h1", "h2", "b", "list", "hr"):
+                self.assertEqual(len(re.findall(rf"\[{tag}\]", body)),
+                                 len(re.findall(rf"\[/{tag}\]", body)),
+                                 f"{entry['steam_language']}: unbalanced [{tag}]")
+            self.assertEqual(len(re.findall(r"\[url=[^\]]+\]", body)),
+                             len(re.findall(r"\[/url\]", body)),
+                             f"{entry['steam_language']}: unbalanced [url]")

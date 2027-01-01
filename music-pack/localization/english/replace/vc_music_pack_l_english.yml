@@ -667,3 +667,6 @@
  joi_kor_tr_13:0 "Kwaejina Chingching"
  joi_kor_tr_14:0 "Baennorae"
  joi_kor_tr_15:0 "Song of the Independence Army"
+ # === DLC Emblem Localization ===
+ dlc_vc_music:0 "Victorian Century Music Pack"
+ dlc_vc_music_desc:0 "Official companion music pack for Victorian Century v2.0: 24 regional collections, 620 mastered historical tracks, 24 custom gilded art covers, and dynamic peacetime/wartime weighting."

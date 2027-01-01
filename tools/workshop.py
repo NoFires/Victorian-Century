@@ -1,6 +1,7 @@
-"""Stage VC or standalone resources locally. Only --upload contacts Steam."""
+"""Stage VC, standalone resources, or music pack locally. Only --upload contacts Steam."""
 import argparse
 import ctypes as ct
+import hashlib
 import json
 import os
 import re
@@ -110,6 +111,128 @@ def stage_content(mod, output, *, resources=False):
 APP_ID = 529340
 ITEM_ID = 3219394272
 RESOURCES_ID = 3459869359
+MUSIC_PACK_ID = 3786340653
+EITEM_PREVIEW_TYPE_IMAGE = 0
+MAX_STEAM_TITLE_BYTES = 128
+MAX_STEAM_DESCRIPTION_BYTES = 8000
+MAX_THUMBNAIL_IMAGE_BYTES = 1 * 1024 * 1024
+MAX_PREVIEW_IMAGE_BYTES = 2 * 1024 * 1024
+IMAGE_SUFFIXES = {".jpg", ".jpeg", ".png"}
+
+
+def load_locales(locales_path):
+    locales_path = Path(locales_path)
+    if not locales_path.is_file():
+        raise ValueError(f"Missing locales manifest: {locales_path}")
+    raw = json.loads(locales_path.read_text(encoding="utf-8-sig"))
+    if not isinstance(raw, list) or not raw:
+        raise ValueError("locales.json must be a non-empty list")
+    seen_langs = set()
+    entries = []
+    for item in raw:
+        if not isinstance(item, dict):
+            raise ValueError("Invalid locale entry")
+        lang = str(item.get("steam_language", "")).strip()
+        title = str(item.get("title", "")).strip()
+        rel_file = str(item.get("file", "")).strip()
+        if not lang or not title or not rel_file:
+            raise ValueError(f"Incomplete locale entry: {item}")
+        if lang in seen_langs:
+            raise ValueError(f"Duplicate steam_language: {lang}")
+        seen_langs.add(lang)
+        if "\0" in lang or "\0" in title:
+            raise ValueError(f"Null byte in locale metadata: {lang}")
+        if len(title.encode("utf-8")) > MAX_STEAM_TITLE_BYTES:
+            raise ValueError(f"Title exceeds {MAX_STEAM_TITLE_BYTES} UTF-8 bytes: {lang}")
+        desc_path = (locales_path.parent / rel_file).resolve()
+        if not desc_path.is_relative_to(locales_path.parent.resolve()) or not desc_path.is_file():
+            raise ValueError(f"Missing locale description file: {rel_file}")
+        description = desc_path.read_text(encoding="utf-8-sig").strip()
+        if not description or "\0" in description:
+            raise ValueError(f"Invalid description in {rel_file}")
+        desc_bytes = len(description.encode("utf-8"))
+        if desc_bytes >= MAX_STEAM_DESCRIPTION_BYTES:
+            raise ValueError(
+                f"Description exceeds {MAX_STEAM_DESCRIPTION_BYTES} UTF-8 bytes: {rel_file} ({desc_bytes} bytes)"
+            )
+        entries.append({
+            "steam_language": lang,
+            "title": title,
+            "description": description,
+            "file": rel_file,
+        })
+    return entries
+
+
+def validate_preview_image(image_path, *, max_bytes=MAX_PREVIEW_IMAGE_BYTES):
+    path = Path(image_path)
+    if path.is_symlink() or not path.is_file():
+        raise ValueError(f"Invalid preview image: {path}")
+    if path.suffix.lower() not in IMAGE_SUFFIXES:
+        raise ValueError(f"Unsupported preview image format: {path.name}")
+    size = path.stat().st_size
+    if size <= 0 or size > max_bytes:
+        raise ValueError(f"Preview image size out of range (<={max_bytes} bytes): {path.name} ({size} bytes)")
+    return path.resolve()
+
+
+def collect_preview_images(preview_dir):
+    directory = Path(preview_dir)
+    if directory.is_symlink() or not directory.is_dir():
+        raise ValueError(f"Invalid preview directory: {directory}")
+    images = [validate_preview_image(p, max_bytes=MAX_PREVIEW_IMAGE_BYTES) for p in sorted(directory.iterdir())
+              if p.is_file() and p.suffix.lower() in IMAGE_SUFFIXES]
+    if not images:
+        raise ValueError(f"No JPG/PNG preview images found in {directory}")
+    return images
+
+
+def verify_music_pack_content(root, content_dir):
+    content = Path(content_dir)
+    if content.is_symlink() or not content.is_dir():
+        raise ValueError(f"Invalid music pack content directory: {content}")
+    if any(p.is_symlink() or p.is_junction() for p in (content, *content.rglob("*"))):
+        raise ValueError("Links are not allowed in music pack content directory")
+    if (content / "gui").exists():
+        raise ValueError("Music pack must not contain gui/ (conflicts with VC frontend DLC UI)")
+    repo_music = (root / "music-pack").resolve()
+    if content.resolve() == repo_music:
+        raise ValueError("Music pack content must point to a local build folder containing audio, not repo music-pack/")
+    meta_path = content / ".metadata/metadata.json"
+    if not meta_path.is_file():
+        raise ValueError("Missing .metadata/metadata.json in music pack content directory")
+    meta = json.loads(meta_path.read_text(encoding="utf-8-sig"))
+    if not isinstance(meta, dict) or not meta.get("name"):
+        raise ValueError("Invalid metadata.json in music pack content directory")
+    if not any((content / "music").glob("*.txt")):
+        raise ValueError("No music/*.txt definitions found in music pack content directory")
+    manifest_path = root / "workshop/soundtrack.sha256"
+    if not manifest_path.is_file():
+        raise ValueError(f"Missing soundtrack manifest: {manifest_path}")
+    expected = {}
+    for line in manifest_path.read_text(encoding="utf-8").splitlines():
+        if not line.strip():
+            continue
+        digest, rel = line.split("  ", 1)
+        expected[rel] = digest
+    soundtrack_dir = content / "soundtrack"
+    if not soundtrack_dir.is_dir():
+        raise ValueError("Missing soundtrack/ directory in music pack content directory")
+    actual_files = {p.relative_to(content).as_posix() for p in soundtrack_dir.rglob("*") if p.is_file()}
+    missing = sorted(set(expected) - actual_files)
+    extra = sorted(actual_files - set(expected))
+    if missing:
+        raise ValueError(f"Missing {len(missing)} audio files vs soundtrack.sha256 (e.g. {missing[0]})")
+    if extra:
+        raise ValueError(f"Unexpected {len(extra)} extra audio files vs soundtrack.sha256 (e.g. {extra[0]})")
+    for rel, expected_sha in expected.items():
+        h = hashlib.sha256()
+        with (content / rel).open("rb") as fh:
+            for chunk in iter(lambda: fh.read(1024 * 1024), b""):
+                h.update(chunk)
+        if h.hexdigest() != expected_sha:
+            raise ValueError(f"SHA-256 mismatch for {rel}")
+    return content.resolve(), len(expected)
 
 
 class SubmitResult(ct.Structure):
@@ -134,7 +257,10 @@ def steam_api(game):
         "ISteamUGC_StartItemUpdate": (handle, ptr, ct.c_uint32, handle),
         "ISteamUGC_SetItemContent": (flag, ptr, handle, string),
         "ISteamUGC_SetItemUpdateLanguage": (flag, ptr, handle, string),
+        "ISteamUGC_SetItemTitle": (flag, ptr, handle, string),
         "ISteamUGC_SetItemDescription": (flag, ptr, handle, string),
+        "ISteamUGC_SetItemPreview": (flag, ptr, handle, string),
+        "ISteamUGC_AddItemPreviewFile": (flag, ptr, handle, string, ct.c_int),
         "ISteamUGC_SubmitItemUpdate": (handle, ptr, handle, string),
         "ISteamUtils_IsAPICallCompleted": (flag, ptr, handle, ct.POINTER(flag)),
         "ISteamUtils_GetAPICallResult": (flag, ptr, handle, ptr, ct.c_int, ct.c_int, ct.POINTER(flag)),
@@ -144,6 +270,28 @@ def steam_api(game):
         func.restype, func.argtypes = result, args
     os.environ["SteamAppId"] = os.environ["SteamGameId"] = str(APP_ID)
     return dll
+
+
+def _submit_update(api, ugc, utils, handle, notes, item_id):
+    call = api.SteamAPI_ISteamUGC_SubmitItemUpdate(ugc, handle, notes)
+    if not call:
+        raise RuntimeError("SubmitItemUpdate failed")
+    deadline = time.monotonic() + 900
+    failed = ct.c_bool()
+    while time.monotonic() < deadline:
+        api.SteamAPI_RunCallbacks()
+        if api.SteamAPI_ISteamUtils_IsAPICallCompleted(utils, call, ct.byref(failed)):
+            result = SubmitResult()
+            if failed.value or not api.SteamAPI_ISteamUtils_GetAPICallResult(
+                    utils, call, ct.byref(result), ct.sizeof(result), 3404, ct.byref(failed)
+            ) or failed.value:
+                raise RuntimeError("Steam callback failed. Check Workshop before retrying")
+            if result.result != 1 or result.agreement or result.item != item_id:
+                raise RuntimeError(f"Check Workshop: EResult={result.result}, "
+                                   f"agreement={result.agreement}, item={result.item}")
+            return
+        time.sleep(0.25)
+    raise TimeoutError("Upload status unknown. Check Workshop before retrying")
 
 
 def upload(api, bundle, description, item_id):
@@ -166,39 +314,131 @@ def upload(api, bundle, description, item_id):
             if not api.SteamAPI_ISteamUGC_SetItemDescription(ugc, handle, description.encode()):
                 raise RuntimeError("SetItemDescription failed")
         notes = (bundle / "changenote.txt").read_bytes()
-        call = api.SteamAPI_ISteamUGC_SubmitItemUpdate(ugc, handle, notes)
-        if not call:
-            raise RuntimeError("SubmitItemUpdate failed")
-        deadline = time.monotonic() + 900
-        failed = ct.c_bool()
-        while time.monotonic() < deadline:
-            api.SteamAPI_RunCallbacks()
-            if api.SteamAPI_ISteamUtils_IsAPICallCompleted(utils, call, ct.byref(failed)):
-                result = SubmitResult()
-                if failed.value or not api.SteamAPI_ISteamUtils_GetAPICallResult(
-                        utils, call, ct.byref(result), ct.sizeof(result), 3404, ct.byref(failed)
-                ) or failed.value:
-                    raise RuntimeError("Steam callback failed. Check Workshop before retrying")
-                if result.result != 1 or result.agreement or result.item != item_id:
-                    raise RuntimeError(f"Check Workshop: EResult={result.result}, "
-                                       f"agreement={result.agreement}, item={result.item}")
-                return
-            time.sleep(0.25)
-        raise TimeoutError("Upload status unknown. Check Workshop before retrying")
+        _submit_update(api, ugc, utils, handle, notes, item_id)
+    finally:
+        api.SteamAPI_Shutdown()
+
+
+def upload_music_pack(api, *, item_id=MUSIC_PACK_ID, content_dir=None, preview_file=None,
+                      add_previews=(), locales=(), changenote=""):
+    if not any((content_dir, preview_file, add_previews, locales)):
+        raise ValueError("Specify at least one of --content, --preview, --add-previews, or --locales")
+    if "\0" in changenote:
+        raise ValueError("Invalid changenote")
+    if not api.SteamAPI_Init():
+        raise RuntimeError("Check that the Steam desktop client is logged in")
+    try:
+        ugc = api.SteamAPI_SteamUGC_v016()
+        utils = api.SteamAPI_SteamUtils_v010()
+        if not ugc or not utils:
+            raise RuntimeError("Steam interfaces unavailable")
+
+        def apply_assets(handle):
+            if content_dir is not None:
+                if not api.SteamAPI_ISteamUGC_SetItemContent(ugc, handle, str(Path(content_dir).resolve()).encode()):
+                    raise RuntimeError("SetItemContent failed")
+            if preview_file is not None:
+                if not api.SteamAPI_ISteamUGC_SetItemPreview(ugc, handle, str(Path(preview_file).resolve()).encode()):
+                    raise RuntimeError("SetItemPreview failed")
+            for img in add_previews:
+                if not api.SteamAPI_ISteamUGC_AddItemPreviewFile(
+                        ugc, handle, str(Path(img).resolve()).encode(), EITEM_PREVIEW_TYPE_IMAGE):
+                    raise RuntimeError(f"AddItemPreviewFile failed: {img}")
+
+        if not locales:
+            handle = api.SteamAPI_ISteamUGC_StartItemUpdate(ugc, APP_ID, item_id)
+            if handle in (0, 2**64 - 1):
+                raise RuntimeError("StartItemUpdate failed")
+            apply_assets(handle)
+            _submit_update(api, ugc, utils, handle, changenote.encode("utf-8"), item_id)
+            return
+
+        for idx, loc in enumerate(locales):
+            handle = api.SteamAPI_ISteamUGC_StartItemUpdate(ugc, APP_ID, item_id)
+            if handle in (0, 2**64 - 1):
+                raise RuntimeError(f"StartItemUpdate failed ({loc['steam_language']})")
+            if idx == 0:
+                apply_assets(handle)
+            lang = loc["steam_language"].encode("utf-8")
+            if not api.SteamAPI_ISteamUGC_SetItemUpdateLanguage(ugc, handle, lang):
+                raise RuntimeError(f"Cannot select language: {loc['steam_language']}")
+            if not api.SteamAPI_ISteamUGC_SetItemTitle(ugc, handle, loc["title"].encode("utf-8")):
+                raise RuntimeError(f"SetItemTitle failed ({loc['steam_language']})")
+            if not api.SteamAPI_ISteamUGC_SetItemDescription(ugc, handle, loc["description"].encode("utf-8")):
+                raise RuntimeError(f"SetItemDescription failed ({loc['steam_language']})")
+            notes = changenote.encode("utf-8") if idx == 0 else b""
+            _submit_update(api, ugc, utils, handle, notes, item_id)
+            print(f"  [OK] {loc['steam_language']} ({len(loc['description'])} chars)")
     finally:
         api.SteamAPI_Shutdown()
 
 
 def main(root, argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("version", help="e.g. v1.2.3 (no Git tag required)")
+    parser.add_argument("version", nargs="?", help="e.g. v1.2.3 (no Git tag required)")
     parser.add_argument("output", nargs="?", type=Path, help="New folder for a local preview")
-    parser.add_argument("--commit", default="HEAD", help="Git commit to stage (default: HEAD)")
+    parser.add_argument("--commit", default=None, help="Git commit to stage for VC/resources (default: HEAD)")
     parser.add_argument("--upload", action="store_true")
-    parser.add_argument("--description", action="store_true", help="Replace Chinese description")
+    parser.add_argument("--description", action="store_true", help="Replace Chinese description (main VC mod)")
     parser.add_argument("--game", type=Path, help="Victoria 3/game directory")
     parser.add_argument("--resources", action="store_true", help="Standalone resource edition")
+    parser.add_argument("--music-pack", action="store_true", help="Manage standalone Music Pack (3786340653)")
+    parser.add_argument("--content", type=Path, help="Local built music pack folder (must match soundtrack.sha256)")
+    parser.add_argument("--locales", action="store_true", help="Sync all languages from workshop/music-pack/locales.json")
+    parser.add_argument("--preview", type=Path, help="Update primary Workshop thumbnail image")
+    parser.add_argument("--add-previews", type=Path, help="Directory of JPG/PNG preview images to append")
+    parser.add_argument("--changenote", default="", help="Workshop changenote text for --music-pack")
     args = parser.parse_args(argv)
+
+    if args.music_pack:
+        if args.resources:
+            parser.error("--music-pack cannot be combined with --resources")
+        if args.description:
+            parser.error("Use --locales with --music-pack instead of --description")
+        if args.output:
+            parser.error("--music-pack does not stage into output; use --content for local audio folder")
+        if args.commit is not None:
+            parser.error("--commit cannot be combined with --music-pack")
+        content_dir = None
+        audio_count = 0
+        if args.content is not None:
+            content_dir, audio_count = verify_music_pack_content(root, args.content)
+        preview_file = (validate_preview_image(args.preview, max_bytes=MAX_THUMBNAIL_IMAGE_BYTES)
+                        if args.preview is not None else None)
+        add_previews = collect_preview_images(args.add_previews) if args.add_previews is not None else []
+        locales = load_locales(root / "workshop/music-pack/locales.json") if args.locales else []
+        if not any((content_dir, preview_file, add_previews, locales)):
+            parser.error("--music-pack requires at least one of --content, --locales, --preview, or --add-previews")
+        changenote = args.changenote or (args.version or "")
+        print(f"Workshop {MUSIC_PACK_ID} (Music Pack) summary:")
+        print(f"  content     : {content_dir} ({audio_count} verified audio files)" if content_dir else "  content     : keep")
+        print(f"  preview     : {preview_file}" if preview_file else "  preview     : keep")
+        print(f"  add_previews: {len(add_previews)} images" if add_previews else "  add_previews: none")
+        print(f"  locales     : {len(locales)} languages" if locales else "  locales     : keep")
+        print(f"  changenote  : {changenote or '(empty)'}")
+        if not args.upload:
+            print("Dry-run validation passed (offline).")
+            return
+        if input(f"Type {MUSIC_PACK_ID} to upload: ").strip() != str(MUSIC_PACK_ID):
+            raise SystemExit("Cancelled")
+        upload_music_pack(
+            steam_api(args.game),
+            item_id=MUSIC_PACK_ID,
+            content_dir=content_dir,
+            preview_file=preview_file,
+            add_previews=add_previews,
+            locales=locales,
+            changenote=changenote,
+        )
+        print(f"Updated https://steamcommunity.com/sharedfiles/filedetails/?id={MUSIC_PACK_ID}")
+        return
+
+    if any((args.content is not None, args.locales, args.preview is not None, args.add_previews is not None, args.changenote)):
+        parser.error("--content, --locales, --preview, --add-previews, and --changenote require --music-pack")
+    if not args.version:
+        parser.error("version is required unless --music-pack is specified")
+
+    commit = "HEAD" if args.commit is None else args.commit
     item_id = RESOURCES_ID if args.resources else ITEM_ID
     if args.resources and args.description:
         parser.error("The VC description cannot be applied to standalone resources")
@@ -207,7 +447,7 @@ def main(root, argv=None):
             parser.error("--description requires --upload")
         dist = root / "dist/real-resources" if args.resources else root / "dist"
         output = args.output or dist / args.version
-        stage(root, args.version, output, resources=args.resources, commit=args.commit)
+        stage(root, args.version, output, resources=args.resources, commit=commit)
         print(f"Preview only: {output.resolve()}")
         return
     if args.output:
@@ -215,7 +455,7 @@ def main(root, argv=None):
     with tempfile.TemporaryDirectory() as temp:
         bundle = Path(temp) / "vc"
         description = stage(root, args.version, bundle, resources=args.resources,
-                            commit=args.commit, description=args.description)
+                            commit=commit, description=args.description)
         print((bundle / "changenote.txt").read_text(encoding="utf-8"))
         print(f"Workshop {item_id} | Chinese description: {'REPLACE' if description else 'keep'}")
         if input(f"Type {item_id} to upload: ").strip() != str(item_id):

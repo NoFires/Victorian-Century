@@ -1,0 +1,17 @@
+{
+  "id": {
+    "steam": "3786340653",
+    "paradox": "dlc_vc_music"
+  },
+  "displayName": {
+    "en": "Victorian Century Music Pack"
+  },
+  "category": {
+    "en": "DLC"
+  },
+  "description": {
+    "en": "Victorian Century Official Music Pack (24 Regional Packs, 620 Mastered Tracks)"
+  },
+  "thumbnailPath": "thumbnail.png",
+  "thirdPartyContent": true
+}

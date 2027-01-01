@@ -667,3 +667,6 @@
  joi_kor_tr_13:0 "快志那庆那"
  joi_kor_tr_14:0 "船歌"
  joi_kor_tr_15:0 "独立军歌"
+ # === DLC Emblem Localization ===
+ dlc_vc_music:0 "维多利亚世纪音乐包"
+ dlc_vc_music_desc:0 "维多利亚世纪官方配套音乐包 v2.0：收录 24 个全球区域乐章、620 首统一母带历史乐曲与 24 张典藏油画封面，支持和平种地与战时军乐动态切换。"

@@ -1,4 +1,5 @@
 import filecmp
+import hashlib
 import json
 import subprocess
 import tempfile
@@ -7,7 +8,7 @@ from pathlib import Path
 
 from unittest.mock import Mock, patch
 
-from tools.workshop import ITEM_ID, main, stage, stage_content, stage_files
+from tools.workshop import ITEM_ID, MUSIC_PACK_ID, main, stage, stage_content, stage_files
 
 
 class WorkshopTests(unittest.TestCase):
@@ -234,3 +235,88 @@ class WorkshopTests(unittest.TestCase):
             if source.is_file() and source.name != ".gitkeep":
                 target = self.out / "content" / source.relative_to(mod)
                 self.assertTrue(filecmp.cmp(source, target, shallow=False), source)
+
+    @patch("tools.workshop.steam_api")
+    def test_music_pack_locales_and_assets(self, connect):
+        ws = self.root / "workshop/music-pack"
+        ws.mkdir(parents=True)
+        (ws / "description_en.bbcode").write_text("[b]English desc[/b]\n", encoding="utf-8")
+        (ws / "description_zh_CN.bbcode").write_text("[b]中文介绍[/b]\n", encoding="utf-8")
+        (ws / "locales.json").write_text(json.dumps([
+            {"steam_language": "english", "title": "VC Music", "file": "description_en.bbcode"},
+            {"steam_language": "schinese", "title": "维多利亚世纪音乐包", "file": "description_zh_CN.bbcode"},
+        ]), encoding="utf-8")
+
+        audio_bytes = b"OggS-mock-audio"
+        audio_sha = hashlib.sha256(audio_bytes).hexdigest()
+        (self.root / "workshop/soundtrack.sha256").write_text(
+            f"{audio_sha}  soundtrack/joi_gbr_music/joi_gbr_01.ogg\n", encoding="utf-8")
+
+        local_pack = self.root / "local_music_build"
+        (local_pack / ".metadata").mkdir(parents=True)
+        (local_pack / ".metadata/metadata.json").write_text('{"name":"VC Music"}', encoding="utf-8")
+        (local_pack / "music").mkdir()
+        (local_pack / "music/joi_gbr_bgm.txt").write_text("track = {}", encoding="utf-8")
+        (local_pack / "soundtrack/joi_gbr_music").mkdir(parents=True)
+        (local_pack / "soundtrack/joi_gbr_music/joi_gbr_01.ogg").write_bytes(audio_bytes)
+        thumb = self.root / "thumb.png"
+        thumb.write_bytes(b"\x89PNG\r\n\x1a\n1234")
+        previews = self.root / "previews"
+        previews.mkdir()
+        (previews / "01.jpg").write_bytes(b"\xff\xd8\xff\xd9")
+
+        # Offline dry-run must never contact Steam
+        main(self.root, ["--music-pack", "--locales", "--content", str(local_pack),
+                         "--preview", str(thumb), "--add-previews", str(previews)])
+        connect.assert_not_called()
+
+        # --commit is incompatible with --music-pack
+        with self.assertRaises(SystemExit):
+            main(self.root, ["--music-pack", "--locales", "--commit", "HEAD"])
+
+        # Hash mismatch must fail before Steam
+        (local_pack / "soundtrack/joi_gbr_music/joi_gbr_01.ogg").write_bytes(b"corrupted")
+        with self.assertRaisesRegex(ValueError, "SHA-256 mismatch"):
+            main(self.root, ["--music-pack", "--content", str(local_pack)])
+        (local_pack / "soundtrack/joi_gbr_music/joi_gbr_01.ogg").write_bytes(audio_bytes)
+
+        # gui/ directory must be rejected
+        (local_pack / "gui").mkdir()
+        with self.assertRaisesRegex(ValueError, "gui/"):
+            main(self.root, ["--music-pack", "--content", str(local_pack)])
+        (local_pack / "gui").rmdir()
+
+        # Thumbnail > 1MB must be rejected
+        big_thumb = self.root / "big_thumb.png"
+        big_thumb.write_bytes(b"\x89PNG" + b"0" * (1024 * 1024 + 10))
+        with self.assertRaisesRegex(ValueError, "size out of range"):
+            main(self.root, ["--music-pack", "--preview", str(big_thumb)])
+
+        # Wrong confirmation aborts offline
+        with patch("builtins.input", return_value="no"), self.assertRaises(SystemExit):
+            main(self.root, ["--music-pack", "--locales", "--upload"])
+        connect.assert_not_called()
+
+        # Upload executes 2 language submissions; content/preview attached only on the first
+        def complete(utils, call, ptr, size, event, failed):
+            ptr._obj.result = 1
+            ptr._obj.item = MUSIC_PACK_ID
+            return True
+
+        api = connect.return_value
+        api.SteamAPI_ISteamUtils_GetAPICallResult.side_effect = complete
+        with patch("builtins.input", return_value=str(MUSIC_PACK_ID)):
+            main(self.root, ["--music-pack", "--locales", "--content", str(local_pack),
+                             "--preview", str(thumb), "--add-previews", str(previews),
+                             "--changenote", "v2.0.0 sync", "--upload"])
+        self.assertEqual(api.SteamAPI_ISteamUGC_StartItemUpdate.call_count, 2)
+        self.assertEqual(api.SteamAPI_ISteamUGC_SetItemContent.call_count, 1)
+        self.assertEqual(api.SteamAPI_ISteamUGC_SetItemPreview.call_count, 1)
+        self.assertEqual(api.SteamAPI_ISteamUGC_AddItemPreviewFile.call_count, 1)
+        langs = [c.args[-1] for c in api.SteamAPI_ISteamUGC_SetItemUpdateLanguage.call_args_list]
+        self.assertEqual(langs, [b"english", b"schinese"])
+        titles = [c.args[-1] for c in api.SteamAPI_ISteamUGC_SetItemTitle.call_args_list]
+        self.assertEqual(titles, [b"VC Music", "维多利亚世纪音乐包".encode("utf-8")])
+        notes = [c.args[-1] for c in api.SteamAPI_ISteamUGC_SubmitItemUpdate.call_args_list]
+        self.assertEqual(notes, [b"v2.0.0 sync", b""])
+        api.SteamAPI_Shutdown.assert_called_once()

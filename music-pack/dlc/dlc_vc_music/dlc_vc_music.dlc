@@ -1,0 +1,8 @@
+name = "Victorian Century Music Pack"
+path = "dlc/dlc_vc_music"
+steam_id = "3786340653"
+pops_id = "dlc_vc_music"
+mp_synced = no
+affects_save_compatibility = no
+localizable_name = "dlc_vc_music"
+checksum = ""
