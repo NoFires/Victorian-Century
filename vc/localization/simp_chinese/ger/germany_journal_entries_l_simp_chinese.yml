@@ -104,7 +104,7 @@
  claim_tanzania_tt:0 "对坦桑尼亚的征服将为帝国的经济提供许多好处。"
  #宣称新几内亚
  claim_new_guinea:0 "宣称新几内亚"
- claim_new_guinea_reason:0 "新几内亚是一个巨大的岛屿，但人口却似乎与其毫不匹配。这里拥有不错的矿产，林业以及渔业资源，虽然较为遥远，但仍然可以成为一个不错的种植园林和军事基地并为[ROOT.GetCountry.GetName]提供不小的帮助，并且成为我国在#bold 印度支那和印度尼西亚的前进基地#!。/n/n新几内亚接近[SCOPE.sCountry('NET_scope').GetName]和[SCOPE.sCountry('GBR_scope').GetName]的殖民地，因此我们得#bold 迅速夺得#!属于我们的份额以免被他们先行一步！"
+ claim_new_guinea_reason:0 "新几内亚是一个巨大的岛屿，但人口却似乎与其毫不匹配。这里拥有不错的矿产，林业以及渔业资源，虽然较为遥远，但仍然可以成为一个不错的种植园林和军事基地并为[ROOT.GetCountry.GetName]提供不小的帮助，并且成为我国在#bold 印度支那和印度尼西亚的前进基地#!。\n\n新几内亚接近[SCOPE.sCountry('NET_scope').GetName]和[SCOPE.sCountry('GBR_scope').GetName]的殖民地，因此我们得#bold 迅速夺得#!属于我们的份额以免被他们先行一步！"
  claim_new_guinea_tt:0 "新几内亚荒无人烟，但仍然可以成为我国进一步在东亚扩张的基地。"
  #宣称东南亚
  claim_malaya:0 "宣称东南亚"

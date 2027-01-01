@@ -122,7 +122,7 @@
  status_beijing_and_state_3:0 "#O #B [SCOPE.GetRootScope.GetCountry.GetCapital.GetCityHubName]的法令正被地方阳奉阴违#!#!"
  status_beijing_and_state_4:0 "#N #B [SCOPE.GetRootScope.GetCountry.GetCapital.GetCityHubName]的权威正处于空前的低谷#!#!"
  status_beijing_and_state_5:0 "#N #B [SCOPE.GetRootScope.GetCountry.GetCapital.GetCityHubName]几乎失去了对地方的控制#!#!"
- status_beijing_and_state_always:0 "#V #P #B [SCOPE.GetRootScope.GetCountry.GetCapital.GetCityHubName]正拥有着强大的权威#!#!"
+ status_beijing_and_state_always:0 "#V #P #B [SCOPE.GetRootScope.GetCountry.GetCapital.GetCityHubName]正拥有着强大的权威#!#!#!"
  chinese_central_government_callpes_tt:0 "地方将获得极大的权威。\n甚至可能在未来脱离中央哪怕是名义上的统治！"
  chinese_central_government_will_callpes_tt:0 "#V 地方自治度#!#R 已经达到1000#!"
  beijing_and_state_1_button:0 "授权地方督抚"

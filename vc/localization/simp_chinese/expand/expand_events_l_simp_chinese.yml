@@ -95,7 +95,7 @@
  joi_flavor_expand.16.f: "“德意志帝国属于谁？具体的说，属于哪个国家？[SCOPE.sCountry('AUS_scope').GetName]皇帝，[SCOPE.sCountry('PRU_scope').GetName]国王，甚至是其他国家的君主...就算这个统治地位只是象征？\n\n德意志邦联又包括哪里？东普鲁士？匈牙利王冠领地？意大利领地？奥地利希望这点成为现实，但邦联的成员们都不愿意为了保卫皇帝的私人领地而派兵；就算维也纳真的发生了暴动，那又和柏林，和慕尼黑，和法兰克福有什么关系？维也纳是皇帝的财产，就像美泉宫不会对维也纳的市民们开放一样。\n\n议会又属于谁？国王和公爵们都希望自己手中决定议会的票数越多越好，皇帝也一样；委员会和内阁又如何组织？强国们总是希望这里不过变成另一个，和德意志邦联没有区别的，实现自己权力和意志延伸的工具，而不是德意志民族的治理工具。”"
  joi_flavor_expand.16.a: "德意志邦联是完整的，权力上我们可以做出让步。"
  joi_flavor_expand.16.b: "如果可恶的[SCOPE.sCountry('AUS_scope').GetName]人不做出让步，那包涵整个邦联的机构就无从谈起！"
- joi_flavor_expand.16.c: "如果可恶的[SCOPE.sCountry('PRU_scope').GetName]人做出让步，那包涵整个邦联的机构就无从谈起！"
+ joi_flavor_expand.16.c: "如果可恶的[SCOPE.sCountry('PRU_scope').GetName]人不做出让步，那包涵整个邦联的机构就无从谈起！"
  joi_flavor_expand.16.e: "如果可恶的[SCOPE.sCountry('PRU_scope').GetName]和[SCOPE.sCountry('AUS_scope').GetName]人不做出让步，那包涵整个邦联的机构就无从谈起！"
  #
  joi_flavor_expand.17.t: "德意志之歌"

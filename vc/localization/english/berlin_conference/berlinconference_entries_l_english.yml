@@ -82,22 +82,22 @@
     berlin_conference_proposal_12:0 "Endorse [SCOPE.sCountry('berlin_conference_7_power').GetName]'s Claim: #V #P [GetGlobalVariable('berilin_conference_support_7_proposal').GetValue]#!#! Votes"
     berlin_conference_proposal_12_desc:0 "This measured claim by [SCOPE.sCountry('berlin_conference_7_power').GetNameNoFlag] prevents territorial overreach while securing essential trade routes."
 
-    berlin_conference_proposal_14:0 "Endorse [SCOPE.sCountry('berlin_conference_8_power').GetName]'s Claim: #V #P [GetGlobalVariable('berilin_conference_support_ger_proposal').GetValue]#!#! Votes"
+    berlin_conference_proposal_14:0 "Endorse [SCOPE.sCountry('berlin_conference_8_power').GetName]'s Claim: #V #P [GetGlobalVariable('berilin_conference_support_8_proposal').GetValue]#!#! Votes"
     berlin_conference_proposal_14_desc:0 "[SCOPE.sCountry('berlin_conference_8_power').GetNameNoFlag]'s limited territorial request demonstrates appropriate colonial restraint worthy of support."
 
-    berlin_conference_proposal_15:0 "Endorse [SCOPE.sCountry('berlin_conference_9_power').GetName]'s Claim: #V #P [GetGlobalVariable('berilin_conference_support_ger_proposal').GetValue]#!#! Votes"
+    berlin_conference_proposal_15:0 "Endorse [SCOPE.sCountry('berlin_conference_9_power').GetName]'s Claim: #V #P [GetGlobalVariable('berilin_conference_support_9_proposal').GetValue]#!#! Votes"
     berlin_conference_proposal_15_desc:0 "The conference should recognize [SCOPE.sCountry('berlin_conference_9_power').GetNameNoFlag]'s existing commercial treaties with native authorities in this region."
 
     # Conference mechanics
     every_nation_has_sign_last_treaty_tt:0 "All participating powers have ratified the previous protocol."
 
     # Territorial restriction clauses (enhanced historical context)
-    not_winner_of_wf_or_nf_tt:0 "This nation cannot claim Niger-Gold Coast without prior concessions in Algeria or West Africa - the conference maintains regional spheres of influence."
-    not_winner_of_wf_or_cf_tt:0 "Congo Basin claims require demonstrated interests in either West Africa or Equatorial Africa per conference guidelines."
-    not_winner_of_con_or_cf_or_wf_tt:0 "Angola shall only be granted to powers already established in West Africa, Equatorial Africa or the Congo Basin."
-    not_winner_of_con_tt:0 "Mozambique allocation requires prior Congo Basin holdings as per colonial adjacency principles."
-    not_winner_of_con_2_tt:0 "East African claims demand existing Congo Basin territories to ensure contiguous administration."
-    not_winner_of_an_or_moz_or_con_tt:0 "The Cape Colony shall be reserved for powers with existing southern African possessions in Angola, Mozambique or Congo."
+    not_winner_of_wf_or_nf_tt:0 "When the agenda is Niger-Ghana, this nation has not acquired Algeria or West Africa in previous conference rounds."
+    not_winner_of_wf_or_cf_tt:0 "When the agenda is Congo, this nation has not acquired West Africa or Equatorial Africa in previous conference rounds."
+    not_winner_of_con_or_cf_or_wf_tt:0 "When the agenda is Angola, this nation has not acquired West Africa, Equatorial Africa, or Congo in previous conference rounds."
+    not_winner_of_con_tt:0 "When the agenda is Mozambique, this nation has not acquired Congo in previous conference rounds."
+    not_winner_of_con_2_tt:0 "When the agenda is East Africa, this nation has not acquired Congo in previous conference rounds."
+    not_winner_of_an_or_moz_or_con_tt:0 "When the agenda is South Africa, this nation has not acquired Angola, Congo, or Mozambique in previous conference rounds."
     winner_of_an_or_moz_or_sf_or_ef_tt:0 "Northern Rhodesia naturally extends the colonial systems of Angola, Mozambique, Cape Colony or East Africa."
 
     any_country_has_finish_the_journal_tt:0 "This session has concluded with unanimous consent of the attending powers"

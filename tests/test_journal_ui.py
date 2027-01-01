@@ -29,10 +29,17 @@ class JournalUiTests(unittest.TestCase):
     def test_journal_group_and_court_tooltip_labels(self):
         required = ("je_group_aus_empire", "je_group_erbfeind", "je_group_global_erbfeind",
                     "chinsese_royal_court_collapes")
+        unique_en = ("chinsese_royal_court_collapes", "chinese_royal_court_collapse")
         for language in ("english", "simp_chinese"):
             labels = {}
-            for path in (MOD / "localization" / language).rglob("*.yml"):
-                labels.update(check_localization(path.read_bytes(), language))
+            definitions = {key: [] for key in unique_en}
+            for path in sorted((MOD / "localization" / language).rglob("*.yml")):
+                entries = check_localization(path.read_bytes(), language)
+                if language == "english":
+                    for key in unique_en:
+                        if key in entries:
+                            definitions[key].append(path.relative_to(MOD).as_posix())
+                labels.update(entries)
             for key in required:
                 with self.subTest(language=language, key=key):
                     value = labels.get(key, "").strip()
@@ -40,6 +47,15 @@ class JournalUiTests(unittest.TestCase):
                         value = labels.get(alias[1], "").strip()
                     self.assertTrue(value)
                     self.assertNotIn(value, (key, f"${key}$"))
+            if language == "english":
+                for key in unique_en:
+                    with self.subTest(language=language, unique_key=key):
+                        self.assertEqual(len(definitions[key]), 1, f"{key}: {definitions[key]}")
+                alias = re.fullmatch(r"\$(\w+)\$", labels["chinsese_royal_court_collapes"].strip())
+                self.assertIsNotNone(alias)
+                self.assertEqual(alias[1], "chinese_royal_court_collapse")
+                self.assertIn(alias[1], labels)
+                self.assertTrue(labels[alias[1]].strip())
 
     def test_agendas(self):
         agendas = {key: body for key, body in self.widgets.items() if key.endswith("_agendas")}
