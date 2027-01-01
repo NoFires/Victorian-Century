@@ -91,6 +91,18 @@ def check_localization(data, language):
     return keys
 
 
+def localization(folder):
+    labels, sources = {}, {}
+    for path in sorted(folder.rglob("*.yml")):
+        entries = check_localization(path.read_bytes(), folder.name)
+        for key in entries:
+            if key in sources:
+                raise ValueError(f"Duplicate {key}: {sources[key]} and {path}")
+            sources[key] = path
+        labels.update(entries)
+    return labels
+
+
 class ModTests(unittest.TestCase):
     def test_scripts(self):
         check_script('a = { text = "} # \\"quote\\"" # }\n}')
@@ -180,9 +192,7 @@ class ModTests(unittest.TestCase):
         self.assertTrue(defined and labels)
         self.assertFalse(referenced - defined, referenced - defined)
         for language in ("english", "simp_chinese"):
-            localized = {}
-            for path in sorted((MOD / "localization" / language).rglob("*.yml")):
-                localized.update(check_localization(path.read_bytes(), language))
+            localized = localization(MOD / "localization" / language)
             empty = {key for key in labels if not localized.get(key, "").strip()}
             self.assertFalse(empty, f"{language}: {empty}")
             for file, key, label in (
