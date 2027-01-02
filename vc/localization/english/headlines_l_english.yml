@@ -268,3 +268,14 @@
     notification_headlines_bic_indepedence_become_bht_tooltip:0 ""
     notification_headlines_bic_indepedence_become_bht_name:0 "#b India Gains Independence! #!"
     notification_headlines_bic_indepedence_become_bht_desc:1 "Thousands gathered in front of the Red Fort in Delhi as representatives of the United Kingdom and [SCOPE.sCountry('BHT_scope').GetName] signed the final agreement, declaring the 'crown jewel' achieved peaceful independence, ending India's colonial era. #lore The last Governor-General and interim Prime Minister raised glasses at a banquet in celebration, while independence leaders smiled as they entered the hall. Through bloodless struggle, the people of the subcontinent finally gained their own unified Indian nation for the first time in millennia.#!"
+
+    # Entente Cordiale, Paris Commune & Napoleonic Wars
+    notification_headlines_entente_cordiale_headline_tooltip:0 ""
+    notification_headlines_entente_cordiale_headline_name:0 "#b Entente Cordiale Signed #!"
+    notification_headlines_entente_cordiale_headline_desc:1 "Yesterday, the Foreign Minister of [SCOPE.sCountry('FRA_scope').GetName] and the Foreign Secretary of [SCOPE.sCountry('GBR_scope').GetName] signed a diplomatic agreement of rapprochement known as the 'Entente Cordiale.' #lore The accord has drawn broad support in Paris, where officials believe it will secure crucial backing should war erupt on the continent against rising rival powers...#!"
+    notification_headlines_paris_commune_news_tooltip:0 ""
+    notification_headlines_paris_commune_news_name:0 "#b The Paris Commune! #!"
+    notification_headlines_paris_commune_news_desc:1 "Widespread worker unrest has erupted into revolution. Today, the working class and revolutionaries of Paris proclaimed the establishment of [SCOPE.sCountry('PRC_scope').GetName], igniting fierce conflict within [SCOPE.sCountry('FRA_scope').GetName]. #lore The Government of National Defense has committed substantial forces to suppress the uprising and retake Paris, steadily advancing toward Versailles...#!"
+    notification_headlines_napoleonic_wars_news_tooltip:0 ""
+    notification_headlines_napoleonic_wars_news_name:0 "#b War of the Eighth Coalition #!"
+    notification_headlines_napoleonic_wars_news_desc:1 "The rapid expansion led by [SCOPE.sCharacter('little_napoleon_scope').GetFirstName] [SCOPE.sCharacter('little_napoleon_scope').GetLastName] has triggered an immediate chain reaction. Alarmed by the Bonaparte threat, the powers of Europe have proclaimed the Eighth Coalition, vowing to cast Emperor Napoleon back to Saint Helena. #lore Under the shadow of Bonaparte's ambition, the clouds of total war once more darken the continent, threatening to reshape the global order...#!"

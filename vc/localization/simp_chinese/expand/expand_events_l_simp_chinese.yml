@@ -128,7 +128,7 @@
  joi_flavor_expand.21.b: "我们不会接受下水道里捡来的皇冠！"
  #
  joi_flavor_expand.22.t: "德意志人的皇帝？"
- joi_flavor_expand.22.d: "#yellow 法兰克福议会#!最终决定将[SCOPE.sCountry('crossdeutsche_crown_country').GetName]的君主加冕为#variable “德意志人的皇帝”#!并宣布他对于除了奥地利外的德意志领土都拥有统治权。消息传到了[SCOPE.GetRootScope.GetCountry.GetCapital.GetCityHubName]，[ROOT.GetCountry.GetRuler.GetPrimaryRoleTitle][ROOT.GetCountry.GetRuler.GetFullName]为此而暴怒，并宣布将会坚决捍卫[ROOT.GetCountry.GetName]的权威和德意志邦联的存在。"
+ joi_flavor_expand.22.d: "#yellow 法兰克福议会#!最终决定将[SCOPE.sCountry('kleindeutsche_crown_country').GetName]的君主加冕为#variable “德意志人的皇帝”#!并宣布他对于除了奥地利外的德意志领土都拥有统治权。消息传到了[SCOPE.GetRootScope.GetCountry.GetCapital.GetCityHubName]，[ROOT.GetCountry.GetRuler.GetPrimaryRoleTitle][ROOT.GetCountry.GetRuler.GetFullName]为此而暴怒，并宣布将会坚决捍卫[ROOT.GetCountry.GetName]的权威和德意志邦联的存在。"
  joi_flavor_expand.22.f: "“每一位德国贵族，只要他的徽章上带有十字或横线，就百分百地不会接受这种用革命，背信弃义和叛国罪的肮脏和污秽铸造的王冠...”\n\n“真正德意志民族古老而合法的王冠，自1806年以来一直处于沉寂状态，它才是上帝赐予的王冠，它使佩戴者成为德国的最高权威，人们出于良心必须服从他，只要人们觉得自己的力量和与生俱来的责任允许，就可以接受它。”\n\n“但除了[ROOT.GetCountry.GetRuler.GetFirstName][ROOT.GetCountry.GetRuler.GetLastName][ROOT.GetCountry.GetRuler.GetPrimaryRoleTitle]和像我们这样的人之外，没有人会授予王冠，没有我们，谁想获得王冠，谁接受它，谁就会有祸了！ ”"
  joi_flavor_expand.22.a: "[SCOPE.sCountry('kleindeutsche_crown_country').GetName]在做梦！"
  #

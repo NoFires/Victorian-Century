@@ -91,7 +91,16 @@ def check_localization(data, language):
     return keys
 
 
+_LOCALIZATION_CACHE = {}
+
+
 def localization(folder):
+    folder = Path(folder)
+    resolved = folder.resolve()
+    cacheable = resolved.is_relative_to(MOD.resolve())
+    cache_key = (str(resolved), folder.name)
+    if cacheable and cache_key in _LOCALIZATION_CACHE:
+        return dict(_LOCALIZATION_CACHE[cache_key])
     labels, sources = {}, {}
     for path in sorted(folder.rglob("*.yml")):
         entries = check_localization(path.read_bytes(), folder.name)
@@ -100,6 +109,8 @@ def localization(folder):
                 raise ValueError(f"Duplicate {key}: {sources[key]} and {path}")
             sources[key] = path
         labels.update(entries)
+    if cacheable:
+        _LOCALIZATION_CACHE[cache_key] = dict(labels)
     return labels
 
 

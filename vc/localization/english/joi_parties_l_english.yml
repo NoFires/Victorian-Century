@@ -19,6 +19,12 @@
     from_us_puritan: "Puritan Ethics"
     from_us_great_awakening: "Great Awakening"
     from_uk_evangelical_revival: "Evangelical Revival"
+    from_centre_party: "Centre Party Coalition"
+    from_national_conservatism: "National Conservatism"
+    from_economic_statism: "Statism"
+    from_free_trade_ideas: "Gladstonian Liberalism"
+    from_peers_ideas: "Legacy of the Peelites"
+    from_parti_du_mouvement: "Parti du Mouvement"
 
     # National Movements
     from_us_progressivism: "American Progressivism"

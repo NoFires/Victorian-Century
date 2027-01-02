@@ -33,7 +33,7 @@
 
     #Hungary Submits
     joi_flavor_aus.6.t: "Hungary Submits"
-    joi_flavor_aus.6.d: "Facing the relentless advance of [ROOT.GetCountry.GetName]'s armies, Hungarian separatism has collapsed. Budapest, the Magyar stronghold, has once again fallen under Imperial control."
+    joi_flavor_aus.6.d: "Facing the relentless advance of [ROOT.GetCountry.GetName]'s armies, Hungarian separatism has collapsed. Power has been reclaimed by [SCOPE.GetRootScope.GetCountry.GetCapital.GetCityHubName], and Budapest, the Magyar stronghold, has once again fallen under Imperial control."
     joi_flavor_aus.6.f: "\"Even as pleas for mercy echoed through the town hall, Budapest rose in defiance. Though our so-called government abandoned the artillery in Szeged, refused arms offered by Turkey and others, and groveled in submission, none of this could silence Budapest’s growing fury.\nAt last, the government was forced to arm the city and feign solidarity with its people, lest it be swept aside entirely.\""
     joi_flavor_aus.6.a: "They had no choice but to kneel."
 
@@ -68,7 +68,7 @@
     #Veneto Provincialized
     joi_flavor_aus.11.t: "Veneto Made a Province"
     joi_flavor_aus.11.d: "Today, His Imperial Majesty [ROOT.GetCountry.GetRuler.GetFirstName] [ROOT.GetCountry.GetRuler.GetPrimaryRoleTitle] has dissolved Venice’s ancient council, bringing the former Serenissima under direct Imperial rule."
-    joi_flavor_aus.11.f: "Veneto, once the domain of the wealthy but decadent Republic of Venice, has long been under Imperial dominion. Shall we affirm Venetian equality, or proclaim it eternally Austrian soil?"
+    joi_flavor_aus.11.f: "Veneto, once the domain of the wealthy but decadent Republic of Venice, has long been under [ROOT.GetCountry.GetName]'s dominion. Shall we affirm Venetian equality, or proclaim it eternally Austrian soil?"
     joi_flavor_aus.11.a: "Veneto is an equal part of the Empire."
     joi_flavor_aus.11.b: "The City of Saint Mark has always been ours by right!"
 

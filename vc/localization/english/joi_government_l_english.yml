@@ -17,6 +17,10 @@ gov_celestial_empire_desc: "Under this [concept_government_type], the [concept_c
 
 gov_sublime_porte: "Sublime Porte"
 gov_sublime_porte_desc: "The most exalted [Concept('concept_ruler','$RULER_TITLE_CALIPH|q$')], the Shadow of God upon Earth, the Guardian of the Holy Cities, the [Concept('concept_ruler','$RULER_TITLE_EMPEROR|q$')] of the Two Seas and the Two Continents, the [Concept('concept_ruler','$RULER_TITLE_SULTAN|q$')] of the Turks and of Islam, the Roman [Concept('concept_ruler','$RULER_TITLE_KAISER|q$')], His Imperial Majesty the Ottoman [Concept('concept_ruler','$RULER_TITLE_PADISAH|q$')], whose [concept_government] stands supreme.\n\n$TRANSFER_OF_POWER_NAME_DESC$"
+gov_sublime_porte_caliph: "Sublime Porte"
+gov_sublime_porte_caliph_desc: "The most exalted [Concept('concept_ruler','$RULER_TITLE_CALIPH|q$')], the Shadow of God upon Earth, the Guardian of the Holy Cities, the [Concept('concept_ruler','$RULER_TITLE_EMPEROR|q$')] of the Two Seas and the Two Continents, the [Concept('concept_ruler','$RULER_TITLE_SULTAN|q$')] of the Turks and of Islam, the Roman [Concept('concept_ruler','$RULER_TITLE_KAISER|q$')], His Imperial Majesty the Ottoman [Concept('concept_ruler','$RULER_TITLE_PADISAH|q$')], whose [concept_government] stands supreme.\n\n$TRANSFER_OF_POWER_NAME_DESC$"
+gov_spqr: "Senate and People of Rome"
+gov_spqr_desc: "Representative of all free citizens of Rome, the august [Concept('concept_ruler','$RULER_TITLE_KAISER|q$')], Son of God, Commander [Concept('concept_ruler','$RULER_TITLE_AUGUSTUST|q$')], Pontifex Maximus, holder of tribunician power, master of the world, the Roman [Concept('concept_ruler','$RULER_TITLE_IMPERATOR|q$')], whose [concept_government] is vested by the will of the Senate and People of Rome.\n\n$TRANSFER_OF_POWER_NAME_DESC$"
 
     # Republic
 gov_british_presidential_dominion: "Dominion"
@@ -33,7 +37,11 @@ RULER_TITLE_JAPEMPEROR: "Emperor"
 RULER_TITLE_JAPPRINCE: "Crown Prince"
 RULER_TITLE_CHINESEPRINCE: "Crown Prince"
 RULER_TITLE_PADISAH: "Padisah"
+RULER_TITLE_SEHZADE: "Şehzade"
 RULER_TITLE_IMPERIAL_PRINCESS: "Imperial Princess"
+RULER_TITLE_KING_TOOLTIP: "Monarch"
+RULER_TITLE_AUGUSTUST: "Augustus"
+RULER_TITLE_IMPERATOR: "Imperator"
  character_role_joi_prime_minister:0 "[concept_prime_minister]"
  character_role_joi_premier:0 "[Concept('concept_premier', '$concept_premier|q$')]"
  character_role_joi_chief_justice:0 "[Concept('concept_chief_justice', '$concept_chief_justice|q$')]"

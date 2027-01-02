@@ -195,8 +195,8 @@
 
     # Lenin in October
     joi_flavor_rus.32.t: "Lenin Returns"
-    joi_flavor_rus.32.d: "Bolshevik leader Vladimir Lenin, arriving via German train, assumes revolutionary command."
-    joi_flavor_rus.32.f: "\"I hold a note: 'Your regime won't last—your skin will cover drums.'\nThe coward who wrote this dares not show his face!\nUnlike a dying man, a dying class leaves a rotting corpse—the bourgeoisie's stench infects us all!\nWe must ruthlessly eliminate these condemned traitors!\nLet the bourgeoisie rave! Let weaklings weep!\nWorkers—triple your vigilance! Remember:\n#bold Victory or death—no third path!#!\""
+    joi_flavor_rus.32.d: "Bolshevik leader #yellow Vladimir Lenin#!, arriving via German train, assumes revolutionary command."
+    joi_flavor_rus.32.f: "\"I hold a note: 'Your regime won't last—your skin will cover drums.'\nThe coward who wrote this dares not show his face!\n#bold Unlike a dying man, a dying class leaves a rotting corpse#!—the bourgeoisie's stench infects us all!\nWe must ruthlessly eliminate these condemned traitors!\nLet the bourgeoisie rave! Let weaklings weep!\nWorkers—triple your vigilance! Remember:\n#bold Victory or death—no third path!#!\""
     joi_flavor_rus.32.a: "Death to the class enemy!"
 
     # Abolition of Obshchina
