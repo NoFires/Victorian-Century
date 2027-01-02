@@ -1,10 +1,10 @@
 ﻿l_simp_chinese: 
   transfer_fleet_by_select_ship: "舰队转让"
-  transfer_fleet_by_select_ship_desc: "选择一艘[concept_ship]，将其所属的整支[concept_fleet]移交给对方[concept_country]。条约生效时，若仍有舰船正在参加[concept_battle]，整支舰队均不移交。"
-  transfer_fleet_by_select_ship_effects_desc: "•两个[concept_country]达成协议，[concept_fleet]所有[concept_ship]的所有权转让给对方[concept_country]"
+  transfer_fleet_by_select_ship_desc: "选择一艘[concept_ship]，将其所属的整支[concept_fleet]移交给对方[concept_country]。条约生效时，若该[concept_fleet]中仍有[concept_ship]处于[concept_battle]或目标[concept_country]无港口，整支舰队均不移交并跳过本次交割。"
+  transfer_fleet_by_select_ship_effects_desc: "•两个[concept_country]达成协议，将[concept_fleet]中所有[concept_ship]的所有权转让给对方[concept_country]。条约生效时，若该[concept_fleet]中仍有[concept_ship]处于[concept_battle]或目标[concept_country]无港口，则跳过本次移交。"
 
   joi_fleet_transfer_not_in_battle: "所选[concept_fleet]中不得有任何[concept_ship]正在参加[concept_battle]"
-  TRANSFER_FLEET_EFFECT_GLOBAL: "移交整支[concept_fleet]"
-  TRANSFER_FLEET_EFFECT_THIRD: "[MILITARY_FORMATION.GetName]将被移交给[TARGET_COUNTRY.GetName]"
+  TRANSFER_FLEET_EFFECT_GLOBAL: "移交整支[concept_fleet]（条约生效时，若该[concept_fleet]中任一[concept_ship]处于[concept_battle]或目标[concept_country]无港口，则跳过本次移交）"
+  TRANSFER_FLEET_EFFECT_THIRD: "[MILITARY_FORMATION.GetName]将被移交给[TARGET_COUNTRY.GetName]（条约生效时，若该[concept_fleet]中任一[concept_ship]处于[concept_battle]或[TARGET_COUNTRY.GetName]无港口，则跳过本次移交）"
   DUPLICATE_ARTICLE_TRANSFER_FLEET: "不能和舰队转让同时使用"
   DUPLICATE_ARTICLE_SHIP_TRANSFER: "不能和舰船转让同时使用"

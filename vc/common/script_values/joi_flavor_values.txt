@@ -595,7 +595,7 @@ government_leader_james_polk_value = {
 	}
 }
 
-REPLACE:je_zaibatsu_complete_fraction_threshold = 0.15000 #日本企业集团
+REPLACE_OR_CREATE:je_zaibatsu_complete_fraction_threshold = { value = 0.15 } #日本企业集团
 
 joi_acw_reincorporate_dixie_loyalist_min = 0.1
 

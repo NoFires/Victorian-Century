@@ -76,8 +76,11 @@
         	if = {
         		limit = {
         			game_date <= 1836.1.8
+        			has_variable = supreme_court_authority
+        			NOT = { has_variable = supreme_court_initial_authority_applied_var }
         		}
         		change_variable = { name = real_supreme_court_authority add = var:supreme_court_authority }
+        		set_variable = supreme_court_initial_authority_applied_var
         	}
         }
     }

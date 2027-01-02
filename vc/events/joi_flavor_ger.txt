@@ -726,6 +726,9 @@ joi_flavor_ger.13 = {#签署德奥同盟
 	}
 
 	immediate = {
+		c:GER ?= {
+			save_scope_as = GER_scope
+		}
 		c:AUS = {
             save_scope_as = AUS_scope
         }
@@ -3138,16 +3141,25 @@ joi_flavor_ger.32 = {#布鲁塞尔条约 多元一体
 		}
 
 		name = joi_flavor_ger.32.e
+		default_option = yes
 
 		custom_tooltip = {
 		text = leavepowerbloc_please_tt
 		}
-		change_relations = {
-			country = scope:eu_leader_scope
-			value = 50
+		if = {
+			limit = {
+				exists = scope:eu_leader_scope
+			}
+			change_relations = {
+				country = scope:eu_leader_scope
+				value = 50
+			}
 		}
 		if = {
 			limit = {
+				scope:eu_union_leader_scope ?= {
+					is_in_power_bloc = yes
+				}
 				NOT = { is_in_same_power_bloc = scope:eu_union_leader_scope }
 			}
 			join_power_bloc = scope:eu_union_leader_scope

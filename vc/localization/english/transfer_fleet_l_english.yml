@@ -1,11 +1,11 @@
 ﻿l_english:
   transfer_fleet_by_select_ship: "Fleet Transfer"
-  transfer_fleet_by_select_ship_desc: "Select a [concept_ship] to transfer its entire [concept_fleet] to the other [concept_country]. If any ship is in [concept_battle] when the treaty takes effect, the whole fleet stays with its owner."
-  transfer_fleet_by_select_ship_effects_desc: "• Establishes an agreement between two [Concept('concept_country', '$concept_countries|q$')] where one $concept_country$ transfers all ownership of [concept_ship] in [concept_fleet] to the other $concept_country$"
+  transfer_fleet_by_select_ship_desc: "Select a [concept_ship] to transfer its entire [concept_fleet] to the other [concept_country]. If any [concept_ship] in the [concept_fleet] is in [concept_battle] or the target [concept_country] has no port when the treaty takes effect, the whole fleet stays with its owner and the transfer is skipped."
+  transfer_fleet_by_select_ship_effects_desc: "• Establishes an agreement between two [Concept('concept_country', '$concept_countries|q$')] where one $concept_country$ transfers all ownership of [concept_ship] in [concept_fleet] to the other $concept_country$. Skipped at entry into force if any [concept_ship] in the [concept_fleet] is in [concept_battle] or the target [concept_country] has no port."
 
   joi_fleet_transfer_not_in_battle: "No [concept_ship] in the selected [concept_fleet] may be in [concept_battle]"
-  TRANSFER_FLEET_EFFECT_GLOBAL: "Transfer the entire [concept_fleet]"
-  TRANSFER_FLEET_EFFECT_THIRD: "[MILITARY_FORMATION.GetName] will be transferred to [TARGET_COUNTRY.GetName]"
+  TRANSFER_FLEET_EFFECT_GLOBAL: "Transfer the entire [concept_fleet] (skipped at entry into force if any [concept_ship] in the [concept_fleet] is in [concept_battle] or the target [concept_country] has no port)"
+  TRANSFER_FLEET_EFFECT_THIRD: "[MILITARY_FORMATION.GetName] will be transferred to [TARGET_COUNTRY.GetName] (skipped at entry into force if any [concept_ship] in the [concept_fleet] is in [concept_battle] or [TARGET_COUNTRY.GetName] has no port)"
 
   DUPLICATE_ARTICLE_TRANSFER_FLEET: "Cannot be used with Fleet Transfer articles"
   DUPLICATE_ARTICLE_SHIP_TRANSFER: "Cannot be used with Ship Transfer articles"

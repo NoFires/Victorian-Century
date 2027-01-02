@@ -1191,7 +1191,6 @@ joi_flavor_colony.17 = {#利比亚章程
 		name = joi_flavor_colony.17.a
 		default_option = yes
 
-		set_global_variable = all_berlin_conference_has_finished
 		if = {
 			limit = {
 				exists = c:TUR
@@ -1211,7 +1210,8 @@ joi_flavor_colony.17 = {#利比亚章程
 		}
 
 		name = joi_flavor_colony.17.b
-		set_global_variable = all_berlin_conference_has_finished
+		default_option = yes
+
 		if = {
 			limit = {
 				exists = c:TUR
@@ -1233,5 +1233,7 @@ joi_flavor_colony.17 = {#利比亚章程
 			}
 			set_state_owner = root
 		}
+		remove_variable = berlin_conference_15_winner
+		set_global_variable = all_berlin_conference_has_finished
 	}
 }

@@ -16,6 +16,8 @@
     joi_force_privatization_desc: "This decision will switch all buildings to a privatized ownership model."
     joi_stop_force_privatization: "Cease Privatization"
     joi_stop_force_privatization_desc: "This decision will stop all buildings from operating under enforced privatization."
+    joi_remove_chinese_state_modifier_decision: "Establish Local Administration in China"
+    joi_remove_chinese_state_modifier_decision_desc: "As Chinese provinces fall under our control, we ought to sweep away the institutions and administrative apparatus of the Chinese Emperor and establish our own rule over the land."
 
 
     # Naval Treaty
@@ -101,6 +103,8 @@
     joi_webster_ashburton_treaty: "Sign the 49th Parallel Treaty"
     joi_webster_ashburton_treaty_desc: "The 1783 Treaty of Paris ended the American Revolutionary War, but left the border between British North America and the United States ill-defined. Yet #yellow the United States of America#! has some reasonable claims upon minor questions along this frontier. We may sign a treaty to delimited with finality the borders between Maine and New Brunswick, regulated the shared use of the Great Lakes, reaffirmed the 49th parallel border and called for a mutual commitment toward ending the #V Atlantic slave trade.#!"
     joi_webster_ashburton_treaty_taken_tt: "This will offer us and them the opportunity to jointly develop the Great Lakes in future."
+    colonzed_yukon_territory: "Colonize the Yukon Territory"
+    colonzed_yukon_territory_desc: "#yellow Yukon Territory#! holds great potential, yet harsh weather and treacherous terrain have hindered further exploration. By mounting additional expeditions into the Yukon, we may plant our flag upon this land and establish new settlements."
     ##
     relocating_the_capital_to_chongqing: "Relocate the Capital to Chongqing"
     relocating_the_capital_to_chongqing_desc: "China has reached its most perilous hour: both Beijing and Nanjing have fallen into enemy hands. Death Before Dishonor—for the survival of the nation and the dignity of the people, and in the name of resolute long-term resistance and unified coordination, our government must relocate the capital to Chongqing. With the vastness of our land and the strength of our people, if all are resolved to fight to the death, we shall surely preserve the independence and survival of the Chinese nation."
@@ -117,6 +121,8 @@
     imp_use_uk_flag_desc: "Change our national flag to the Union Jack of the United Kingdom instead of the federal flag. Reuse will restore to the federal flag."
     abolish_the_german_title:0 "Abolish the German Titles"
     abolish_the_german_title_desc:0 "The Germans are the enemies of Britain—there is no doubt about that. In this war, these Teutonic devils have inflicted grievous wounds upon us, and countless British families have perished beneath their bullets. Yet the dynasty that rules over Britain still bears a name of German origin. Our people now question the King’s loyalty to the nation and the realm—we must answer them."
+    colonzed_australia_desert: "Colonize the Australian Desert"
+    colonzed_australia_desert_desc: "#yellow Australian Desert#! holds great potential, yet harsh climate and scarcity of water have hindered further exploration. By mounting additional expeditions into the Australian Desert, we may plant our flag upon this land and establish new settlements."
     ger_use_kaiserflagge: "Use the Kaiserflagge"
     ger_use_kaiserflagge_desc: "Change our national flag to the Kaiserflagge of the Prussian Monarchy, replacing the Frankfurt Flag. Using this decision again will restore to the Frankfurt Flag."
     joi_strat_ban_opium: "Begin the Prohibition of Opium"

@@ -170,6 +170,11 @@
 
     ideology_imperial_reformer_leader:0 "Imperial Reformer"
     ideology_imperial_reformer_leader_desc:0 "#lore This leader supports wide-ranging social reforms, believing that the state should alleviate social tensions, address poverty, and protect the working classes. Opposing free trade doctrine, they favour protectionist reforms such as tariff systems in order to integrate the British Empire into a unified political entity.#!"
+    ideology_paternalistic_conservative:0 "Paternalistic Conservative"
+    ideology_paternalistic_conservative_desc:0 "#lore This leader wishes the government to be regarded as a benevolent patriarch, adopting broad state intervention to advance the welfare of all citizens, strengthening popular loyalty to the state through social welfare, and winning the support of the working classes.#!"
 
     ideology_polk_jingoist_leader:0 "Polkist Expansionist"
     ideology_polk_jingoist_leader_desc:0 "#lore This character is not only a devoted adherent of Jacksonian Democracy—supporting low tariffs and a restrained federal authority—but also firmly believes that the United States, guided by Providence, is destined to expand from the Atlantic to the Pacific, fulfilling its sacred national mission.#!"
+    # Interest Groups
+    ig_russia_china_government:0 "Yellow Russia Government"
+    ig_russia_china_government_desc:0 "The Yellow Russia Government refers to the Russian colonial administration tasked with protecting and expanding Russian interests in China."

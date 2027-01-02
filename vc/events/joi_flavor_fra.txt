@@ -4885,6 +4885,9 @@ joi_flavor_fra.64 = {#第二次提尔西特条约
 	}
 
 	immediate = {
+		c:FRA ?= {
+			save_scope_as = FRA_scope
+		}
 		if = {
 			limit = {
 				NOT = { exists = c:RHN }

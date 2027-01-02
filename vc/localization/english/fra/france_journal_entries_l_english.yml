@@ -272,6 +272,11 @@
     communaute_union_france_button_100_effect_tt:0 "+100 Independence Movement"
     communaute_union_france_progress_bar:0 "Overseas Independence Movements"
     communaute_union_france_progress_bar_desc:0 "Support for independence in the overseas departments: #v [JournalEntry.GetCurrentBarProgress(ScriptedProgressBar.Self)|%]#! ([JournalEntry.GetCurrentBarValue(ScriptedProgressBar.Self)|1]/1000)"
+    communaute_union_france_progress_bar_1_tt:0 "#G Increasing overseas department welfare#!"
+    communaute_union_france_progress_bar_2_tt:0 "#N Developing overseas department agriculture#!"
+    communaute_union_france_progress_bar_3_tt:0 "#N Encouraging overseas department manufacturing#!"
+    communaute_union_france_progress_bar_4_tt:0 "#G Advancing overseas department construction#!"
+    communaute_union_france_progress_bar_5_tt:0 "#N Increasing overseas department conscription#!"
 
     # Franco-Russian Alliance
     russian_franco_alliance:0 "The Franco-Russian Alliance"

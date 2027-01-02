@@ -19,7 +19,7 @@
 
     # Canadian Exploration
     joi_flavor_gbr.4.t: "Northern Frontier"
-    joi_flavor_gbr.4.d: "As Canada joins [ROOT.GetCountry.GetName], a frenzy of northern exploration begins."
+    joi_flavor_gbr.4.d: "As #yellow Canada#! joins [ROOT.GetCountry.GetName], a frenzy of northern exploration begins."
     joi_flavor_gbr.4.f: "Why Canada? Behold—#bold Hudson Bay's waters#! outshine the sky, endless forests whisper in #bold prairie winds#!, while cities offer #bold all London's comforts#! with better prospects! Why toil in sooty alleys when virgin lands promise fortunes?"
     joi_flavor_gbr.4.a: "Canada calls!"
 
@@ -31,7 +31,7 @@
 
     # Australian Mining Boom
     joi_flavor_gbr.6.t: "Gold Rush Down Under"
-    joi_flavor_gbr.6.d: "News of Australian iron discoveries electrifies [ROOT.GetCountry.GetName]."
+    joi_flavor_gbr.6.d: "News of #yellow Australian#! iron discoveries electrifies [ROOT.GetCountry.GetName]."
     joi_flavor_gbr.6.f: "You think they emigrate for wages? Open your eyes! #bold Surface iron deposits#! glitter for the taking! What's here but smoke and drudgery? In Australia, any pauper can stake a claim and die a tycoon! Empire's glory? Pfah—pounds sterling rule!"
     joi_flavor_gbr.6.a: "Strike it rich!"
 
@@ -43,7 +43,7 @@
 
     # South African Gold
     joi_flavor_gbr.8.t: "Westminster Conference"
-    joi_flavor_gbr.8.d: "Though intended to secure the Cape route, South African gold discoveries become [ROOT.GetCountry.GetName]'s windfall."
+    joi_flavor_gbr.8.d: "Though intended to secure the Cape route, #yellow South African gold#! discoveries become [ROOT.GetCountry.GetName]'s windfall."
     joi_flavor_gbr.8.f: "“Sir Peel never imagined this when establishing the gold standard in 1816.”\n\n“Now the world's gold sits in Threadneedle Street's vaults.”\n\n“Who foresaw it? Sterling becoming synoymous with gold! Francs, marks, dollars, rubles—all pegged to our pound! What power this brings!”\n\n“Perhaps a ‘Westminster System’ for finance... and limitless influence?”"
     joi_flavor_gbr.8.a: "Like the electoral system?"
 
@@ -55,7 +55,7 @@
 
     # Irish Famine Relief
     joi_flavor_gbr.10.t: "Hunger's End"
-    joi_flavor_gbr.10.d: "[ROOT.GetCountry.GetName]'s intervention ends Ireland's famine, earning gratitude through English largesse."
+    joi_flavor_gbr.10.d: "[ROOT.GetCountry.GetName]'s intervention ends #yellow Ireland#!'s famine, earning gratitude through English largesse."
     joi_flavor_gbr.10.f: "“Potatoes? Antiquated fare! In this mighty empire, [ROOT.GetCountry.GetRuler.GetPrimaryRoleTitle]'s benevolence sends English beef and grain. Leave blighted crops—the Crown provides! God Save [ROOT.GetCountry.GetName]!”"
     joi_flavor_gbr.10.a: "Hear, hear!"
 
@@ -67,7 +67,7 @@
 
     # British India
     joi_flavor_gbr.12.t: "The Government of India Act"  
-    joi_flavor_gbr.12.d: "With the enactment of the Government of India Act, the rule of the East India Company has come to an irrevocable end. All of India now falls under the direct dominion of the Crown, administered by the Secretary of State for India—a cabinet minister appointed by [ROOT.GetCountry.GetName]."  
+    joi_flavor_gbr.12.d: "With the enactment of the #yellow Government of India Act#!, the rule of the East India Company has come to an irrevocable end. All of India now falls under the direct dominion of the Crown, administered by the Secretary of State for India—a cabinet minister appointed by [ROOT.GetCountry.GetName]."  
     joi_flavor_gbr.12.f: "#bold The territories governed by the East India Company were held in trust for [ROOT.GetCountry.GetRuler.GetPrimaryRoleTitle]'s Majesty#!, and the #bold properties and rights#! mentioned in this Act were vested in the Company for the purposes of [concept_government]. As Parliament has deemed it expedient that these territories be administered in the name of [ROOT.GetCountry.GetRuler.GetPrimaryRoleTitle]'s Majesty, with royal assent granted, #bold the Lords and Commons hereby decree#! the following:\n\nAll [concept_colony] currently held by the East India Company, along with the #bold governmental powers#! delegated to the [concept_company], shall cease. Henceforth, #bold sovereignty and administrative authority shall reside solely in [ROOT.GetCountry.GetRuler.GetPrimaryRoleTitle]'s Majesty#!, exercised in Her name. All territorial [concept_taxes], tributes, and revenues generated in India shall be collected for the Crown.\n\nA Council of India shall be established, composed of nine members, to oversee the newly formed India Office. Three members shall be nominated from the East India Company’s Court of Directors, while the remainder shall be appointed by [ROOT.GetCountry.GetRuler.GetPrimaryRoleTitle]'s Majesty, upon the Prime Minister’s recommendation and parliamentary approval. Parliament reserves the right to #bold dismiss or appoint the Secretary of State for India#! in the Crown’s name.\n\nThe East India Company’s [concept_army] and [concept_fleet] shall henceforth be integrated into [ROOT.GetCountry.GetName]’s forces, bearing the same obligations to [ROOT.GetCountry.GetRuler.GetPrimaryRoleTitle]'s Majesty #bold as they once did for the Company#!.\n\nUpon receipt of this Act, the Governor-General of India shall proclaim its provisions across all presidencies and [concept_government] offices, transferring authority to the #bold India Office#! without delay."  
     joi_flavor_gbr.12.a: "We need a Secretary of State for India!"  
     joi_flavor_gbr.12.b: "Let us reappoint a Viceroy instead."  
@@ -75,7 +75,7 @@
 
     # Indian Home Rule  
     joi_flavor_gbr.13.t: "Indian Councils Act"  
-    joi_flavor_gbr.13.d: "Amid mounting unrest among the native populace, Parliament has reluctantly passed reforms granting limited self-governance to India—a measure aimed at reducing the Empire’s administrative burdens."  
+    joi_flavor_gbr.13.d: "Amid mounting unrest among the native populace, Parliament has reluctantly passed reforms granting #yellow limited self-governance to India#!—a measure aimed at reducing the Empire’s administrative burdens."  
     joi_flavor_gbr.13.f: "An Act to extend provisions made in the previous parliamentary session, permitting [ROOT.GetCountry.GetName] merchants trading with the East India Company additional time to settle outstanding debts. Further, it authorizes deferred payments to the public treasury and advances to said Company under specified terms, funded through loans or exchequer bills:\n\nThe Chancellor of the Exchequer, or any three of its officers, may lawfully postpone the sum of £644,743 17s 2d owed to the Customs Office, as stipulated in prior agreements. The deferred amount, originally due on the first of December, shall be paid in full within twelve months of the default date.\n\nShould the East India Company fulfill these postponed payments, it shall be absolved of all penalties, interest, or losses incurred by the delay, enjoying the same allowances as if payment had been made punctually."  
     joi_flavor_gbr.13.a: "Very well then..."  
 
@@ -112,7 +112,7 @@
 
     # Great Indian Peninsula Railway
     joi_flavor_gbr.19.t: "The Great Indian Peninsula Railway"
-    joi_flavor_gbr.19.d: "The subcontinent-spanning Great Indian Peninsula Railway is finally complete.\nThis monumental infrastructure project breathes new life into India's economic development."
+    joi_flavor_gbr.19.d: "The Great Indian Peninsula Railway spanning the [concept_indian_subcontinent] is finally complete.\nThis monumental infrastructure project breathes new life into the subcontinent's economic development."
     joi_flavor_gbr.19.f: "O wild-eyed steel goddess of progress!\nPour forth thy lawless melodies, let thy signal lamps dance through my verses;\nThy whistle's reckless laughter quakes like thunder, rousing all from slumber;\nThou makest thine own laws, gripping iron tracks with sovereign might;\nThy shrieking steam echoes through mountain passes,\nSoaring over lakes and boundless plains,\nUntamed,\nExultant,\nTitanic,\nCharging toward freedom's horizon!"
     joi_flavor_gbr.19.a: "Through storm and calm alike - thou art the modern pulse of this continent!"
 
@@ -203,26 +203,26 @@
     # Commonwealth of Australia Act
     joi_flavor_gbr.34.t: "Commonwealth of Australia Act"
     joi_flavor_gbr.34.d: "[ROOT.GetCountry.GetRuler.GetPrimaryRoleTitle]'s signature establishes Australia as a self-governing [concept_dominion] within the Empire."
-    joi_flavor_gbr.34.f: "#bold Whereas New South Wales, Tasmania, Victoria, Western Australia, South Australia, Northern Territory, and New Zealand#! seek federal union under [ROOT.GetCountry.GetName]'s Crown: Be it enacted that: \n\n1. All male British subjects aged 21+ may vote in [concept_election]s after six months' residence\n2. A Legislative Council shall be established, with members appointed by [ROOT.GetCountry.GetRuler.GetPrimaryRoleTitle] after popular election\n3. Electoral districts shall be drawn to ensure #bold orderly and impartial elections#!\n\nThis Act #bold shall govern Australia upon the Legislative Council's first sitting#!."
+    joi_flavor_gbr.34.f: "#bold Whereas New South Wales, Tasmania, Victoria, Western Australia, South Australia, Northern Territory, and New Zealand#! seek federal union under [ROOT.GetCountry.GetName]'s Crown: Be it enacted that: \n\n1. #bold All male British subjects aged 21+#! may vote in [concept_election]s after six months' residence\n2. A Legislative Council shall be established, with members #bold appointed by [ROOT.GetCountry.GetRuler.GetPrimaryRoleTitle] after popular election#!\n3. #bold Electoral districts shall be drawn#! to ensure #bold orderly and impartial elections#!\n\nThis Act #bold shall govern Australia upon the Legislative Council's first sitting#!."
     joi_flavor_gbr.34.a: "God Save the [ROOT.GetCountry.GetRuler.GetPrimaryRoleTitle]!"
 
     # South Africa Act
     joi_flavor_gbr.35.t: "South Africa Act"
     joi_flavor_gbr.35.d: "The Union of South Africa is born as [ROOT.GetCountry.GetRuler.GetPrimaryRoleTitle] signs this [concept_dominion] into existence."
-    joi_flavor_gbr.35.f: "#bold Whereas the Cape Colony, Natal, Transvaal, and Orange River Colony#! desire legislative union: Be it enacted that: \n\n1. [ROOT.GetCountry.GetRuler.GetPrimaryRoleTitle] may proclaim their unification as the Union of South Africa within one year\n2. Executive power resides in the Governor-General as [ROOT.GetCountry.GetRuler.GetPrimaryRoleTitle]'s representative\n3. A Supreme Court shall demarcate electoral districts before the first parliamentary [concept_election]\n4. All laws remain subject to Westminster's review\n\nThis Act #bold shall take effect three months after passage#!."
+    joi_flavor_gbr.35.f: "#bold Whereas the Cape Colony, Natal, Transvaal, and Orange River Colony#! #bold desire legislative union#!: Be it enacted that: \n\n1. [ROOT.GetCountry.GetRuler.GetPrimaryRoleTitle] may #bold proclaim their unification#! as the #bold Union of South Africa#! within one year\n2. #bold Executive power resides in the Governor-General#! #bold as [ROOT.GetCountry.GetRuler.GetPrimaryRoleTitle]'s representative#!\n3. A #bold Supreme Court#! shall demarcate electoral districts before the #bold first parliamentary#! [concept_election]\n4. #bold All laws remain subject to Westminster's review#!\n\nThis Act #bold shall take effect three months after passage#!."
     joi_flavor_gbr.35.a: "God Save the [ROOT.GetCountry.GetRuler.GetPrimaryRoleTitle]!"
 
     # Government of India Act
     joi_flavor_gbr.36.t: "Government of India Act"
     joi_flavor_gbr.36.d: "This Act terminates East India Company rule, bringing India under direct Crown governance through a Viceroy."
-    joi_flavor_gbr.36.f: "#bold Whereas territories administered by the East India Company were held in trust for [ROOT.GetCountry.GetRuler.GetPrimaryRoleTitle]#!, be it enacted that: \n\n1. All Company [concept_colony] and governmental powers revert to the Crown\n2. A 15-member Council of India advises the Viceroy, with 7 seats reserved for former Company directors\n3. Parliament may appoint or dismiss Viceroys without Council approval\n4. The Company's [concept_army] and [concept_fleet] become royal forces\n\nThe Viceroy shall proclaim this Act throughout India immediately."
+    joi_flavor_gbr.36.f: "#bold Whereas territories administered by the East India Company were held in trust for [ROOT.GetCountry.GetRuler.GetPrimaryRoleTitle]#!, be it enacted that: \n\n1. All Company [concept_colony] and #bold governmental powers revert to the Crown#!\n2. A #bold 15-member Council of India#! advises the Viceroy, with #bold 7 seats reserved for former Company directors#!\n3. Parliament may #bold appoint or dismiss Viceroys without Council approval#!\n4. The Company's [concept_army] and [concept_fleet] #bold become royal forces#!\n\nThe Viceroy shall #bold proclaim this Act throughout India immediately#!."
     joi_flavor_gbr.36.a: "God Save the [ROOT.GetCountry.GetRuler.GetPrimaryRoleTitle]!"
     joi_flavor_gbr.36.b: "The Company falls, but the Empire endures!"
 
     # Statute of Westminster
     joi_flavor_gbr.37.t: "Statute of Westminster"
-    joi_flavor_gbr.37.d: "Representatives from [SCOPE.sCountry('GBR_scope').GetName], [SCOPE.sCountry('AST_scope').GetName], [SCOPE.sCountry('SAF_scope').GetName], [SCOPE.sCountry('CAN_scope').GetName], India and Ireland gather at Westminster to discuss imperial autonomy. History may mark this as the British Empire's first steps toward transformation."
-    joi_flavor_gbr.37.f: "#bold Whereas the governments of the United Kingdom, Canada, Australia, South Africa, and Ireland have convened at Imperial Conferences#!, hereby declare:\n\n1. The [GetLawType('law_monarchy').GetName] remains #bold the symbol of free association#! within the Commonwealth\n2. Any changes to royal succession require #bold consent from all dominion parliaments#!\n3. No UK law shall extend to any [concept_british_dominion] without their request and consent\n4. Existing dominion constitutions (#bold British North America Act, Commonwealth of Australia Act, etc.#!) remain in force\n5. The term '[concept_colony]' shall no longer apply to self-governing dominions"
+    joi_flavor_gbr.37.d: "Representatives from [SCOPE.sCountry('GBR_scope').GetName], [SCOPE.sCountry('AST_scope').GetName], [SCOPE.sCountry('SAF_scope').GetName], [SCOPE.sCountry('CAN_scope').GetName], #yellow India#! and #yellow Ireland#! gather at Westminster to discuss imperial autonomy. History may mark this as the British Empire's first steps toward transformation."
+    joi_flavor_gbr.37.f: "#bold Whereas the governments of the United Kingdom, Canada, Australia, South Africa, and Ireland have convened at Imperial Conferences#!, hereby declare:\n\n1. The [GetLawType('law_monarchy').GetName] remains #bold the symbol of free association#! #bold within the Commonwealth#!\n2. Any changes to royal succession require #bold consent from all dominion parliaments#!\n3. No UK law shall extend to any [concept_british_dominion] without their request and consent\n4. Existing dominion constitutions (#bold British North America Act, Commonwealth of Australia Act, etc.#!) remain in force\n5. #bold The term '[concept_colony]' shall no longer apply to self-governing dominions#!"
     joi_flavor_gbr.37.a: "They've proven themselves worthy of the Empire!"
 
     # Irish Rebellion!
@@ -353,7 +353,7 @@
     joi_flavor_gbr.60.a:0 "This will surely split the [SCOPE.sParty('ruling_party').GetName]."
     joi_flavor_gbr.60.b:0 "A sop to pacify the tenantry, nothing more."
     joi_flavor_gbr.61.t:0 "Royal Navy Review [TimeKeeper.GetCurrentDate.Format('y')]"
-    joi_flavor_gbr.61.d:0 "One by one, new #O #B capital ships#!#! and #B #O cruisers#!#! have slid down the ways with the support of #V the First Lord [SCOPE.sCharacter('lord_high_admiral').GetFullName] and Parliament#!. In #V Portsmouth#! the magnificent [concept_fleet] forms in line: a sea of warships to the horizon, the very waves subdued beneath their keels—#B even Poseidon pales before Britannia#!. The band strikes up; the herald boasts to the shaken officers of [SCOPE.sCountry('great_power_2nd').GetName] and [SCOPE.sCountry('great_power_3rd').GetName] that behind this great [concept_fleet] stands [ROOT.GetCountry.GetName]’s global shipping lane borne by mighty convoys, #V and most of all, a great Empire.#!"
+    joi_flavor_gbr.61.d:0 "One by one, new #O #B capital ships#!#! and #B #O cruisers#!#! have slid down the ways with the support of #V the First Lord [SCOPE.sCharacter('lord_high_admiral').GetFullName] and Parliament#!. In #V Portsmouth#! the magnificent [concept_fleet] forms in line: a sea of warships to the horizon, the very waves subdued beneath their keels—#B even Poseidon pales before Britannia#!. The band strikes up; the herald boasts to the shaken officers of [SCOPE.sCountry('great_power_2nd').GetName] and [SCOPE.sCountry('great_power_3rd').GetName] that behind this great [concept_fleet] stands [ROOT.GetCountry.GetName]’s global [concept_shipping_lane] borne by mighty convoys, #V and most of all, a great Empire.#!"
     joi_flavor_gbr.61.f:0 "#B “Rule, Britannia! rule the waves! Britannias never will be slaves!”#!\n\n#B Land of hope and glory, mother of the free;#!\n\nHow shall we extol thee, who are born of thee?\n\n Thy laws are justly guarded by the power of the free,\n\n#B Thy bounds are set more wide; God made thee mightier yet;#!\n\nHear the nation’s answer, hearts with pride elate!\n\n#B My heart is steadfast, my spirit free; we crown our king!#!"
     joi_flavor_gbr.61.a:0 "Land of hope and glory—how shall we praise thee?"
     joi_flavor_gbr.61.b:0 "Rule, Britannia! Britannia rule the waves!"
@@ -455,7 +455,7 @@
     joi_flavor_gbr.80.a:0 "The right of assembly shall not be impaired."
     joi_flavor_gbr.80.b:0 "Tell them [ROOT.GetCountry.GetRuler.GetHerHis] Majesty does not desire violence."
     joi_flavor_gbr.81.t:0 "The Chartist Bill [TimeKeeper.GetCurrentDate.Format('y')]"
-    joi_flavor_gbr.81.d:0 "With the #yellow #B Chartists#!#! mounting repeated mass meetings and petitions, calls for electoral reform grow. Long-standing complaints over narrow franchises, unpaid Members, and malapportionment have stung. Under Chartist pressure, Parliament now moves to reform the electoral system."
+    joi_flavor_gbr.81.d:0 "With the #yellow #B Chartists#!#! mounting repeated mass meetings and petitions, calls for electoral reform grow. Long-standing complaints over narrow franchises, unpaid Members, and malapportionment have stung. Under #yellow #B Chartist#!#! pressure, Parliament now moves to reform the electoral system."
     joi_flavor_gbr.81.f:0 "“Whereas it is beneficial to amend the laws touching Parliamentary and local franchises, the registration of electors, and the conduct of elections in answer to the petitioners, be it enacted by the Queen’s/King’s most Excellent Majesty, by and with the advice and consent of the Lords Spiritual and Temporal, and Commons:\n\nEvery male inhabitant of [ROOT.GetCountry.GetNameNoFlag], under the conditions herein, shall have the right to vote for Members of Parliament; and [ROOT.GetCountry.GetNameNoFlag] shall be divided into three hundred constituencies for equal representation.”\n\n“Each returning officer shall appoint a deputy to preside at polling places on election day, responsible under this Act; at the end of each session, every Member shall be entitled to a Treasury payment voucher as salary for public service, fixed at twenty pounds per annum.”"
     joi_flavor_gbr.81.a:0 "A victory for the people of [ROOT.GetCountry.GetName]!"
     joi_flavor_gbr.82.t:0 "The Northern Star Ceases Publication"
@@ -724,8 +724,8 @@
 
     # 
     joi_flavor_gbr.126.t: "The Wedding of the Century"
-    joi_flavor_gbr.126.d_1: "Though unimaginable to both sides, the visiting [SCOPE.sCountry('RUS_scope').GetName] prince [SCOPE.sCharacter('prince_scope').GetFirstName] and [SCOPE.sCharacter('queen_scope').GetFirstName] the [SCOPE.sCharacter('queen_scope').GetPrimaryRoleTitle] fell in love at first sight. With the Tsar’s and Cabinet’s assent, a grand wedding of the century has been held today in London, and it has been agreed that the Queen will visit [SCOPE.sCountry('RUS_scope').GetName] in due course."
-    joi_flavor_gbr.126.d_2: "Jaw-dropping news from London: the visiting [SCOPE.sCountry('RUS_scope').GetName] prince [SCOPE.sCharacter('prince_scope').GetFirstName] and [SCOPE.sCharacter('queen_scope').GetFirstName] the [SCOPE.sCharacter('queen_scope').GetPrimaryRoleTitle] have held a grand and extraordinary wedding. No one foresaw such a stunning development between two nations of such mutual hostility."
+    joi_flavor_gbr.126.d_1: "Though unimaginable to both sides, the [SCOPE.sCountry('RUS_scope').GetName] prince [SCOPE.sCharacter('prince_scope').GetFirstName], visiting [SCOPE.sCountry('GBR_scope').GetName], and [SCOPE.sCharacter('queen_scope').GetFirstName] the [SCOPE.sCharacter('queen_scope').GetPrimaryRoleTitle] fell in love at first sight. With the Tsar’s and Cabinet’s assent, a grand wedding of the century has been held today in London, and it has been agreed that the Queen will visit [SCOPE.sCountry('RUS_scope').GetName] in due course."
+    joi_flavor_gbr.126.d_2: "Jaw-dropping news from London: the [SCOPE.sCountry('RUS_scope').GetName] prince [SCOPE.sCharacter('prince_scope').GetFirstName], visiting [SCOPE.sCountry('GBR_scope').GetName], and [SCOPE.sCharacter('queen_scope').GetFirstName] the [SCOPE.sCharacter('queen_scope').GetPrimaryRoleTitle] have held a grand and extraordinary wedding. No one foresaw such a stunning development between two nations of such mutual hostility."
     joi_flavor_gbr.126.f: "“That night was all light—flowers and candles interlaced, music and laughter lingering long. The couple’s eyes met through the glow, as if the world held only the two of them. At last their hands clasped tightly. She wore white, her head modestly bowed, yet her hand trembled.\n\nBefore God they spoke their vows. He looked at her and felt a heat through all his being, as though his life gathered itself into the sanctity of that instant. Candlelight fluttered upon her veil; he scarcely dared to breathe, lest he disturb it.\n\nThe city slept beneath the stars; only their wedding kept its vigil. Torches lit smiling faces; the night itself grew warm. Starlight shone over their heads, as if it were blessing them.”"
     joi_flavor_gbr.126.a: "God save… the Tsar?"
     joi_flavor_gbr.126.b: "God save… the Queen?"

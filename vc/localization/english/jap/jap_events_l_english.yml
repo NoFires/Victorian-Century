@@ -103,7 +103,7 @@
 
     joi_flavor_jap.19.t: "Failed Restoration"
     joi_flavor_jap.19.d: "The modernization efforts have collapsed under [GetInterestGroupVariant('ig_landowners',GetPlayer).GetName] resistance. With leading reformers gone, Edo-era traditions are resurgent in [ROOT.GetCountry.GetName]."
-    joi_flavor_jap.19.f: "The cries of '#B Datsu-A Ron#!' and '#B Fukoku Kyōhei#!' that once shook the nation now fade. Railroads stall, factories stand idle, and Western constitutions remain rootless.\n\nWe dreamed of reshaping our people like Europe, of disciplined armies like Prussia—yet now foreign ironclads patrol our waters while we struggle to lay a single railway. The restoration's light dims."
+    joi_flavor_jap.19.f: "The cries of '#B Datsu-A Ron#!' and '#B Fukoku Kyōhei#!' that once shook the nation now fade. Reformers lose ground within the [concept_government], railroads stall, factories and schools stand idle, and Western constitutions, parliaments, and military systems remain rootless.\n\nWe dreamed of reshaping our people like Europe, of disciplined armies like Prussia—yet now foreign ironclads patrol our waters while we struggle to lay a single railway. The restoration's light dims."
     joi_flavor_jap.19.a: "The bakufu comrades shall..."
 
     joi_flavor_jap.20.t: "Kazoku Peerage Edict"
@@ -148,7 +148,7 @@
     joi_flavor_jap.26.b: "Adopt the Kantō dialect."
 
     joi_flavor_jap.27.t: "The Rokumeikan Diplomacy"  
-    joi_flavor_jap.27.d: "As our nation came to be widely recognized by the world as an advanced and civilized country, His Majesty [ROOT.GetCountry.GetRuler.GetPrimaryRoleTitle] proposed the construction of a grand building in [SCOPE.GetRootScope.GetCountry.GetCapital.GetCityHubName] dedicated to diplomatic engagements with foreign envoys. Inspired by the verse *'The deer cry out harmoniously'* from the *Classic of Poetry*, it was ceremoniously named the #V 'Rokumeikan'#! (Deer-Cry Hall), symbolizing Japan's embrace of Western-style state banquets and cosmopolitan culture during the Meiji era."  
+    joi_flavor_jap.27.d: "As our nation came to be widely recognized by the world as an advanced and civilized country, His Majesty [ROOT.GetCountry.GetRuler.GetPrimaryRoleTitle] proposed the construction of a grand building in [SCOPE.GetRootScope.GetCountry.GetCapital.GetCityHubName] dedicated to diplomatic engagements with foreign envoys. Inspired by #B the verse *'The deer cry out harmoniously'* from the *Classic of Poetry*#!, it was ceremoniously named the #V 'Rokumeikan'#! (Deer-Cry Hall), symbolizing Japan's embrace of Western-style state banquets and cosmopolitan culture during the Meiji era."  
     joi_flavor_jap.27.f: "“The red disc at the center of [ROOT.GetCountry.GetName]’s flag shall no longer resemble a mere rice cake sealing a closed empire, but henceforth become what it was always meant to be: a noble emblem of the rising sun, advancing ever upward among the enlightened nations of the world.”\n\n“This shall be a cherished memory of the [ROOT.GetCountry.GetRuler.GetFirstName] Era—a glorious gift bestowed by this generation upon the next.”"  
     joi_flavor_jap.27.a: "This building shall proclaim our stature in Asia."  
     joi_flavor_jap.27.b: "This building must serve diplomacy with Western powers."  
@@ -179,7 +179,7 @@
     joi_flavor_jap.31.b: "[ROOT.GetCountry.GetName] needs more enlightened minds in court."  
 
     joi_flavor_jap.32.t: "[ROOT.GetCountry.GetRuler.GetFirstName] Democracy"
-    joi_flavor_jap.32.d: "As the #V 'second generation'#! of post-Restoration Japanese came of age, Western influences permeated daily life—evident in booming literature, art, and theater. Meanwhile, #V 'minponshugi' (populism)#! and liberalism spurred demands for greater rights for commoners and women, fostering an era of vibrant openness in [ROOT.GetCountry.GetName]."  
+    joi_flavor_jap.32.d: "As the #V 'second generation'#! of #V post-Restoration#! Japanese came of age, #B Western influences permeated daily life—evident in booming literature, art, and theater#!. Meanwhile, #V 'minponshugi' (populism)#! and liberalism spurred demands for greater rights for commoners and women, fostering an era of vibrant openness in [ROOT.GetCountry.GetName]."  
     joi_flavor_jap.32.f: "“For whom is today’s politics conducted? Frankly—neither for His Majesty nor the people, but for petty cliques. These politicians forget the [ROOT.GetCountry.GetRuler.GetPrimaryRoleTitle]’s dignity; they claim to serve yet govern capriciously, rewarding cronies.”\n\n“Protests are silenced, grievances ignored—can a nation thrive thus? Even a child knows it cannot. Without ending these abuses, Japan will perish.”\n\n“Salvation lies in heeding the people’s will through elected assemblies. Only thus can tyranny be checked, harmonizing ruler and ruled in shared prosperity.”"  
     joi_flavor_jap.32.a: "This selfish ideology threatens [ROOT.GetCountry.GetName]!"  
     joi_flavor_jap.32.b: "The [ROOT.GetCountry.GetRuler.GetPrimaryRoleTitle] should tolerate this."  
@@ -197,7 +197,7 @@
     joi_flavor_jap.34.b: "Manga is truly unique!"  
 
     joi_flavor_jap.35.t: "Ōta Toyotarō’s Love"  
-    joi_flavor_jap.35.d: "The novel #V *The Dancing Girl*#! caused a sensation, chronicling young bureaucrat Ōta Toyotarō’s doomed romance with German dancer Elise during his studies abroad—a tragedy of cross-cultural love shattered by scandal and his forced return to [ROOT.GetCountry.GetName]."  
+    joi_flavor_jap.35.d: "The novel #V *The Dancing Girl*#! caused a sensation, chronicling Ōta Toyotarō, one of Japan's young #v $bureaucrats$#!, and his doomed romance with German dancer Elise during his studies abroad—a tragedy of cross-cultural love shattered by scandal and his forced return to [ROOT.GetCountry.GetName]."  
     joi_flavor_jap.35.f: "“In that study, between Schopenhauer and Schiller, our love bloomed. Our countrymen assumed us married, yet ours was innocence itself.”\n\n“My love burned fiercer as parting loomed. Though some may scorn me, Elise’s face—her disheveled hair, her sorrow—haunts my grief-stricken mind.”\n\n“Like a rudderless boat eyeing distant peaks (as my friend Aizawa guides), I drift. The fog-cloaked mountains may never satisfy. Poor yet happy, I cannot forsake Elise.”"  
     joi_flavor_jap.35.a: "Love with a Westerner? Absurd!"  
     joi_flavor_jap.35.b: "Love and duty are irreconcilable."  
@@ -287,7 +287,7 @@
 
     joi_flavor_jap.49.t: "Anglo-Japanese Alliance"
     joi_flavor_jap.49.d: "With [SCOPE.sCountry('JAP_scope').GetName]'s growing influence in the Far East and shared Pacific interests, Japan's foreign minister has arrived in [SCOPE.GetRootScope.GetCountry.GetCapital.GetCityHubName] to propose a long-term military alliance to [ROOT.GetCountry.GetRuler.GetFirstName]'s government."
-    joi_flavor_jap.49.f: "\"Both nations recognize their special interests—[ROOT.GetCountry.GetName] in China, and Japan in Korea. If either is threatened by aggression or unrest requiring intervention, the other may take measures to protect those interests.\"\n\n\"Should one signatory go to war, the other remains neutral unless multiple powers are involved. No separate agreements undermining this alliance shall be made.\""
+    joi_flavor_jap.49.f: "\"Both nations recognize their special interests—[ROOT.GetCountry.GetName] in China, and [SCOPE.sCountry('JAP_scope').GetName] in Korea. If either is threatened by aggression or unrest requiring intervention, the other may take measures to protect those interests.\"\n\n\"Should one signatory go to war, the other remains neutral unless multiple powers are involved. No separate agreements undermining this alliance shall be made.\""
     joi_flavor_jap.49.a: "Those dwarfs aren't worth a single coin."
     joi_flavor_jap.49.b: "Sign the treaty! Japan will be [ROOT.GetCountry.GetName]'s stalwart ally in the East!"
 
@@ -298,7 +298,7 @@
     joi_flavor_jap.50.b: "Nonsense! The [ROOT.GetCountry.GetRuler.GetPrimaryRoleTitle]'s whip will make Koreans work!"
 
     joi_flavor_jap.51.t: "Assassination of [SCOPE.sCharacter('petty_bourgeoisie_ig_leader').GetFullName]"
-    joi_flavor_jap.51.d: "The new Korean Governor-General, [SCOPE.sCharacter('petty_bourgeoisie_ig_leader').GetFullName], was assassinated at Harbin Station while meeting Russia's finance minister. Shot three times, his death shocked [ROOT.GetCountry.GetName]. The captured assassin faces trial, with Western lawyers volunteering his defense."
+    joi_flavor_jap.51.d: "The new Korean Governor-General, [SCOPE.sCharacter('petty_bourgeoisie_ig_leader').GetFullName], was assassinated at Harbin Station while meeting [SCOPE.sCountry('RUS_scope').GetName]'s finance minister. Shot three times, his death shocked [ROOT.GetCountry.GetName]. The captured assassin faces trial, with Western lawyers volunteering his defense."
     joi_flavor_jap.51.f: "\"For three years abroad, I sought Korea's independence and Eastern peace. Now I die unfulfilled. Twenty million countrymen, study hard, build industry, and reclaim freedom! Bury me in Harbin until sovereignty is restored—then return me home. Even in heaven, I’ll fight for Korea.\"\n\n\"Three shots... Ah, I see. What a fool.\""
     joi_flavor_jap.51.a: "Try him as a POW—don’t let him become a martyr."
     joi_flavor_jap.51.b: "Execute the assassin for terrorism!"
@@ -311,7 +311,7 @@
 
     joi_flavor_jap.53.t: "Treaty of Shimonoseki"
     joi_flavor_jap.53.d: "After [SCOPE.sCountry('CHI_scope').GetName]'s catastrophic defeat, Beijing cedes Taiwan, the Pescadores, and Dalian to [SCOPE.sCountry('JAP_scope').GetName]. Many see this as the death knell for China's Mandate of Heaven."
-    joi_flavor_jap.53.f: "\"[SCOPE.sCountry('CHI_scope').GetName] recognizes Japan's supremacy in Korea, ending tributary relations.\"\n\n\"China cedes southern Fengtian, Taiwan, and all adjacent islands between 119°–120°E and 23°–24°N, including fortifications and public property.\"\n\n\"China will pay Japan 200 million Kuping taels in reparations, with 50 million due within six months.\""
+    joi_flavor_jap.53.f: "\"[SCOPE.sCountry('CHI_scope').GetName] recognizes [SCOPE.sCountry('JAP_scope').GetName]'s supremacy in Korea, ending tributary relations.\"\n\n\"[SCOPE.sCountry('CHI_scope').GetName] cedes southern Fengtian, Taiwan, and all adjacent islands between 119°–120°E and 23°–24°N, including fortifications and public property, to [SCOPE.sCountry('JAP_scope').GetName].\"\n\n\"[SCOPE.sCountry('CHI_scope').GetName] will pay [SCOPE.sCountry('JAP_scope').GetName] 200 million Kuping taels in reparations, with 50 million due within six months.\""
     joi_flavor_jap.53.a: "Toyotomi Hideyoshi's unfinished conquest will be completed by [ROOT.GetCountry.GetRuler.GetPrimaryRoleTitle]!"
     joi_flavor_jap.53.b: "Is the [ROOT.GetCountry.GetRuler.GetPrimaryRoleTitle]'s Mandate nearing its end?"
 
