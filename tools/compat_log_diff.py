@@ -473,10 +473,11 @@ def _diff_log_sets(
     vc: ParsedLogSet,
     is_conflict_log: bool = False,
 ) -> dict:
+    comparable = bool(vanilla.included_files and vc.included_files)
     all_keys = sorted(
         set(vanilla.counts) | set(vc.counts),
         key=lambda k: (k.source_file, k.error_type, k.signature),
-    )
+    ) if comparable else []
 
     added: list[dict] = []
     common: list[dict] = []
@@ -539,7 +540,7 @@ def _diff_log_sets(
             "common_vc_occurrences": sum(entry["vc_count"] for entry in common),
             "removed_unique": len(removed),
             "removed_occurrences": sum(entry["vanilla_count"] for entry in removed),
-        },
+        } if comparable else None,
         "added": added,
         "common": common,
         "removed": removed,
@@ -641,6 +642,9 @@ def format_markdown(report: dict) -> str:
         "",
         "## 一、`error.log` 增量统计",
         "",
+    ]
+    unavailable = ["原版或 VC 缺少本轮日志，无法比较。", ""]
+    lines += [
         "| 分类 | 去重条数 | 出现总频次 |",
         "| --- | ---: | ---: |",
         f"| 原版总计（含分卷） | {err['vanilla_unique_count']} | {err['vanilla_raw_count']} |",
@@ -658,8 +662,11 @@ def format_markdown(report: dict) -> str:
         "### 1.3 原版既有（common）",
         "",
         *_render_error_table(err["common"], "common"),
-        "## 二、`database_conflicts.log` 覆盖对象清单",
-        "",
+    ] if err_sum is not None else unavailable
+    lines.extend(["## 二、`database_conflicts.log` 覆盖对象清单", ""])
+    if conf_sum is None:
+        return "\n".join(lines + unavailable)
+    lines += [
         "| 分类 | 去重条数 | 出现总频次 |",
         "| --- | ---: | ---: |",
         f"| 原版总计（含分卷） | {conf['vanilla_unique_count']} | {conf['vanilla_raw_count']} |",
@@ -758,7 +765,7 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps(report, ensure_ascii=False, indent=2))
     else:
         print(format_markdown(report))
-    return 0
+    return 1 if report["error_logs"]["summary"] is None else 0
 
 
 if __name__ == "__main__":

@@ -279,6 +279,8 @@ VC 事件直接引用 4 组 DLC 目录下的 `.bk2` 视频且未包裹 `has_dlc_
 
 离线只读比对工具：[compat_log_diff.py](../../tools/compat_log_diff.py)（合成单测：[test_compat_tools.py](../../tests/test_compat_tools.py)）。支持 `--vanilla-logs`、`--vc-logs`、`--min-mtime`、`--format markdown|json`，自动聚合 `error.log` / `error.*.log` 与 `database_conflicts.log`（含分卷）、剥离时间戳、合并多行诊断、脱敏 `<USER_DIR>` 与 `<WORKTREE>`，分列 `added` / `common` / `removed` 与覆盖对象清单；原始日志留在本地，不入库。
 
+按日志类型分别判断。任一侧缺少本轮分卷时，该项显示“无法比较”，JSON 的 `summary` 为 `null`。缺少错误日志返回退出码 1，仅缺少数据库冲突日志仍可比较错误日志。纳入的空文件按零条记录处理。
+
 - **实测配置**：Victoria 3 **1.15.3**（构建 `95a042d0b25`），分支 `fix/vc-m1-issues-3-to-8` 基线提交 `9459e8c`（未提交候选工作树，`vc/` 共 709 个文件，工作树指纹 `27f0a3878966221079c3a3d5f5e2f568d6cb9e583c0fd5c7536c7cab2244e532`，不替代联机校验和）；本机 18 个 DLC 全部启用；参数 `-gdpr-compliant -debug_mode -handsoff -noaudio -nofilewatcher`；临时设定 `autosave="never"`、`save_on_exit=false`；使用仓外独立临时 Junction 隔离挂载候选 `vc/`（禁用 `victorian_century_dev`），跑后已彻底删除挂载、逐字节还原 `content_load.json` / `pdx_settings.json` / `continue_game.json` 并通过 `save_hash_check.py verify` 确认原有 20 份 `.v3` 存档零变动。
 
 | 组别 / 语言 | 观察区间与步数 | 纳入分卷 | `error.log` 原版 / VC 去重（原始） | 新增（added） | 既有（common） | 消失（removed） | `database_conflicts.log` 覆盖对象 | 结论 |

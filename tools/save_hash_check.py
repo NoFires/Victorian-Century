@@ -14,6 +14,7 @@ import re
 import statistics
 import sys
 import zipfile
+from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -385,11 +386,12 @@ def collect_save_files(inputs: list[Path]) -> list[Path]:
 
 def _guard_output_not_source(output_path: Path, source_paths: list[Path]) -> None:
     resolved_out = output_path.resolve()
-    for src in source_paths:
-        if resolved_out == src.resolve():
-            raise ValueError("输出路径严禁与源存档文件相同。")
-    if resolved_out.suffix.lower() == ".v3":
+    if any(p.suffix.lower() == ".v3" for p in (output_path, resolved_out)):
         raise ValueError("输出路径严禁使用 .v3 后缀以免覆盖存档。")
+    if resolved_out.exists() and resolved_out.stat().st_nlink > 1:
+        raise ValueError("输出目标有多个硬链接，无法保证源文件安全。")
+    if any(resolved_out == src.resolve() for src in source_paths):
+        raise ValueError("输出路径不能与输入文件相同。")
 
 
 def build_snapshot(
@@ -400,6 +402,8 @@ def build_snapshot(
 ) -> dict[str, Any]:
     """Build a read-only hash and header metadata snapshot for one or more saves."""
     files = collect_save_files(inputs)
+    if not files:
+        raise ValueError("未找到存档，无法创建快照。")
     entries: list[dict[str, Any]] = []
     for path in files:
         stat = path.stat()
@@ -437,13 +441,11 @@ def verify_snapshot(
 ) -> dict[str, Any]:
     """Verify current save files against a previously generated snapshot."""
     baseline_entries = snapshot.get("entries")
-    if not isinstance(baseline_entries, list):
-        raise ValueError("快照 JSON 缺少合法的 entries 列表。")
+    if not isinstance(baseline_entries, list) or not baseline_entries:
+        raise ValueError("快照 JSON 需要非空的 entries 列表。")
 
     current_files = collect_save_files(inputs)
     current_by_digest: dict[str, dict[str, Any]] = {}
-    current_by_sanitized: dict[str, list[dict[str, Any]]] = {}
-    current_by_name: dict[str, list[dict[str, Any]]] = {}
 
     for path in current_files:
         stat = path.stat()
@@ -456,27 +458,32 @@ def verify_snapshot(
             "sha256": _sha256_file(path),
         }
         current_by_digest[record["path_sha256"]] = record
-        current_by_sanitized.setdefault(record["path"], []).append(record)
-        current_by_name.setdefault(record["name"], []).append(record)
 
-    matched_digests: set[str] = set()
+    # Reserve exact matches first. A fallback must be unique on both sides.
+    matches = {}
+    for field in ("path_sha256", "path", "name"):
+        pending = {
+            i: entry.get(field) for i, entry in enumerate(baseline_entries) if i not in matches
+        }
+        expected_counts = Counter(pending.values())
+        current_counts = Counter(record[field] for record in current_by_digest.values())
+        unique = {
+            record[field]: digest for digest, record in current_by_digest.items()
+            if current_counts[record[field]] == 1
+        }
+        for i, key in pending.items():
+            if key in unique and expected_counts[key] == 1:
+                matches[i] = current_by_digest.pop(unique[key])
+
     modified: list[dict[str, Any]] = []
     missing: list[dict[str, Any]] = []
     mtime_changed: list[dict[str, Any]] = []
     unchanged_count = 0
 
-    for expected in baseline_entries:
+    for i, expected in enumerate(baseline_entries):
         exp_path = str(expected.get("path", ""))
         exp_name = str(expected.get("name", ""))
-        exp_digest = expected.get("path_sha256")
-        candidate: dict[str, Any] | None = None
-
-        if isinstance(exp_digest, str) and exp_digest in current_by_digest:
-            candidate = current_by_digest[exp_digest]
-        elif exp_path in current_by_sanitized and len(current_by_sanitized[exp_path]) == 1:
-            candidate = current_by_sanitized[exp_path][0]
-        elif exp_name in current_by_name and len(current_by_name[exp_name]) == 1:
-            candidate = current_by_name[exp_name][0]
+        candidate = matches.get(i)
 
         if candidate is None:
             missing.append(
@@ -489,7 +496,6 @@ def verify_snapshot(
             )
             continue
 
-        matched_digests.add(candidate["path_sha256"])
         reasons: list[str] = []
         if candidate["sha256"] != expected.get("sha256"):
             reasons.append("sha256_mismatch")
@@ -529,14 +535,12 @@ def verify_snapshot(
             "size_bytes": rec["size_bytes"],
             "sha256": rec["sha256"],
         }
-        for digest, rec in sorted(
-            current_by_digest.items(), key=lambda item: item[1]["path"].lower()
-        )
-        if digest not in matched_digests
+        for rec in sorted(current_by_digest.values(), key=lambda item: item["path"].lower())
     ]
 
     ok = (
-        not modified
+        bool(matches)
+        and not modified
         and (allow_subset or not missing)
         and (not strict_extra or not added)
         and (not check_mtime or not mtime_changed)
@@ -621,7 +625,7 @@ def parse_dedicated_server_logs(
         if not path.is_file():
             raise FileNotFoundError(f"日志文件不存在：{sanitize_path(path)}")
 
-    ordered_all = sorted(log_files, key=_log_sort_key)
+    ordered_all = sorted({p.resolve(): p for p in log_files}.values(), key=_log_sort_key)
     ordered_files: list[Path] = []
     skipped_stale_logs: list[str] = []
     for path in ordered_all:
@@ -719,8 +723,6 @@ def parse_dedicated_server_logs(
                 unwrapped.append(adjusted)
                 prev = adjusted
             tick_elapsed_seconds = round(unwrapped[-1] - unwrapped[0], 3)
-    elif len(timestamps) == 1:
-        tick_elapsed_seconds = 0.0
 
     start_date = next((d for _, _, d in events if d is not None), None)
     end_date = next((d for _, _, d in reversed(events) if d is not None), None)
@@ -837,10 +839,12 @@ def summarize_benchmarks(
             ]
         else:
             raw_tick = run.get("tick_elapsed_seconds")
-            tick_elapsed = float(raw_tick) if raw_tick is not None else None
             tick_start = run.get("tick_start_date")
             tick_end = run.get("tick_end_date")
             tick_count = run.get("tick_count")
+            tick_elapsed = float(raw_tick) if raw_tick is not None else None
+            if tick_count is not None and int(tick_count) < 2:
+                tick_elapsed = None
             cross_midnight = False
             sanitized_logs = []
 
@@ -948,12 +952,11 @@ def render_benchmark_markdown(summary: dict[str, Any]) -> str:
     return "\n".join(lines) + "\n"
 
 
-def _write_output(text: str, output_path: Path | None, source_paths: list[Path] | None = None) -> None:
+def _write_output(text: str, output_path: Path | None, source_paths: list[Path]) -> None:
     if output_path is None:
         sys.stdout.write(text)
         return
-    if source_paths:
-        _guard_output_not_source(output_path, source_paths)
+    _guard_output_not_source(output_path, source_paths)
     output_path.parent.mkdir(parents=True, exist_ok=True)
     output_path.write_text(text, encoding="utf-8", newline="\n")
 
@@ -962,8 +965,6 @@ def _cmd_snapshot(args: argparse.Namespace) -> int:
     inputs = [Path(p) for p in args.paths]
     base_dir = Path(args.base_dir) if args.base_dir else None
     source_files = collect_save_files(inputs)
-    if args.output:
-        _guard_output_not_source(Path(args.output), source_files)
     snapshot = build_snapshot(inputs, base_dir=base_dir)
     payload = json.dumps(snapshot, ensure_ascii=False, indent=2) + "\n"
     _write_output(payload, Path(args.output) if args.output else None, source_files)
@@ -989,7 +990,7 @@ def _cmd_verify(args: argparse.Namespace) -> int:
     payload = json.dumps(result, ensure_ascii=False, indent=2) + "\n"
     if args.output:
         source_files = collect_save_files(inputs)
-        _write_output(payload, Path(args.output), source_files)
+        _write_output(payload, Path(args.output), [snapshot_path, *source_files])
     else:
         sys.stdout.write(payload)
 
@@ -1094,7 +1095,14 @@ def _cmd_benchmark_summary(args: argparse.Namespace) -> int:
         text = json.dumps(summary, ensure_ascii=False, indent=2) + "\n"
     else:
         text = render_benchmark_markdown(summary)
-    _write_output(text, Path(args.output) if args.output else None)
+    sources = [Path(args.records)] if args.records else []
+    if args.output:
+        for run in runs:
+            sources.extend(Path(p) for p in run.get("log_files") or [])
+            if run.get("log_dir"):
+                logs, _ = _discover_dedicated_logs(Path(run["log_dir"]))
+                sources.extend(logs)
+    _write_output(text, Path(args.output) if args.output else None, sources)
     return 0
 
 

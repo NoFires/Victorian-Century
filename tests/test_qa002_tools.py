@@ -191,6 +191,91 @@ class SaveHashCheckTests(unittest.TestCase):
             result = json.loads(miss_out)
             self.assertEqual(len(result["missing"]), 1)
 
+    def test_reports_cannot_replace_saves_or_inputs(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            save = base / "demo.V3"
+            _write_plaintext_save(save)
+            snapshot = base / "baseline.json"
+            snapshot.write_text(json.dumps(shc.build_snapshot([save])), encoding="utf-8")
+            log = base / "dedicated_server.2.log"
+            log.write_text("synthetic log", encoding="utf-8")
+            records = base / "runs.json"
+            runs = [{"wall_seconds": n, "log_dir": tmp} for n in (10, 11, 12)]
+            records.write_text(json.dumps(runs), encoding="utf-8")
+            alias = base / "alias.json"
+            alias.hardlink_to(save)
+            bench = ["benchmark-summary", "--records", str(records)]
+            wall = ["benchmark-summary", "--wall-seconds", "10", "11", "12"]
+            for args, target in (
+                (wall, save),
+                (wall, alias),
+                (["verify", "-s", str(snapshot), str(save)], snapshot),
+                (bench, records),
+                (bench, log),
+                (wall + ["--run-logs", str(log)] * 3, log),
+            ):
+                with self.subTest(args=args, target=target):
+                    original = target.read_bytes()
+                    code, _, _ = _run_main(*args, "-o", str(target))
+                    after = target.read_bytes()
+                    if after != original:
+                        target.write_bytes(original)
+                    self.assertEqual(after, original)
+                    self.assertNotEqual(code, 0)
+            report = base / "report.md"
+            report.write_text("old", encoding="utf-8")
+            self.assertEqual(_run_main(*bench, "-o", str(report))[0], 0)
+            self.assertIn("Tick", report.read_text(encoding="utf-8"))
+
+    def test_verify_reserves_exact_matches_before_unique_fallbacks(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            a, b, moved = [Path(tmp) / folder / "copy.v3" for folder in ("a", "b", "new")]
+            for path in (a, b, moved):
+                path.parent.mkdir()
+                _write_plaintext_save(path)
+                os.utime(path, (1000000000, 1000000000))
+            snap = shc.build_snapshot([a, b])
+            for _ in range(2):
+                result = shc.verify_snapshot(snap, [b], check_mtime=True, strict_extra=True)
+                self.assertFalse(result["ok"])
+                self.assertEqual(result["unchanged_count"], 1)
+                self.assertEqual(result["missing"][0]["path"], shc.sanitize_path(a))
+                self.assertTrue(shc.verify_snapshot(snap, [b], allow_subset=True)["ok"])
+                self.assertTrue(shc.verify_snapshot(snap, [b, moved])["ok"])
+                self.assertFalse(shc.verify_snapshot(snap, [moved], allow_subset=True)["ok"])
+                snap["entries"].reverse()
+
+    def test_no_evidence_cannot_pass_verification(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            self.assertNotEqual(_run_main("snapshot", tmp)[0], 0)
+            with self.assertRaises(ValueError):
+                shc.verify_snapshot({"entries": []}, [base])
+            save = base / "sample.v3"
+            _write_plaintext_save(save)
+            snap = shc.build_snapshot([save])
+            save.rename(base / "unrelated.v3")
+            self.assertFalse(shc.verify_snapshot(snap, [base], allow_subset=True)["ok"])
+
+    def test_tick_interval_requires_two_timestamped_records(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            log = Path(tmp) / "dedicated_server.log"
+            tick = "[12:00:00] Processing Tick: 1836.1.1.6\n"
+            log.write_text(tick, encoding="utf-8")
+            self.assertIsNone(shc.parse_dedicated_server_logs([log, log])["tick_elapsed_seconds"])
+            runs = [{"wall_seconds": n, "tick_count": 1, "tick_elapsed_seconds": 0} for n in (1, 2, 3)]
+            self.assertIsNone(shc.summarize_benchmarks(runs)["tick_elapsed_seconds_stats"])
+            log.write_text(tick + "Processing Tick: 1836.1.1.12\n", encoding="utf-8")
+            args = ["benchmark-summary", "--wall-seconds", "10", "11", "12",
+                    "--format", "json"] + ["--run-log-dir", tmp] * 3
+            self.assertNotEqual(_run_main(*args, "--require-ticks")[0], 0)
+            self.assertIsNone(json.loads(_run_main(*args)[1])["tick_elapsed_seconds_stats"])
+            log.write_text(tick + tick.replace(".6", ".12"), encoding="utf-8")
+            code, out, err = _run_main(*args, "--require-ticks")
+            self.assertEqual(code, 0, err)
+            self.assertEqual(json.loads(out)["tick_elapsed_seconds_stats"]["median"], 0)
+
     def test_benchmark_summary_rejects_fewer_than_three_runs(self) -> None:
         with self.assertRaisesRegex(ValueError, "至少要求 3 次"):
             shc.summarize_benchmarks(

@@ -381,7 +381,7 @@ class CompatLogDiffTests(unittest.TestCase):
                 self.assertNotEqual(bad_redact_code, 0)
                 self.assertTrue(bad_redact_err)
 
-            # Empty directories with no database_conflicts.log succeed cleanly.
+            # No error logs means there is no evidence for a comparison.
             empty_code, empty_out, empty_err = _invoke_main(
                 "--vanilla-logs",
                 str(existing),
@@ -390,10 +390,38 @@ class CompatLogDiffTests(unittest.TestCase):
                 "--format",
                 "json",
             )
-            self.assertEqual(empty_code, 0, empty_err)
+            self.assertNotEqual(empty_code, 0, empty_err)
             empty_report = json.loads(empty_out)
             self.assertEqual(empty_report["error_logs"]["vanilla_unique_count"], 0)
             self.assertEqual(empty_report["database_conflicts"]["overridden_objects"], [])
+
+    def test_missing_or_filtered_volumes_are_not_empty_logs(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            left, right = Path(tmp) / "left", Path(tmp) / "right"
+            left.mkdir()
+            right.mkdir()
+            for prefix in ("error", "database_conflicts"):
+                _write_log(left / f"{prefix}.1.log", "[12:00:01][db.cpp:3]: Example\n", mtime=200)
+                _write_log(right / f"{prefix}.log", "old\n", mtime=100)
+            for vanilla, vc in ((left, right), (right, left)):
+                args = ["--vanilla-logs", str(vanilla), "--vc-logs", str(vc), "--min-mtime", "150"]
+                code, out, _ = _invoke_main(*args, "--format", "json")
+                self.assertNotEqual(code, 0)
+                for key in ("error_logs", "database_conflicts"):
+                    section = json.loads(out)[key]
+                    self.assertIsNone(section["summary"])
+                    self.assertEqual(section["added"] + section["removed"], [])
+                self.assertIn("无法比较", _invoke_main(*args)[1])
+
+            _write_log(right / "error.log", "", mtime=200)
+            code, out, err = _invoke_main(
+                "--vanilla-logs", str(left), "--vc-logs", str(right),
+                "--min-mtime", "150", "--format", "json",
+            )
+            self.assertEqual(code, 0, err)
+            report = json.loads(out)
+            self.assertEqual(report["error_logs"]["summary"]["removed_unique"], 1)
+            self.assertIsNone(report["database_conflicts"]["summary"])
 
     def test_cli_subprocess_smoke(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
