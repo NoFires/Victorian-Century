@@ -688,7 +688,6 @@ tanzimat_economic_modernization = {#城镇化
 			}
 		}
 		effect = {
-			set_variable = completed_sick_man_economic_je
 			custom_tooltip = tanzimat_main_advance
 			change_variable = {
 				name = tanzimat_main_var
@@ -760,7 +759,6 @@ tanzimat_build_railways = {#铺设铁路
 			}
 		}
 		effect = {
-			set_variable = completed_sick_man_railways_je
 			custom_tooltip = tanzimat_main_advance
 			change_variable = {
 				name = tanzimat_main_var

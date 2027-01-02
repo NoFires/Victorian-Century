@@ -1260,7 +1260,6 @@ deutsch_frankfurter_nationalversammlung = {#法兰克福国民议会
 				limit = { has_variable = someone_unify_kleindeutsche }
 				set_variable = has_little_germany
 			}
-			set_variable = deutsch_frankfurter_nationalversammlung_journal_has_finish_var
 		}
 	}
 

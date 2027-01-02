@@ -229,8 +229,11 @@ reconciliation_europeanization_trigger = {
 }
 
 joi_european_union_coa_trigger = {
-	ROOT.power_bloc_leader = {
-		has_variable = eu_union_bloc_founder
+	ROOT = {
+		is_in_power_bloc = yes
+		power_bloc_leader ?= {
+			has_variable = eu_union_bloc_founder
+		}
 	}
 }
 

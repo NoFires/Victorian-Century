@@ -59,6 +59,7 @@
 						ig:ig_intelligentsia = {
 							has_modifier = rejected_prohibition_modifier
 						}
+						has_variable = prohibition_removed_var
 					}
 		}
 	}

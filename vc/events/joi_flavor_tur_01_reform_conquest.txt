@@ -426,7 +426,11 @@ joi_flavor_tur.4 = {#欧洲死尸
 		}
 		if = { #failure of JE immediately triggers eastern_crisis, showing here
 			limit = {
+				c:TUR ?= this
 				has_dlc_feature = ip3_content
+				NOT = {
+					has_global_variable = eastern_crisis_happened
+				}
 			}
 			show_as_tooltip = {
 				add_journal_entry = {
