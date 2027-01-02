@@ -13,18 +13,57 @@
 | 奥斯曼 | `ip3_content` | `tanzimat_centralisation` 分离进度超过 50% 的失败分支和 `joi_flavor_tur.4` 均可添加 `je_great_eastern_crisis`，还要求为奥斯曼且危机未发生。事件的提示与实际添加分别核对。 |
 | 德意志 | `power_bloc_features` | [布鲁塞尔条约](../../vc/events/joi_flavor_ger.txt)事件 `joi_flavor_ger.32` 的 a、b、c 三个选项先创建集团，再按功能追加科研、运输、公司三项原则和 `eu_union_sepcial_modifier`。原版 `00_scripted_rules.txt` 也用该条件解锁原则槽位。 |
 
+#### 四国 DLC 必要依赖与可选内容定稿核对表（1.15.3 静态审计）
+
+依据原版 `1.15.3` `game/dlc_metadata/00_dlc_metadata.txt`（12 项元数据、`game/dlc/` 18 个子目录）：`dlc004_voice_of_the_people`（`2282100`）→ `voice_of_the_people_content`（原版 136 处、VC 9 处；**`voice_of_the_people_art` 在原版与 VC 中均为 0 处**）；`dlc011_ip2`（`3174360`）→ `ip2_content`（原版 105 处、VC 16 处）；`dlc014_ip3`（`3562730`，National Awakening）→ `ip3_content`（原版 139 处、VC 11 处）；`dlc010_ep1`（`2411231`，Sphere of Influence）→ `power_bloc_features`（原版 34 处、VC 3 处）；另额外牵涉 `dlc016_ip4`（`3562890`，Iberian Twilight）→ `ip4_content`（原版 216 处、VC 显式守卫 0 处）。`vc/` 全仓共 109 处 `has_dlc_feature`（含 MIL-001 为 `transfer_fleet_by_select_ship.txt` 补齐的 1 处 `ep2_content`），0 处 `is_dlc_active`/`has_dlc`；[metadata.json](../../vc/.metadata/metadata.json) 未声明 `relationships` 外部依赖，[dlc_vc.dlc](../../vc/dlc/dlc_vc/dlc_vc.dlc) 仅含自有标识（`steam_id = "3219394272"`）。
+
+| 国家 / DLC 特性 | VC 位置（文件:行号） | 对象与原版 `1.15.3` 依据 | 守卫状态与定性 |
+| --- | --- | --- | --- |
+| 法国 `voice_of_the_people_content`（`dlc004`） | [fra - france.txt](../../vc/common/history/countries/fra - france.txt):161 | 开局添加 `je_divided_monarchists`；原版 `01_french_monarchism.txt:1,12` 标 `dlc004` + 同特性 | 可选（9 处显式守卫，已安全降级） |
+| 法国 | [01_french_monarchism.txt](../../vc/common/journal_entries/01_french_monarchism.txt):11 | `is_shown_in_lobby` 守卫（`je_cement_the_rightful_dynasty` `:281` 与原版均无 `has_dlc_feature`，仅 `dlc004` 徽标） | 可选（靠上游不激活隔绝 `french_pretenders.1/.5/.6/.10`） |
+| 法国 | [01_natural_borders_of_france.txt](../../vc/common/journal_entries/01_natural_borders_of_france.txt):13 | `je_french_natural_borders` 的 `is_shown_when_inactive`（原版 `:14` 同守卫；`je_confederation_of_the_rhine` 无门控） | 可选（已安全降级） |
+| 法国 | [02_paris_commune.txt](../../vc/common/journal_entries/02_paris_commune.txt):16 | `je_the_paris_commune_display` 的 `is_shown_when_inactive`（`:5,108` 标 `dlc = dlc004`） | 可选（已安全降级） |
+| 法国 | [joi_industrialists.txt](../../vc/common/interest_groups/joi_industrialists.txt):193、[joi_petty_bourgeoisie.txt](../../vc/common/interest_groups/joi_petty_bourgeoisie.txt):143、[joi_trade_unions.txt](../../vc/common/interest_groups/joi_trade_unions.txt):37 | 3 个 IG 的 `on_enable` 命名/风味条件 | 可选（已安全降级） |
+| 法国 | [joi_country_gbr.txt](../../vc/common/character_templates/joi_country_gbr.txt):1449、[joi_templates.txt](../../vc/common/character_templates/joi_templates.txt):759 | `agitator_william_smith_o_brien`、`agitator_john_stuart_mill`（后者 `OR` 兼容 `ip2_content`） | 可选（已安全降级） |
+| 法国（已核安全） | [01_french_monarchism.txt](../../vc/common/journal_entries/01_french_monarchism.txt):477、[joi_france_buttons.txt](../../vc/common/scripted_buttons/joi_france_buttons.txt):2477、[joi_flavor_fra.txt](../../vc/events/joi_flavor_fra.txt):6180,6229,6294 | 分别使用 `?=` 判空、`NOT` 判否、`if = { limit = { has_journal_entry = je_divided_monarchists } }` 守卫 | 安全（已核无绕过风险） |
+| 法国（绕过门控） | [french_empire.txt](../../vc/common/journal_entries/french_empire.txt):301、[02_paris_commune.txt](../../vc/common/journal_entries/02_paris_commune.txt):11 | `french_empire.txt:301` 失败分支无守卫直调 `paris_commune.1`（原版 `paris_commune_events.txt:3-24` 仅标 `dlc = dlc004` 无特性门控）；`02_paris_commune.txt:11` 较原版 `01_paris_commune.txt` 多出无守卫 `is_shown_in_lobby` | 绕过门控 / 待实机禁用 VOTP 验证 |
+| 印度 `ip2_content`（`dlc011`） | [04_india_home_rule.txt](../../vc/common/journal_entries/04_india_home_rule.txt):16,180 | `je_india_home_rule`（`:16` 另含 `always = no`）与 `je_india_nationalism_britain` 大厅显示（原版 `:18,192` 同守卫） | 可选（16 处显式守卫，已安全降级） |
+| 印度 | [princely_state_creation.txt](../../vc/events/india_events/princely_state_creation.txt):26,313,453,636,757 | `.1`–`.5` 全部 `trigger` 守卫（与原版同文件文本一致） | 可选（已安全降级） |
+| 印度 | [joi_companies.txt](../../vc/common/company_types/joi_companies.txt):2819,3055,7548 | `company_ralli_brothers`、`company_david_sassoon`、`company_wadia_shipbuilders`（`potential` 内） | 可选（已安全降级） |
+| 印度 | [joi_country_gbr.txt](../../vc/common/character_templates/joi_country_gbr.txt):1743、[joi_templates.txt](../../vc/common/character_templates/joi_templates.txt):83,532,760；[joi_armed_forces.txt](../../vc/common/interest_groups/joi_armed_forces.txt):202、[joi_intelligentsia.txt](../../vc/common/interest_groups/joi_intelligentsia.txt):171 | 4 个人物模板与 2 个 IG 的 `on_enable` | 可选（已安全降级） |
+| 印度（基础包与 VC 自建） | [bic - british east india company.txt](../../vc/common/history/countries/bic - british east india company.txt):27、[joi_ig_ideologies.txt](../../vc/common/ideologies/joi_ig_ideologies.txt):613-615,1851-1853、[joi_leader_ideologies.txt](../../vc/common/ideologies/joi_leader_ideologies.txt):43-45、[joi_flavor_raj.txt](../../vc/events/joi_flavor_raj.txt):76-80,3118-3174、[british_raj.txt](../../vc/common/journal_entries/british_raj.txt):1427、[joi_raj_buttons.txt](../../vc/common/scripted_buttons/joi_raj_buttons.txt):753；[joi_great_britain_buttons.txt](../../vc/common/scripted_buttons/joi_great_britain_buttons.txt):24-119、[joi_modifiers_02_gbr.txt](../../vc/common/static_modifiers/joi_modifiers_02_gbr.txt):289 | 原版种姓三法（`00_caste_hegemony.txt`）、`british_indian_caste_system`（`00_social_hierarchies.txt`）、自治进度条（`00_victoria_progress_bars.txt:1485`）、`04_india_buttons.txt` 及 5 枚印度公司图标（`ip2_assam_company`、`ip2_bombay_burmah_trading`、`ip2_david_sasson_and_co`、`ip2_ralli_brothers`、`ip2_wadia_shipbuilders`）均属基础包 `BASE_GFX`；`princely_state` 为 VC 自建 | 非 IP2 硬依赖（另注 `joi_flavor_raj.txt:3118/3133/3148` 读取 `je_india_home_rule_progressbar`，建议关闭 IP2 实机复核） |
+| 印度（绕过门控） | [british_raj.txt](../../vc/common/journal_entries/british_raj.txt):2928,3249,3252,3304,3307、[joi_raj_buttons.txt](../../vc/common/scripted_buttons/joi_raj_buttons.txt):990,1192 | 未查 `ip2_content` 即直调 `je_india_nationalism_britain` 与 `india_home_rule_events.3/.7/.9/.10`（原版仅标 `dlc = dlc011` 无特性门控） | 逻辑绕过门控 / 待实机禁用 IP2 验证 |
+| 奥斯曼 `ip3_content`（`dlc014` National Awakening，`3562730`） | [ottoman_empire.txt](../../vc/common/journal_entries/ottoman_empire.txt):448 | `tanzimat_centralisation` 失败分支添 `je_great_eastern_crisis`（原版 `05_great_eastern_crisis.txt:3,44,49` 标 `dlc014` + `ip3_content`） | 可选（11 处显式守卫，已安全降级） |
+| 奥斯曼 | [joi_flavor_tur_01_reform_conquest.txt](../../vc/events/joi_flavor_tur_01_reform_conquest.txt):429,446,456 | `joi_flavor_tur.4`：`:429` `show_as_tooltip` 与 `:446` `custom_tooltip` 仅查 `ip3_content`；`:456` 实际添加另查 `c:TUR ?= this` 与 `NOT = { has_global_variable = eastern_crisis_happened }` | 可选（已安全降级）；轻度文案差异：`:429` 提示范围略宽于 `:456` 实际条件 |
+| 奥斯曼 | [joi_companies.txt](../../vc/common/company_types/joi_companies.txt):6536,8061；[joi_industrialists.txt](../../vc/common/interest_groups/joi_industrialists.txt):181、[joi_landowners.txt](../../vc/common/interest_groups/joi_landowners.txt):413,442、[joi_petty_bourgeoisie.txt](../../vc/common/interest_groups/joi_petty_bourgeoisie.txt):220、[joi_rural_folk.txt](../../vc/common/interest_groups/joi_rural_folk.txt):147 | 2 家奥匈公司 `potential` 与 5 处 IG `on_enable` | 可选（已安全降级） |
+| 奥斯曼（主体） | `joi_flavor_tur_01..05*.txt`（除 `.4`）、[ottoman_empire.txt](../../vc/common/journal_entries/ottoman_empire.txt)（除 `:448`）、大维齐尔与 `tur - ottoman empire.txt` | 坦志麦特/宫廷/大维齐尔主体零 `ip3_content` 硬依赖 | 非 IP3 硬依赖（基础包） |
+| 德意志 `power_bloc_features`（`dlc010` SOI） | [joi_flavor_ger.txt](../../vc/events/joi_flavor_ger.txt):3021,3066,3111 | `joi_flavor_ger.32.a/.b/.c` 追加 `principle_advanced_research_3`/`transport_3`/`companies_3` 与 `eu_union_sepcial_modifier`（[joi_modifiers_05_ger.txt](../../vc/common/static_modifiers/joi_modifiers_05_ger.txt):613）；原版 `00_scripted_rules.txt:161-204` 仅对槽位 2–4 限该特性 | 可选（3 处额外原则已守卫，已安全降级） |
+| 德意志（统一主线与原版关税同盟） | `00_german_unification.txt`、`prussia_kingdom.txt`、`joi_germany_scripted_effects.txt`、`joi_prussia_buttons.txt`、`joi_flavor_pru.txt`、`pru - prussia.txt`、[joi_frankfurt.gui](../../vc/gui/journal_entry_widgets/joi_frankfurt.gui):161；原版 `00_power_blocs.txt:52-99` | 统一主线 0 处权力集团/DLC 依赖；`ZOLLVEREIN` 未被覆盖且第 1 原则槽属基础包 | 非 SOI 硬依赖（基础包） |
+| 德意志（跨 DLC 与空作用域风险） | [joi_flavor_ger.txt](../../vc/events/joi_flavor_ger.txt):3057-3063（`32.b`）、`:3102-3108`（`32.c`）、`:3146`（`32.e`）；[joi_germany_triggers.txt](../../vc/common/scripted_triggers/joi_germany_triggers.txt):232；[joi_power_blocs.txt](../../vc/common/history/power_blocs/joi_power_blocs.txt):3-18 | `32.b` 无守卫调 `identity_cultural`（原版 `00_power_bloc_identities.txt:839-884` `visible` 查 **`ip4_content` / `dlc016_ip4` Iberian Twilight**）；`32.c` 调 `identity_ideological_union`、大清 `TRIBUTARY_SYSTEM` 无守卫调 `identity_sovereign_empire`/`principle_vassalization_1`（原版 `visible` 均查 `power_bloc_features`）；`joi_germany_triggers.txt:232` 直读 `ROOT.power_bloc_leader` 未判 `is_in_power_bloc` 或 `?=`；另 `32.e:3146` 引用 `scope:eu_leader_scope`，而 `.32.b/.c`（`:3055/:3100`）保存 `eu_union_leader_scope`，不越界推断 `.32.e` 有效 | 待实机禁用对应 DLC 验证（含静态空作用域隐患） |
+
+#### 跨国 35 种无守卫 DLC 事件视频（`.bk2`）静态回退核对
+
+VC 事件直接引用 4 组 DLC 目录下的 `.bk2` 视频且未包裹 `has_dlc_feature`，共 **35 种**：
+
+- **`dlc004_voice_of_the_people`（12 种、83 处）**：`votp_agitator_speaking`(13)、`votp_agitators_sneaking`(2)、`votp_barricade`(5)、`votp_conspiring`(3)、`votp_cops_march`(7)、`votp_french_algeria`(8)、`votp_garibaldi`(5)、`votp_gunboat_diplomacy`(8)、`votp_hostile_court`(9)、`votp_monarch_holding_court`(17)、`votp_prison`(3)、`votp_realist_household`(3)。
+- **`dlc010_ep1`（12 种、87 处）**：`ep1_ca_mountain_pass_civilian`(2)、`ep1_ca_mountain_pass_military`(3)、`ep1_central_asian_city`(4)、`ep1_clandestine_meeting`(22)、`ep1_cossacks`(4)、`ep1_donghak_rebellion`(2)、`ep1_octopus`(3)、`ep1_persian_court`(7)、`ep1_power_blocs`(15)、`ep1_printing_press`(7)、`ep1_redcoats`(5)、`ep1_transfer_of_authority`(13)。
+- **`dlc011_ip2`（5 种、26 处）**：`ip2_india_countryside`(3)、`ip2_india_protest`(5)、`ip2_telegraph_dictate`(7)、`ip2_unruly_soldiers`(5)、`ip2_india_urban_scene`(6，对应 `dlc011_ip2/.../ip2_india_urban.bk2`)。
+- **`dlc014_ip3`（6 种、97 处）**：`ip3_agitator_reading_manifesto`(13)、`ip3_angry_mob_raiding_minorities`(20)、`ip3_officer_inspecting_peasant_conscripts`(15)、`ip3_official_reading_dictate`(29)、`ip3_police_raid`(9，对应 `dlc014_ip3/.../ip3_policeraid.bk2`)、`ip3_village_school`(11，对应 `dlc014_ip3/.../ip3_villageschool.bk2`)。
+
+**严格证据口径**：静态核实：35/35 种无守卫 DLC 视频在原版基础包 `game/gfx/media_aliases/media_aliases.txt` 中均配置了最终落回基础包 `.bk2` 的 `fallback` 回退链（设计上支持降级；其中 4 条经二跳跨 DLC 链再落回基础包：`ep1_clandestine_meeting → votp_conspiring`、`ep1_donghak_rebellion → votp_barricade`、`ep1_persian_court → votp_monarch_holding_court`、`ip3_angry_mob_raiding_minorities → ip2_intercommunal_tensions`）。本结论仅覆盖原版回退配置，不据此推断关闭 DLC 时零 `error.log` 报错或无画面缺失；禁用 `dlc004`/`dlc010`/`dlc011`/`dlc014`/`dlc016` 时的实机表现统一标为 **`待实机禁用对应 DLC 验证`**。
+
 **印度自治。** [巩固殖民统治](../../vc/common/journal_entries/british_raj.txt)失败或超时会给印度添加 `indian_home_rule`，给宗主国添加 `je_india_nationalism_britain`。宗主国原先只认 `je_india_home_rule`。现在也接受 VC 自治谈判标记 `indian_home_rule_success_var`，两条路线均须有批准标记 `india_home_rule` 才能完成。已核对 `joi_flavor_raj.23` 和 `.24` 的拒绝与批准选项，待实机走完谈判。
 
 ### 其余条件和统计口径
 
-去掉注释后，`vc/common` 和 `vc/events` 的 TXT 共 108 处 `has_dlc_feature`，九种标识均在原版脚本中有用例。四国表中四项依次为 9、16、11、3 处，包含其他国家复用。其余五项如下。
+去掉注释后，`vc/common` 和 `vc/events` 的 TXT 共 109 处 `has_dlc_feature`，九种标识均在原版脚本中有用例。四国表中四项依次为 9、16、11、3 处，包含其他国家复用。其余五项如下。
 
 | 标识 | 处数 | 检查位置 |
 | --- | ---: | --- |
 | `ep1_content` | 35 | 34 处人物模板条件及 `company_anglo_persian_oil` |
 | `mp1_content` | 21 | 10 处人物模板、11 处公司条件，含 `USA_william_cramp`、`company_colt_firearms` |
 | `rp1_content` | 7 | 英国开局 `je_aberdeen_act`、五处利益集团条件及 `company_fundicao_ipanema` |
-| `ep2_content` | 5 | 日本开局锁国和天保危机、伊藤博文、两家公司及 [单舰移交](../../vc/common/treaty_articles/31_ship_transfer.txt)可见性。[整支舰队移交](../../vc/common/treaty_articles/transfer_fleet_by_select_ship.txt)未直接检查此项。 |
+| `ep2_content` | 6 | 日本开局锁国和天保危机、伊藤博文、两家公司、[单舰移交](../../vc/common/treaty_articles/31_ship_transfer.txt)及[整支舰队移交](../../vc/common/treaty_articles/transfer_fleet_by_select_ship.txt)可见性（MIL-001 已在 `visible` 补齐此项）。 |
 | `ip5_content` | 1 | 俄国开局 `tsarpoints_events.14`、`rlit.001`、`rlit.052` 和革命阵营初始化 |
 
 原版 `common/journal_entries/journal_entries.md` 第 17–23、28–31、48–51 行说明，日志的 `dlc` 字段用于徽标，直接 `add_journal_entry` 会绕过 `is_shown_when_inactive` 和 `possible`。单凭徽标、大厅显示或某个选项的限制无法推断整条路线的依赖。
@@ -221,3 +260,40 @@
 | 其他 | `coa_def_british_ensign_trigger` 重名，`joi_china_scripted_effects.txt` 有空值。其他诊断与 DLC 关闭组合仍需复核。 |
 
 另以独立原版组件对照过一次无模组开局，`STATE_PANAMA` 港口锚点与特拉凡哥尔的 South India 总部航行位置均有报错。该次运行环境与上表不同，未混入统计，临时文件已清理。
+
+## 正式校验和（Checksum）与阶段 5 增量比对回填
+
+### 非 `-debug_mode` 校验和采集规范
+
+- 当前本机 `logs/checksum.log` 为 0 字节，`debug.log` 仅记录 `Starting checksum calculation` 而无校验和值；`system.log` 与 `code_revisions.log` 均不含联机校验和。
+- 原版 `1.15.3` UI 绑定位于 `gui/frontend/frontend_mp_game_setup.gui:557` 与 `gui/multiplayer_types.gui:1447` 的 `JOMINI_MULTIPLAYER_GUI_CHECKSUM`（`gui/frontend/frontend_load.gui:846,852` 校验 `IsGameChecksumOk`）。
+- 采集步骤：**去除 `-debug_mode`** 启动游戏 → 进入多人创建房间界面读取 `JOMINI_MULTIPLAYER_GUI_CHECKSUM`（关闭播放集原版组与仅启用候选 VC 组各记录一次）。**严禁**以 `-debug_mode` 输出或工作树文件 SHA-256 指纹冒充联机校验和。
+- 隔离挂载前提：1.15.3 本机无 `dlc_load.json`，现行播放集配置为 `<USER_DOCS>/Paradox Interactive/Victoria 3/content_load.json`；`<USER_DOCS>/Paradox Interactive/Victoria 3/mod/victorian_century_dev` 为指向主仓的 Junction，候选树实机验证严禁沿用，须使用独立隔离描述符并提前备份/事后还原配置。
+
+| 组别 | 游戏版本 / 构建号 | 候选提交 | 启动模式 | `JOMINI_MULTIPLAYER_GUI_CHECKSUM` | 状态 |
+| --- | --- | --- | --- | --- | --- |
+| 关闭全部播放集模组（原版对照） | 1.15.3 / `95a042d0b25` | 不适用 | 非 `-debug_mode` | `待填` | 待验证 |
+| 仅启用候选 VC | 1.15.3 / `95a042d0b25` | `待填` | 非 `-debug_mode` | `待填` | 待验证 |
+
+### 阶段 5 候选树 `1836.2.3` 增量日志比对结果（2027-01-02 实测）
+
+离线只读比对工具：[compat_log_diff.py](../../tools/compat_log_diff.py)（合成单测：[test_compat_tools.py](../../tests/test_compat_tools.py)）。支持 `--vanilla-logs`、`--vc-logs`、`--min-mtime`、`--format markdown|json`，自动聚合 `error.log` / `error.*.log` 与 `database_conflicts.log`（含分卷）、剥离时间戳、合并多行诊断、脱敏 `<USER_DIR>` 与 `<WORKTREE>`，分列 `added` / `common` / `removed` 与覆盖对象清单；原始日志留在本地，不入库。
+
+- **实测配置**：Victoria 3 **1.15.3**（构建 `95a042d0b25`），分支 `fix/vc-m1-issues-3-to-8` 基线提交 `9459e8c`（未提交候选工作树，`vc/` 共 709 个文件，工作树指纹 `27f0a3878966221079c3a3d5f5e2f568d6cb9e583c0fd5c7536c7cab2244e532`，不替代联机校验和）；本机 18 个 DLC 全部启用；参数 `-gdpr-compliant -debug_mode -handsoff -noaudio -nofilewatcher`；临时设定 `autosave="never"`、`save_on_exit=false`；使用仓外独立临时 Junction 隔离挂载候选 `vc/`（禁用 `victorian_century_dev`），跑后已彻底删除挂载、逐字节还原 `content_load.json` / `pdx_settings.json` / `continue_game.json` 并通过 `save_hash_check.py verify` 确认原有 20 份 `.v3` 存档零变动。
+
+| 组别 / 语言 | 观察区间与步数 | 纳入分卷 | `error.log` 原版 / VC 去重（原始） | 新增（added） | 既有（common） | 消失（removed） | `database_conflicts.log` 覆盖对象 | 结论 |
+| --- | --- | --- | --- | ---: | ---: | ---: | --- | --- |
+| Wave-1 候选树 · 英文观察局 | 原版 `1836.1.1 → 1836.2.4`（138 步）<br>VC `1836.1.1 → 1836.2.3`（132 步） | 原版 `error.log`<br>VC `error.log` | `20`（242） / `34`（256） | 19（23 频次） | 15 | 5 | 无（原版 0 / VC 0） | 通过（零新增回归；兼证 #8 英文开局零新增本地化报错） |
+| Wave-1 候选树 · 简中观察局 | 原版 `1836.1.1 → 1836.2.3`（132 步）<br>VC `1836.1.1 → 1836.2.3`（134 步） | 原版 `error.log`<br>VC `error.log` | `23`（245） / `37`（259） | 19（23 频次） | 18 | 5 | 无（原版 0 / VC 0） | 通过（零新增回归，19 条新增与英文组逐条一致） |
+| Wave-2 候选树（`Q1_v2`）· 英文观察局 | 原版 `1836.1.1 → 1836.2.4`（138 步）<br>VC `1836.1.1 → 1836.2.3`（134 步） | 原版 `error.log`<br>VC `error.log` | `20`（242） / `31`（253） | **16**（20 频次） | 15 | 5 | 无（原版 0 / VC 0） | 通过（Wave-2 清零 `joi_flavor_values.txt:598` 与 2 条奥斯曼未用变量，净降 3 条；`07_zaibatsu.txt` 与新增 201 活跃英文键 + 3 空串零报错） |
+| Wave-2 真禁用 6 核心 DLC 专项（`Q4_disabledDLC`） | 禁 `dlc004`/`dlc010`/`dlc011`/`dlc014`/`dlc016`/`dlc018`；`1836.1.1 → 1836.2.4`（136 步） | 对照全开 `Q1_v2` `error.log` | 全开 `31`（253） / 禁 6 DLC `34`（256） | 相对全开 `+3`（1 农田网格 + 2 探针直触 `paris_commune.1` 空值） | 31 | 0 | 无（0 / 0） | 无界面开局与探针零崩溃、35/35 `.bk2` 零 `error.log` 报错；逐项单禁组合与前台弹窗视觉画面仍**待验证** |
+
+- **Wave-2 `Q1_v2` 16 条 `added` 逐项核验结论（`vc/` 树指纹 `8b9fc7f0108dbf72289537368297eb0fdae6ef6a6f26ef465f9da7db1e47872b`）**：
+  1. **Wave-2 实证清零项（-3 条）**：[joi_flavor_values.txt](../../vc/common/script_values/joi_flavor_values.txt):598 块式 `REPLACE_OR_CREATE` 修复后 `[jomini_eventtarget.cpp:704] Link replace` 归零；[ottoman_empire.txt](../../vc/common/journal_entries/ottoman_empire.txt) 删除 2 处死写入后 `completed_sick_man_economic_je` 与 `completed_sick_man_railways_je` 未读变量提示归零；`07_zaibatsu.txt` 与 Wave-2 新增 201 个活跃英文键 + 3 空串在引擎加载中零语法/BOM/重复键/断链报错。
+  2. **本机游戏规则预设缺键分组差异（3 条，7 频次）**：`pdx_persistent_reader.cpp:268` 对本机既有第三方 Mod 规则预设键的报错分组差异（原版 `removed` 亦有对应 4 条）。
+  3. **既有已知/保留记录（13 条，13 频次）**：美国 `law_protected_speech` 科技前提（1）、`small_arms` 名品上限提示（1）、德法宿敌旧档兼容读取 `achieve_erbfeind_goal*_var`（4）、原版孤立事件 `can_aus.5–8`/`meiji.1`/`sick_man.1`（6）、重建旧日志冗余本地化 `je_acw_reconstruction_goal`（1）。
+  4. **零新增回归确认**：**零 `NGameState::GameStateAccess`（科隆大教堂开局断言归零）**、**零新增本地化报错**、**零 `gui.log` 前端 DLC 重名报错**、**零本轮修改脚本报错**。
+- **Wave-2 `Q4_disabledDLC` 真禁用 6 款核心 DLC 实测边界（2027-01-02）**：
+  1. **防假禁用自证**：使用 Paradox Launcher 官方 `content_load.json` `disabledDLC` `paradoxAppId` 对象数组（`dlc004_voice_of_the_people`、`dlc010_ep1`、`dlc011_ip2`、`dlc014_ip3`、`dlc016_ip4`、`dlc018_ep2`）；实测 `debug.log` `Mounted Data` 从 18 款 DLC 降至 **12 款**，仓外探针 `has_dlc_feature` 6 项（`voice_of_the_people_content`、`power_bloc_features`、`ip2_content`、`ip3_content`、`ip4_content`、`ep2_content`）全部返回 **`DISABLED`**。
+  2. **实机探针观测**：(a) 卸载 6 款 DLC 后开局加载全部 VC 事件并触发 4 组代表事件（含跨 DLC 二跳回退链 `ep1_clandestine_meeting` 与 `ip3_angry_mob_raiding_minorities`），**`error.log` 零 `.bk2` / `media_aliases` 报错**（仅证无界面媒体解析零报错，前台弹窗画面呈现仍待人工确认）；(b) 大清 `joi_power_blocs.txt` 无 SOI 时正常处于朝贡权力集团（`IN_POWER_BLOC`），零报错；(c) 印度绕过门控点直调 `je_india_nationalism_britain`（`ADDED`）与 `india_home_rule_events.3`（`TRIGGERED`）、德意志 `32.b`（`identity_cultural`）与 `32.c`（`identity_ideological_union`）均被引擎放行且零 `error.log` 报错（脚本创建绕过 UI `visible` 门控、不崩溃）；(d) 法国直调 `paris_commune.1` 触发未崩溃（`02_paris_commune.txt:146-147` 2 条 `Got value of type 'none'` 在全开 DLC 强触 `.1` 时同现，属跳过前置变量所致而非禁用 VOTP 独有）；(e) 唯一禁用 6 DLC 独有新增为 1 条地图模型提示 `jomini_mapobject_database.cpp:894: european_province_farm_01_nobillboards_mesh`（0 崩溃、0 脚本报错）。
+  3. **仍保留 `待验证`**：单 DLC 组合细粒度矩阵、无 VOTP/IP2/SOI/IP4/EP2 下的前台 UI/按钮/视频弹窗视觉呈现，以及去 `-debug_mode` 后多人房间 `JOMINI_MULTIPLAYER_GUI_CHECKSUM`。

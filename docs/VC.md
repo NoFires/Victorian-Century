@@ -10,12 +10,12 @@
 
 | 任务 | 要交付的证据 |
 | --- | --- |
-| [COMPAT-001 开局与依赖](https://github.com/NoFires/Victorian-Century/issues/3) | [同一安装开关 VC 的开局记录、覆盖与 DLC 条件](results/COMPAT-001.md)，待补联机校验和 |
-| [QA-001 国家事件链](https://github.com/NoFires/Victorian-Century/issues/4) | 按[首轮回归用例](results/QA-001.md)核对美国修正案、法兰克福投票和制宪结果 |
-| [QA-002 稳定性](https://github.com/NoFires/Victorian-Century/issues/5) | [旧档读取和计时](results/QA-002.md)，待补另存重载和双端同步 |
-| [HIS-001 柏林会议](https://github.com/NoFires/Victorian-Century/issues/6) | [15 轮计票回归](../tests/test_berlin.py)，实机检查两国先后签署、胜方和领土变化 |
-| [MIL-001 舰队移交](https://github.com/NoFires/Victorian-Century/issues/7) | [选择、批准及交割检查](../tests/test_fleet.py)，实机检查混合舰队和批准后参战 |
-| [LOC-001 英文事件](https://github.com/NoFires/Victorian-Century/issues/8) | [双语引用检查](../tests/test_mod.py)，英文界面复核动态人名、进度和换行 |
+| [COMPAT-001 开局与依赖](https://github.com/NoFires/Victorian-Century/issues/3) | [同一安装开关 VC 与真禁用 6 DLC 实测、覆盖与依赖](results/COMPAT-001.md)，待补非 debug 联机校验和与前台弹窗核查 |
+| [QA-001 国家事件链](https://github.com/NoFires/Victorian-Century/issues/4) | 按[首轮与 Wave-2 回归用例](results/QA-001.md)已实机证美法院/禁酒终止与法兰克福三分支，待补前台存读档与双缩放 UI |
+| [QA-002 稳定性](https://github.com/NoFires/Victorian-Century/issues/5) | [旧档盘点与 3 次冷启动计时](results/QA-002.md)，待补手工另存重载、工坊旧档与双端同步 |
+| [HIS-001 柏林会议](https://github.com/NoFires/Victorian-Century/issues/6) | [闭幕锁与实机复核](results/HIS-001.md)、[15 轮计票回归](../tests/test_berlin.py)，已实机证平票排名与 4 类闭幕，全 15 轮与 UI 待补 |
+| [MIL-001 舰队移交](https://github.com/NoFires/Victorian-Century/issues/7) | [条约守卫与实机清单](results/MIL-001.md)、[选择、批准及交割检查](../tests/test_fleet.py)，已探针证空闲/无港跳过/战争态非海战，真实海战混合编队与 UI 待验 |
+| [LOC-001 英文事件](https://github.com/NoFires/Victorian-Century/issues/8) | [双语引用检查](../tests/test_mod.py)、[英文事件单事件级闭包断言](../tests/test_loc_events_en.py)，新增 201 活跃键与 3 单事件 Scope 已实机证零报错，英文界面动态排版待人工复核 |
 
 ## 文件划分
 
