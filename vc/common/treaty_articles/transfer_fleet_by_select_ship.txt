@@ -8,6 +8,7 @@
 		# can_be_enforced
 		giftable
 		is_ship_transfer
+		is_one_time
 	}
 
 	usage_limit = once_per_side
@@ -20,7 +21,11 @@
 
 	visible = {
 		is_revolutionary = no
-		
+		has_dlc_feature = ep2_content
+		has_port_country = yes
+		scope:other_country = {
+			has_port_country = yes
+		}
 	}
 
 	can_ratify = {
